@@ -1,9 +1,15 @@
 {
-  "name": "PharmaEdge — CBT & PYQ Practice",
+  "name": "PharmaEdge — Official CBT & PYQ Practice",
   "short_name": "PharmaEdge",
-  "description": "Real-Exam CBT & 100% Verified PYQ Practice for GPAT, GATE XL, GATE BT, Drug Inspector & Pharmacist",
-  "start_url": "./index.html",
+  "description": "Real CBT Mock Tests, Verified Official PYQs & Subject Quizzes for GPAT, GATE, Drug Inspector & Pharmacist.",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a"
+  "background_color": "#F5F7FB",
+  "theme_color": "#4F46E5",
+  "orientation": "any",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
 }

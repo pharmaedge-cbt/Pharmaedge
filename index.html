@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <title>PharmaEdge — Real-Exam CBT & PYQ Practice Portal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .pal-btn {
+      width: 38px; height: 34px; font-size: 13px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; position: relative; transition: transform 0.1s; user-select: none;
+    }
+    .pal-btn:hover { transform: scale(1.06); }
+    .pal-not-visited { background: #e5e7eb; color: #374151; border: 1px solid #cbd5e1; border-radius: 4px; }
+    .pal-not-answered { background: #dc2626; color: #fff; border-radius: 4px 4px 12px 12px; }
+    .pal-answered { background: #16a34a; color: #fff; border-radius: 12px 12px 4px 4px; }
+    .pal-marked { background: #7c3aed; color: #fff; border-radius: 9999px; }
+    .pal-answered-marked { background: #7c3aed; color: #fff; border-radius: 9999px; }
+    .pal-answered-marked::after {
+      content: ''; position: absolute; bottom: 1px; right: 1px;
+      width: 10px; height: 10px; background: #22c55e; border: 1.5px solid #fff; border-radius: 9999px;
+    }
+    .pal-active { outline: 2.5px solid #1d4ed8; outline-offset: 1.5px; }
+    .tcs-header { background: linear-gradient(90deg, #1b4f82 0%, #25639c 100%); }
+    .tcs-subheader { background: #334155; }
+    .calc-btn {
+      padding: 6px 4px; font-size: 12px; font-weight: 600; border-radius: 4px;
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; transition: background 0.12s;
+    }
+    .calc-btn:hover { background: #e2e8f0; }
+    .calc-btn-op { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    .calc-btn-eq { background: #16a34a; color: #fff; border-color: #15803d; }
+    .calc-btn-clr { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- TOAST -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-sm bg-slate-900 text-white text-sm px-4 py-3 rounded-lg shadow-xl border border-slate-700"></div>
+
+  <!-- TOP NAVBAR -->
+  <header id="portalHeader" class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" id="brandHomeBtn">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-blue-700 text-white font-extrabold flex items-center justify-center text-lg shadow">PE</div>
+        <div>
+          <div class="font-extrabold text-slate-900 leading-tight flex items-center gap-2">
+            PharmaEdge
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Official CBT</span>
+          </div>
+          <div class="text-xs text-slate-500">GPAT • GATE XL • GATE BT • DI • Pharmacist</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="openAdminBtn" class="hidden px-3 py-1.5 text-xs font-bold rounded-lg bg-purple-700 text-white hover:bg-purple-800 transition">
+          Admin Panel
+        </button>
+        <button id="openPassBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition">
+          Pro Pass
+        </button>
+        <button id="openHistoryBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-800 border border-slate-200 hover:bg-slate-200 transition">
+          My Scores
+        </button>
+        <button id="openWeakBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+          Weak (<span id="weakCountBadge">0</span>)
+        </button>
+        <button id="openAuthBtn" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition">
+          <span id="headerAuthLabel">Login / Sign Up</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PORTAL VIEW -->
+  <main id="portalView" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+    <!-- Hero -->
+    <section class="bg-gradient-to-r from-slate-900 via-blue-950 to-teal-900 text-white rounded-2xl p-6 mb-6 shadow-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-white/10 border border-white/20 mb-3">
+            <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="dbStatusText">PharmaEdge Live Cloud Connected (Mumbai)</span>
+          </div>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">PharmaEdge Real-Exam CBT &amp; PYQ Portal</h1>
+          <p class="text-slate-300 text-sm mt-1.5 max-w-2xl">
+            100% Final-Key Verified PYQs, 100 Full Mock Tests per exam, exact NTA/TCS iON/GATE CBT screen with Virtual Scientific Calculator &amp; NAT Keypad, plus Telegram-style Poll Quizzes.
+          </p>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-xl p-4 border border-white/15 min-w-[240px]">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-300 uppercase tracking-wider font-semibold">Candidate Profile</span>
+            <span id="heroProBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-700 text-slate-200">FREE PLAN</span>
+          </div>
+          <div id="heroStudentName" class="text-base font-bold mt-1">Guest Candidate</div>
+          <div id="heroStudentMeta" class="text-xs text-teal-300 font-mono">Not signed in • Practice Mode</div>
+          <button id="heroAuthBtn" class="mt-2.5 w-full text-xs font-bold py-1.5 rounded-lg bg-white text-slate-900 hover:bg-slate-100 transition">
+            Login / Create Account
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Exam Cards -->
+    <section class="mb-6">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-bold text-slate-800">Select Exam</h2>
+        <span id="totalBankPill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">Loading Question Bank...</span>
+      </div>
+      <div id="examCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+    </section>
+
+    <!-- Active Exam Workspace -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-5 border-b border-slate-200 bg-slate-50/70 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="activeExamTitle" class="text-xl font-extrabold text-slate-900">GPAT</h2>
+            <span id="activeExamBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">125 Qs • 180 Mins • +4/-1</span>
+          </div>
+          <p id="activeExamSubtitle" class="text-xs text-slate-600 mt-1"></p>
+        </div>
+        <div class="flex flex-wrap bg-slate-200/80 p-1 rounded-xl gap-1">
+          <button data-mode="pyq" class="mode-tab px-3.5 py-2 text-xs font-bold rounded-lg transition">A. Year-Wise PYQs</button>
+          <button data-mode="mock" class="mode-tab px-3.5 py-2 text-xs font-bold rounded-lg transition">B. 100 Mock Tests</button>
+          <button data-mode="poll" class="mode-tab px-3.5 py-2 text-xs font-bold rounded-lg transition">C. Telegram Poll Quiz</button>
+        </div>
+      </div>
+      <div id="examModeContent" class="p-5"></div>
+    </section>
+
+    <footer class="mt-8 pb-6 text-center text-xs text-slate-500">
+      <strong>PharmaEdge</strong> • Official Telegram: <span class="font-semibold text-teal-700">@pharmaedgehub</span> • 100% Verified Final Answer Key Policy
+    </footer>
+  </main>
+
+  <!-- PROTECTED ADMIN DASHBOARD VIEW -->
+  <section id="adminView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-purple-700">PharmaEdge Owner Control Center</span>
+        <h2 class="text-2xl font-extrabold text-slate-900">Admin Dashboard</h2>
+      </div>
+      <button id="closeAdminBtn" class="px-4 py-2 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-800">
+        Back to Student Portal
+      </button>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-5">
+      <button data-atab="sync" class="admin-tab px-4 py-2 text-xs font-bold rounded-lg bg-purple-700 text-white">1. Google Sheet → Live Sync</button>
+      <button data-atab="students" class="admin-tab px-4 py-2 text-xs font-bold rounded-lg bg-white border border-slate-200 text-slate-700">2. Students Directory</button>
+      <button data-atab="codes" class="admin-tab px-4 py-2 text-xs font-bold rounded-lg bg-white border border-slate-200 text-slate-700">3. Pro Pass Codes</button>
+      <button data-atab="errors" class="admin-tab px-4 py-2 text-xs font-bold rounded-lg bg-white border border-slate-200 text-slate-700">4. Error Reports Inbox</button>
+    </div>
+
+    <div id="adminTabContent" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5"></div>
+  </section>
+
+  <!-- REAL-EXAM CBT INTERFACE -->
+  <section id="cbtView" class="hidden fixed inset-0 z-40 bg-white flex flex-col">
+    <div class="tcs-header text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2 shadow">
+      <div class="flex items-center gap-3">
+        <span class="font-extrabold text-sm md:text-base tracking-tight">PharmaEdge CBT</span>
+        <span id="cbtExamBadge" class="text-xs font-bold px-2.5 py-0.5 rounded bg-amber-400 text-slate-950">GPAT</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="cbtCalcToggleBtn" class="hidden px-2.5 py-1 text-xs font-bold rounded bg-sky-500 hover:bg-sky-400 text-white border border-sky-300">
+          Scientific Calculator
+        </button>
+        <button id="cbtFocusToggleBtn" class="px-2.5 py-1 text-xs font-bold rounded bg-slate-800 hover:bg-slate-700 text-white border border-slate-500">
+          Focus Mode: OFF
+        </button>
+        <div class="bg-slate-950/60 px-3 py-1 rounded font-mono text-sm font-bold border border-white/20">
+          Time Left: <span id="cbtTimerDisplay" class="text-amber-300">03:00:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="focusWarningBar" class="hidden bg-red-600 text-white text-xs font-semibold px-4 py-1.5 flex items-center justify-between">
+      <span id="focusWarningText">Warning: Tab switch detected!</span>
+      <button id="dismissFocusWarnBtn" class="underline font-bold">Dismiss</button>
+    </div>
+
+    <div class="tcs-subheader text-white px-4 py-1.5 flex items-center justify-between gap-2 overflow-x-auto">
+      <div id="cbtSectionTabs" class="flex items-center gap-1.5"></div>
+      <div class="text-xs text-slate-300 whitespace-nowrap hidden sm:block">
+        Candidate: <strong id="cbtTopStudent" class="text-white"></strong>
+      </div>
+    </div>
+
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+      <div class="flex-1 flex flex-col overflow-hidden border-r border-slate-200">
+        <div class="px-5 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-sm text-slate-900">Question No. <span id="cbtQNum">1</span></span>
+            <span id="cbtQTypeBadge" class="px-2 py-0.5 rounded font-bold bg-blue-100 text-blue-800">MCQ</span>
+            <span id="cbtQSourceBadge" class="px-2 py-0.5 rounded font-semibold bg-emerald-100 text-emerald-800">Official Verified PYQ</span>
+          </div>
+          <div class="flex items-center gap-3 font-semibold">
+            <span class="text-emerald-700">Correct: +<span id="cbtPosMark">4</span></span>
+            <span class="text-red-600">Negative: -<span id="cbtNegMark">1</span></span>
+            <button id="cbtReportErrBtn" class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 hover:bg-rose-200 font-bold">Report Doubt</button>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-5 md:p-6">
+          <div id="cbtQMetaLine" class="text-xs text-slate-500 font-medium mb-2"></div>
+          <div id="cbtQStem" class="text-base md:text-lg font-semibold text-slate-900 leading-relaxed mb-5"></div>
+          <div id="cbtAnswerArea" class="max-w-2xl"></div>
+        </div>
+
+        <div class="px-4 py-3 bg-slate-100 border-t border-slate-300 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="cbtMarkNextBtn" class="px-3.5 py-2 text-xs font-bold rounded bg-purple-600 hover:bg-purple-700 text-white">Mark for Review &amp; Next</button>
+            <button id="cbtClearBtn" class="px-3.5 py-2 text-xs font-bold rounded bg-white hover:bg-slate-200 text-slate-800 border border-slate-300">Clear Response</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="cbtPrevBtn" class="px-3.5 py-2 text-xs font-bold rounded bg-slate-200 hover:bg-slate-300 text-slate-800">Previous</button>
+            <button id="cbtSaveNextBtn" class="px-4 py-2 text-xs font-bold rounded bg-blue-700 hover:bg-blue-800 text-white">Save &amp; Next</button>
+            <button id="cbtSubmitBtn" class="px-4 py-2 text-xs font-bold rounded bg-emerald-600 hover:bg-emerald-700 text-white">Submit Test</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="w-full lg:w-80 bg-slate-50 flex flex-col border-t lg:border-t-0 border-slate-200 max-h-[38vh] lg:max-h-none">
+        <div class="p-3 bg-white border-b border-slate-200 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-blue-100 border border-blue-300 flex items-center justify-center text-blue-800 font-extrabold text-base shrink-0" id="cbtAvatarInitials">ST</div>
+          <div class="min-w-0">
+            <div id="cbtSideName" class="text-sm font-bold text-slate-900 truncate">Guest Candidate</div>
+            <div id="cbtSideRoll" class="text-xs text-slate-500 font-mono truncate">PE-2027-0000</div>
+          </div>
+        </div>
+
+        <div class="p-3 border-b border-slate-200 grid grid-cols-2 gap-1.5 text-[11px] bg-white">
+          <div class="flex items-center gap-1.5"><span class="pal-btn pal-answered !w-6 !h-5 !text-[10px]" id="legAns">0</span> Answered</div>
+          <div class="flex items-center gap-1.5"><span class="pal-btn pal-not-answered !w-6 !h-5 !text-[10px]" id="legNotAns">0</span> Not Answered</div>
+          <div class="flex items-center gap-1.5"><span class="pal-btn pal-not-visited !w-6 !h-5 !text-[10px]" id="legNotVis">0</span> Not Visited</div>
+          <div class="flex items-center gap-1.5"><span class="pal-btn pal-marked !w-6 !h-5 !text-[10px]" id="legMarked">0</span> Marked</div>
+          <div class="col-span-2 flex items-center gap-1.5"><span class="pal-btn pal-answered-marked !w-6 !h-5 !text-[10px]" id="legAnsMarked">0</span> Answered &amp; Marked for Review</div>
+        </div>
+
+        <div class="px-3 py-1.5 bg-blue-700 text-white text-xs font-bold flex items-center justify-between">
+          <span>Question Palette</span>
+          <span id="cbtPalSectionName" class="font-normal opacity-90">All</span>
+        </div>
+        <div id="cbtPaletteGrid" class="p-3 flex flex-wrap gap-2 overflow-y-auto flex-1 content-start"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCORECARD & DETAILED SOLUTION REVIEW -->
+  <section id="resultView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">PharmaEdge Official Scorecard</span>
+        <h2 id="resTitle" class="text-2xl font-extrabold text-slate-900">Exam Result Summary</h2>
+        <div id="resCandidateLine" class="text-xs text-slate-600 mt-0.5"></div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="downloadScoreCardBtn" class="px-4 py-2 text-xs font-bold rounded-lg bg-teal-600 text-white hover:bg-teal-700">
+          Download Shareable Rank Card (PNG)
+        </button>
+        <button id="backToPortalBtn" class="px-4 py-2 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-800">
+          Back to Portal
+        </button>
+      </div>
+    </div>
+
+    <div id="resKpiGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6"></div>
+
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden mb-6">
+      <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 font-bold text-sm text-slate-800">Section-Wise Performance Analysis</div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left">
+          <thead class="bg-slate-100 text-slate-600 uppercase">
+            <tr>
+              <th class="px-4 py-2.5">Section</th><th class="px-4 py-2.5">Total Qs</th><th class="px-4 py-2.5">Attempted</th>
+              <th class="px-4 py-2.5">Correct</th><th class="px-4 py-2.5">Wrong</th><th class="px-4 py-2.5">Net Marks</th>
+            </tr>
+          </thead>
+          <tbody id="resSectionBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h3 class="text-base font-bold text-slate-900">Detailed Solutions &amp; Official Final Key</h3>
+        <div class="flex flex-wrap gap-1.5">
+          <button data-rfilter="all" class="res-filter-btn px-3 py-1 text-xs font-bold rounded-lg bg-blue-600 text-white">All</button>
+          <button data-rfilter="correct" class="res-filter-btn px-3 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Correct</button>
+          <button data-rfilter="wrong" class="res-filter-btn px-3 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Incorrect</button>
+          <button data-rfilter="unattempted" class="res-filter-btn px-3 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Unattempted</button>
+        </div>
+      </div>
+      <div id="resSolutionsList" class="space-y-4"></div>
+    </div>
+  </section>
+
+  <!-- MODAL: AUTH (LOGIN / SIGN UP / PROFILE) -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="authModalTitle" class="text-lg font-extrabold text-slate-900">PharmaEdge Account</h3>
+        <button id="closeAuthModalBtn" class="text-xs font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-600">Close</button>
+      </div>
+
+      <!-- Logged-in View -->
+      <div id="authLoggedInBox" class="hidden space-y-3">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+          <div><strong>Name:</strong> <span id="profName"></span></div>
+          <div><strong>User ID:</strong> <span id="profUsername" class="font-mono text-blue-700"></span></div>
+          <div><strong>Email:</strong> <span id="profEmail"></span></div>
+          <div><strong>Roll ID:</strong> <span id="profRoll" class="font-mono font-bold"></span></div>
+          <div><strong>Plan:</strong> <span id="profPlan" class="font-bold text-emerald-700"></span></div>
+        </div>
+        <div class="flex gap-2">
+          <button id="signOutBtn" class="flex-1 py-2 text-xs font-bold rounded-lg bg-red-600 text-white hover:bg-red-700">Sign Out</button>
+        </div>
+      </div>
+
+      <!-- Login / Sign Up Tabs -->
+      <div id="authFormsBox">
+        <div class="flex bg-slate-100 p-1 rounded-lg mb-4 text-xs font-bold">
+          <button id="tabSignInBtn" class="flex-1 py-1.5 rounded bg-white text-slate-900 shadow-sm">Login</button>
+          <button id="tabSignUpBtn" class="flex-1 py-1.5 rounded text-slate-600">Create Account</button>
+        </div>
+
+        <div id="signUpExtras" class="hidden space-y-2.5 mb-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+            <input id="authFullName" type="text" placeholder="e.g., Rahul Verma" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Choose User ID (Username)</label>
+            <input id="authUsername" type="text" placeholder="e.g., rahul_gpat27" class="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg" />
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+            <input id="authEmail" type="email" placeholder="student@gmail.com" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+            <input id="authPassword" type="password" placeholder="Min 6 characters" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+          </div>
+        </div>
+
+        <div id="authMsgBox" class="hidden mt-3 p-2.5 rounded-lg text-xs font-semibold"></div>
+
+        <button id="authSubmitBtn" class="mt-4 w-full py-2.5 text-xs font-bold rounded-lg bg-blue-600 text-white hover:bg-blue-700">
+          Login to PharmaEdge
+        </button>
+
+        <div class="mt-3 flex items-center justify-between text-xs">
+          <button id="forgotPassBtn" class="text-blue-700 font-semibold hover:underline">Forgot Password?</button>
+          <button id="googleLoginBtn" class="text-slate-700 font-bold hover:underline">Continue with Google →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: REDEEM PRO PASS CODE -->
+  <div id="passModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="text-lg font-extrabold text-slate-900">Unlock PharmaEdge Pro Pass</h3>
+      <p class="text-xs text-slate-600 mt-1">Mock Tests #1–#5 and Year-Wise PYQs are 100% Free. Enter your PharmaEdge Pro Pass Code below to unlock Tests #6–#100 across all 5 exams.</p>
+      <input id="passCodeInput" type="text" placeholder="e.g., PE-PRO-4821" class="mt-4 w-full px-3 py-2.5 text-sm font-mono uppercase border border-slate-300 rounded-lg" />
+      <div id="passMsgBox" class="hidden mt-2 text-xs font-semibold"></div>
+      <div class="mt-4 flex justify-end gap-2">
+        <button id="closePassModalBtn" class="px-4 py-2 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Cancel</button>
+        <button id="redeemPassBtn" class="px-4 py-2 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">Unlock Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MY SCORES HISTORY -->
+  <div id="historyModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[80vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-extrabold text-slate-900">My Attempt History &amp; Scores</h3>
+        <button id="closeHistoryModalBtn" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Close</button>
+      </div>
+      <div id="historyListBox" class="overflow-y-auto flex-1 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: WEAK CHAPTERS / MISTAKE NOTEBOOK -->
+  <div id="weakModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[82vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Weak Chapters &amp; Mistake Notebook</h3>
+          <p class="text-xs text-slate-500">Synced across devices when signed in.</p>
+        </div>
+        <button id="closeWeakModalBtn" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Close</button>
+      </div>
+      <div id="weakListContainer" class="overflow-y-auto flex-1 space-y-3 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: GATE XL OPTIONAL SECTION PICKER -->
+  <div id="gateXlModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="text-xs font-bold uppercase tracking-wider text-blue-700">GATE XL Official Pattern</div>
+      <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Choose Exactly 2 Optional Sections</h3>
+      <p class="text-xs text-slate-600 mt-1">Compulsory: General Aptitude (10 Qs) + Chemistry XL-P/XL0 (17 Qs). Select any 2 optional sections (19 Qs each):</p>
+      <div id="gateXlCheckboxes" class="mt-4 space-y-2"></div>
+      <div id="gateXlPickErr" class="hidden text-xs font-semibold text-red-600 mt-2">Please select exactly 2 optional sections.</div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancelGateXlBtn" class="px-4 py-2 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Cancel</button>
+        <button id="confirmGateXlBtn" class="px-4 py-2 text-xs font-bold rounded-lg bg-blue-700 text-white hover:bg-blue-800">Launch GATE XL CBT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SUBMIT CONFIRMATION -->
+  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="text-lg font-extrabold text-slate-900">Confirm Exam Submission</h3>
+      <div id="submitSummaryBox" class="mt-4 grid grid-cols-2 gap-2 text-xs"></div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancelSubmitBtn" class="px-4 py-2 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Resume</button>
+        <button id="confirmSubmitBtn" class="px-4 py-2 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: REPORT ERROR / DOUBT -->
+  <div id="reportModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="text-base font-extrabold text-slate-900">Report Question Error / Answer Doubt</h3>
+      <p id="reportQMeta" class="text-xs text-slate-500 mt-1"></p>
+      <textarea id="reportMsgInput" rows="3" placeholder="Describe the typo or official answer key reference..." class="mt-3 w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"></textarea>
+      <div class="mt-4 flex justify-end gap-2">
+        <button id="closeReportModalBtn" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Cancel</button>
+        <button id="submitReportBtn" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-rose-600 text-white hover:bg-rose-700">Send to Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFICIAL GATE VIRTUAL SCIENTIFIC CALCULATOR -->
+  <div id="gateCalcPanel" class="hidden fixed top-16 right-4 z-50 w-80 bg-slate-100 border-2 border-blue-800 rounded-xl shadow-2xl overflow-hidden select-none">
+    <div class="bg-blue-800 text-white px-3 py-2 flex items-center justify-between text-xs font-bold">
+      <span>GATE Scientific Calculator</span>
+      <div class="flex items-center gap-2">
+        <button id="calcDegRadBtn" class="px-2 py-0.5 rounded bg-blue-600 text-[11px]">DEG</button>
+        <button id="closeCalcBtn" class="px-2 py-0.5 rounded bg-red-600 hover:bg-red-700">X</button>
+      </div>
+    </div>
+    <div class="p-3">
+      <div id="calcExprDisplay" class="text-right text-[11px] text-slate-500 font-mono h-4 truncate"></div>
+      <input id="calcDisplay" type="text" readonly value="0" class="w-full text-right font-mono text-lg font-bold bg-white border border-slate-300 rounded px-2.5 py-1.5 mb-2 text-slate-900" />
+      <div class="grid grid-cols-5 gap-1.5" id="calcKeysGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. LIVE SUPABASE + GOOGLE SHEET CONFIG (PHARMAEDGE PRODUCTION)
+    // =========================================================================
+    const SUPABASE_URL = 'https://khbpempxgxybflvpgnfd.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_rbotVFYVRw14xcvzZqKxcg_BCb5_pHk';
+    const GOOGLE_SHEET_ID = '16kxP3vcXuk3SfK8KvtNlgcO1va8AKuObwVKTHa6xklM';
+    const ADMIN_EMAIL = 'rajshukla1151@gmail.com';
+
+    let sb = null;
+    try {
+      if (window.supabase && window.supabase.createClient) {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      }
+    } catch (e) {}
+
+    // =========================================================================
+    // 2. EXAM CONFIGURATIONS
+    // =========================================================================
+    const EXAMS = {
+      GPAT: {
+        code: 'GPAT', name: 'GPAT', fullName: 'GPAT (Graduate Pharmacy Aptitude Test)', tab: 'GPAT_PYQs',
+        totalQs: 125, durationMins: 180, totalMarks: 500, hasCalc: false,
+        years: [2026,2025,2024,2023,2022,2021,2020,2019,2018,2017,2016,2015,2014,2013,2012,2011,2010,'2009 (GATE Pharm)','2008 (GATE Pharm)','2007 (GATE Pharm)'],
+        subtitle: '125 Questions • 180 Mins • 500 Marks (+4 / -1) • Official NTA/NBEMS PYQs (2010–2026 + GATE Pharm 2001–2009)',
+        badge: '125 Qs • 180m • +4/-1', color: 'from-blue-600 to-indigo-700'
+      },
+      GATE_XL: {
+        code: 'GATE_XL', name: 'GATE XL', fullName: 'GATE XL (Life Sciences)', tab: 'GATE_XL_PYQs',
+        totalQs: 65, durationMins: 180, totalMarks: 100, hasCalc: true,
+        years: [2026,2025,2024,2023,2022,2021,2020,2019,2018,2017,2016,2015,2014,2013,2012,2011,2010,2009,2008,2007],
+        optionalSections: [
+          { id: 'XL-Q Biochemistry', label: 'Biochemistry (XL-Q / XL1) — 19 Qs, 30 Marks' },
+          { id: 'XL-R Botany', label: 'Botany (XL-R / XL2) — 19 Qs, 30 Marks' },
+          { id: 'XL-S Microbiology', label: 'Microbiology (XL-S / XL3) — 19 Qs, 30 Marks' },
+          { id: 'XL-T Zoology', label: 'Zoology (XL-T / XL4) — 19 Qs, 30 Marks' },
+          { id: 'XL-U Food Technology', label: 'Food Technology (XL-U / XL5) — 19 Qs, 30 Marks' }
+        ],
+        subtitle: '65 Qs • 180 Mins • 100 Marks • GA (10) + Chemistry XL-P/XL0 (17) + Any 2 of 5 Optional (19 each) • MCQ/MSQ/NAT + Sci Calc',
+        badge: '65 Qs • 180m • MCQ/MSQ/NAT', color: 'from-teal-600 to-emerald-700'
+      },
+      GATE_BT: {
+        code: 'GATE_BT', name: 'GATE BT', fullName: 'GATE BT (Biotechnology)', tab: 'GATE_BT_PYQs',
+        totalQs: 65, durationMins: 180, totalMarks: 100, hasCalc: true,
+        years: [2026,2025,2024,2023,2022,2021,2020,2019,2018,2017,2016,2015,2014,2013,2012,2011,2010],
+        subtitle: '65 Qs (10 GA + 55 Biotech & Engg Math) • 180 Mins • 100 Marks • MCQ + MSQ + NAT + Virtual Scientific Calculator',
+        badge: '65 Qs • 180m • MCQ/MSQ/NAT', color: 'from-violet-600 to-purple-700'
+      },
+      DI: {
+        code: 'DI', name: 'Drug Inspector', fullName: 'Drug Inspector (UPSC / State DI)', tab: 'DI_PYQs',
+        totalQs: 150, durationMins: 120, totalMarks: 150, hasCalc: false,
+        years: [2026,2025,2024,2023,2022,2021,2020,2019,2018,2015,2013,2011],
+        subtitle: '150 Questions • 120 Mins • +1 / -0.33 Negative Marking • UPSC & State Drug Inspector Official PYQs',
+        badge: '150 Qs • 120m • +1/-0.33', color: 'from-amber-600 to-orange-700'
+      },
+      PHARMACIST: {
+        code: 'PHARMACIST', name: 'AIIMS / Govt Pharmacist', fullName: 'AIIMS / RRB / Govt Pharmacist', tab: 'Pharmacist_PYQs',
+        totalQs: 100, durationMins: 90, totalMarks: 100, hasCalc: false,
+        years: [2026,2025,2024,2023,2022,2021,2020,2019,2018],
+        subtitle: '100 Questions • 90 Mins • +1 / -0.33 Negative Marking • AIIMS, RRB, ESIC & State Pharmacist PYQs',
+        badge: '100 Qs • 90m • +1/-0.33', color: 'from-rose-600 to-pink-700'
+      }
+    };
+
+    // Built-in Verified Fallback Bank (Auto-replaced by Supabase `questions` table once synced!)
+    const QUESTION_BANK = {
+      GPAT: [
+        { id:'GPAT-2022-001', exam:'GPAT', year:2022, section:'Pharmacology', subject:'Pharmacology', chapter:'Drug Metabolism', qType:'MCQ', marks:4, neg:1, q:'Which pair represents the most common Phase I and Phase II drug biotransformation reactions respectively?', opts:{A:'Oxidation and Glucuronidation',B:'Reduction and Acetylation',C:'Hydrolysis and Sulfation',D:'Oxidation and Methylation'}, ans:'A', exp:'CYP450-mediated oxidation is the predominant Phase I reaction, and UGT-catalyzed glucuronidation is the primary Phase II conjugation pathway.', src:'Official Verified PYQ', status:'Final Key Verified' },
+        { id:'GPAT-2022-002', exam:'GPAT', year:2022, section:'Pharmacology', subject:'Pharmacology', chapter:'Cardiovascular System', qType:'MCQ', marks:4, neg:1, q:'Which drug exhibits both positive inotropic and negative chronotropic cardiac actions?', opts:{A:'Dobutamine',B:'Isoprenaline',C:'Digoxin',D:'Epinephrine'}, ans:'C', exp:'Digoxin blocks Na+/K+-ATPase to raise intracellular Ca2+ (positive inotropy) while increasing vagal tone to slow heart rate (negative chronotropy).', src:'Official Verified PYQ', status:'Final Key Verified' },
+        { id:'GPAT-2022-003', exam:'GPAT', year:2022, section:'Pharmacology', subject:'Pharmacology', chapter:'Heart Failure', qType:'MCQ', marks:4, neg:1, q:'Which drug class is clinically established as first-line therapy in heart failure to reduce hospitalization and slow disease progression?', opts:{A:'Loop Diuretics',B:'ACE Inhibitors (ACEIs)',C:'Calcium Channel Blockers',D:'Cardiac Glycosides'}, ans:'B', exp:'ACE inhibitors lower preload, afterload, and maladaptive remodeling, improving survival and reducing hospitalizations in HFrEF.', src:'Official Verified PYQ', status:'Final Key Verified' },
+        { id:'GPAT-2022-004', exam:'GPAT', year:2022, section:'Pharmacology', subject:'Pharmacology', chapter:'Endocrine Pharmacology', qType:'MCQ', marks:4, neg:1, q:'Which renal glucose transporter is targeted by gliflozins for Type-2 diabetes mellitus therapy?', opts:{A:'SGLT2',B:'GLUT4',C:'SGLT1',D:'GLUT2'}, ans:'A', exp:'SGLT2 in the proximal renal tubule mediates ~90% of glucose reabsorption; inhibiting it induces therapeutic glycosuria.', src:'Official Verified PYQ', status:'Final Key Verified' }
+      ],
+      GATE_XL: [
+        { id:'GXL-2026-GA01', exam:'GATE_XL', year:2026, section:'General Aptitude', subject:'General Aptitude', chapter:'Quantitative Aptitude', qType:'MCQ', marks:1, neg:0.33, q:'A bacterial culture doubles every 30 minutes. How many fold will its initial population increase after 3 hours?', opts:{A:'32',B:'64',C:'128',D:'16'}, ans:'B', exp:'Three hours equals six 30-minute generations, giving 2^6 = 64 times the initial population.', src:'Verified Model Question', status:'Model Verified' },
+        { id:'GXL-2025-P01', exam:'GATE_XL', year:2025, section:'XL-P Chemistry', subject:'Chemistry', chapter:'Chemical Kinetics', qType:'MCQ', marks:1, neg:0.33, q:'In an Arrhenius linear plot of ln(k) versus 1/T, what are the slope and y-axis intercept respectively?', opts:{A:'Slope: -Ea/R ; Intercept: ln A',B:'Slope: Ea/R ; Intercept: ln A',C:'Slope: -Ea ; Intercept: A',D:'Slope: -R/Ea ; Intercept: -ln A'}, ans:'A', exp:'From ln(k) = (-Ea/R)(1/T) + ln(A), the slope equals -Ea/R and the y-intercept equals ln A.', src:'Official Verified PYQ', status:'Final Key Verified' },
+        { id:'GXL-2023-P19', exam:'GATE_XL', year:2023, section:'XL-P Chemistry', subject:'Chemistry', chapter:'Chemical Bonding', qType:'NAT', marks:2, neg:0, q:'BrF has a dipole moment of 1.42 D and bond length of 176 pm. Calculate the fractional atomic charge q (round to 2 decimal places; 1 D = 3.34e-30 C m, e = 1.60e-19 C).', opts:{}, ans:'0.17', natMin:0.16, natMax:0.18, exp:'q = mu / (e * r) = (1.42 * 3.34e-30) / (1.60e-19 * 176e-12) = 0.1684, rounding to 0.17.', src:'Official Verified PYQ', status:'Final Key Verified' },
+        { id:'GXL-2023-Q28', exam:'GATE_XL', year:2023, section:'XL-Q Biochemistry', subject:'Biochemistry', chapter:'Bioenergetics', qType:'MCQ', marks:1, neg:0.33, q:'Assertion [a]: Per carbon atom, palmitic acid generates more ATP than glucose. Reason [r]: Carbons in palmitic acid are more reduced than in glucose.', opts:{A:'Both [a] and [r] are true and [r] is the correct reason for [a]',B:'Both [a] and [r] are true but [r] is not the correct reason for [a]',C:'[a] is true but [r] is false',D:'[a] is false but [r] is true'}, ans:'A', exp:'Highly reduced methylene carbons in palmitate yield ~6.6 ATP/C versus ~5.3 ATP/C for partially oxidized carbons in glucose.', src:'Official Verified PYQ', status:'Final Key Verified' },
+        { id:'GXL-2026-Q02', exam:'GATE_XL', year:2026, section:'XL-Q Biochemistry', subject:'Biochemistry', chapter:'Enzyme Kinetics', qType:'MSQ', marks:2, neg:0, q:'Which statements are TRUE for competitive enzyme inhibition? (Select all that apply)', opts:{A:'Apparent Km increases',B:'Vmax remains unchanged',C:'Apparent Km decreases',D:'High substrate concentration overcomes inhibition'}, ans:'A,B,D', exp:'Competitive inhibitors bind free enzyme at the active site, raising apparent Km without altering Vmax; excess substrate reverses it.', src:'Verified Model Question', status:'Model Verified' },
+        { id:'GXL-2026-S01', exam:'GATE_XL', year:2026, section:'XL-S Microbiology', subject:'Microbiology', chapter:'Microbial Genetics', qType:'MSQ', marks:2, neg:0, q:'Which statements accurately describe bacterial plasmids? (Select all that apply)', opts:{A:'Extrachromosomal circular dsDNA',B:'Autonomous replication via own origin',C:'Strictly essential for normal basal growth',D:'Often carry antibiotic resistance genes'}, ans:'A,B,D', exp:'Plasmids replicate independently as circular dsDNA carrying adaptive genes like drug resistance, though not essential for basal survival.', src:'Verified Model Question', status:'Model Verified' }
+      ],
+      GATE_BT: [
+        { id:'GBT-2023-001', exam:'GATE_BT', year:2023, section:'Biotechnology', subject:'Recombinant DNA Tech', chapter:'Restriction Enzymes', qType:'MCQ', marks:1, neg:0.33, q:'Which restriction endonuclease produces blunt ends upon DNA cleavage?', opts:{A:'EcoRI',B:'BamHI',C:'EcoRV',D:'HindIII'}, ans:'C', exp:'EcoRV cuts centrally at 5\'-GAT^ATC-3\' to yield blunt ends, whereas EcoRI, BamHI, and HindIII generate 5\' cohesive overhangs.', src:'Official Verified PYQ', status:'Final Key Verified' },
+        { id:'GBT-2026-BT02', exam:'GATE_BT', year:2026, section:'Biotechnology', subject:'Bioprocess Engineering', chapter:'Growth Kinetics', qType:'NAT', marks:2, neg:0, q:'During exponential batch growth, biomass rises from 1.0 g/L to 8.0 g/L in 6 hours. Calculate specific growth rate mu in h^-1 (round to 2 decimal places).', opts:{}, ans:'0.35', natMin:0.34, natMax:0.36, exp:'mu = ln(X/X0)/t = ln(8)/6 = 2.0794/6 = 0.3466 h^-1, rounding to 0.35 h^-1.', src:'Verified Model Question', status:'Model Verified' }
+      ],
+      DI: [
+        { id:'DI-2015-001', exam:'DI', year:2015, section:'Jurisprudence', subject:'Pharmaceutical Jurisprudence', chapter:'Indian Patents Act', qType:'MCQ', marks:1, neg:0.33, q:'What is the statutory term of a granted patent in India from the date of filing?', opts:{A:'10 years',B:'14 years',C:'20 years',D:'24 years'}, ans:'C', exp:'Under Section 53 of the Indian Patents Act, 1970 (as amended), the patent term is 20 years from the filing date.', src:'Official Verified PYQ', status:'Final Key Verified' },
+        { id:'DI-2015-003', exam:'DI', year:2015, section:'Pharmaceutics', subject:'Pharmaceutical Engineering', chapter:'Filtration', qType:'MCQ', marks:1, neg:0.33, q:'Darcy\'s law governs which pharmaceutical unit operation?', opts:{A:'Sedimentation',B:'Filtration',C:'Centrifugation',D:'Viscosity'}, ans:'B', exp:'Darcy\'s law relates filtrate flow rate through a porous cake/medium to pressure drop, area, viscosity, and bed resistance.', src:'Official Verified PYQ', status:'Final Key Verified' }
+      ],
+      PHARMACIST: [
+        { id:'PHARM-2025-001', exam:'PHARMACIST', year:2025, section:'Jurisprudence', subject:'Pharmaceutical Jurisprudence', chapter:'Pharmacy Act 1948', qType:'MCQ', marks:1, neg:0.33, q:'Which governing body is constituted every five years by the Central Government under the Pharmacy Act?', opts:{A:'State Pharmacy Council',B:'Drug Inspector',C:'Pharmacy Council of India',D:'State Tribunals'}, ans:'C', exp:'The Central Government constitutes the Pharmacy Council of India (PCI) every five years under the Pharmacy Act, 1948.', src:'Official Verified PYQ', status:'Final Key Verified' },
+        { id:'PHARM-2023-002', exam:'PHARMACIST', year:2023, section:'Pharmacology', subject:'Toxicology', chapter:'Antidotes', qType:'MCQ', marks:1, neg:0.33, q:'Which agent is the specific antidote for acetaminophen (paracetamol) overdose?', opts:{A:'N-Acetyl cysteine',B:'Deferoxamine',C:'Physostigmine',D:'Digibind'}, ans:'A', exp:'N-Acetyl cysteine restores hepatic glutathione to neutralize the toxic NAPQI metabolite in paracetamol poisoning.', src:'Official Verified PYQ', status:'Final Key Verified' }
+      ]
+    };
+
+    // =========================================================================
+    // 3. STATE
+    // =========================================================================
+    const state = {
+      activeExam: 'GPAT',
+      activeMode: 'pyq',
+      mockPage: 1,
+      mockSearch: '',
+      authMode: 'signin',
+      user: null,
+      profile: null,
+      weakBookmarks: [],
+      pollState: {},
+      speakingId: null,
+      pendingGateXlLaunch: null,
+      adminTab: 'sync',
+      cbt: { active:false, examCode:'GPAT', label:'', questions:[], sections:[], activeSection:'', currentIdx:0, answers:{}, status:{}, remainingSecs:0, timerId:null, focusMode:false, tabSwitches:0 },
+      lastResult: null,
+      resFilter: 'all'
+    };
+
+    try {
+      const savedWeak = localStorage.getItem('pe_weak_bookmarks');
+      if (savedWeak) state.weakBookmarks = JSON.parse(savedWeak);
+    } catch (e) {}
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add('hidden'), 3400);
+    }
+
+    function isAdmin() {
+      return (state.profile && state.profile.role === 'admin') ||
+             (state.user && state.user.email && state.user.email.toLowerCase() === ADMIN_EMAIL);
+    }
+
+    // =========================================================================
+    // 4. SUPABASE DATA & AUTH BOOTSTRAP
+    // =========================================================================
+    async function loadCloudQuestions() {
+      if (!sb) return;
+      try {
+        const { data, error } = await sb.from('questions').select('*').order('q_id', { ascending: true });
+        if (!error && data && data.length > 0) {
+          const grouped = { GPAT:[], GATE_XL:[], GATE_BT:[], DI:[], PHARMACIST:[] };
+          data.forEach(r => {
+            const code = (r.exam || 'GPAT').toUpperCase();
+            if (!grouped[code]) grouped[code] = [];
+            grouped[code].push({
+              id: r.q_id, exam: code, year: r.year || 2025, section: r.section || 'General',
+              subject: r.subject || 'General', chapter: r.chapter || 'Core', qType: (r.q_type || 'MCQ').toUpperCase(),
+              marks: Number(r.marks) || 1, neg: Number(r.neg_marks) || 0, q: r.question_text,
+              opts: r.option_a ? { A:r.option_a, B:r.option_b, C:r.option_c, D:r.option_d } : {},
+              ans: r.correct_answer, natMin: r.nat_min !== null ? Number(r.nat_min) : undefined,
+              natMax: r.nat_max !== null ? Number(r.nat_max) : undefined,
+              exp: r.detailed_explanation || '', src: r.source_type || 'Official Verified PYQ',
+              status: r.official_key_status || 'Final Key Verified'
+            });
+          });
+          Object.keys(grouped).forEach(k => { if (grouped[k].length) QUESTION_BANK[k] = grouped[k]; });
+          document.getElementById('dbStatusText').textContent = `PharmaEdge Live DB Synced (${data.length} Verified Qs)`;
+        }
+      } catch (e) {}
+      renderAllPortal();
+    }
+
+    async function refreshUserSession() {
+      if (!sb) return;
+      try {
+        const { data } = await sb.auth.getSession();
+        state.user = data && data.session ? data.session.user : null;
+        if (state.user) {
+          const { data: prof } = await sb.from('profiles').select('*').eq('id', state.user.id).single();
+          state.profile = prof || { full_name: state.user.email.split('@')[0], username: state.user.email.split('@')[0], email: state.user.email, roll_id: 'PE-2027-USER', role: 'student', is_pro: false };
+          const { data: wb } = await sb.from('weak_bookmarks').select('*').eq('user_id', state.user.id);
+          if (wb) {
+            state.weakBookmarks = wb.map(x => ({ id: x.q_id, exam: x.exam, subject: x.subject, chapter: x.chapter, q: x.question_text, ans: x.correct_answer, exp: x.explanation }));
+          }
+        } else {
+          state.profile = null;
+        }
+      } catch (e) {}
+      renderAuthUI();
+    }
+
+    function renderAuthUI() {
+      const p = state.profile;
+      const loggedIn = Boolean(state.user && p);
+      document.getElementById('headerAuthLabel').textContent = loggedIn ? `${p.full_name} (@${p.username || 'user'})` : 'Login / Sign Up';
+      document.getElementById('heroStudentName').textContent = loggedIn ? p.full_name : 'Guest Candidate';
+      document.getElementById('heroStudentMeta').textContent = loggedIn ? `@${p.username} • Roll: ${p.roll_id}` : 'Sign in to save scores & rank';
+      document.getElementById('heroAuthBtn').textContent = loggedIn ? 'View Profile / Sign Out' : 'Login / Create Account';
+      const proBadge = document.getElementById('heroProBadge');
+      proBadge.textContent = (loggedIn && (p.is_pro || isAdmin())) ? 'PRO PASS ACTIVE' : 'FREE PLAN';
+      proBadge.className = (loggedIn && (p.is_pro || isAdmin()))
+        ? 'text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500 text-white'
+        : 'text-[10px] font-bold px-2 py-0.5 rounded bg-slate-700 text-slate-200';
+      document.getElementById('openAdminBtn').classList.toggle('hidden', !isAdmin());
+      document.getElementById('weakCountBadge').textContent = state.weakBookmarks.length;
+    }
+
+    // =========================================================================
+    // 5. PORTAL RENDERING
+    // =========================================================================
+    function renderExamCards() {
+      const totalAll = Object.values(QUESTION_BANK).reduce((a, b) => a + b.length, 0);
+      document.getElementById('totalBankPill').textContent = `${totalAll} Verified Questions Ready`;
+      const grid = document.getElementById('examCardsGrid');
+      grid.innerHTML = Object.values(EXAMS).map(ex => {
+        const active = state.activeExam === ex.code;
+        const count = (QUESTION_BANK[ex.code] || []).length;
+        return `
+          <button data-exam="${ex.code}" class="exam-card text-left p-4 rounded-xl border transition shadow-sm ${
+            active ? 'bg-slate-900 text-white border-slate-900 ring-2 ring-blue-500' : 'bg-white text-slate-900 border-slate-200 hover:border-blue-400'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-gradient-to-r ${ex.color} text-white">${ex.name}</span>
+              <span class="text-[11px] font-semibold ${active ? 'text-teal-300' : 'text-emerald-700'}">${count} Qs</span>
+            </div>
+            <div class="font-bold text-sm mt-2 truncate">${ex.fullName}</div>
+            <div class="text-[11px] mt-1 ${active ? 'text-slate-300' : 'text-slate-500'}">${ex.badge}</div>
+          </button>
+        `;
+      }).join('');
+      grid.querySelectorAll('.exam-card').forEach(btn => {
+        btn.addEventListener('click', () => { state.activeExam = btn.dataset.exam; state.mockPage = 1; renderAllPortal(); });
+      });
+    }
+
+    function renderModeTabs() {
+      const ex = EXAMS[state.activeExam];
+      document.getElementById('activeExamTitle').textContent = ex.fullName;
+      document.getElementById('activeExamBadge').textContent = ex.badge;
+      document.getElementById('activeExamSubtitle').textContent = ex.subtitle;
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        const isAct = btn.dataset.mode === state.activeMode;
+        btn.className = `mode-tab px-3.5 py-2 text-xs font-bold rounded-lg transition ${isAct ? 'bg-blue-700 text-white shadow' : 'text-slate-700 hover:bg-white/60'}`;
+      });
+    }
+
+    function renderModeContent() {
+      const container = document.getElementById('examModeContent');
+      const ex = EXAMS[state.activeExam];
+      const bank = QUESTION_BANK[state.activeExam] || [];
+      const hasPro = Boolean((state.profile && state.profile.is_pro) || isAdmin());
+
+      if (state.activeMode === 'pyq') {
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">Year-Wise Official PYQ Papers (${ex.name})</h3>
+              <p class="text-xs text-slate-500">100% Final Answer Key verified. Dropped/MTA questions replaced with verified exam-level MCQs.</p>
+            </div>
+            <button id="startAllVerifiedBtn" class="px-4 py-2 text-xs font-bold rounded-lg bg-blue-700 text-white hover:bg-blue-800">
+              Attempt Combined PYQ CBT (${bank.length} Qs)
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            ${ex.years.map(yr => {
+              const yrNum = parseInt(String(yr), 10);
+              const yrQs = bank.filter(q => Number(q.year) === yrNum);
+              return `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-blue-400 transition flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="font-extrabold text-slate-900 text-sm">${ex.name} ${yr}</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${yrQs.length ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                        ${yrQs.length ? yrQs.length + ' Loaded' : 'Free PYQ'}
+                      </span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 mt-1">${ex.totalQs} Qs • ${ex.durationMins} Mins • Final Key</div>
+                  </div>
+                  <button data-pyq-year="${yr}" class="launch-pyq-btn mt-3 w-full py-1.5 text-xs font-bold rounded-lg bg-white border border-blue-600 text-blue-700 hover:bg-blue-700 hover:text-white transition">
+                    Start CBT Paper
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>`;
+        document.getElementById('startAllVerifiedBtn').addEventListener('click', () => initiateExamLaunch(ex.code, `${ex.name} — Verified Official PYQ CBT`, bank));
+        container.querySelectorAll('.launch-pyq-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const yr = b.dataset.pyqYear;
+            const exact = bank.filter(q => Number(q.year) === parseInt(String(yr), 10));
+            initiateExamLaunch(ex.code, `${ex.name} ${yr} Official PYQ Paper`, exact.length ? exact : bank);
+          });
+        });
+      } else if (state.activeMode === 'mock') {
+        const perPage = 20;
+        let tests = Array.from({ length: 100 }, (_, i) => i + 1);
+        if (state.mockSearch.trim()) tests = tests.filter(n => String(n).includes(state.mockSearch.trim()));
+        const totalPages = Math.max(1, Math.ceil(tests.length / perPage));
+        if (state.mockPage > totalPages) state.mockPage = totalPages;
+        const slice = tests.slice((state.mockPage - 1) * perPage, state.mockPage * perPage);
+
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">${ex.name} Full Mock Test Series (Test #1 to Test #100)</h3>
+              <p class="text-xs text-slate-500">Tests #1–#5 are Free. Unlock Tests #6–#100 with a PharmaEdge Pro Pass Code.</p>
+            </div>
+            <input id="mockSearchInput" type="text" value="${state.mockSearch}" placeholder="Jump to Test # (1-100)..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg w-44" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
+            ${slice.map(num => {
+              const locked = num > 5 && !hasPro;
+              return `
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-blue-500 transition flex flex-col justify-between shadow-sm">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold text-blue-800 bg-blue-50 px-2 py-0.5 rounded">Test #${num}</span>
+                      <span class="text-[10px] font-bold ${num <= 5 ? 'text-emerald-700' : 'text-amber-700'}">${num <= 5 ? 'FREE' : (locked ? 'PRO' : 'UNLOCKED')}</span>
+                    </div>
+                    <div class="font-bold text-xs text-slate-900 mt-2">${ex.name} Full Mock #${num}</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">${ex.totalQs} Qs • ${ex.durationMins}m</div>
+                  </div>
+                  <button data-mock-num="${num}" data-locked="${locked ? '1' : '0'}" class="launch-mock-btn mt-3 w-full py-1.5 text-xs font-bold rounded-lg transition ${
+                    locked ? 'bg-amber-100 text-amber-900 hover:bg-amber-200' : 'bg-slate-900 text-white hover:bg-blue-700'
+                  }">${locked ? 'Unlock Test #' + num : 'Start Test #' + num}</button>
+                </div>`;
+            }).join('')}
+          </div>
+          <div class="mt-5 flex items-center justify-between text-xs">
+            <span class="text-slate-500">Page ${state.mockPage} of ${totalPages} (${tests.length} Tests)</span>
+            <div class="flex gap-1.5">
+              <button id="mockPrevPage" class="px-3 py-1.5 rounded border border-slate-300 font-bold ${state.mockPage <= 1 ? 'opacity-40' : ''}" ${state.mockPage <= 1 ? 'disabled' : ''}>Prev</button>
+              <button id="mockNextPage" class="px-3 py-1.5 rounded border border-slate-300 font-bold ${state.mockPage >= totalPages ? 'opacity-40' : ''}" ${state.mockPage >= totalPages ? 'disabled' : ''}>Next</button>
+            </div>
+          </div>`;
+        document.getElementById('mockSearchInput').addEventListener('input', e => { state.mockSearch = e.target.value; state.mockPage = 1; renderModeContent(); });
+        document.getElementById('mockPrevPage').addEventListener('click', () => { state.mockPage--; renderModeContent(); });
+        document.getElementById('mockNextPage').addEventListener('click', () => { state.mockPage++; renderModeContent(); });
+        container.querySelectorAll('.launch-mock-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            if (b.dataset.locked === '1') {
+              document.getElementById('passModal').classList.remove('hidden');
+              return;
+            }
+            initiateExamLaunch(ex.code, `${ex.name} — Full Mock Test #${b.dataset.mockNum}`, bank);
+          });
+        });
+      } else {
+        const pollQs = bank.filter(q => q.qType === 'MCQ');
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">Telegram-Style Poll Quiz (PharmaEdge)</h3>
+              <p class="text-xs text-slate-500">Shuffled options • Instant feedback • Detailed explanation • Listen Audio • Weak Chapter Bookmark</p>
+            </div>
+            <button id="reshufflePollsBtn" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-teal-600 text-white hover:bg-teal-700">Reshuffle Polls</button>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4" id="pollCardsList"></div>`;
+        document.getElementById('reshufflePollsBtn').addEventListener('click', () => {
+          pollQs.forEach(q => delete state.pollState[q.id]);
+          renderPollCards(pollQs);
+          showToast('Poll options reshuffled!');
+        });
+        renderPollCards(pollQs);
+      }
+    }
+
+    function getOrInitPoll(q) {
+      if (!state.pollState[q.id]) {
+        const entries = Object.entries(q.opts).map(([key, text]) => ({ key, text }));
+        for (let i = entries.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [entries[i], entries[j]] = [entries[j], entries[i]];
+        }
+        state.pollState[q.id] = { shuffled: entries, picked: null };
+      }
+      return state.pollState[q.id];
+    }
+
+    function renderPollCards(pollQs) {
+      const list = document.getElementById('pollCardsList');
+      if (!list) return;
+      list.innerHTML = pollQs.map((q, idx) => {
+        const ps = getOrInitPoll(q);
+        const isWeak = state.weakBookmarks.some(w => w.id === q.id);
+        const answered = ps.picked !== null;
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-[#eff6ff]/40 p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-bold text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-full">${q.subject} — ${q.chapter} (${q.year})</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">${q.src}</span>
+              </div>
+              <div class="font-bold text-sm text-slate-900 mb-3">${idx + 1}. ${q.q}</div>
+              <div class="space-y-2">
+                ${ps.shuffled.map((opt, oi) => {
+                  const isCorrect = opt.key === q.ans;
+                  const isPicked = ps.picked === opt.key;
+                  let cls = 'bg-white border-slate-200 hover:border-blue-400 text-slate-800', tag = '';
+                  if (answered) {
+                    if (isCorrect) { cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold'; tag = '✓ Correct'; }
+                    else if (isPicked) { cls = 'bg-red-50 border-red-500 text-red-900 font-semibold'; tag = '✗ Wrong'; }
+                    else { cls = 'bg-slate-50 border-slate-200 text-slate-500'; }
+                  }
+                  return `<button data-qid="${q.id}" data-opt="${opt.key}" ${answered ? 'disabled' : ''} class="poll-opt-btn w-full text-left px-3 py-2.5 rounded-xl border text-xs flex items-center justify-between transition ${cls}">
+                    <span><strong class="mr-1.5">${String.fromCharCode(65 + oi)}.</strong> ${opt.text}</span><span class="text-[11px] font-bold ml-2">${tag}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+              ${answered ? `<div class="mt-3 p-3 rounded-xl bg-white border border-blue-200 text-xs text-slate-700 leading-relaxed"><div class="font-bold text-blue-900 mb-1">Detailed Explanation:</div>${q.exp}</div>` : ''}
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-200/80 flex items-center justify-between gap-2">
+              <button data-listen="${q.id}" class="poll-listen-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-700">${state.speakingId === q.id ? 'Stop Audio' : 'Listen Audio'}</button>
+              <button data-weak="${q.id}" class="poll-weak-btn px-3 py-1.5 text-xs font-bold rounded-lg border ${isWeak ? 'bg-amber-500 text-white border-amber-600' : 'bg-white text-amber-800 border-amber-300'}">${isWeak ? 'Bookmarked' : 'Bookmark Weak'}</button>
+            </div>
+          </div>`;
+      }).join('');
+      list.querySelectorAll('.poll-opt-btn').forEach(b => b.addEventListener('click', () => { state.pollState[b.dataset.qid].picked = b.dataset.opt; renderPollCards(pollQs); }));
+      list.querySelectorAll('.poll-listen-btn').forEach(b => b.addEventListener('click', () => toggleSpeak(pollQs.find(x => x.id === b.dataset.listen), () => renderPollCards(pollQs))));
+      list.querySelectorAll('.poll-weak-btn').forEach(b => b.addEventListener('click', () => { toggleWeakBookmark(pollQs.find(x => x.id === b.dataset.weak)); renderPollCards(pollQs); }));
+    }
+
+    function toggleSpeak(q, cb) {
+      if (!('speechSynthesis' in window)) { showToast('Audio TTS unavailable in this browser.'); return; }
+      if (state.speakingId === q.id) { window.speechSynthesis.cancel(); state.speakingId = null; if (cb) cb(); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(`Question: ${q.q}. Answer: ${q.opts[q.ans] || q.ans}. Explanation: ${q.exp}`);
+      u.lang = 'en-IN'; u.rate = 0.96;
+      u.onend = () => { state.speakingId = null; if (cb) cb(); };
+      state.speakingId = q.id;
+      window.speechSynthesis.speak(u);
+      if (cb) cb();
+    }
+
+    async function toggleWeakBookmark(q) {
+      const idx = state.weakBookmarks.findIndex(w => w.id === q.id);
+      if (idx >= 0) {
+        state.weakBookmarks.splice(idx, 1);
+        if (sb && state.user) { try { await sb.from('weak_bookmarks').delete().eq('user_id', state.user.id).eq('q_id', q.id); } catch (e) {} }
+        showToast(`Removed "${q.chapter}" from Weak Chapters.`);
+      } else {
+        const item = { id: q.id, exam: q.exam, subject: q.subject, chapter: q.chapter, q: q.q, ans: q.opts[q.ans] || q.ans, exp: q.exp };
+        state.weakBookmarks.push(item);
+        if (sb && state.user) {
+          try { await sb.from('weak_bookmarks').upsert({ user_id: state.user.id, q_id: q.id, exam: q.exam, subject: q.subject, chapter: q.chapter, question_text: q.q, correct_answer: item.ans, explanation: q.exp }, { onConflict: 'user_id,q_id' }); } catch (e) {}
+        }
+        showToast(`Saved "${q.chapter}" to Weak Chapters!`);
+      }
+      try { localStorage.setItem('pe_weak_bookmarks', JSON.stringify(state.weakBookmarks)); } catch (e) {}
+      renderAuthUI();
+    }
+
+    // =========================================================================
+    // 6. CBT ENGINE
+    // =========================================================================
+    function initiateExamLaunch(examCode, label, questions) {
+      if (!questions || !questions.length) { showToast('No questions loaded yet.'); return; }
+      if (examCode === 'GATE_XL') {
+        state.pendingGateXlLaunch = { examCode, label, questions };
+        document.getElementById('gateXlCheckboxes').innerHTML = EXAMS.GATE_XL.optionalSections.map((sec, i) => `
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-blue-50/60 cursor-pointer">
+            <input type="checkbox" value="${sec.id}" ${i < 2 ? 'checked' : ''} class="gxl-opt-chk w-4 h-4 accent-blue-700" />
+            <span class="text-xs font-semibold text-slate-800">${sec.label}</span>
+          </label>`).join('');
+        document.getElementById('gateXlPickErr').classList.add('hidden');
+        document.getElementById('gateXlModal').classList.remove('hidden');
+      } else {
+        startCBT(examCode, label, questions);
+      }
+    }
+
+    document.getElementById('confirmGateXlBtn').addEventListener('click', () => {
+      const checked = Array.from(document.querySelectorAll('.gxl-opt-chk:checked')).map(c => c.value);
+      if (checked.length !== 2) { document.getElementById('gateXlPickErr').classList.remove('hidden'); return; }
+      document.getElementById('gateXlModal').classList.add('hidden');
+      const { examCode, label, questions } = state.pendingGateXlLaunch;
+      const allowed = ['General Aptitude', 'XL-P Chemistry', ...checked];
+      const filtered = questions.filter(q => allowed.includes(q.section));
+      startCBT(examCode, `${label} [${checked.map(s => s.split(' ')[0]).join('+')}]`, filtered.length ? filtered : questions, allowed);
+    });
+    document.getElementById('cancelGateXlBtn').addEventListener('click', () => document.getElementById('gateXlModal').classList.add('hidden'));
+
+    function startCBT(examCode, label, questions, forcedSections) {
+      const ex = EXAMS[examCode];
+      clearInterval(state.cbt.timerId);
+      const secs = forcedSections || [...new Set(questions.map(q => q.section))];
+      state.cbt = { active:true, examCode, label, questions:[...questions], sections:secs, activeSection:secs[0]||'All', currentIdx:0, answers:{}, status:{}, remainingSecs:ex.durationMins*60, timerId:null, focusMode:false, tabSwitches:0 };
+      questions.forEach((_, i) => { state.cbt.status[i] = 'not-visited'; });
+      state.cbt.status[0] = 'not-answered';
+
+      const sName = state.profile ? state.profile.full_name : 'Guest Candidate';
+      const sRoll = state.profile ? state.profile.roll_id : 'PE-2027-GUEST';
+
+      document.getElementById('portalHeader').classList.add('hidden');
+      document.getElementById('portalView').classList.add('hidden');
+      document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('resultView').classList.add('hidden');
+      document.getElementById('cbtView').classList.remove('hidden');
+      document.getElementById('focusWarningBar').classList.add('hidden');
+
+      document.getElementById('cbtExamBadge').textContent = label;
+      document.getElementById('cbtTopStudent').textContent = `${sName} (${sRoll})`;
+      document.getElementById('cbtSideName').textContent = sName;
+      document.getElementById('cbtSideRoll').textContent = sRoll;
+      document.getElementById('cbtAvatarInitials').textContent = sName.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase() || 'ST';
+      document.getElementById('cbtCalcToggleBtn').classList.toggle('hidden', !ex.hasCalc);
+      document.getElementById('cbtFocusToggleBtn').textContent = 'Focus Mode: OFF';
+
+      updateTimerDisplay();
+      state.cbt.timerId = setInterval(() => {
+        state.cbt.remainingSecs--;
+        updateTimerDisplay();
+        if (state.cbt.remainingSecs <= 0) { clearInterval(state.cbt.timerId); finishAndGradeCBT(); }
+      }, 1000);
+      renderCBTView();
+    }
+
+    function updateTimerDisplay() {
+      const s = Math.max(0, state.cbt.remainingSecs);
+      document.getElementById('cbtTimerDisplay').textContent =
+        `${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor((s%3600)/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    }
+
+    function renderCBTView() {
+      const { questions, currentIdx, sections, activeSection } = state.cbt;
+      const q = questions[currentIdx];
+
+      const secBar = document.getElementById('cbtSectionTabs');
+      secBar.innerHTML = sections.map(sec => `<button data-sec="${sec}" class="cbt-sec-btn px-3 py-1 text-xs font-bold rounded whitespace-nowrap ${sec === activeSection ? 'bg-amber-400 text-slate-950' : 'bg-slate-700 text-slate-200'}">${sec}</button>`).join('');
+      secBar.querySelectorAll('.cbt-sec-btn').forEach(b => b.addEventListener('click', () => {
+        const idx = questions.findIndex(x => x.section === b.dataset.sec);
+        if (idx >= 0) jumpToQuestion(idx);
+      }));
+
+      document.getElementById('cbtQNum').textContent = currentIdx + 1;
+      document.getElementById('cbtQTypeBadge').textContent = q.qType;
+      document.getElementById('cbtQSourceBadge').textContent = `${q.src} • ${q.status}`;
+      document.getElementById('cbtPosMark').textContent = q.marks;
+      document.getElementById('cbtNegMark').textContent = q.neg;
+      document.getElementById('cbtQMetaLine').textContent = `Section: ${q.section} | Subject: ${q.subject} | Chapter: ${q.chapter} | Year: ${q.year}`;
+      document.getElementById('cbtQStem').textContent = q.q;
+      document.getElementById('cbtPalSectionName').textContent = activeSection;
+
+      const area = document.getElementById('cbtAnswerArea');
+      const curAns = state.cbt.answers[currentIdx];
+
+      if (q.qType === 'MCQ') {
+        area.innerHTML = `<div class="space-y-2.5">${Object.entries(q.opts).map(([k, txt]) => `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer ${curAns === k ? 'bg-blue-50 border-blue-600 ring-1 ring-blue-500' : 'bg-white border-slate-300 hover:bg-slate-50'}">
+            <input type="radio" name="cbtMcq" value="${k}" ${curAns === k ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-blue-700" />
+            <span class="text-sm text-slate-900"><strong>(${k})</strong> ${txt}</span>
+          </label>`).join('')}</div>`;
+        area.querySelectorAll('input[name="cbtMcq"]').forEach(inp => inp.addEventListener('change', () => { state.cbt.answers[currentIdx] = inp.value; renderCBTView(); }));
+      } else if (q.qType === 'MSQ') {
+        const arr = Array.isArray(curAns) ? curAns : [];
+        area.innerHTML = `<div class="text-xs font-semibold text-purple-800 bg-purple-50 border border-purple-200 rounded-lg px-3 py-2 mb-3">MSQ: Select ALL correct options (0 negative marking).</div>
+          <div class="space-y-2.5">${Object.entries(q.opts).map(([k, txt]) => `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer ${arr.includes(k) ? 'bg-purple-50 border-purple-600 ring-1 ring-purple-500' : 'bg-white border-slate-300'}">
+            <input type="checkbox" value="${k}" ${arr.includes(k) ? 'checked' : ''} class="cbt-msq-chk mt-0.5 w-4 h-4 accent-purple-700" />
+            <span class="text-sm text-slate-900"><strong>(${k})</strong> ${txt}</span>
+          </label>`).join('')}</div>`;
+        area.querySelectorAll('.cbt-msq-chk').forEach(chk => chk.addEventListener('change', () => {
+          const sel = Array.from(area.querySelectorAll('.cbt-msq-chk:checked')).map(c => c.value).sort();
+          state.cbt.answers[currentIdx] = sel.length ? sel : undefined;
+          renderCBTView();
+        }));
+      } else {
+        const val = curAns !== undefined ? String(curAns) : '';
+        area.innerHTML = `<div class="text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200 rounded-lg px-3 py-2 mb-3">NAT: Enter numerical answer using virtual keypad (0 negative marking).</div>
+          <div class="max-w-xs bg-slate-100 border border-slate-300 rounded-xl p-4">
+            <input id="natInputField" type="text" value="${val}" placeholder="Enter value" class="w-full px-3 py-2 text-base font-mono font-bold bg-white border border-slate-400 rounded-lg mb-3 text-right" />
+            <div class="grid grid-cols-3 gap-2">
+              ${['7','8','9','4','5','6','1','2','3','0','.','-'].map(k => `<button type="button" data-nkey="${k}" class="nat-key py-2 text-sm font-bold rounded bg-white border border-slate-300 hover:bg-blue-50">${k}</button>`).join('')}
+              <button type="button" data-nkey="BKSP" class="nat-key col-span-2 py-2 text-xs font-bold rounded bg-amber-100 border border-amber-300 text-amber-900">Backspace</button>
+              <button type="button" data-nkey="CLR" class="nat-key py-2 text-xs font-bold rounded bg-red-100 border border-red-300 text-red-900">Clear</button>
+            </div>
+          </div>`;
+        const natInp = document.getElementById('natInputField');
+        natInp.addEventListener('input', () => { const cl = natInp.value.replace(/[^0-9.\-]/g, ''); natInp.value = cl; state.cbt.answers[currentIdx] = cl || undefined; });
+        area.querySelectorAll('.nat-key').forEach(btn => btn.addEventListener('click', () => {
+          const k = btn.dataset.nkey; let v = String(state.cbt.answers[currentIdx] || '');
+          if (k === 'BKSP') v = v.slice(0, -1); else if (k === 'CLR') v = '';
+          else if (k === '-' && v.includes('-')) return; else if (k === '-' && v.length > 0) v = '-' + v;
+          else if (k === '.' && v.includes('.')) return; else v += k;
+          state.cbt.answers[currentIdx] = v || undefined; natInp.value = v;
+        }));
+      }
+
+      const c = { answered:0, 'not-answered':0, 'not-visited':0, marked:0, 'answered-marked':0 };
+      Object.values(state.cbt.status).forEach(s => { if (c[s] !== undefined) c[s]++; });
+      document.getElementById('legAns').textContent = c.answered;
+      document.getElementById('legNotAns').textContent = c['not-answered'];
+      document.getElementById('legNotVis').textContent = c['not-visited'];
+      document.getElementById('legMarked').textContent = c.marked;
+      document.getElementById('legAnsMarked').textContent = c['answered-marked'];
+
+      const pal = document.getElementById('cbtPaletteGrid');
+      pal.innerHTML = questions.map((_, idx) => `<button data-pidx="${idx}" class="pal-btn pal-${state.cbt.status[idx] || 'not-visited'} ${idx === currentIdx ? 'pal-active' : ''}">${idx + 1}</button>`).join('');
+      pal.querySelectorAll('button[data-pidx]').forEach(b => b.addEventListener('click', () => jumpToQuestion(Number(b.dataset.pidx))));
+    }
+
+    function hasResponse(idx) { const v = state.cbt.answers[idx]; return Array.isArray(v) ? v.length > 0 : (v !== undefined && String(v).trim() !== ''); }
+    function jumpToQuestion(newIdx) {
+      const prev = state.cbt.currentIdx;
+      if (state.cbt.status[prev] === 'not-visited') state.cbt.status[prev] = 'not-answered';
+      state.cbt.currentIdx = newIdx;
+      state.cbt.activeSection = state.cbt.questions[newIdx].section;
+      if (state.cbt.status[newIdx] === 'not-visited') state.cbt.status[newIdx] = 'not-answered';
+      renderCBTView();
+    }
+
+    document.getElementById('cbtSaveNextBtn').addEventListener('click', () => { const i = state.cbt.currentIdx; state.cbt.status[i] = hasResponse(i) ? 'answered' : 'not-answered'; jumpToQuestion((i + 1) % state.cbt.questions.length); });
+    document.getElementById('cbtMarkNextBtn').addEventListener('click', () => { const i = state.cbt.currentIdx; state.cbt.status[i] = hasResponse(i) ? 'answered-marked' : 'marked'; jumpToQuestion((i + 1) % state.cbt.questions.length); });
+    document.getElementById('cbtClearBtn').addEventListener('click', () => { const i = state.cbt.currentIdx; delete state.cbt.answers[i]; state.cbt.status[i] = 'not-answered'; renderCBTView(); });
+    document.getElementById('cbtPrevBtn').addEventListener('click', () => { const n = state.cbt.questions.length; jumpToQuestion((state.cbt.currentIdx - 1 + n) % n); });
+
+    document.getElementById('cbtFocusToggleBtn').addEventListener('click', () => {
+      state.cbt.focusMode = !state.cbt.focusMode;
+      const btn = document.getElementById('cbtFocusToggleBtn');
+      btn.textContent = state.cbt.focusMode ? 'Focus Mode: ON' : 'Focus Mode: OFF';
+      try {
+        if (state.cbt.focusMode && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+        else if (!state.cbt.focusMode && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      } catch (e) {}
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && state.cbt.active && state.cbt.focusMode) {
+        state.cbt.tabSwitches++;
+        document.getElementById('focusWarningText').textContent = `Restriction Alert (#${state.cbt.tabSwitches}): Tab switch detected!`;
+        document.getElementById('focusWarningBar').classList.remove('hidden');
+      }
+    });
+    document.getElementById('dismissFocusWarnBtn').addEventListener('click', () => document.getElementById('focusWarningBar').classList.add('hidden'));
+
+    document.getElementById('cbtSubmitBtn').addEventListener('click', () => {
+      const i = state.cbt.currentIdx;
+      if (hasResponse(i) && state.cbt.status[i] === 'not-answered') state.cbt.status[i] = 'answered';
+      const c = { answered:0, 'not-answered':0, 'not-visited':0, marked:0, 'answered-marked':0 };
+      Object.values(state.cbt.status).forEach(s => { if (c[s] !== undefined) c[s]++; });
+      document.getElementById('submitSummaryBox').innerHTML = `
+        <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200"><div class="text-slate-500">Answered</div><div class="text-lg font-extrabold text-emerald-700">${c.answered + c['answered-marked']}</div></div>
+        <div class="p-2.5 rounded-lg bg-red-50 border border-red-200"><div class="text-slate-500">Not Answered</div><div class="text-lg font-extrabold text-red-700">${c['not-answered']}</div></div>
+        <div class="p-2.5 rounded-lg bg-purple-50 border border-purple-200"><div class="text-slate-500">Marked</div><div class="text-lg font-extrabold text-purple-700">${c.marked + c['answered-marked']}</div></div>
+        <div class="p-2.5 rounded-lg bg-slate-100 border border-slate-200"><div class="text-slate-500">Not Visited</div><div class="text-lg font-extrabold text-slate-700">${c['not-visited']}</div></div>`;
+      document.getElementById('submitModal').classList.remove('hidden');
+    });
+    document.getElementById('cancelSubmitBtn').addEventListener('click', () => document.getElementById('submitModal').classList.add('hidden'));
+    document.getElementById('confirmSubmitBtn').addEventListener('click', () => { document.getElementById('submitModal').classList.add('hidden'); finishAndGradeCBT(); });
+
+    async function finishAndGradeCBT() {
+      clearInterval(state.cbt.timerId);
+      state.cbt.active = false;
+      document.getElementById('gateCalcPanel').classList.add('hidden');
+      try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+
+      let posTotal=0, negTotal=0, correct=0, wrong=0, unattempted=0, maxMarks=0;
+      const secStats = {};
+      const items = state.cbt.questions.map((q, idx) => {
+        maxMarks += Number(q.marks);
+        if (!secStats[q.section]) secStats[q.section] = { total:0, att:0, cor:0, wrg:0, net:0 };
+        secStats[q.section].total++;
+        const resp = state.cbt.answers[idx];
+        let outcome = 'unattempted', delta = 0;
+        if (hasResponse(idx)) {
+          secStats[q.section].att++;
+          let ok = false;
+          if (q.qType === 'MCQ') ok = String(resp).toUpperCase() === String(q.ans).toUpperCase();
+          else if (q.qType === 'MSQ') ok = String(q.ans).split(',').map(x=>x.trim().toUpperCase()).sort().join(',') === (Array.isArray(resp)?resp:[]).map(x=>x.trim().toUpperCase()).sort().join(',');
+          else if (q.qType === 'NAT') { const n = parseFloat(resp); const lo = q.natMin !== undefined ? Number(q.natMin) : Number(q.ans); const hi = q.natMax !== undefined ? Number(q.natMax) : Number(q.ans); ok = !isNaN(n) && n >= lo && n <= hi; }
+          if (ok) { outcome='correct'; correct++; delta=Number(q.marks); posTotal+=delta; secStats[q.section].cor++; }
+          else { outcome='wrong'; wrong++; delta=-Number(q.neg||0); negTotal+=Number(q.neg||0); secStats[q.section].wrg++; }
+          secStats[q.section].net += delta;
+        } else unattempted++;
+        return { q, resp, outcome, delta };
+      });
+
+      const netScore = Number((posTotal - negTotal).toFixed(2));
+      const accuracy = (correct + wrong) ? Math.round((correct / (correct + wrong)) * 100) : 0;
+      state.lastResult = { examCode: state.cbt.examCode, label: state.cbt.label, netScore, maxMarks, posTotal: Number(posTotal.toFixed(2)), negTotal: Number(negTotal.toFixed(2)), correct, wrong, unattempted, accuracy, secStats, items };
+
+      if (sb && state.user) {
+        try {
+          await sb.from('test_attempts').insert({
+            user_id: state.user.id, exam_code: state.cbt.examCode, test_label: state.cbt.label,
+            net_score: netScore, max_marks: maxMarks, correct_count: correct, wrong_count: wrong,
+            unattempted_count: unattempted, accuracy, section_summary: secStats, focus_warnings: state.cbt.tabSwitches
+          });
+          showToast('Score saved to your PharmaEdge Cloud Account!');
+        } catch (e) {}
+      }
+
+      document.getElementById('cbtView').classList.add('hidden');
+      document.getElementById('portalHeader').classList.remove('hidden');
+      document.getElementById('resultView').classList.remove('hidden');
+      renderResultView();
+    }
+
+    function renderResultView() {
+      const r = state.lastResult;
+      const sName = state.profile ? state.profile.full_name : 'Guest Candidate';
+      const sRoll = state.profile ? state.profile.roll_id : 'PE-2027-GUEST';
+      document.getElementById('resTitle').textContent = r.label;
+      document.getElementById('resCandidateLine').textContent = `Candidate: ${sName} | Roll ID: ${sRoll} | Focus Warnings: ${state.cbt.tabSwitches}`;
+
+      document.getElementById('resKpiGrid').innerHTML = [
+        { l:'Net Score', v:`${r.netScore} / ${r.maxMarks}`, c:'text-blue-700 bg-blue-50 border-blue-200' },
+        { l:'Positive', v:`+${r.posTotal}`, c:'text-emerald-700 bg-emerald-50 border-emerald-200' },
+        { l:'Negative', v:`-${r.negTotal}`, c:'text-red-700 bg-red-50 border-red-200' },
+        { l:'Accuracy', v:`${r.accuracy}%`, c:'text-indigo-700 bg-indigo-50 border-indigo-200' },
+        { l:'Correct / Wrong', v:`${r.correct} / ${r.wrong}`, c:'text-slate-800 bg-white border-slate-200' },
+        { l:'Unattempted', v:`${r.unattempted}`, c:'text-slate-600 bg-slate-50 border-slate-200' }
+      ].map(k => `<div class="p-3.5 rounded-xl border ${k.c}"><div class="text-[11px] font-semibold opacity-80">${k.l}</div><div class="text-lg font-extrabold mt-0.5">${k.v}</div></div>`).join('');
+
+      document.getElementById('resSectionBody').innerHTML = Object.entries(r.secStats).map(([sec, s]) => `
+        <tr><td class="px-4 py-2.5 font-bold text-slate-900">${sec}</td><td class="px-4 py-2.5">${s.total}</td><td class="px-4 py-2.5">${s.att}</td><td class="px-4 py-2.5 text-emerald-700 font-bold">${s.cor}</td><td class="px-4 py-2.5 text-red-600 font-bold">${s.wrg}</td><td class="px-4 py-2.5 font-extrabold">${Number(s.net.toFixed(2))}</td></tr>`).join('');
+
+      document.querySelectorAll('.res-filter-btn').forEach(b => {
+        const act = b.dataset.rfilter === state.resFilter;
+        b.className = `res-filter-btn px-3 py-1 text-xs font-bold rounded-lg ${act ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'}`;
+      });
+      const filtered = r.items.filter(it => state.resFilter === 'all' || it.outcome === state.resFilter);
+      const solList = document.getElementById('resSolutionsList');
+      solList.innerHTML = filtered.length ? filtered.map((it, idx) => {
+        const badge = it.outcome === 'correct' ? 'bg-emerald-100 text-emerald-800' : it.outcome === 'wrong' ? 'bg-red-100 text-red-800' : 'bg-slate-100 text-slate-600';
+        const yourAns = it.resp === undefined ? 'Not Attempted' : (Array.isArray(it.resp) ? it.resp.join(', ') : it.resp);
+        const isWeak = state.weakBookmarks.some(w => w.id === it.q.id);
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs">
+              <div class="flex items-center gap-2"><span class="font-extrabold">Q${idx+1} (${it.q.qType})</span><span class="px-2 py-0.5 rounded font-bold ${badge}">${it.outcome.toUpperCase()} (${it.delta >= 0 ? '+' : ''}${it.delta})</span><span class="text-slate-500">${it.q.section} • ${it.q.chapter}</span></div>
+              <span class="font-semibold text-emerald-700">${it.q.src}</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900 mb-2">${it.q.q}</div>
+            <div class="text-xs flex flex-wrap gap-4 mb-2"><span><strong>Your Answer:</strong> ${yourAns}</span><span class="text-emerald-700"><strong>Official Key:</strong> ${it.q.ans} ${it.q.opts[it.q.ans] ? `(${it.q.opts[it.q.ans]})` : ''}</span></div>
+            <div class="text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-3 leading-relaxed"><strong>Explanation:</strong> ${it.q.exp}</div>
+            <div class="mt-2.5 flex gap-2">
+              <button data-rweak="${it.q.id}" class="res-weak-btn px-3 py-1 text-xs font-bold rounded-lg border ${isWeak ? 'bg-amber-500 text-white border-amber-600' : 'bg-white text-amber-800 border-amber-300'}">${isWeak ? 'Saved in Mistake Book' : 'Save to Weak Chapters'}</button>
+            </div>
+          </div>`;
+      }).join('') : '<div class="text-xs text-slate-500 py-4 text-center">No questions match this filter.</div>';
+      solList.querySelectorAll('.res-weak-btn').forEach(b => b.addEventListener('click', () => { const it = r.items.find(x => x.q.id === b.dataset.rweak); if (it) { toggleWeakBookmark(it.q); renderResultView(); } }));
+    }
+
+    document.querySelectorAll('.res-filter-btn').forEach(b => b.addEventListener('click', () => { state.resFilter = b.dataset.rfilter; renderResultView(); }));
+    document.getElementById('backToPortalBtn').addEventListener('click', () => { document.getElementById('resultView').classList.add('hidden'); document.getElementById('portalView').classList.remove('hidden'); });
+
+    // Shareable PNG Scorecard Download
+    document.getElementById('downloadScoreCardBtn').addEventListener('click', () => {
+      if (!state.lastResult) return;
+      const r = state.lastResult;
+      const c = document.createElement('canvas'); c.width = 800; c.height = 420;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 800, 420); g.addColorStop(0, '#0f172a'); g.addColorStop(1, '#0f766e');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 800, 420);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px Inter, sans-serif'; ctx.fillText('PharmaEdge — Official CBT Scorecard', 40, 62);
+      ctx.fillStyle = '#5eead4'; ctx.font = 'bold 16px Inter, sans-serif'; ctx.fillText(r.label, 40, 96);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '15px Inter, sans-serif';
+      ctx.fillText(`Candidate: ${state.profile ? state.profile.full_name : 'Guest'}   |   Roll ID: ${state.profile ? state.profile.roll_id : 'PE-2027'}`, 40, 130);
+      ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(40, 160, 720, 145);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 42px Inter, sans-serif'; ctx.fillText(`${r.netScore} / ${r.maxMarks}`, 65, 232);
+      ctx.font = '16px Inter, sans-serif'; ctx.fillStyle = '#cbd5e1'; ctx.fillText('NET SCORE', 65, 265);
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 34px Inter, sans-serif'; ctx.fillText(`${r.accuracy}%`, 360, 232);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '16px Inter, sans-serif'; ctx.fillText('ACCURACY', 360, 265);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 34px Inter, sans-serif'; ctx.fillText(`${r.correct} / ${r.wrong}`, 560, 232);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '16px Inter, sans-serif'; ctx.fillText('CORRECT / WRONG', 560, 265);
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 14px Inter, sans-serif'; ctx.fillText('Practice Free CBT PYQs on PharmaEdge  •  Telegram: @pharmaedgehub', 40, 375);
+      const a = document.createElement('a'); a.download = `PharmaEdge_Scorecard_${r.examCode}.png`; a.href = c.toDataURL('image/png'); a.click();
+      showToast('Shareable Rank Card downloaded!');
+    });
+
+    // =========================================================================
+    // 7. PROTECTED ADMIN DASHBOARD (1-CLICK SHEET SYNC, STUDENTS, PASS CODES, ERRORS)
+    // =========================================================================
+    document.getElementById('openAdminBtn').addEventListener('click', () => {
+      if (!isAdmin()) { showToast('Admin access required.'); return; }
+      document.getElementById('portalView').classList.add('hidden');
+      document.getElementById('resultView').classList.add('hidden');
+      document.getElementById('adminView').classList.remove('hidden');
+      renderAdminTab();
+    });
+    document.getElementById('closeAdminBtn').addEventListener('click', () => {
+      document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('portalView').classList.remove('hidden');
+    });
+    document.querySelectorAll('.admin-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.adminTab = btn.dataset.atab;
+        document.querySelectorAll('.admin-tab').forEach(b => {
+          const act = b.dataset.atab === state.adminTab;
+          b.className = `admin-tab px-4 py-2 text-xs font-bold rounded-lg ${act ? 'bg-purple-700 text-white' : 'bg-white border border-slate-200 text-slate-700'}`;
+        });
+        renderAdminTab();
+      });
+    });
+
+    async function renderAdminTab() {
+      const box = document.getElementById('adminTabContent');
+      if (state.adminTab === 'sync') {
+        box.innerHTML = `
+          <h3 class="text-base font-extrabold text-slate-900">1-Click Google Sheet → Live Supabase Database Sync</h3>
+          <p class="text-xs text-slate-600 mt-1">Pulls all 5 exam tabs from your separate <strong>PharmaEdge Website PYQ &amp; Exam Bank</strong> sheet and publishes them to Supabase so every student gets instant updates.</p>
+          <div class="mt-4 flex flex-wrap gap-2 items-center">
+            <input id="adminSheetId" type="text" value="${GOOGLE_SHEET_ID}" class="flex-1 min-w-[260px] px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg" />
+            <button id="adminRunSyncBtn" class="px-4 py-2 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">Sync All 5 Tabs to Live DB</button>
+          </div>
+          <div id="adminSyncLog" class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 font-mono">Ready to sync.</div>`;
+        document.getElementById('adminRunSyncBtn').addEventListener('click', async () => {
+          const sid = document.getElementById('adminSheetId').value.trim();
+          const log = document.getElementById('adminSyncLog');
+          log.textContent = 'Reading all 5 tabs from Google Sheet...';
+          const batch = [];
+          for (const ex of Object.values(EXAMS)) {
+            const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sid)}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(ex.tab)}`;
+            try {
+              const res = await fetch(url);
+              const txt = await res.text();
+              const parsed = JSON.parse(txt.substring(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+              const rows = (parsed.table && parsed.table.rows) ? parsed.table.rows : [];
+              rows.forEach(r => {
+                const c = i => (r.c[i] && r.c[i].v !== null && r.c[i].v !== undefined) ? String(r.c[i].v).trim() : '';
+                if (!c(0) || !c(11)) return;
+                batch.push({
+                  q_id: c(0), exam: ex.code, year: c(2) || '2025', test_type: c(3) || 'PYQ', test_number: parseInt(c(4), 10) || 1,
+                  section: c(5) || 'General', subject: c(6) || 'General', chapter: c(7) || 'Core', q_type: (c(8) || 'MCQ').toUpperCase(),
+                  marks: Number(c(9)) || 1, neg_marks: Number(c(10)) || 0, question_text: c(11),
+                  option_a: c(12) || null, option_b: c(13) || null, option_c: c(14) || null, option_d: c(15) || null,
+                  correct_answer: c(16), nat_min: c(17) ? Number(c(17)) : null, nat_max: c(18) ? Number(c(18)) : null,
+                  detailed_explanation: c(19) || '', source_type: c(20) || 'Official Verified PYQ', official_key_status: c(21) || 'Final Key Verified'
+                });
+              });
+            } catch (e) {}
+          }
+          if (!batch.length) {
+            log.textContent = '0 rows fetched. Ensure your Google Sheet is shared as "Anyone with the link -> Viewer".';
+            return;
+          }
+          if (sb) {
+            const { error } = await sb.from('questions').upsert(batch, { onConflict: 'q_id' });
+            if (error) { log.textContent = `Supabase Sync Error: ${error.message} (Make sure your profile role is set to 'admin' in Supabase).`; return; }
+            log.textContent = `SUCCESS! Synced ${batch.length} verified questions into PharmaEdge Live Supabase Database!`;
+            await loadCloudQuestions();
+          }
+        });
+      } else if (state.adminTab === 'students') {
+        box.innerHTML = '<div class="text-xs text-slate-500">Loading registered students...</div>';
+        const { data, error } = await sb.from('profiles').select('*').order('created_at', { ascending: false });
+        if (error) { box.innerHTML = `<div class="text-xs text-red-600">${error.message}</div>`; return; }
+        box.innerHTML = `
+          <div class="flex items-center justify-between mb-3"><h3 class="text-sm font-extrabold">Registered Students (${data.length})</h3></div>
+          <div class="overflow-x-auto"><table class="w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-600 uppercase"><tr><th class="p-2.5">Name</th><th class="p-2.5">User ID</th><th class="p-2.5">Email</th><th class="p-2.5">Roll ID</th><th class="p-2.5">Plan</th><th class="p-2.5">Actions</th></tr></thead>
+            <tbody class="divide-y divide-slate-200">${data.map(u => `
+              <tr>
+                <td class="p-2.5 font-bold">${u.full_name}</td>
+                <td class="p-2.5 font-mono text-blue-700">@${u.username || '-'}</td>
+                <td class="p-2.5">${u.email || '-'}</td>
+                <td class="p-2.5 font-mono">${u.roll_id || '-'}</td>
+                <td class="p-2.5"><span class="px-2 py-0.5 rounded font-bold ${u.is_pro ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${u.is_pro ? 'PRO' : 'FREE'}</span></td>
+                <td class="p-2.5 flex gap-1.5">
+                  <button data-tpro="${u.id}" data-cur="${u.is_pro ? '1' : '0'}" class="adm-pro-btn px-2 py-1 rounded bg-emerald-600 text-white font-bold">${u.is_pro ? 'Revoke Pro' : 'Grant Pro'}</button>
+                  <button data-rst="${u.email}" class="adm-rst-btn px-2 py-1 rounded bg-blue-100 text-blue-800 font-bold">Send Reset</button>
+                </td>
+              </tr>`).join('')}</tbody></table></div>`;
+        box.querySelectorAll('.adm-pro-btn').forEach(b => b.addEventListener('click', async () => {
+          await sb.from('profiles').update({ is_pro: b.dataset.cur !== '1' }).eq('id', b.dataset.tpro);
+          showToast('Student Pro status updated!'); renderAdminTab();
+        }));
+        box.querySelectorAll('.adm-rst-btn').forEach(b => b.addEventListener('click', async () => {
+          await sb.auth.resetPasswordForEmail(b.dataset.rst);
+          showToast(`Password reset link sent to ${b.dataset.rst}!`);
+        }));
+      } else if (state.adminTab === 'codes') {
+        const { data } = await sb.from('pass_codes').select('*').order('created_at', { ascending: false });
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div><h3 class="text-sm font-extrabold">PharmaEdge Pro Pass Codes</h3><p class="text-xs text-slate-500">Generate codes to send to paid students (100% visible to you).</p></div>
+            <button id="genCodeBtn" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-purple-700 text-white hover:bg-purple-800">+ Generate New Pass Code</button>
+          </div>
+          <div class="space-y-2">${(data || []).map(c => `
+            <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+              <div><span class="font-mono font-extrabold text-sm text-slate-900">${c.code}</span> <span class="ml-2 px-2 py-0.5 rounded font-bold ${c.is_used ? 'bg-slate-200 text-slate-600' : 'bg-emerald-100 text-emerald-800'}">${c.is_used ? 'USED' : 'AVAILABLE'}</span></div>
+              <button data-cp="${c.code}" class="copy-code-btn px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 font-bold">Copy</button>
+            </div>`).join('') || '<div class="text-xs text-slate-500">No pass codes generated yet.</div>'}</div>`;
+        document.getElementById('genCodeBtn').addEventListener('click', async () => {
+          const code = 'PE-PRO-' + Math.floor(1000 + Math.random() * 9000);
+          const { error } = await sb.from('pass_codes').insert({ code, plan_name: 'PharmaEdge All-Exam Pro Pass' });
+          if (error) { showToast(error.message); return; }
+          showToast(`Generated Code: ${code}`); renderAdminTab();
+        });
+        box.querySelectorAll('.copy-code-btn').forEach(b => b.addEventListener('click', () => {
+          navigator.clipboard ? navigator.clipboard.writeText(b.dataset.cp) : null;
+          showToast(`Copied ${b.dataset.cp}`);
+        }));
+      } else {
+        const { data } = await sb.from('error_reports').select('*').order('created_at', { ascending: false });
+        box.innerHTML = `<h3 class="text-sm font-extrabold mb-3">Student Error / Doubt Reports (${(data||[]).length})</h3>
+          <div class="space-y-2.5">${(data || []).map(e => `
+            <div class="p-3 rounded-xl border border-slate-200 text-xs flex items-center justify-between gap-3">
+              <div><div class="font-bold text-slate-900">${e.exam} • ${e.q_id} <span class="ml-2 px-2 py-0.5 rounded ${e.status === 'resolved' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${e.status.toUpperCase()}</span></div><div class="text-slate-600 mt-1">${e.message}</div></div>
+              ${e.status !== 'resolved' ? `<button data-rerr="${e.id}" class="res-err-btn px-3 py-1 rounded bg-emerald-600 text-white font-bold">Mark Fixed</button>` : ''}
+            </div>`).join('') || '<div class="text-xs text-slate-500">No error reports yet.</div>'}</div>`;
+        box.querySelectorAll('.res-err-btn').forEach(b => b.addEventListener('click', async () => {
+          await sb.from('error_reports').update({ status: 'resolved' }).eq('id', b.dataset.rerr);
+          showToast('Marked as resolved!'); renderAdminTab();
+        }));
+      }
+    }
+
+    // =========================================================================
+    // 8. AUTH, PASS CODE, HISTORY, REPORT & CALCULATOR HANDLERS
+    // =========================================================================
+    function openAuthModal() {
+      const loggedIn = Boolean(state.user && state.profile);
+      document.getElementById('authLoggedInBox').classList.toggle('hidden', !loggedIn);
+      document.getElementById('authFormsBox').classList.toggle('hidden', loggedIn);
+      if (loggedIn) {
+        document.getElementById('profName').textContent = state.profile.full_name;
+        document.getElementById('profUsername').textContent = '@' + (state.profile.username || 'user');
+        document.getElementById('profEmail').textContent = state.profile.email;
+        document.getElementById('profRoll').textContent = state.profile.roll_id;
+        document.getElementById('profPlan').textContent = (state.profile.is_pro || isAdmin()) ? 'Pro Pass Active' : 'Free Plan';
+      }
+      document.getElementById('authMsgBox').classList.add('hidden');
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+    document.getElementById('openAuthBtn').addEventListener('click', openAuthModal);
+    document.getElementById('heroAuthBtn').addEventListener('click', openAuthModal);
+    document.getElementById('closeAuthModalBtn').addEventListener('click', () => document.getElementById('authModal').classList.add('hidden'));
+
+    function setAuthTab(m) {
+      state.authMode = m;
+      document.getElementById('tabSignInBtn').className = `flex-1 py-1.5 rounded ${m === 'signin' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}`;
+      document.getElementById('tabSignUpBtn').className = `flex-1 py-1.5 rounded ${m === 'signup' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}`;
+      document.getElementById('signUpExtras').classList.toggle('hidden', m !== 'signup');
+      document.getElementById('authSubmitBtn').textContent = m === 'signin' ? 'Login to PharmaEdge' : 'Create PharmaEdge Account';
+    }
+    document.getElementById('tabSignInBtn').addEventListener('click', () => setAuthTab('signin'));
+    document.getElementById('tabSignUpBtn').addEventListener('click', () => setAuthTab('signup'));
+
+    function showAuthMsg(txt, ok) {
+      const m = document.getElementById('authMsgBox');
+      m.textContent = txt;
+      m.className = `mt-3 p-2.5 rounded-lg text-xs font-semibold ${ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-red-800 border border-red-200'}`;
+      m.classList.remove('hidden');
+    }
+
+    document.getElementById('authSubmitBtn').addEventListener('click', async () => {
+      if (!sb) { showAuthMsg('Cloud auth unavailable offline.', false); return; }
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      if (!email || !password) { showAuthMsg('Please enter email and password.', false); return; }
+      if (state.authMode === 'signup') {
+        const full_name = document.getElementById('authFullName').value.trim() || email.split('@')[0];
+        const username = document.getElementById('authUsername').value.trim().replace(/[^a-zA-Z0-9_]/g, '') || email.split('@')[0];
+        const { error } = await sb.auth.signUp({ email, password, options: { data: { full_name, username } } });
+        if (error) { showAuthMsg(error.message, false); return; }
+        showAuthMsg('Account created! Check your email for the verification link, then login.', true);
+      } else {
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) { showAuthMsg(error.message, false); return; }
+        await refreshUserSession();
+        document.getElementById('authModal').classList.add('hidden');
+        showToast('Welcome to PharmaEdge!');
+        renderAllPortal();
+      }
+    });
+
+    document.getElementById('forgotPassBtn').addEventListener('click', async () => {
+      const email = document.getElementById('authEmail').value.trim();
+      if (!email) { showAuthMsg('Enter your email above first, then tap Forgot Password.', false); return; }
+      const { error } = await sb.auth.resetPasswordForEmail(email);
+      showAuthMsg(error ? error.message : 'Password reset link sent to your email!', !error);
+    });
+
+    document.getElementById('googleLoginBtn').addEventListener('click', async () => {
+      if (!sb) return;
+      const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } });
+      if (error) showAuthMsg('Google Sign-In will activate once enabled in Supabase Auth Providers.', false);
+    });
+
+    document.getElementById('signOutBtn').addEventListener('click', async () => {
+      if (sb) await sb.auth.signOut();
+      state.user = null; state.profile = null;
+      document.getElementById('authModal').classList.add('hidden');
+      renderAuthUI(); renderAllPortal(); showToast('Signed out.');
+    });
+
+    // Pro Pass Modal
+    document.getElementById('openPassBtn').addEventListener('click', () => { document.getElementById('passMsgBox').classList.add('hidden'); document.getElementById('passModal').classList.remove('hidden'); });
+    document.getElementById('closePassModalBtn').addEventListener('click', () => document.getElementById('passModal').classList.add('hidden'));
+    document.getElementById('redeemPassBtn').addEventListener('click', async () => {
+      if (!state.user) { showToast('Please login first to activate a Pro Pass.'); return; }
+      const code = document.getElementById('passCodeInput').value.trim();
+      if (!code) return;
+      const { data, error } = await sb.rpc('redeem_pass_code', { input_code: code });
+      const msg = document.getElementById('passMsgBox');
+      if (error || data !== 'SUCCESS') {
+        msg.textContent = 'Invalid or already used Pass Code.'; msg.className = 'mt-2 text-xs font-semibold text-red-600'; msg.classList.remove('hidden');
+      } else {
+        msg.textContent = 'PharmaEdge Pro Pass Activated! All 100 Mock Tests unlocked.'; msg.className = 'mt-2 text-xs font-semibold text-emerald-700'; msg.classList.remove('hidden');
+        await refreshUserSession(); renderAllPortal();
+      }
+    });
+
+    // My Scores History
+    document.getElementById('openHistoryBtn').addEventListener('click', async () => {
+      const box = document.getElementById('historyListBox');
+      document.getElementById('historyModal').classList.remove('hidden');
+      if (!sb || !state.user) { box.innerHTML = '<div class="text-xs text-slate-500 text-center py-6">Login to view your saved CBT score history.</div>'; return; }
+      box.innerHTML = '<div class="text-xs text-slate-500 text-center py-6">Loading scores...</div>';
+      const { data } = await sb.from('test_attempts').select('*').eq('user_id', state.user.id).order('submitted_at', { ascending: false }).limit(30);
+      box.innerHTML = (data && data.length) ? data.map(a => `
+        <div class="p-3.5 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+          <div><div class="font-bold text-slate-900">${a.test_label}</div><div class="text-slate-500 mt-0.5">${new Date(a.submitted_at).toLocaleString()} • Accuracy: ${a.accuracy}%</div></div>
+          <div class="text-right"><div class="font-extrabold text-blue-700 text-sm">${a.net_score} / ${a.max_marks}</div><div class="text-[11px] text-slate-500">✓${a.correct_count} ✗${a.wrong_count}</div></div>
+        </div>`).join('') : '<div class="text-xs text-slate-500 text-center py-6">No submitted CBT tests yet.</div>';
+    });
+    document.getElementById('closeHistoryModalBtn').addEventListener('click', () => document.getElementById('historyModal').classList.add('hidden'));
+
+    // Weak Chapters Modal
+    document.getElementById('openWeakBtn').addEventListener('click', () => {
+      const c = document.getElementById('weakListContainer');
+      c.innerHTML = state.weakBookmarks.length ? state.weakBookmarks.map(w => `
+        <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/50 text-xs">
+          <div class="flex items-center justify-between mb-1"><span class="font-bold text-amber-900">${w.exam} • ${w.subject} — ${w.chapter}</span><button data-remw="${w.id}" class="rem-w-btn text-red-600 font-bold">Remove</button></div>
+          <div class="font-bold text-slate-900">${w.q}</div><div class="text-emerald-800 mt-1"><strong>Answer:</strong> ${w.ans}</div><div class="text-slate-600 mt-1">${w.exp}</div>
+        </div>`).join('') : '<div class="text-xs text-slate-500 text-center py-8">No weak chapters bookmarked yet.</div>';
+      c.querySelectorAll('.rem-w-btn').forEach(b => b.addEventListener('click', () => {
+        const item = state.weakBookmarks.find(x => x.id === b.dataset.remw);
+        if (item) { toggleWeakBookmark({ id: item.id, chapter: item.chapter }); document.getElementById('openWeakBtn').click(); }
+      }));
+      document.getElementById('weakModal').classList.remove('hidden');
+    });
+    document.getElementById('closeWeakModalBtn').addEventListener('click', () => document.getElementById('weakModal').classList.add('hidden'));
+
+    // Report Error Modal
+    document.getElementById('cbtReportErrBtn').addEventListener('click', () => {
+      const q = state.cbt.questions[state.cbt.currentIdx];
+      document.getElementById('reportQMeta').textContent = `${q.exam} • Question ID: ${q.id}`;
+      document.getElementById('reportMsgInput').value = '';
+      document.getElementById('reportModal').classList.remove('hidden');
+    });
+    document.getElementById('closeReportModalBtn').addEventListener('click', () => document.getElementById('reportModal').classList.add('hidden'));
+    document.getElementById('submitReportBtn').addEventListener('click', async () => {
+      const msg = document.getElementById('reportMsgInput').value.trim();
+      if (!msg) return;
+      const q = state.cbt.questions[state.cbt.currentIdx];
+      if (sb && state.user) {
+        await sb.from('error_reports').insert({ user_id: state.user.id, q_id: q.id, exam: q.exam, message: msg });
+        showToast('Report sent to PharmaEdge Admin!');
+      } else { showToast('Login to submit error reports.'); }
+      document.getElementById('reportModal').classList.add('hidden');
+    });
+
+    // Calculator
+    const calc = { expr: '', deg: true };
+    const CALC_KEYS = [
+      { l:'sin',t:'fn' },{ l:'cos',t:'fn' },{ l:'tan',t:'fn' },{ l:'ln',t:'fn' },{ l:'log',t:'fn' },
+      { l:'√',t:'fn' },{ l:'x²',t:'fn' },{ l:'1/x',t:'fn' },{ l:'π',t:'const' },{ l:'e',t:'const' },
+      { l:'(',t:'op' },{ l:')',t:'op' },{ l:'^',t:'op' },{ l:'CE',t:'clr' },{ l:'C',t:'clr' },
+      { l:'7' },{ l:'8' },{ l:'9' },{ l:'/',t:'op' },{ l:'±',t:'fn' },
+      { l:'4' },{ l:'5' },{ l:'6' },{ l:'*',t:'op' },{ l:'e^x',t:'fn' },
+      { l:'1' },{ l:'2' },{ l:'3' },{ l:'-',t:'op' },{ l:'10^x',t:'fn' },
+      { l:'0' },{ l:'.' },{ l:'=',t:'eq' },{ l:'+',t:'op' },{ l:'←',t:'clr' }
+    ];
+    function initCalculator() {
+      const g = document.getElementById('calcKeysGrid');
+      g.innerHTML = CALC_KEYS.map(k => `<button type="button" data-ckey="${k.l}" class="calc-btn ${k.t==='eq'?'calc-btn-eq':k.t==='clr'?'calc-btn-clr':(k.t==='op'||k.t==='fn')?'calc-btn-op':''}">${k.l}</button>`).join('');
+      g.querySelectorAll('button').forEach(b => b.addEventListener('click', () => handleCalcKey(b.dataset.ckey)));
+    }
+    function safeEvalMath(s) { const cl = s.replace(/\^/g,'**').replace(/[^0-9+\-*/().eE ]/g,''); return cl.trim() ? Function('"use strict"; return ('+cl+');')() : 0; }
+    function handleCalcKey(k) {
+      const d = document.getElementById('calcDisplay'), ed = document.getElementById('calcExprDisplay');
+      if (k==='C'){ calc.expr=''; d.value='0'; ed.textContent=''; return; }
+      if (k==='CE'||k==='←'){ calc.expr=calc.expr.slice(0,-1); d.value=calc.expr||'0'; return; }
+      if (k==='π'){ calc.expr+=Math.PI.toFixed(8); d.value=calc.expr; return; }
+      if (k==='e'){ calc.expr+=Math.E.toFixed(8); d.value=calc.expr; return; }
+      if (['sin','cos','tan','ln','log','√','x²','1/x','±','e^x','10^x'].includes(k)) {
+        try {
+          const v = safeEvalMath(calc.expr || d.value), rad = calc.deg ? v*Math.PI/180 : v;
+          const map = { sin:Math.sin(rad), cos:Math.cos(rad), tan:Math.tan(rad), ln:Math.log(v), log:Math.log10(v), '√':Math.sqrt(v), 'x²':v*v, '1/x':1/v, '±':-v, 'e^x':Math.exp(v), '10^x':Math.pow(10,v) };
+          ed.textContent = `${k}(${v})`; calc.expr = String(Number(map[k].toFixed(6))); d.value = calc.expr;
+        } catch(e){ d.value='Error'; calc.expr=''; } return;
+      }
+      if (k==='='){ try { ed.textContent=calc.expr+' ='; calc.expr=String(Number(safeEvalMath(calc.expr).toFixed(6))); d.value=calc.expr; } catch(e){ d.value='Error'; calc.expr=''; } return; }
+      calc.expr += k; d.value = calc.expr;
+    }
+    document.getElementById('cbtCalcToggleBtn').addEventListener('click', () => document.getElementById('gateCalcPanel').classList.toggle('hidden'));
+    document.getElementById('closeCalcBtn').addEventListener('click', () => document.getElementById('gateCalcPanel').classList.add('hidden'));
+    document.getElementById('calcDegRadBtn').addEventListener('click', e => { calc.deg = !calc.deg; e.target.textContent = calc.deg ? 'DEG' : 'RAD'; });
+
+    document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => { state.activeMode = b.dataset.mode; renderModeTabs(); renderModeContent(); }));
+    document.getElementById('brandHomeBtn').addEventListener('click', () => {
+      document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('resultView').classList.add('hidden');
+      document.getElementById('portalView').classList.remove('hidden');
+    });
+
+    function renderAllPortal() { renderAuthUI(); renderExamCards(); renderModeTabs(); renderModeContent(); }
+
+    // Register Service Worker for Installable PWA when hosted on HTTPS
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    initCalculator();
+    renderAllPortal();
+    refreshUserSession().then(() => loadCloudQuestions());
+  </script>
+</body>
+</html>

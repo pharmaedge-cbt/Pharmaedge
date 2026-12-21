@@ -120,7 +120,15 @@
     .cbt-sec-pill.active.opt-unticked { background: #334155; color: #FFF; border-color: #334155; border-style: solid; }
     .cal-spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.35); border-top-color: #FFF; border-radius: 9999px; display: inline-block; animation: calSpin .65s linear infinite; }
     @keyframes calSpin { to { transform: rotate(360deg); } }
+  
+    /* Calibra v2.4 Upgrades */
+    .cal-tagline-font { font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: -0.01em; }
+    .crop-viewport { position: relative; width: 240px; height: 240px; overflow: hidden; border-radius: 9999px; background: #0f172a; border: 3px solid #6366f1; touch-action: none; cursor: grab; margin: 0 auto; user-select: none; }
+    .crop-viewport:active { cursor: grabbing; }
+    .crop-viewport img { position: absolute; left: 50%; top: 50%; transform-origin: center center; pointer-events: none; max-width: none; }
+
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -367,22 +375,22 @@
     </button>
   </nav>
 
-  <!-- MODAL: AUTH (APP-GRADE SIGN IN / SIGN UP + MOBILE + STRONG PW + LOCKOUT) -->
-  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="pe-card rounded-3xl max-w-md w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
-      <!-- Sleek Brand Hero Header -->
-      <div class="relative bg-gradient-to-br from-slate-900 via-indigo-950 to-indigo-900 text-white px-5 pt-5 pb-4 shrink-0">
-        <button id="closeAuthModalBtn" class="absolute top-3.5 right-3.5 p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition" title="Explore Preview"><i data-lucide="x" class="w-4 h-4"></i></button>
+  <!-- MODAL: AUTH v2.4 (LIGHT THEME + GOOGLE/FB OAUTH + 2-BOX STRONG PW + WRONG-PW OTP + LOCKOUT) -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="pe-card rounded-3xl max-w-md w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col border border-indigo-100">
+      <!-- Clean Light-Theme Brand Hero Header -->
+      <div class="relative bg-gradient-to-br from-indigo-50 via-white to-cyan-50 text-slate-900 px-5 pt-5 pb-4 shrink-0 border-b border-indigo-100">
+        <button id="closeAuthModalBtn" class="absolute top-3.5 right-3.5 p-1.5 rounded-full bg-slate-200/70 hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition" title="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
         <div class="flex items-center gap-3">
-          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2306B6D4%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%238B5CF6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%230F172A%22/%3E%3Cpath%20d%3D%22M92%2038%20A38%2038%200%201%200%2092%2090%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M80%2048%20A24%2024%200%201%200%2080%2080%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.7%22/%3E%3Cpolygon%20points%3D%2264%2C26%2060%2C46%2068%2C46%22%20fill%3D%22%2338BDF8%22/%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%22102%22%20r%3D%224%22%20fill%3D%22%238B5CF6%22%20opacity%3D%220.7%22/%3E%3C/svg%3E" alt="Calibra" class="w-12 h-12 rounded-2xl shadow-lg ring-2 ring-cyan-400/40 object-cover shrink-0" />
-          <div>
-            <div class="text-lg font-black tracking-tight leading-none">Calibra</div>
-            <div class="text-[11.5px] text-cyan-200 font-semibold mt-1">Calibrate Your Prep. Crack the Exam.</div>
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2306B6D4%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%238B5CF6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%230F172A%22/%3E%3Cpath%20d%3D%22M92%2038%20A38%2038%200%201%200%2092%2090%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M80%2048%20A24%2024%200%201%200%2080%2080%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.7%22/%3E%3Cpolygon%20points%3D%2264%2C26%2060%2C46%2068%2C46%22%20fill%3D%22%2338BDF8%22/%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%22102%22%20r%3D%224%22%20fill%3D%22%238B5CF6%22%20opacity%3D%220.7%22/%3E%3C/svg%3E" alt="Calibra" class="w-12 h-12 rounded-2xl shadow-md ring-2 ring-indigo-200 object-cover shrink-0" />
+          <div class="min-w-0">
+            <div class="text-xl font-black tracking-tight text-slate-900 leading-none">Calibra</div>
+            <div class="cal-tagline-font text-[12.5px] font-bold text-indigo-700 mt-1">✨ Calibrate Your Prep. Crack the Exam. 🎯</div>
           </div>
         </div>
-        <div class="flex gap-1.5 mt-4 p-1 bg-white/10 rounded-xl text-xs font-bold">
-          <button id="authTabIn" class="flex-1 py-2 rounded-lg bg-white text-indigo-900 shadow-sm transition">Sign In</button>
-          <button id="authTabUp" class="flex-1 py-2 rounded-lg text-indigo-100 hover:text-white transition">Create Account</button>
+        <div id="authTabBar" class="flex gap-1.5 mt-4 p-1 bg-indigo-100/70 rounded-xl text-xs font-bold">
+          <button id="authTabIn" class="flex-1 py-2 rounded-lg bg-white text-indigo-700 shadow-sm transition">Sign In</button>
+          <button id="authTabUp" class="flex-1 py-2 rounded-lg text-slate-600 hover:text-indigo-700 transition">Create Account</button>
         </div>
       </div>
 
@@ -393,110 +401,173 @@
           <div class="flex items-start gap-2">
             <i data-lucide="shield-alert" class="w-4 h-4 text-red-600 shrink-0 mt-0.5"></i>
             <div class="text-xs leading-snug">
-              <div class="font-extrabold text-red-700">Account Temporarily Locked</div>
-              <div class="mt-0.5">Too many failed password attempts (5/5). Try again in <strong id="authLockTimer" class="font-mono text-red-700">30:00</strong>.</div>
+              <div class="font-extrabold text-red-700">Account Temporarily Locked (30 min)</div>
+              <div class="mt-0.5">Multiple wrong password attempts (5/5). Password login is blocked for <strong id="authLockTimer" class="font-mono text-red-700">30:00</strong>.</div>
             </div>
           </div>
-          <button id="authLockForgotBtn" type="button" class="w-full py-1.5 rounded-lg bg-white border border-red-300 text-red-700 text-xs font-extrabold hover:bg-red-100">Forgot Password? Reset Now</button>
+          <button id="authLockForgotBtn" type="button" class="w-full py-1.5 rounded-lg bg-white border border-red-300 text-red-700 text-xs font-extrabold hover:bg-red-100">Forgot Password? Reset &amp; Unlock</button>
         </div>
 
-        <!-- Sign Up Extra Fields -->
-        <div id="authUpFields" class="hidden space-y-3">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Full Name</label>
-            <div class="cal-field-wrap">
-              <input id="authFullName" type="text" autocomplete="name" placeholder="e.g., Anoop Shukla" class="cal-input" />
-              <button type="button" class="cal-clear-btn" data-clear="authFullName" aria-label="Clear">×</button>
+        <!-- SMART WRONG-PASSWORD SCREEN (No Password Box — Email OTP / Magic Link Only) -->
+        <div id="authWrongPwdView" class="hidden space-y-3">
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5">
+            <div class="flex items-center gap-2 text-amber-800 font-extrabold text-xs">
+              <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i> Incorrect Password
             </div>
-            <div id="authFullNameErr" class="cal-err-msg"></div>
+            <p class="text-xs text-amber-900 leading-relaxed">
+              The password for <strong id="wrongPwdEmailLbl" class="font-mono"></strong> didn't match. <span id="wrongPwdAttemptsLbl" class="font-bold"></span>
+            </p>
+          </div>
+          <button id="sendEmailOtpBtn" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-2">
+            <i data-lucide="mail-check" class="w-4 h-4"></i> Send Email OTP to Login
+          </button>
+          <div id="otpVerifyWrap" class="hidden space-y-2 p-3 rounded-xl bg-indigo-50/70 border border-indigo-200">
+            <label class="block text-[11px] font-bold text-indigo-900">Enter 6-Digit Email OTP</label>
+            <div class="flex gap-2">
+              <input id="authOtpInput" type="text" inputmode="numeric" maxlength="6" placeholder="123456" class="cal-input !py-2 !text-center font-mono font-extrabold tracking-widest" />
+              <button id="verifyEmailOtpBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shrink-0">Verify</button>
+            </div>
+            <div id="authOtpErr" class="cal-err-msg"></div>
+          </div>
+          <button id="continueWithMagicBtn" type="button" class="w-full py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-extrabold flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-4 h-4 text-indigo-600"></i> Continue with Email Link
+          </button>
+          <div id="wrongPwdStatusBox" class="hidden text-xs font-semibold rounded-xl p-2.5"></div>
+          <button id="backToPwdLoginBtn" type="button" class="w-full py-2 text-xs font-bold text-slate-600 hover:text-indigo-700 flex items-center justify-center gap-1">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Password Login
+          </button>
+        </div>
+
+        <!-- MAIN SIGN IN / SIGN UP FORM -->
+        <div id="authMainForm" class="space-y-3">
+          <!-- 1-Click Free OAuth Buttons (Google & Facebook) -->
+          <div class="grid grid-cols-2 gap-2">
+            <button id="oauthGoogleBtn" type="button" class="py-2.5 px-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 active:scale-[0.99] transition flex items-center justify-center gap-2 text-xs font-extrabold text-slate-700 shadow-sm">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+              Google
+            </button>
+            <button id="oauthFbBtn" type="button" class="py-2.5 px-3 rounded-xl bg-[#1877F2] hover:bg-[#166FE5] active:scale-[0.99] transition flex items-center justify-center gap-2 text-xs font-extrabold text-white shadow-sm">
+              <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </button>
           </div>
 
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Username (Unique ID)</label>
-            <div class="cal-field-wrap">
-              <input id="authUsername" type="text" autocomplete="username" placeholder="e.g., anoop_pg27" class="cal-input" />
-              <button type="button" class="cal-clear-btn" data-clear="authUsername" aria-label="Clear">×</button>
-            </div>
-            <div id="authUsernameErr" class="cal-err-msg"></div>
+          <div class="flex items-center gap-2 text-[10.5px] font-bold text-slate-400">
+            <div class="h-px flex-1 bg-slate-200"></div>
+            <span>OR CONTINUE WITH EMAIL</span>
+            <div class="h-px flex-1 bg-slate-200"></div>
           </div>
 
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Mobile Number <span class="text-slate-400 font-medium">(10-digit Indian)</span></label>
-            <div class="cal-field-wrap flex items-center">
-              <span class="px-2.5 py-2.5 text-xs font-extrabold text-slate-600 bg-slate-100 border border-r-0 border-slate-300 rounded-l-[0.85rem]">+91</span>
-              <div class="cal-field-wrap flex-1">
-                <input id="authMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" class="cal-input !rounded-l-none" />
-                <button type="button" class="cal-clear-btn" data-clear="authMobile" aria-label="Clear">×</button>
+          <!-- Sign Up Extra Fields -->
+          <div id="authUpFields" class="hidden space-y-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Full Name</label>
+              <div class="cal-field-wrap">
+                <input id="authFullName" type="text" autocomplete="name" placeholder="e.g., Anoop Shukla" class="cal-input" />
+                <button type="button" class="cal-clear-btn" data-clear="authFullName" aria-label="Clear">×</button>
+              </div>
+              <div id="authFullNameErr" class="cal-err-msg"></div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Username (Unique ID)</label>
+              <div class="cal-field-wrap">
+                <input id="authUsername" type="text" autocomplete="username" placeholder="e.g., anoop_pg27" class="cal-input" />
+                <button type="button" class="cal-clear-btn" data-clear="authUsername" aria-label="Clear">×</button>
+              </div>
+              <div id="authUsernameErr" class="cal-err-msg"></div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Mobile Number <span class="text-slate-400 font-medium">(10-digit Indian)</span></label>
+              <div class="cal-field-wrap flex items-center">
+                <span class="px-2.5 py-2.5 text-xs font-extrabold text-slate-600 bg-slate-100 border border-r-0 border-slate-300 rounded-l-[0.85rem]">+91</span>
+                <div class="cal-field-wrap flex-1">
+                  <input id="authMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" class="cal-input !rounded-l-none" />
+                  <button type="button" class="cal-clear-btn" data-clear="authMobile" aria-label="Clear">×</button>
+                </div>
+              </div>
+              <div id="authMobileErr" class="cal-err-msg"></div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Referral Code <span class="text-slate-400 font-medium">(Optional)</span></label>
+              <div class="cal-field-wrap">
+                <input id="authRefInput" type="text" placeholder="Enter referral code" class="cal-input uppercase" />
+                <button type="button" class="cal-clear-btn" data-clear="authRefInput" aria-label="Clear">×</button>
               </div>
             </div>
-            <div id="authMobileErr" class="cal-err-msg"></div>
+
+            <div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+              <div class="text-[11px] font-bold text-indigo-900 mb-2">Which stream(s) are you preparing for?</div>
+              <div class="flex flex-wrap gap-2" id="authStreamChecks">
+                <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-slate-800 cursor-pointer"><input type="checkbox" value="Pharmacy" checked class="accent-indigo-600" /> Pharmacy</label>
+                <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-slate-800 cursor-pointer"><input type="checkbox" value="Life Sciences" class="accent-indigo-600" /> Life Sciences</label>
+                <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-slate-800 cursor-pointer"><input type="checkbox" value="Engineering" class="accent-indigo-600" /> Engineering</label>
+              </div>
+            </div>
           </div>
 
+          <!-- Email Field -->
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Referral Code <span class="text-slate-400 font-medium">(Optional)</span></label>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1" id="authEmailLabel">Email Address</label>
             <div class="cal-field-wrap">
-              <input id="authRefInput" type="text" placeholder="Enter referral code" class="cal-input uppercase" />
-              <button type="button" class="cal-clear-btn" data-clear="authRefInput" aria-label="Clear">×</button>
+              <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" class="cal-input" />
+              <button type="button" class="cal-clear-btn" data-clear="authEmail" aria-label="Clear">×</button>
+            </div>
+            <div id="authEmailErr" class="cal-err-msg"></div>
+          </div>
+
+          <!-- Password Field with Eye Toggle + Clear × + Bank-Grade Strength Meter -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Password</label>
+            <div class="cal-field-wrap">
+              <input id="authPass" type="password" autocomplete="current-password" placeholder="Enter your password" class="cal-input with-eye" />
+              <button type="button" class="cal-clear-btn with-eye" data-clear="authPass" aria-label="Clear">×</button>
+              <button type="button" class="cal-eye-btn" data-eye="authPass" aria-label="Toggle password"><i data-lucide="eye" class="w-4 h-4"></i></button>
+            </div>
+            <div id="authPassErr" class="cal-err-msg"></div>
+
+            <!-- Bank-Grade Strong Password Live Meter (shown in Sign Up mode) -->
+            <div id="authPwPolicyBox" class="hidden mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="flex items-center justify-between text-[10.5px] font-bold">
+                <span class="text-slate-500">Password Strength</span>
+                <span id="authPwStrengthLbl" class="text-slate-400">Required</span>
+              </div>
+              <div class="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+                <div id="authPwStrengthBar" class="h-full w-0 bg-red-500 transition-all duration-200"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-1 pt-0.5">
+                <div id="pwr-len" class="pw-rule">○ 8+ characters</div>
+                <div id="pwr-up" class="pw-rule">○ Uppercase (A–Z)</div>
+                <div id="pwr-lo" class="pw-rule">○ Lowercase (a–z)</div>
+                <div id="pwr-num" class="pw-rule">○ Number (0–9)</div>
+                <div id="pwr-sp" class="pw-rule col-span-2">○ Special char (!@#$%^&amp;*)</div>
+              </div>
             </div>
           </div>
 
-          <div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200">
-            <div class="text-[11px] font-bold text-indigo-900 mb-2">Which stream(s) are you preparing for?</div>
-            <div class="flex flex-wrap gap-2" id="authStreamChecks">
-              <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-slate-800 cursor-pointer"><input type="checkbox" value="Pharmacy" checked class="accent-indigo-600" /> Pharmacy</label>
-              <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-slate-800 cursor-pointer"><input type="checkbox" value="Life Sciences" class="accent-indigo-600" /> Life Sciences</label>
-              <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-slate-800 cursor-pointer"><input type="checkbox" value="Engineering" class="accent-indigo-600" /> Engineering</label>
+          <!-- Confirm Password Field (shown in Sign Up mode) -->
+          <div id="authConfirmWrap" class="hidden">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Confirm Password</label>
+            <div class="cal-field-wrap">
+              <input id="authPassConfirm" type="password" autocomplete="new-password" placeholder="Re-enter password to confirm" class="cal-input with-eye" />
+              <button type="button" class="cal-clear-btn with-eye" data-clear="authPassConfirm" aria-label="Clear">×</button>
+              <button type="button" class="cal-eye-btn" data-eye="authPassConfirm" aria-label="Toggle password"><i data-lucide="eye" class="w-4 h-4"></i></button>
             </div>
+            <div id="authPassConfirmErr" class="cal-err-msg"></div>
+            <div id="authPassConfirmOk" class="cal-ok-msg"></div>
           </div>
+
+          <div id="authErrBox" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
+          <div id="authOkBox" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5"></div>
+
+          <button id="authSubmitBtn" class="w-full py-3 rounded-xl bg-indigo-600 text-white text-sm font-extrabold hover:bg-indigo-700 active:scale-[0.99] transition flex items-center justify-center gap-2 shadow-sm">
+            <span id="authSubmitTxt">Sign In</span>
+          </button>
+
+          <button id="authForgotBtn" type="button" class="w-full text-xs text-indigo-600 font-bold hover:underline py-0.5">Forgot Password? Send Reset Link</button>
         </div>
-
-        <!-- Email / Username Field -->
-        <div>
-          <label class="block text-[11px] font-bold text-slate-600 mb-1" id="authEmailLabel">Email Address</label>
-          <div class="cal-field-wrap">
-            <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" class="cal-input" />
-            <button type="button" class="cal-clear-btn" data-clear="authEmail" aria-label="Clear">×</button>
-          </div>
-          <div id="authEmailErr" class="cal-err-msg"></div>
-        </div>
-
-        <!-- Password Field with Eye Toggle + Clear × + Bank-Grade Strength Meter -->
-        <div>
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">Password</label>
-          <div class="cal-field-wrap">
-            <input id="authPass" type="password" autocomplete="current-password" placeholder="Enter your password" class="cal-input with-eye" />
-            <button type="button" class="cal-clear-btn with-eye" data-clear="authPass" aria-label="Clear">×</button>
-            <button type="button" class="cal-eye-btn" data-eye="authPass" aria-label="Toggle password"><i data-lucide="eye" class="w-4 h-4"></i></button>
-          </div>
-          <div id="authPassErr" class="cal-err-msg"></div>
-
-          <!-- Bank-Grade Strong Password Live Meter (shown in Sign Up mode) -->
-          <div id="authPwPolicyBox" class="hidden mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <div class="flex items-center justify-between text-[10.5px] font-bold">
-              <span class="text-slate-500">Password Strength</span>
-              <span id="authPwStrengthLbl" class="text-slate-400">Required</span>
-            </div>
-            <div class="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
-              <div id="authPwStrengthBar" class="h-full w-0 bg-red-500 transition-all duration-200"></div>
-            </div>
-            <div class="grid grid-cols-2 gap-1 pt-0.5">
-              <div id="pwr-len" class="pw-rule">○ 8+ characters</div>
-              <div id="pwr-up" class="pw-rule">○ Uppercase (A–Z)</div>
-              <div id="pwr-lo" class="pw-rule">○ Lowercase (a–z)</div>
-              <div id="pwr-num" class="pw-rule">○ Number (0–9)</div>
-              <div id="pwr-sp" class="pw-rule col-span-2">○ Special char (!@#$%^&amp;*)</div>
-            </div>
-          </div>
-        </div>
-
-        <div id="authErrBox" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
-        <div id="authOkBox" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5"></div>
-
-        <button id="authSubmitBtn" class="w-full py-3 rounded-xl bg-indigo-600 text-white text-sm font-extrabold hover:bg-indigo-700 active:scale-[0.99] transition flex items-center justify-center gap-2 shadow-sm">
-          <span id="authSubmitTxt">Sign In</span>
-        </button>
-
-        <button id="authForgotBtn" type="button" class="w-full text-xs text-indigo-600 font-bold hover:underline py-0.5">Forgot Password? Send Reset Email</button>
 
         <div class="pt-2 border-t border-slate-100 text-center text-[10.5px] font-semibold text-slate-400">
           Master Exam Precision with Calibra.
@@ -614,25 +685,199 @@
   <!-- TOAST -->
   <div id="toastBox" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl max-w-[90vw] text-center"></div>
 
-  <!-- DEDICATED PASSWORD RECOVERY MODAL (Fixes Reset Loop) -->
+  <!-- MODAL: UNIFIED EDIT PROFILE (Calibra Theme: Photo + Name + DOB + Mobile + Postal Address) -->
+  <div id="editProfileModal" class="hidden fixed inset-0 z-[65] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="pe-card rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 bg-gradient-to-r from-indigo-50 via-white to-cyan-50 border-b border-indigo-100 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center"><i data-lucide="user-pen" class="w-4 h-4"></i></div>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">Edit Profile</h3>
+            <p class="text-[11px] text-slate-500">Update photo, personal details &amp; postal address</p>
+          </div>
+        </div>
+        <button id="closeEditProfileBtn" class="p-1.5 rounded-full hover:bg-slate-200/70 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <!-- Photo Picker with Crop trigger -->
+        <div class="flex items-center gap-4 p-3 rounded-2xl bg-indigo-50/50 border border-indigo-100">
+          <div id="epAvatarPreview" class="w-16 h-16 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center overflow-hidden shrink-0 ring-2 ring-indigo-300"></div>
+          <div class="space-y-1.5">
+            <div class="text-xs font-extrabold text-slate-800">Profile Photo</div>
+            <div class="flex flex-wrap gap-2">
+              <label class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold cursor-pointer inline-flex items-center gap-1.5">
+                <i data-lucide="crop" class="w-3.5 h-3.5"></i> Choose &amp; Crop Photo
+                <input id="epPhotoInp" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div class="text-[10px] text-slate-500">Zoom &amp; adjust inside circle. Shown on CBT &amp; Admin Panel.</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Full Name</label>
+            <div class="cal-field-wrap">
+              <input id="epFullNameInp" type="text" placeholder="Your full name" class="cal-input !py-2 !text-xs" />
+              <button type="button" class="cal-clear-btn" data-clear="epFullNameInp" aria-label="Clear">×</button>
+            </div>
+            <div id="epFullNameInpErr" class="cal-err-msg"></div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Date of Birth (DOB)</label>
+            <input id="epDobInp" type="date" class="cal-input !py-2 !text-xs !pr-3" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Mobile Number (+91)</label>
+            <div class="cal-field-wrap">
+              <input id="epMobileInp" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" class="cal-input !py-2 !text-xs" />
+              <button type="button" class="cal-clear-btn" data-clear="epMobileInp" aria-label="Clear">×</button>
+            </div>
+            <div id="epMobileInpErr" class="cal-err-msg"></div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">6-Digit Pincode <span id="epPinSpin" class="hidden text-indigo-600 font-semibold">(Fetching...)</span></label>
+            <div class="cal-field-wrap">
+              <input id="epPinInp" type="text" inputmode="numeric" maxlength="6" placeholder="e.g., 226001" class="cal-input !py-2 !text-xs font-mono" />
+              <button type="button" class="cal-clear-btn" data-clear="epPinInp" aria-label="Clear">×</button>
+            </div>
+            <div id="epPinInpErr" class="cal-err-msg"></div>
+            <div id="epPinInpOk" class="cal-ok-msg"></div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">House / Flat / Building No.</label>
+            <div class="cal-field-wrap">
+              <input id="epLine1Inp" type="text" placeholder="House No., Floor, Building" class="cal-input !py-2 !text-xs" />
+              <button type="button" class="cal-clear-btn" data-clear="epLine1Inp" aria-label="Clear">×</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Street / Area / Locality</label>
+            <div class="cal-field-wrap">
+              <input id="epLine2Inp" type="text" placeholder="Colony, Road, Village/Town" class="cal-input !py-2 !text-xs" />
+              <button type="button" class="cal-clear-btn" data-clear="epLine2Inp" aria-label="Clear">×</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Landmark <span class="text-slate-400 font-normal">(Optional)</span></label>
+            <div class="cal-field-wrap">
+              <input id="epLandmarkInp" type="text" placeholder="Near school, hospital, etc." class="cal-input !py-2 !text-xs" />
+              <button type="button" class="cal-clear-btn" data-clear="epLandmarkInp" aria-label="Clear">×</button>
+            </div>
+          </div>
+          <div id="epPoWrap" class="hidden">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Post Office / Locality</label>
+            <select id="epPoSel" class="cal-input !py-2 !text-xs !pr-3"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">District <span class="text-slate-400 font-normal">(Auto-filled)</span></label>
+            <input id="epDistrictInp" type="text" placeholder="Auto-fetched from Pincode" class="cal-input !py-2 !text-xs !pr-3 bg-slate-50" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">State <span class="text-slate-400 font-normal">(Auto-filled)</span></label>
+            <input id="epStateInp" type="text" placeholder="Auto-fetched from Pincode" class="cal-input !py-2 !text-xs !pr-3 bg-slate-50" />
+          </div>
+        </div>
+        <div id="epSaveErr" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
+      </div>
+      <div class="px-5 py-3.5 border-t border-slate-100 bg-slate-50/70 flex justify-end gap-2 shrink-0">
+        <button id="cancelEditProfileBtn" type="button" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100">Cancel</button>
+        <button id="saveEditProfileBtn" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CIRCULAR PHOTO CROP & ADJUST -->
+  <div id="cropModal" class="hidden fixed inset-0 z-[80] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="pe-card rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900">Adjust &amp; Crop Photo</h3>
+          <p class="text-[11px] text-slate-500">Drag to reposition • Slide to zoom</p>
+        </div>
+        <button id="closeCropModalBtn" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="cropViewport" class="crop-viewport">
+        <img id="cropImg" alt="Crop preview" />
+      </div>
+      <div class="space-y-1">
+        <div class="flex justify-between text-[11px] font-bold text-slate-600">
+          <span>Zoom</span>
+          <span id="cropZoomLbl">1.0x</span>
+        </div>
+        <input id="cropZoomRange" type="range" min="1" max="3" step="0.05" value="1" class="w-full accent-indigo-600" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="cancelCropBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+        <button id="applyCropBtn" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">Apply Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CBT BACK-GUARD EXIT CONFIRMATION -->
+  <div id="cbtExitModal" class="hidden fixed inset-0 z-[75] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="pe-card rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-start gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"><i data-lucide="shield-alert" class="w-5 h-5"></i></div>
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900">Exam in Progress</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">Your answers are auto-saved. Do you want to continue the exam or submit it now?</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="cbtStayBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">Continue Exam</button>
+        <button id="cbtExitSubmitBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Review &amp; Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESUME ONGOING TEST (CRASH / CALL PROTECTION) -->
+  <div id="resumeExamModal" class="hidden fixed inset-0 z-[72] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="pe-card rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0"><i data-lucide="history" class="w-5 h-5"></i></div>
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900">Resume Ongoing Test?</h3>
+          <p id="resumeExamDesc" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="discardResumeBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200">Discard</button>
+        <button id="confirmResumeBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">Resume Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEDICATED PASSWORD RECOVERY MODAL (Bank-Grade 2-Field + Clears 30-Min Lockout) -->
   <div id="resetPasswordModal" class="hidden fixed inset-0 z-[95] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-lg font-extrabold text-slate-900">Set New Password</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Use 8+ chars with Uppercase, Lowercase, Number & Special character.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Use 8+ chars with Uppercase, Lowercase, Number &amp; Special char. Cannot reuse previous password.</p>
         </div>
         <button id="closeResetPwdBtn" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div id="resetPwdErr" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700"></div>
       <div class="space-y-3">
-        <input id="newPwdInp" type="password" placeholder="New strong password (8+ chars, A-z, 0-9, @#$)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900" />
-        <input id="confirmPwdInp" type="password" placeholder="Confirm new password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900" />
+        <div>
+          <div class="cal-field-wrap">
+            <input id="newPwdInp" type="password" placeholder="New strong password (8+ chars)" class="cal-input with-eye !text-sm" />
+            <button type="button" class="cal-eye-btn" data-eye="newPwdInp" aria-label="Toggle"><i data-lucide="eye" class="w-4 h-4"></i></button>
+          </div>
+          <div id="resetPwStrengthTxt" class="text-[11px] font-bold mt-1 text-slate-400"></div>
+        </div>
+        <div>
+          <div class="cal-field-wrap">
+            <input id="confirmPwdInp" type="password" placeholder="Confirm new password" class="cal-input with-eye !text-sm" />
+            <button type="button" class="cal-eye-btn" data-eye="confirmPwdInp" aria-label="Toggle"><i data-lucide="eye" class="w-4 h-4"></i></button>
+          </div>
+          <div id="resetPwMatchTxt" class="text-[11px] font-bold mt-1"></div>
+        </div>
       </div>
-      <button id="saveNewPwdBtn" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm">Update Password</button>
+      <button id="saveNewPwdBtn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm">Update Password &amp; Unlock</button>
     </div>
   </div>
-
   <script>
     // =========================================================================
     // 1. LIVE SUPABASE CONFIG & OFFICIAL EXAM CATALOG
@@ -902,16 +1147,23 @@
     function getProfileCompletion() {
       const p = state.profile;
       if (!p) return { pct: 0, missing: ['Sign In'] };
-      const addr = p.postal_address || getLocalAddress();
+      const addr = p.postal_address || getLocalAddress() || {};
       const mob = p.mobile || localStorage.getItem('cal_v23_mobile') || '';
-      const checks = [
-        { ok: !!(p.full_name && p.full_name.trim().length >= 2), label: 'Full Name' },
-        { ok: /^[6-9]\d{9}$/.test(String(mob).replace(/\D/g, '')), label: 'Mobile Number' },
-        { ok: !!getAvatarUrl(), label: 'Profile Photo' },
-        { ok: !!(addr && addr.line1 && /^\d{6}$/.test(String(addr.pincode || '')) && addr.district && addr.state), label: 'Postal Address' }
+      const dob = p.dob || localStorage.getItem('cal_v24_dob') || '';
+      const hasName = !!(p.full_name && p.full_name.trim().length >= 2);
+      const hasMob = /^[6-9]\d{9}$/.test(String(mob).replace(/\D/g, ''));
+      const hasDob = !!dob;
+      const hasAvatar = !!getAvatarUrl();
+      const hasAddr = !!(addr.pincode && String(addr.pincode).length === 6 && addr.district && addr.state);
+      const items = [
+        [hasName, 'Name'],
+        [hasMob, 'Mobile'],
+        [hasDob, 'DOB'],
+        [hasAvatar, 'Photo'],
+        [hasAddr, 'Address']
       ];
-      const done = checks.filter(c => c.ok).length;
-      return { pct: Math.round((done / checks.length) * 100), missing: checks.filter(c => !c.ok).map(c => c.label) };
+      const done = items.filter(x => x[0]).length;
+      return { pct: Math.round((done / items.length) * 100), missing: items.filter(x => !x[0]).map(x => x[1]) };
     }
     function getLocalAddress() {
       try { return JSON.parse(localStorage.getItem('cal_v23_address') || 'null'); } catch (e) { return null; }
@@ -1174,16 +1426,42 @@
         const { data } = await sb.auth.getSession();
         state.user = data && data.session ? data.session.user : null;
         if (state.user) {
-          const { data: prof } = await sb.from('profiles').select('*').eq('id', state.user.id).single();
-          state.profile = prof || {
-            full_name: state.user.email.split('@')[0],
-            username: state.user.email.split('@')[0],
-            email: state.user.email,
-            roll_id: 'CAL-2027-USER',
-            role: 'student',
-            is_pro: false,
-            streams: state.streams
-          };
+          let { data: prof } = await sb.from('profiles').select('*').eq('id', state.user.id).single();
+          const meta = state.user.user_metadata || {};
+          const oauthName = meta.full_name || meta.name || (state.user.email ? state.user.email.split('@')[0] : 'Student');
+          const oauthAvatar = meta.avatar_url || meta.picture || '';
+          const defaultUsername = (meta.username || (state.user.email ? state.user.email.split('@')[0] : 'user')).replace(/[^a-zA-Z0-9_]/g, '').slice(0, 18) || ('cal_' + String(state.user.id).slice(0, 6));
+          if (!prof) {
+            const newProf = {
+              id: state.user.id,
+              full_name: oauthName,
+              username: defaultUsername,
+              email: state.user.email || '',
+              avatar_url: oauthAvatar || null,
+              mobile: meta.mobile || null,
+              roll_id: 'CAL-2027-' + String(Math.floor(1000 + Math.random() * 9000)),
+              role: 'student',
+              is_pro: false,
+              streams: state.streams
+            };
+            try {
+              const { data: upserted } = await sb.from('profiles').upsert(newProf, { onConflict: 'id' }).select('*').single();
+              prof = upserted || newProf;
+            } catch (e) { prof = newProf; }
+          } else {
+            // Auto-sync missing OAuth details (Google/Facebook name, avatar, email) to profiles -> visible in Admin Panel
+            const patch = {};
+            if (!prof.full_name && oauthName) patch.full_name = oauthName;
+            if (!prof.avatar_url && oauthAvatar) patch.avatar_url = oauthAvatar;
+            if (!prof.email && state.user.email) patch.email = state.user.email;
+            if (Object.keys(patch).length) {
+              Object.assign(prof, patch);
+              try { await sb.from('profiles').update(patch).eq('id', state.user.id); } catch (e) {}
+            }
+          }
+          state.profile = prof;
+          // Single-Device Session Enforcement: claim or verify active_session_id
+          await enforceSingleDeviceSession();
           if (state.profile.streams && state.profile.streams.length) {
             state.streams = state.profile.streams;
             try { localStorage.setItem('pe_v2_streams', JSON.stringify(state.streams)); } catch (e) {}
@@ -1274,7 +1552,8 @@
     // =========================================================================
     // 5. NAVIGATION (5 TABS)
     // =========================================================================
-    function switchTab(tab) {
+    function switchTab(tab, fromPop) {
+      if (!fromPop && state.activeTab !== tab) pushNavState('tab:' + tab);
       state.activeTab = tab;
       document.querySelectorAll('.tab-view').forEach(s => s.classList.add('hidden'));
       const target = document.getElementById('tab-' + tab);
@@ -1553,11 +1832,11 @@
         el.querySelectorAll('.pyq-exam-card').forEach(btn => btn.addEventListener('click', () => {
           const k = btn.dataset.pick;
           if (k === 'GATE') {
-            state.pyqDrill = { stage:'gate_branches', exam:'GATE', subExam:null };
+            state.pyqDrill = { stage:'gate_branches', exam:'GATE', subExam:null }; pushNavState('pyq:gate_branches');
           } else if (k === 'DI' || k === 'PHARMACIST') {
-            state.pyqDrill = { stage:'authorities', exam:k, subExam:null };
+            state.pyqDrill = { stage:'authorities', exam:k, subExam:null }; pushNavState('pyq:authorities');
           } else {
-            state.pyqDrill = { stage:'years', exam:k, subExam:null };
+            state.pyqDrill = { stage:'years', exam:k, subExam:null }; pushNavState('pyq:years');
           }
           renderPyqDrill(el); refreshIcons();
         }));
@@ -1583,7 +1862,7 @@
           </div>`;
         document.getElementById('pyqBackBtn').addEventListener('click', () => { state.pyqDrill = { stage:'exams', exam:null, subExam:null }; renderPyqDrill(el); refreshIcons(); });
         el.querySelectorAll('.gb-card').forEach(b => b.addEventListener('click', () => {
-          state.pyqDrill = { stage:'years', exam:b.dataset.gb, subExam:b.dataset.gb };
+          state.pyqDrill = { stage:'years', exam:b.dataset.gb, subExam:b.dataset.gb }; pushNavState('pyq:years');
           renderPyqDrill(el); refreshIcons();
         }));
       } else if (d.stage === 'authorities') {
@@ -1605,7 +1884,7 @@
           </div>`;
         document.getElementById('pyqBackBtn').addEventListener('click', () => { state.pyqDrill = { stage:'exams', exam:null, subExam:null }; renderPyqDrill(el); refreshIcons(); });
         el.querySelectorAll('.auth-card').forEach(b => b.addEventListener('click', () => {
-          state.pyqDrill = { stage:'years', exam:d.exam, subExam:b.dataset.auth };
+          state.pyqDrill = { stage:'years', exam:d.exam, subExam:b.dataset.auth }; pushNavState('pyq:years');
           renderPyqDrill(el); refreshIcons();
         }));
       } else if (d.stage === 'years') {
@@ -2300,129 +2579,100 @@
         },
         leaderboard, qStats, solSection: 'ALL', topicSection: Object.keys(secStats)[0] || ''
       };
-      document.getElementById('analysisView').classList.remove('hidden');
+      document.getElementById('analysisView').classList.remove('hidden'); pushNavState('view:analysis');
       renderAnalysisView();
     }
 
     // =========================================================================
     // 10. TAB 5: PROFILE (STREAMS, PASSWORD, PRO PASS, CONTACT, SUGGESTION, REFER)
     // =========================================================================
+    const GUEST_STATUE_SVG = `<svg viewBox="0 0 64 64" class="w-10 h-10 text-indigo-400" fill="currentColor" aria-hidden="true"><circle cx="32" cy="22" r="12"/><path d="M12 54c0-11 9-18 20-18s20 7 20 18v2H12v-2z"/></svg>`;
+
     function renderProfile() {
       const box = document.getElementById('tab-profile');
       const p = state.profile;
       const isDark = document.documentElement.classList.contains('dark');
       const refCode = (p && p.referral_code) || 'SIGN-IN-FIRST';
+      const savedAddr = (p && p.postal_address) || getLocalAddress() || {};
+      const savedMob = (p && p.mobile) || localStorage.getItem('cal_v23_mobile') || '';
+      const savedDob = (p && p.dob) || localStorage.getItem('cal_v24_dob') || '';
+      const comp = getProfileCompletion();
+      const dashOff = (169.6 * (1 - comp.pct / 100)).toFixed(1);
+      const ringColor = comp.pct >= 100 ? '#10B981' : '#F59E0B';
+      const avUrl = p ? getAvatarUrl() : '';
+      const addrParts = [savedAddr.line1, savedAddr.line2, savedAddr.landmark, savedAddr.postOffice, savedAddr.district, savedAddr.state].filter(Boolean);
+      const fullAddrText = addrParts.join(', ') + (savedAddr.pincode ? ' - ' + savedAddr.pincode : '');
 
       box.innerHTML = `
-        <!-- Account Card with Subtle Circular Completion Ring -->
-        ${(() => {
-          const comp = getProfileCompletion();
-          const dashOff = (169.6 * (1 - comp.pct / 100)).toFixed(1);
-          const ringColor = comp.pct >= 100 ? '#10B981' : '#F59E0B';
-          return `
-        <div class="pe-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="cal-ring-wrap w-16 h-16 shrink-0" title="${p ? (comp.pct < 100 ? 'Profile ' + comp.pct + '% complete' : 'Profile 100% complete') : 'Sign in'}">
+        <!-- Clean Calibra-Themed Unified Profile Header Card with Single Top-Right Edit (✏️) -->
+        <div class="pe-card rounded-3xl overflow-hidden border border-indigo-100 shadow-sm">
+          <div class="relative bg-gradient-to-br from-indigo-50 via-white to-cyan-50 px-5 pt-6 pb-5 text-center">
+            ${p ? `
+              <button id="openEditProfileBtn" type="button" class="absolute top-4 right-4 px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-extrabold shadow-sm inline-flex items-center gap-1.5 transition" title="Edit Profile">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
+              </button>` : ''}
+            <div class="cal-ring-wrap w-20 h-20 mx-auto" title="${p ? (comp.pct < 100 ? 'Profile ' + comp.pct + '% complete' : 'Profile 100% complete') : 'Guest User'}">
               ${p ? `
               <svg class="cal-ring-svg" viewBox="0 0 60 60">
-                <circle cx="30" cy="30" r="27" fill="none" stroke="#E2E8F0" stroke-width="3.2"></circle>
-                <circle cx="30" cy="30" r="27" fill="none" stroke="${ringColor}" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="${dashOff}"></circle>
+                <circle cx="30" cy="30" r="27" fill="none" stroke="#E2E8F0" stroke-width="3"></circle>
+                <circle cx="30" cy="30" r="27" fill="none" stroke="${ringColor}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="${dashOff}"></circle>
               </svg>` : ''}
-              <label class="relative w-14 h-14 rounded-full bg-indigo-700 text-white font-black text-base flex items-center justify-center shrink-0 overflow-hidden cursor-pointer group" title="Upload Profile Photo">
-                ${getAvatarUrl() ? `<img src="${getAvatarUrl()}" alt="Profile" class="w-full h-full object-cover" />` : `<span>${p ? esc((p.full_name || 'U').slice(0, 2).toUpperCase()) : 'CL'}</span>`}
-                <span class="absolute inset-x-0 bottom-0 bg-slate-900/70 text-[8.5px] text-white text-center py-0.5 font-bold">Photo</span>
-                <input id="avatarUploadInp" type="file" accept="image/*" class="hidden" />
-              </label>
-            </div>
-            <div class="min-w-0">
-              <div class="font-extrabold text-base truncate flex items-center gap-2">
-                <span>${p ? esc(p.full_name || p.username) : 'Guest Student'}</span>
-                ${p && comp.pct < 100 ? `<a href="#postalAddressCard" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 shrink-0">${comp.pct}% Profile</a>` : (p ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">✓ Complete</span>` : '')}
+              <div class="w-[68px] h-[68px] rounded-full ${p ? 'bg-indigo-600 text-white' : 'bg-indigo-100 text-indigo-400'} flex items-center justify-center overflow-hidden shadow-md">
+                ${p ? (avUrl ? `<img src="${avUrl}" alt="Profile" class="w-full h-full object-cover" />` : `<span class="font-black text-xl">${esc((p.full_name || 'U').slice(0, 2).toUpperCase())}</span>`) : GUEST_STATUE_SVG}
               </div>
-              <div class="text-xs text-slate-500 truncate">${p ? `@${esc(p.username)} • ${esc(p.email)}` : 'Sign in to sync scores, rank & revision bank'}</div>
-              ${p ? `<div class="flex flex-wrap items-center gap-2 mt-1"><span class="text-[10px] font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded">${esc(p.roll_id || 'CAL-2027')}</span><span class="text-[10px] font-bold px-2 py-0.5 rounded ${p.is_pro ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${p.is_pro ? 'Pro Pass Active' : 'Free Plan'}</span>${comp.pct < 100 ? `<span class="text-[10px] text-slate-400">Add: ${esc(comp.missing.join(', '))}</span>` : ''}</div>` : ''}
             </div>
-          </div>
-          <div class="flex items-center gap-2">
-            ${isAdmin() ? `<button id="profAdminBtn" class="px-3.5 py-2 rounded-xl bg-purple-600 text-white text-xs font-extrabold">Admin Panel</button>` : ''}
-            ${p ? `<button id="profSignOutBtn" class="px-3.5 py-2 rounded-xl bg-red-50 text-red-600 border border-red-200 text-xs font-bold">Sign Out</button>` : `<button id="profSignInBtn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">Sign In / Sign Up</button>`}
-          </div>
-        </div>`;
-        })()}
 
-        <!-- Complete Postal Address & Contact Details (Pincode Auto-Fetch) -->
-        ${(() => {
-          const savedAddr = (p && p.postal_address) || getLocalAddress() || {};
-          const savedMob = (p && p.mobile) || localStorage.getItem('cal_v23_mobile') || '';
-          return `
-        <div id="postalAddressCard" class="pe-card rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <i data-lucide="map-pin" class="w-4 h-4 text-indigo-600"></i> Contact &amp; Complete Postal Address
+            <div class="mt-3">
+              <div class="font-extrabold text-lg text-slate-900 flex items-center justify-center gap-2 flex-wrap">
+                <span>${p ? esc(p.full_name || p.username) : 'Guest Student'}</span>
+                ${p ? (comp.pct < 100
+                  ? `<button id="profCompChipBtn" type="button" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100">${comp.pct}% Complete</button>`
+                  : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Complete</span>`) : ''}
+              </div>
+              <div class="text-xs text-slate-500 mt-0.5">${p ? esc(p.email || ('@' + p.username)) : 'Sign in to sync scores, rank &amp; revision bank'}</div>
+              ${p && savedMob ? `<div class="text-xs font-mono font-bold text-indigo-700 mt-0.5">+91 ${esc(savedMob)}</div>` : ''}
             </div>
-            <span id="addrSavedBadge" class="text-[10px] font-bold ${savedAddr.pincode ? 'text-emerald-600' : 'text-amber-600'}">${savedAddr.pincode ? '✓ Saved' : 'Incomplete'}</span>
+
+            ${p ? `
+              <!-- Show ONLY filled profile details cleanly -->
+              <div class="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-[11px]">
+                ${p.username ? `<span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600 font-semibold">@${esc(p.username)}</span>` : ''}
+                ${p.roll_id ? `<span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600 font-mono">${esc(p.roll_id)}</span>` : ''}
+                ${savedDob ? `<span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600 font-semibold">🎂 ${esc(savedDob)}</span>` : ''}
+              </div>
+              ${fullAddrText ? `<div class="mt-2.5 max-w-md mx-auto text-[11px] text-slate-600 bg-white/80 border border-slate-200/80 rounded-xl px-3 py-1.5 inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-indigo-600 shrink-0"></i><span>${esc(fullAddrText)}</span></div>` : ''}
+              ${comp.pct < 100 ? `<div class="mt-2 text-[10.5px] text-slate-400">Tap <strong>Edit</strong> to add: ${esc(comp.missing.join(', '))}</div>` : ''}
+            ` : `
+              <div class="mt-4">
+                <button id="profSignInBtn" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm">Sign In / Create Account</button>
+              </div>
+            `}
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Mobile Number (+91)</label>
-              <div class="cal-field-wrap">
-                <input id="profMobileInp" type="tel" inputmode="numeric" maxlength="10" value="${esc(savedMob)}" placeholder="10-digit mobile number" class="cal-input !py-2 !text-xs" />
-                <button type="button" class="cal-clear-btn" data-clear="profMobileInp" aria-label="Clear">×</button>
-              </div>
-              <div id="profMobileInpErr" class="cal-err-msg"></div>
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">6-Digit Pincode <span id="pinSpin" class="hidden text-indigo-600 font-semibold">(Fetching...)</span></label>
-              <div class="cal-field-wrap">
-                <input id="addrPinInp" type="text" inputmode="numeric" maxlength="6" value="${esc(savedAddr.pincode || '')}" placeholder="e.g., 226001" class="cal-input !py-2 !text-xs font-mono" />
-                <button type="button" class="cal-clear-btn" data-clear="addrPinInp" aria-label="Clear">×</button>
-              </div>
-              <div id="addrPinInpErr" class="cal-err-msg"></div>
-              <div id="addrPinInpOk" class="cal-ok-msg"></div>
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">House / Flat / Building No.</label>
-              <div class="cal-field-wrap">
-                <input id="addrLine1Inp" type="text" value="${esc(savedAddr.line1 || '')}" placeholder="House No., Floor, Building" class="cal-input !py-2 !text-xs" />
-                <button type="button" class="cal-clear-btn" data-clear="addrLine1Inp" aria-label="Clear">×</button>
-              </div>
-              <div id="addrLine1InpErr" class="cal-err-msg"></div>
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Street / Area / Locality</label>
-              <div class="cal-field-wrap">
-                <input id="addrLine2Inp" type="text" value="${esc(savedAddr.line2 || '')}" placeholder="Colony, Road, Village/Town" class="cal-input !py-2 !text-xs" />
-                <button type="button" class="cal-clear-btn" data-clear="addrLine2Inp" aria-label="Clear">×</button>
-              </div>
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Landmark <span class="text-slate-400 font-normal">(Optional)</span></label>
-              <div class="cal-field-wrap">
-                <input id="addrLandmarkInp" type="text" value="${esc(savedAddr.landmark || '')}" placeholder="Near school, hospital, etc." class="cal-input !py-2 !text-xs" />
-                <button type="button" class="cal-clear-btn" data-clear="addrLandmarkInp" aria-label="Clear">×</button>
-              </div>
-            </div>
-            <div id="addrPoWrap" class="${savedAddr.postOffice ? '' : 'hidden'}">
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Post Office / Locality</label>
-              <select id="addrPoSel" class="cal-input !py-2 !text-xs !pr-3">
-                ${savedAddr.postOffice ? `<option value="${esc(savedAddr.postOffice)}">${esc(savedAddr.postOffice)}</option>` : ''}
-              </select>
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">District <span class="text-slate-400 font-normal">(Auto-filled)</span></label>
-              <input id="addrDistrictInp" type="text" value="${esc(savedAddr.district || '')}" placeholder="Auto-fetched from Pincode" class="cal-input !py-2 !text-xs !pr-3 bg-slate-50" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">State <span class="text-slate-400 font-normal">(Auto-filled)</span></label>
-              <input id="addrStateInp" type="text" value="${esc(savedAddr.state || '')}" placeholder="Auto-fetched from Pincode" class="cal-input !py-2 !text-xs !pr-3 bg-slate-50" />
-            </div>
-          </div>
-          <div class="flex items-center justify-between gap-2 pt-1">
-            <div id="addrSaveOk" class="cal-ok-msg"></div>
-            <button id="saveAddressBtn" class="ml-auto px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold hover:bg-indigo-700 transition">Save Postal Address</button>
-          </div>
-        </div>`;
-        })()}
+
+          <!-- Clean Action / Menu Strip inside Profile Card -->
+          ${p ? `
+          <div class="divide-y divide-slate-100 bg-white text-xs font-bold text-slate-700">
+            ${isAdmin() ? `
+            <button id="profAdminBtn" class="w-full px-5 py-3.5 flex items-center justify-between hover:bg-indigo-50/50 transition">
+              <span class="flex items-center gap-3 text-purple-700"><i data-lucide="shield-check" class="w-4 h-4"></i> Admin Panel</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>` : ''}
+            <button id="toggleDarkBtn" class="w-full px-5 py-3.5 flex items-center justify-between hover:bg-slate-50 transition">
+              <span class="flex items-center gap-3"><i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-4 h-4 text-indigo-600"></i> Appearance</span>
+              <span class="text-[11px] font-semibold text-slate-500">${isDark ? 'Dark Mode' : 'Light Mode'}</span>
+            </button>
+            <button id="profSignOutBtn" class="w-full px-5 py-3.5 flex items-center justify-between hover:bg-red-50/60 text-red-600 transition">
+              <span class="flex items-center gap-3"><i data-lucide="log-out" class="w-4 h-4"></i> Sign Out</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-red-300"></i>
+            </button>
+          </div>` : `
+          <div class="divide-y divide-slate-100 bg-white text-xs font-bold text-slate-700">
+            <button id="toggleDarkBtn" class="w-full px-5 py-3.5 flex items-center justify-between hover:bg-slate-50 transition">
+              <span class="flex items-center gap-3"><i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-4 h-4 text-indigo-600"></i> Appearance</span>
+              <span class="text-[11px] font-semibold text-slate-500">${isDark ? 'Dark Mode' : 'Light Mode'}</span>
+            </button>
+          </div>`}
+        </div>
 
         <!-- My Exam Streams (Multi-Select) -->
         <div class="pe-card rounded-2xl p-4 space-y-3">
@@ -2441,67 +2691,53 @@
           <p class="text-[11px] text-slate-500">Dashboard &amp; PYQ sections automatically show exams matching your selected stream(s).</p>
         </div>
 
-        <!-- Subscription / Pro Pass + Refer & Earn -->
+        <!-- Refer & Earn + Change Password (2 Fields + Strength Meter + No Reuse) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="pe-card rounded-2xl p-4 space-y-2.5">
             <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <i data-lucide="crown" class="w-4 h-4 text-amber-500"></i> Subscription &amp; Pro Pass
+              <i data-lucide="gift" class="w-4 h-4 text-indigo-600"></i> Refer &amp; Share Calibra
             </div>
-            <p class="text-xs text-slate-600">Have an Admin-issued Calibra Pro Pass Code? Redeem it below:</p>
-            <div class="flex gap-2 items-start">
-              <div class="flex-1">
-                <div class="cal-field-wrap">
-                  <input id="redeemCodeInp" type="text" placeholder="Enter Pass Code" class="cal-input !py-2 !text-xs font-bold uppercase" />
-                  <button type="button" class="cal-clear-btn" data-clear="redeemCodeInp" aria-label="Clear">×</button>
-                </div>
-                <div id="redeemCodeInpErr" class="cal-err-msg"></div>
-                <div id="redeemCodeInpOk" class="cal-ok-msg"></div>
-              </div>
-              <button id="redeemCodeBtn" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 shrink-0">Activate</button>
-            </div>
-          </div>
-
-          <div class="pe-card rounded-2xl p-4 space-y-2.5">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <i data-lucide="gift" class="w-4 h-4 text-indigo-600"></i> Refer &amp; Earn Free Pro Pass
-            </div>
-            <p class="text-xs text-slate-600">Invite 5 friends with your code to unlock <strong>Free Pro Pass</strong>!</p>
+            <p class="text-xs text-slate-600">Invite friends preparing for PG exams using your referral code:</p>
             <div class="flex items-center justify-between p-2.5 rounded-xl bg-indigo-50 border border-indigo-200">
               <span class="font-mono font-extrabold text-indigo-800 text-xs">${esc(refCode)}</span>
               <button id="copyRefBtn" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold">Copy Code</button>
             </div>
           </div>
-        </div>
 
-        <!-- Change Password + Appearance -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${p ? `
           <div class="pe-card rounded-2xl p-4 space-y-2.5">
             <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
               <i data-lucide="key-round" class="w-4 h-4 text-indigo-600"></i> Change Password
             </div>
-            <div class="flex gap-2 items-start">
-              <div class="flex-1">
+            <div class="space-y-2">
+              <div>
                 <div class="cal-field-wrap">
-                  <input id="newPassInp" type="password" placeholder="Strong password (8+ chars, A-z, 0-9, !@#)" class="cal-input with-eye !py-2 !text-xs" />
+                  <input id="newPassInp" type="password" placeholder="New password (8+ chars, A-z, 0-9, !@#)" class="cal-input with-eye !py-2 !text-xs" />
                   <button type="button" class="cal-clear-btn with-eye" data-clear="newPassInp" aria-label="Clear">×</button>
                   <button type="button" class="cal-eye-btn" data-eye="newPassInp" aria-label="Toggle"><i data-lucide="eye" class="w-3.5 h-3.5"></i></button>
                 </div>
+                <div id="chgPwStrengthBarWrap" class="hidden mt-1.5 space-y-1">
+                  <div class="flex justify-between text-[10px] font-bold"><span class="text-slate-500">Strength</span><span id="chgPwStrengthLbl"></span></div>
+                  <div class="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden"><div id="chgPwStrengthBar" class="h-full w-0 transition-all"></div></div>
+                </div>
                 <div id="newPassInpErr" class="cal-err-msg"></div>
-                <div id="newPassInpOk" class="cal-ok-msg"></div>
               </div>
-              <button id="updatePassBtn" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0">Update</button>
+              <div>
+                <div class="cal-field-wrap">
+                  <input id="newPassConfirmInp" type="password" placeholder="Confirm new password" class="cal-input with-eye !py-2 !text-xs" />
+                  <button type="button" class="cal-clear-btn with-eye" data-clear="newPassConfirmInp" aria-label="Clear">×</button>
+                  <button type="button" class="cal-eye-btn" data-eye="newPassConfirmInp" aria-label="Toggle"><i data-lucide="eye" class="w-3.5 h-3.5"></i></button>
+                </div>
+                <div id="newPassConfirmInpErr" class="cal-err-msg"></div>
+                <div id="newPassConfirmInpOk" class="cal-ok-msg"></div>
+              </div>
+              <div id="newPassInpOk" class="cal-ok-msg"></div>
+              <button id="updatePassBtn" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-xs font-extrabold transition">Update Password</button>
             </div>
-          </div>
-          <div class="pe-card rounded-2xl p-4 flex items-center justify-between">
-            <div>
-              <div class="text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="moon" class="w-4 h-4 text-indigo-600"></i> Appearance</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Default MARKS Light Theme</div>
-            </div>
-            <button id="toggleDarkBtn" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold">${isDark ? 'Switch to Light' : 'Switch to Dark'}</button>
-          </div>
+          </div>` : ''}
         </div>
 
-        <!-- Contact Us (guru.23701@gmail.com) & Suggestion Box -->
+        <!-- Contact Us & Suggestion Box -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="pe-card rounded-2xl p-4 space-y-2.5">
             <div class="flex items-center justify-between">
@@ -2547,10 +2783,21 @@
           </div>` : ''}
       `;
 
+      bindInlineFields(box);
       const siBtn = document.getElementById('profSignInBtn');
-      if (siBtn) siBtn.addEventListener('click', () => document.getElementById('authModal').classList.remove('hidden'));
+      if (siBtn) siBtn.addEventListener('click', () => openAuthModal('signin'));
+      const openEp = document.getElementById('openEditProfileBtn');
+      if (openEp) openEp.addEventListener('click', openEditProfileModal);
+      const compChip = document.getElementById('profCompChipBtn');
+      if (compChip) compChip.addEventListener('click', openEditProfileModal);
       const soBtn = document.getElementById('profSignOutBtn');
-      if (soBtn) soBtn.addEventListener('click', async () => { if (sb) await sb.auth.signOut(); state.user = null; state.profile = null; updateHeaderUI(); renderProfile(); showToast('Signed out'); });
+      if (soBtn) soBtn.addEventListener('click', async () => {
+        stopSingleDeviceWatcher();
+        if (sb) await sb.auth.signOut();
+        state.user = null; state.profile = null;
+        try { localStorage.removeItem('cal_active_sid'); } catch (e) {}
+        updateHeaderUI(); renderProfile(); showToast('Signed out');
+      });
       const adBtn = document.getElementById('profAdminBtn');
       if (adBtn) adBtn.addEventListener('click', openAdminModal);
 
@@ -2559,160 +2806,91 @@
         if (state.streams.includes(st)) {
           if (state.streams.length === 1) { showToast('Keep at least 1 stream selected.'); return; }
           state.streams = state.streams.filter(x => x !== st);
-        } else {
-          state.streams.push(st);
-        }
+        } else state.streams.push(st);
         try { localStorage.setItem('pe_v2_streams', JSON.stringify(state.streams)); } catch (e) {}
         if (sb && state.user) {
           try { await sb.from('profiles').update({ streams: state.streams }).eq('id', state.user.id); } catch (e) {}
         }
-        updateHeaderUI(); renderProfile(); refreshIcons(); showToast('Streams updated!');
+        updateHeaderUI(); renderProfile();
       }));
 
-      document.getElementById('copyRefBtn').addEventListener('click', () => copyText(`Join Calibra CBT & Official PYQ Practice using my referral code ${refCode}: https://pharmaedge.pharmaedge.workers.dev`));
-      document.getElementById('toggleDarkBtn').addEventListener('click', () => {
+      const copyRef = document.getElementById('copyRefBtn');
+      if (copyRef) copyRef.addEventListener('click', () => copyText(`Join Calibra CBT & Official PYQ Practice using my referral code ${refCode}: https://pharmaedge.pharmaedge.workers.dev`));
+      const tDark = document.getElementById('toggleDarkBtn');
+      if (tDark) tDark.addEventListener('click', () => {
         const dark = document.documentElement.classList.toggle('dark');
         try { localStorage.setItem('pe_v2_dark', dark ? '1' : '0'); } catch (e) {}
-        renderProfile(); refreshIcons();
+        renderProfile();
       });
-      bindInlineFields(box);
-      // India Post Pincode Auto-Fetch (District + State + Post Office)
-      const pinInp = document.getElementById('addrPinInp');
-      if (pinInp) {
-        let lastPin = '';
-        pinInp.addEventListener('input', async () => {
-          const pin = pinInp.value.replace(/\D/g, '').slice(0, 6);
-          if (pinInp.value !== pin) pinInp.value = pin;
-          if (pin.length < 6) { lastPin = ''; clearFieldState('addrPinInp', false); return; }
-          if (pin === lastPin) return;
-          lastPin = pin;
-          const sp = document.getElementById('pinSpin');
-          if (sp) sp.classList.remove('hidden');
-          try {
-            const res = await fetch('https://api.postalpincode.in/pincode/' + pin);
-            const arr = await res.json();
-            const item = Array.isArray(arr) ? arr[0] : null;
-            if (item && item.Status === 'Success' && item.PostOffice && item.PostOffice.length) {
-              const first = item.PostOffice[0];
-              document.getElementById('addrDistrictInp').value = first.District || '';
-              document.getElementById('addrStateInp').value = first.State || '';
-              const poSel = document.getElementById('addrPoSel');
-              const poWrap = document.getElementById('addrPoWrap');
-              if (poSel && poWrap) {
-                poSel.innerHTML = item.PostOffice.map(po => `<option value="${esc(po.Name)}">${esc(po.Name)} (${esc(po.Block || po.District)})</option>`).join('');
-                poWrap.classList.remove('hidden');
-              }
-              setFieldValid('addrPinInp', `✓ ${first.District}, ${first.State}`);
-            } else {
-              setFieldError('addrPinInp', 'Invalid 6-digit Pincode — please check and try again.');
-            }
-          } catch (e) {
-            setFieldError('addrPinInp', 'Could not auto-fetch Pincode right now — enter District & State manually.');
-          } finally {
-            if (sp) sp.classList.add('hidden');
+
+      // Change Password (2 fields + live strength + match + block reusing previous password)
+      const npInp = document.getElementById('newPassInp');
+      const npcInp = document.getElementById('newPassConfirmInp');
+      const upBtn = document.getElementById('updatePassBtn');
+      if (npInp && npcInp && upBtn) {
+        const syncChgPwUI = () => {
+          const val = npInp.value;
+          const wrap = document.getElementById('chgPwStrengthBarWrap');
+          if (!val) { if (wrap) wrap.classList.add('hidden'); }
+          else {
+            if (wrap) wrap.classList.remove('hidden');
+            const res = evalStrongPassword(val);
+            const widths = ['0%', '20%', '40%', '65%', '85%', '100%'];
+            const colors = ['bg-slate-300', 'bg-red-500', 'bg-orange-500', 'bg-amber-500', 'bg-blue-500', 'bg-emerald-500'];
+            const names = ['Weak', 'Very Weak', 'Weak', 'Medium', 'Almost Strong', 'Strong ✓'];
+            const bar = document.getElementById('chgPwStrengthBar');
+            const lbl = document.getElementById('chgPwStrengthLbl');
+            if (bar) { bar.style.width = widths[res.score]; bar.className = 'h-full transition-all ' + colors[res.score]; }
+            if (lbl) { lbl.textContent = names[res.score]; lbl.className = res.valid ? 'text-emerald-600' : 'text-red-600'; }
           }
-        });
-      }
-      const saveAddrBtn = document.getElementById('saveAddressBtn');
-      if (saveAddrBtn) {
-        saveAddrBtn.addEventListener('click', async () => {
-          const mob = document.getElementById('profMobileInp').value.replace(/\D/g, '');
-          const pin = document.getElementById('addrPinInp').value.replace(/\D/g, '');
-          const line1 = document.getElementById('addrLine1Inp').value.trim();
-          const line2 = document.getElementById('addrLine2Inp').value.trim();
-          const landmark = document.getElementById('addrLandmarkInp').value.trim();
-          const district = document.getElementById('addrDistrictInp').value.trim();
-          const stName = document.getElementById('addrStateInp').value.trim();
-          const poSel = document.getElementById('addrPoSel');
-          const postOffice = poSel ? poSel.value : '';
-          let ok = true;
-          if (mob && !/^[6-9]\d{9}$/.test(mob)) { setFieldError('profMobileInp', 'Enter a valid 10-digit Indian mobile number.'); ok = false; }
-          if (!/^\d{6}$/.test(pin)) { setFieldError('addrPinInp', 'Enter a valid 6-digit Pincode.'); ok = false; }
-          if (!line1) { setFieldError('addrLine1Inp', 'Enter House / Flat / Building number.'); ok = false; }
-          if (!ok) return;
-          const addrObj = { line1, line2, landmark, postOffice, pincode: pin, district, state: stName };
-          try {
-            localStorage.setItem('cal_v23_address', JSON.stringify(addrObj));
-            if (mob) localStorage.setItem('cal_v23_mobile', mob);
-          } catch (e) {}
-          if (state.profile) {
-            state.profile.postal_address = addrObj;
-            if (mob) state.profile.mobile = mob;
+          if (npcInp.value) {
+            if (npcInp.value === val) { clearFieldState('newPassConfirmInp', false); setFieldValid('newPassConfirmInp', '✓ Passwords match'); }
+            else setFieldError('newPassConfirmInp', 'Passwords do not match.');
+          } else clearFieldState('newPassConfirmInp', false);
+        };
+        npInp.addEventListener('input', syncChgPwUI);
+        npcInp.addEventListener('input', syncChgPwUI);
+        upBtn.addEventListener('click', async () => {
+          if (!sb || !state.user) { setFieldError('newPassInp', 'Please Sign In first.'); return; }
+          const np = npInp.value;
+          const npc = npcInp.value;
+          if (!evalStrongPassword(np).valid) {
+            setFieldError('newPassInp', 'Password must be 8+ chars with Uppercase, Lowercase, Number & Special char.');
+            return;
           }
-          if (sb && state.user) {
-            try {
-              await sb.from('profiles').update({ mobile: mob || null, postal_address: addrObj }).eq('id', state.user.id);
-            } catch (e) {}
+          if (np !== npc) {
+            setFieldError('newPassConfirmInp', 'Passwords do not match.');
+            return;
           }
-          const okEl = document.getElementById('addrSaveOk');
-          if (okEl) { okEl.textContent = '✓ Postal address saved!'; okEl.classList.add('show'); }
-          updateHeaderUI(); renderProfile(); refreshIcons();
-        });
-      }
-      document.getElementById('updatePassBtn').addEventListener('click', async () => {
-        if (!sb || !state.user) { setFieldError('newPassInp', 'Please Sign In first.'); return; }
-        const np = document.getElementById('newPassInp').value;
-        const pwCheck = evalStrongPassword(np);
-        if (!pwCheck.valid) {
-          setFieldError('newPassInp', 'Password must be 8+ chars with Uppercase, Lowercase, Number & Special char.');
-          return;
-        }
-        const { error } = await sb.auth.updateUser({ password: np });
-        if (error) setFieldError('newPassInp', error.message);
-        else {
+          const newHash = await sha256Hex(np);
+          const prevHash = (state.profile && state.profile.last_password_hash) || localStorage.getItem('cal_last_pw_hash_' + state.user.id) || '';
+          if (prevHash && newHash === prevHash) {
+            setFieldError('newPassInp', 'New password cannot be the same as your previous password.');
+            return;
+          }
+          upBtn.disabled = true;
+          upBtn.innerHTML = '<span class="cal-spinner"></span> Updating...';
+          const { error } = await sb.auth.updateUser({ password: np });
+          upBtn.disabled = false;
+          upBtn.textContent = 'Update Password';
+          if (error) {
+            if (/same|different/i.test(error.message)) setFieldError('newPassInp', 'New password cannot be the same as your previous password.');
+            else setFieldError('newPassInp', error.message);
+            return;
+          }
+          try { localStorage.setItem('cal_last_pw_hash_' + state.user.id, newHash); } catch (e) {}
+          if (state.profile) state.profile.last_password_hash = newHash;
+          try { await sb.from('profiles').update({ last_password_hash: newHash }).eq('id', state.user.id); } catch (e) {}
           clearFieldState('newPassInp', true);
+          clearFieldState('newPassConfirmInp', true);
+          const wrap = document.getElementById('chgPwStrengthBarWrap');
+          if (wrap) wrap.classList.add('hidden');
           setFieldValid('newPassInp', '✓ Password updated securely!');
-        }
-      });
-      const redeemBtn = document.getElementById('redeemCodeBtn');
-      const redeemInp = document.getElementById('redeemCodeInp');
-      const doRedeem = async () => {
-        if (!sb || !state.user) { setFieldError('redeemCodeInp', 'Please Sign In to redeem a Pro Pass code.'); return; }
-        const code = redeemInp.value.trim().toUpperCase();
-        if (!code) { setFieldError('redeemCodeInp', 'Enter a pass code first.'); return; }
-        redeemBtn.disabled = true;
-        redeemBtn.innerHTML = '<span class="cal-spinner"></span>';
-        const { data, error } = await sb.rpc('redeem_pass_code', { p_code: code });
-        redeemBtn.disabled = false;
-        redeemBtn.textContent = 'Activate';
-        if (error) {
-          setFieldError('redeemCodeInp', error.message || 'Invalid or already redeemed promo code.');
-        } else {
-          setFieldValid('redeemCodeInp', '✓ ' + (data || 'Pro Pass Activated!'));
-          await loadUserSession();
-        }
-      };
-      redeemBtn.addEventListener('click', doRedeem);
-      redeemInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doRedeem(); } });
+        });
+      }
+
       document.getElementById('sendContactBtn').addEventListener('click', () => sendUserMessage('contact', 'contactMsgInp'));
       document.getElementById('sendSuggestBtn').addEventListener('click', () => sendUserMessage('suggestion', 'suggestMsgInp'));
-      const avInp = document.getElementById('avatarUploadInp');
-      if (avInp) avInp.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = async () => {
-            const cv = document.createElement('canvas');
-            cv.width = 160; cv.height = 160;
-            const ctx = cv.getContext('2d');
-            const minSide = Math.min(img.width, img.height);
-            ctx.drawImage(img, (img.width - minSide)/2, (img.height - minSide)/2, minSide, minSide, 0, 0, 160, 160);
-            const dataUrl = cv.toDataURL('image/jpeg', 0.8);
-            state.localAvatar = dataUrl;
-            try { localStorage.setItem('pe_v2_avatar', dataUrl); } catch (er) {}
-            if (state.profile) state.profile.avatar_url = dataUrl;
-            if (sb && state.user) {
-              try { await sb.from('profiles').update({ avatar_url: dataUrl }).eq('id', state.user.id); } catch (er) {}
-            }
-            updateHeaderUI(); renderProfile(); refreshIcons();
-            showToast('Profile photo updated! It will also appear during CBT exams.');
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
       const delBtn = document.getElementById('openDelAccModalBtn');
       if (delBtn) delBtn.addEventListener('click', () => {
         document.getElementById('delAccEmail').value = (state.user && state.user.email) || '';
@@ -2720,6 +2898,7 @@
         document.getElementById('delAccReason').value = '';
         document.getElementById('delAccErr').classList.add('hidden');
         document.getElementById('deleteAccModal').classList.remove('hidden');
+        pushNavState('modal:deleteAccModal');
         refreshIcons();
       });
     }
@@ -2785,7 +2964,7 @@
             <li>Detailed Analysis, Leaderboard, Difficulty %, and Continuous Scroll Solutions unlock immediately after submission${cfg.liveTestId ? ' (Live Test Leaderboard unlocks after the 24-hour window).' : '.'}</li>
           </ul>
         </div>`;
-      document.getElementById('instructionsView').classList.remove('hidden');
+      document.getElementById('instructionsView').classList.remove('hidden'); pushNavState('view:instructions');
       refreshIcons();
     }
 
@@ -2795,22 +2974,35 @@
       document.getElementById('mobileBottomNav').classList.add('hidden');
       document.getElementById('pwaInstallBanner').classList.add('hidden');
 
-      const secs = [...new Set(cfg.questions.map(q => q.section || 'General'))];
+      // Official Exam-Aware CBT Section Naming (GPAT: Section A-E; NIPER: Sec A/B; DI/Pharm: Part I/II; GATE: Official Branch Tabs)
+      const normQuestions = normalizeOfficialCbtSections(cfg.examCode, cfg.questions, cfg.label, cfg.testKey);
+      const secs = [...new Set(normQuestions.map(q => q.section || 'Section A'))];
       const gateRule = getGateBranchRule(cfg.examCode);
       const optSecs = (gateRule && gateRule.maxOptional > 0) ? secs.filter(s => !isCompulsoryGateSection(cfg.examCode, s)) : [];
       const totalSecs = (cfg.mins || 60) * 60;
       clearInterval(state.cbt.timerId);
       state.cbt = {
         active: true, examCode: cfg.examCode, testKey: cfg.testKey, liveTestId: cfg.liveTestId || null,
-        label: cfg.label, questions: cfg.questions, sections: secs, activeSection: secs[0] || 'General',
+        label: cfg.label, questions: normQuestions, sections: secs, activeSection: secs[0] || 'Section A',
         gateMaxOptional: (gateRule && optSecs.length > gateRule.maxOptional) ? gateRule.maxOptional : 0,
         optionalSections: optSecs,
-        selectedOptional: [], // Official GATE CBT: candidate ticks checkboxes inside exam!
-        idx: 0, answers: {}, status: {}, qTime: {}, lastEnterTs: Date.now(),
-        remainingSecs: totalSecs, totalSecs, timerId: null, paletteOpen: window.innerWidth >= 1024
+        selectedOptional: (cfg._resume && cfg._resume.selectedOptional) ? cfg._resume.selectedOptional : [],
+        idx: (cfg._resume && Number.isInteger(cfg._resume.idx)) ? cfg._resume.idx : 0,
+        answers: (cfg._resume && cfg._resume.answers) ? cfg._resume.answers : {},
+        status: (cfg._resume && cfg._resume.status) ? cfg._resume.status : {},
+        qTime: (cfg._resume && cfg._resume.qTime) ? cfg._resume.qTime : {},
+        lastEnterTs: Date.now(),
+        remainingSecs: (cfg._resume && cfg._resume.remainingSecs > 5) ? cfg._resume.remainingSecs : totalSecs,
+        totalSecs, timerId: null, paletteOpen: window.innerWidth >= 1024
       };
-      state.cbt.questions.forEach((_, i) => { state.cbt.status[i] = 'not-visited'; state.cbt.qTime[i] = 0; });
-      state.cbt.status[0] = 'not-answered';
+      if (!cfg._resume) {
+        state.cbt.questions.forEach((_, i) => { state.cbt.status[i] = 'not-visited'; state.cbt.qTime[i] = 0; });
+        state.cbt.status[0] = 'not-answered';
+      } else {
+        state.cbt.activeSection = (state.cbt.questions[state.cbt.idx] && state.cbt.questions[state.cbt.idx].section) || secs[0];
+      }
+      pushNavState('cbt:active');
+      saveActiveExamSnapshot();
 
       document.getElementById('cbtTopTitle').textContent = cfg.label;
       document.getElementById('cbtCalcBtn').classList.toggle('hidden', !cfg.examCode.startsWith('GATE'));
@@ -2831,6 +3023,7 @@
       state.cbt.timerId = setInterval(() => {
         state.cbt.remainingSecs--;
         document.getElementById('cbtTimerText').textContent = fmtClock(state.cbt.remainingSecs);
+        if (state.cbt.remainingSecs % 5 === 0) saveActiveExamSnapshot();
         if (state.cbt.remainingSecs <= 0) {
           clearInterval(state.cbt.timerId);
           finalizeCbtSubmission();
@@ -2852,7 +3045,8 @@
       recordCurrentQTime();
       state.cbt.idx = newIdx;
       if (state.cbt.status[newIdx] === 'not-visited') state.cbt.status[newIdx] = 'not-answered';
-      state.cbt.activeSection = state.cbt.questions[newIdx].section || 'General';
+      state.cbt.activeSection = state.cbt.questions[newIdx].section || 'Section A';
+      saveActiveExamSnapshot();
       renderCbtScreen();
     }
 
@@ -3114,6 +3308,7 @@
       clearInterval(state.cbt.timerId);
       const c = state.cbt;
       c.active = false;
+      clearActiveExamSnapshot();
       document.getElementById('submitModal').classList.add('hidden');
       document.getElementById('cbtView').classList.add('hidden');
       document.getElementById('sciCalcModal').classList.add('hidden');
@@ -3212,7 +3407,7 @@
         topicSection: Object.keys(secStats)[0] || ''
       };
 
-      document.getElementById('analysisView').classList.remove('hidden');
+      document.getElementById('analysisView').classList.remove('hidden'); pushNavState('view:analysis');
       renderAnalysisView();
     }
 
@@ -3551,7 +3746,7 @@
     // =========================================================================
     function openAdminModal() {
       if (!isAdmin()) { showToast('Admin access only.'); return; }
-      document.getElementById('adminModal').classList.remove('hidden');
+      document.getElementById('adminModal').classList.remove('hidden'); pushNavState('modal:adminModal');
       renderAdminTab();
     }
 
@@ -3667,12 +3862,22 @@
         box.innerHTML = `
           <div class="font-extrabold text-sm mb-2">Registered Students (${(data || []).length})</div>
           <div class="overflow-x-auto"><table class="w-full text-left">
-            <thead class="bg-slate-100 uppercase text-[10px]"><tr><th class="p-2">Name</th><th class="p-2">Mobile</th><th class="p-2">Email / City</th><th class="p-2">Streams</th><th class="p-2">Plan</th><th class="p-2">Actions</th></tr></thead>
+            <thead class="bg-slate-100 uppercase text-[10px]"><tr><th class="p-2">Student</th><th class="p-2">Mobile / DOB</th><th class="p-2">Email / City</th><th class="p-2">Streams</th><th class="p-2">Plan</th><th class="p-2">Actions</th></tr></thead>
             <tbody class="divide-y divide-slate-200">
               ${(data || []).map(u => `
                 <tr>
-                  <td class="p-2 font-bold">${esc(u.full_name || u.username)}</td>
-                  <td class="p-2 font-mono text-[11px] font-bold text-slate-700">${u.mobile ? '+91 ' + esc(u.mobile) : '<span class="text-slate-400">—</span>'}</td>
+                  <td class="p-2">
+                    <div class="flex items-center gap-2">
+                      ${u.avatar_url
+                        ? `<img src="${esc(u.avatar_url)}" alt="" class="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0" />`
+                        : `<div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-[11px] flex items-center justify-center shrink-0">${esc((u.full_name || u.username || 'U').slice(0,2).toUpperCase())}</div>`}
+                      <div>
+                        <div class="font-bold leading-tight">${esc(u.full_name || u.username)}</div>
+                        <div class="text-[10px] text-slate-400">@${esc(u.username || '')}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="p-2 font-mono text-[11px] font-bold text-slate-700"><div>${u.mobile ? '+91 ' + esc(u.mobile) : '<span class="text-slate-400">—</span>'}</div>${u.dob ? `<div class="text-[10px] text-slate-500 font-sans">DOB: ${esc(u.dob)}</div>` : ''}</td>
                   <td class="p-2"><div>${esc(u.email)}</div>${u.postal_address && u.postal_address.pincode ? `<div class="text-[10px] text-slate-500">${esc(u.postal_address.district || '')}, ${esc(u.postal_address.state || '')} (${esc(u.postal_address.pincode)})</div>` : ''}</td>
                   <td class="p-2">${(u.streams || ['Pharmacy']).join(', ')}</td>
                   <td class="p-2 font-bold ${u.is_pro ? 'text-emerald-600' : 'text-slate-400'}">${u.is_pro ? 'Pro' : 'Free'}</td>
@@ -3915,14 +4120,14 @@
       document.getElementById('topAdminBtn').addEventListener('click', openAdminModal);
       document.getElementById('topAuthBtn').addEventListener('click', () => {
         if (state.user) switchTab('profile');
-        else document.getElementById('authModal').classList.remove('hidden');
+        else openAuthModal('signin');
       });
       document.getElementById('closeAuthModalBtn').addEventListener('click', () => document.getElementById('authModal').classList.add('hidden'));
       document.getElementById('closeGenericModalBtn').addEventListener('click', () => document.getElementById('genericModal').classList.add('hidden'));
       document.getElementById('closeAdminModalBtn').addEventListener('click', () => document.getElementById('adminModal').classList.add('hidden'));
       document.querySelectorAll('.adm-tab').forEach(b => b.addEventListener('click', () => { state.adminTab = b.dataset.admtab; renderAdminTab(); }));
 
-      // Auth tabs, live password policy, inline validation, clear ×, and 5-attempt 30-min lockout
+      // Auth v2.4: Light-theme tabs, Google/FB OAuth, 2-box strong PW, RPC email checks, Wrong-PW OTP screen, 30-min lockout
       bindInlineFields(document.getElementById('authModal'));
       const updatePwPolicyUI = () => {
         const pw = document.getElementById('authPass').value;
@@ -3939,11 +4144,19 @@
         const lbl = document.getElementById('authPwStrengthLbl');
         const widths = ['0%', '20%', '40%', '65%', '85%', '100%'];
         const colors = ['bg-slate-300', 'bg-red-500', 'bg-orange-500', 'bg-amber-500', 'bg-blue-500', 'bg-emerald-500'];
-        const names = ['Required', 'Very Weak', 'Weak', 'Fair', 'Almost Strong', 'Strong ✓'];
+        const names = ['Required', 'Very Weak', 'Weak', 'Medium', 'Almost Strong', 'Strong ✓'];
         if (bar) { bar.style.width = widths[res.score]; bar.className = 'h-full transition-all duration-200 ' + colors[res.score]; }
         if (lbl) { lbl.textContent = names[res.score]; lbl.className = res.valid ? 'text-emerald-600' : (pw.length ? 'text-red-600' : 'text-slate-400'); }
+        const cfm = document.getElementById('authPassConfirm').value;
+        if (cfm) {
+          if (cfm === pw) { clearFieldState('authPassConfirm', false); setFieldValid('authPassConfirm', '✓ Passwords match'); }
+          else setFieldError('authPassConfirm', 'Passwords do not match.');
+        }
       };
       document.getElementById('authPass').addEventListener('input', () => {
+        if (state.authMode === 'signup') updatePwPolicyUI();
+      });
+      document.getElementById('authPassConfirm').addEventListener('input', () => {
         if (state.authMode === 'signup') updatePwPolicyUI();
       });
       document.getElementById('authEmail').addEventListener('input', () => {
@@ -3953,62 +4166,174 @@
         e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
       });
 
-      const setAuthTab = (mode) => {
+      // 1-Click OAuth (Google & Facebook)
+      const startOAuth = async (provider) => {
+        if (!sb) { showToast('Cloud login unavailable offline.'); return; }
+        const { error } = await sb.auth.signInWithOAuth({
+          provider,
+          options: { redirectTo: window.location.origin + '/' }
+        });
+        if (error) {
+          const errBox = document.getElementById('authErrBox');
+          errBox.textContent = error.message;
+          errBox.classList.remove('hidden');
+        }
+      };
+      document.getElementById('oauthGoogleBtn').addEventListener('click', () => startOAuth('google'));
+      document.getElementById('oauthFbBtn').addEventListener('click', () => startOAuth('facebook'));
+
+      window.showWrongPwdScreen = (email, left) => {
+        state.wrongPwdEmail = email;
+        document.getElementById('authMainForm').classList.add('hidden');
+        document.getElementById('authTabBar').classList.add('hidden');
+        document.getElementById('authWrongPwdView').classList.remove('hidden');
+        document.getElementById('wrongPwdEmailLbl').textContent = email;
+        document.getElementById('wrongPwdAttemptsLbl').textContent = `(${left} password attempt${left===1?'':'s'} left before 30-min lock)`;
+        document.getElementById('otpVerifyWrap').classList.add('hidden');
+        document.getElementById('wrongPwdStatusBox').classList.add('hidden');
+        pushNavState('auth:wrongpwd');
+        refreshIcons();
+      };
+      window.hideWrongPwdScreen = () => {
+        document.getElementById('authWrongPwdView').classList.add('hidden');
+        document.getElementById('authMainForm').classList.remove('hidden');
+        document.getElementById('authTabBar').classList.remove('hidden');
+        document.getElementById('authPass').value = '';
+        clearFieldState('authPass', false);
+        refreshLockoutUI(document.getElementById('authEmail').value.trim());
+      };
+      document.getElementById('backToPwdLoginBtn').addEventListener('click', () => {
+        window.hideWrongPwdScreen();
+      });
+
+      document.getElementById('sendEmailOtpBtn').addEventListener('click', async () => {
+        const email = state.wrongPwdEmail || document.getElementById('authEmail').value.trim();
+        const stBox = document.getElementById('wrongPwdStatusBox');
+        if (!sb || !email) return;
+        const btn = document.getElementById('sendEmailOtpBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="cal-spinner"></span> Sending OTP...';
+        const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="mail-check" class="w-4 h-4"></i> Resend Email OTP';
+        refreshIcons();
+        if (error) {
+          stBox.className = 'text-xs font-semibold rounded-xl p-2.5 bg-red-50 border border-red-200 text-red-700';
+          stBox.textContent = error.message;
+          stBox.classList.remove('hidden');
+        } else {
+          stBox.className = 'text-xs font-semibold rounded-xl p-2.5 bg-emerald-50 border border-emerald-200 text-emerald-700';
+          stBox.textContent = '✓ Login OTP / Magic Link sent to ' + email + '. Check Inbox or Spam.';
+          stBox.classList.remove('hidden');
+          document.getElementById('otpVerifyWrap').classList.remove('hidden');
+          document.getElementById('authOtpInput').focus();
+        }
+      });
+
+      document.getElementById('continueWithMagicBtn').addEventListener('click', async () => {
+        const email = state.wrongPwdEmail || document.getElementById('authEmail').value.trim();
+        const stBox = document.getElementById('wrongPwdStatusBox');
+        if (!sb || !email) return;
+        const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: window.location.origin + '/' } });
+        if (error) {
+          stBox.className = 'text-xs font-semibold rounded-xl p-2.5 bg-red-50 border border-red-200 text-red-700';
+          stBox.textContent = error.message;
+        } else {
+          stBox.className = 'text-xs font-semibold rounded-xl p-2.5 bg-emerald-50 border border-emerald-200 text-emerald-700';
+          stBox.textContent = '✓ One-tap login link sent to ' + email + '. Open it from your email to sign in.';
+        }
+        stBox.classList.remove('hidden');
+      });
+
+      document.getElementById('verifyEmailOtpBtn').addEventListener('click', async () => {
+        const email = state.wrongPwdEmail || document.getElementById('authEmail').value.trim();
+        const token = document.getElementById('authOtpInput').value.trim();
+        if (!/^\d{6}$/.test(token)) { setFieldError('authOtpInput', 'Enter the 6-digit OTP from your email.'); return; }
+        const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' });
+        if (error) { setFieldError('authOtpInput', error.message || 'Invalid or expired OTP.'); return; }
+        clearFailedLogin(email);
+        window.hideWrongPwdScreen();
+        document.getElementById('authModal').classList.add('hidden');
+        showToast('Signed in via Email OTP!');
+        await loadUserSession();
+      });
+
+      window.setAuthTab = (mode) => {
         state.authMode = mode;
-        ['authFullName','authUsername','authMobile','authEmail','authPass'].forEach(id => clearFieldState(id, false));
+        document.getElementById('authWrongPwdView').classList.add('hidden');
+        document.getElementById('authMainForm').classList.remove('hidden');
+        document.getElementById('authTabBar').classList.remove('hidden');
+        ['authFullName','authUsername','authMobile','authEmail','authPass','authPassConfirm'].forEach(id => clearFieldState(id, false));
         document.getElementById('authErrBox').classList.add('hidden');
         document.getElementById('authOkBox').classList.add('hidden');
         if (mode === 'signin') {
           document.getElementById('authUpFields').classList.add('hidden');
           document.getElementById('authPwPolicyBox').classList.add('hidden');
+          document.getElementById('authConfirmWrap').classList.add('hidden');
           document.getElementById('authSubmitTxt').textContent = 'Sign In';
-          document.getElementById('authTabIn').className = 'flex-1 py-2 rounded-lg bg-white text-indigo-900 shadow-sm transition';
-          document.getElementById('authTabUp').className = 'flex-1 py-2 rounded-lg text-indigo-100 hover:text-white transition';
+          document.getElementById('authTabIn').className = 'flex-1 py-2 rounded-lg bg-white text-indigo-700 shadow-sm transition';
+          document.getElementById('authTabUp').className = 'flex-1 py-2 rounded-lg text-slate-600 hover:text-indigo-700 transition';
           refreshLockoutUI(document.getElementById('authEmail').value.trim());
         } else {
           document.getElementById('authUpFields').classList.remove('hidden');
           document.getElementById('authPwPolicyBox').classList.remove('hidden');
+          document.getElementById('authConfirmWrap').classList.remove('hidden');
           document.getElementById('authLockBanner').classList.add('hidden');
           const sbBtn = document.getElementById('authSubmitBtn');
           sbBtn.disabled = false; sbBtn.classList.remove('opacity-50', 'cursor-not-allowed');
           document.getElementById('authSubmitTxt').textContent = 'Create Calibra Account';
-          document.getElementById('authTabUp').className = 'flex-1 py-2 rounded-lg bg-white text-indigo-900 shadow-sm transition';
-          document.getElementById('authTabIn').className = 'flex-1 py-2 rounded-lg text-indigo-100 hover:text-white transition';
+          document.getElementById('authTabUp').className = 'flex-1 py-2 rounded-lg bg-white text-indigo-700 shadow-sm transition';
+          document.getElementById('authTabIn').className = 'flex-1 py-2 rounded-lg text-slate-600 hover:text-indigo-700 transition';
           updatePwPolicyUI();
         }
       };
-      document.getElementById('authTabIn').addEventListener('click', () => setAuthTab('signin'));
-      document.getElementById('authTabUp').addEventListener('click', () => setAuthTab('signup'));
+      document.getElementById('authTabIn').addEventListener('click', () => window.setAuthTab('signin'));
+      document.getElementById('authTabUp').addEventListener('click', () => window.setAuthTab('signup'));
 
       const handleAuthSubmit = async () => {
         const errBox = document.getElementById('authErrBox');
         const okBox = document.getElementById('authOkBox');
         errBox.classList.add('hidden'); okBox.classList.add('hidden');
-        const email = document.getElementById('authEmail').value.trim();
+        const email = document.getElementById('authEmail').value.trim().toLowerCase();
         const password = document.getElementById('authPass').value;
 
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           setFieldError('authEmail', 'Enter a valid email address (e.g., name@gmail.com).');
           return;
         }
-        if (state.authMode === 'signin' && refreshLockoutUI(email)) return;
+        if (state.authMode === 'signin' && refreshLockoutUI(email)) {
+          showToast('Multiple wrong password attempts — please try after 30 minutes.');
+          return;
+        }
 
         if (state.authMode === 'signup') {
           const full_name = document.getElementById('authFullName').value.trim();
           const username = document.getElementById('authUsername').value.trim();
           const mobile = document.getElementById('authMobile').value.replace(/\D/g, '');
+          const confirmPw = document.getElementById('authPassConfirm').value;
           let valid = true;
           if (full_name.length < 2) { setFieldError('authFullName', 'Please enter your full name.'); valid = false; }
           if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) { setFieldError('authUsername', 'Use 3–24 letters, numbers, or underscore (no spaces).'); valid = false; }
           if (!/^[6-9]\d{9}$/.test(mobile)) { setFieldError('authMobile', 'Enter a valid 10-digit Indian mobile number.'); valid = false; }
-          const pwCheck = evalStrongPassword(password);
-          if (!pwCheck.valid) {
+          if (!evalStrongPassword(password).valid) {
             updatePwPolicyUI();
             setFieldError('authPass', 'Create a strong password meeting all 5 bank-grade rules below.');
             valid = false;
           }
+          if (password !== confirmPw) {
+            setFieldError('authPassConfirm', 'Passwords do not match.');
+            valid = false;
+          }
           if (!valid) return;
-          if (!sb) { errBox.textContent = 'Cloud auth unavailable in offline preview.'; errBox.classList.remove('hidden'); return; }
+          if (!sb) { errBox.textContent = 'Cloud auth unavailable offline.'; errBox.classList.remove('hidden'); return; }
+
+          // Check if email is already registered
+          const exists = await checkEmailRegistered(email);
+          if (exists === true) {
+            setFieldError('authEmail', 'This email ID is already registered. Please try to login.');
+            return;
+          }
+
           const pickedStreams = [...document.querySelectorAll('#authStreamChecks input:checked')].map(x => x.value);
           if (pickedStreams.length) { state.streams = pickedStreams; try { localStorage.setItem('pe_v2_streams', JSON.stringify(state.streams)); } catch (e) {} }
           try { localStorage.setItem('cal_v23_mobile', mobile); } catch (e) {}
@@ -4016,66 +4341,91 @@
           const btn = document.getElementById('authSubmitBtn');
           btn.disabled = true;
           document.getElementById('authSubmitTxt').innerHTML = '<span class="cal-spinner"></span> Creating...';
+          const pwHash = await sha256Hex(password);
           const { data: signUpData, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, username, mobile } } });
           btn.disabled = false;
           document.getElementById('authSubmitTxt').textContent = 'Create Calibra Account';
           if (error) {
-            if (/already|registered/i.test(error.message)) setFieldError('authEmail', 'This email is already registered. Try Sign In.');
+            if (/already|registered|exists/i.test(error.message)) setFieldError('authEmail', 'This email ID is already registered. Please try to login.');
             else { errBox.textContent = error.message; errBox.classList.remove('hidden'); }
             return;
           }
+          // Supabase anti-enumeration returns identities: [] when email already exists
+          if (signUpData && signUpData.user && Array.isArray(signUpData.user.identities) && signUpData.user.identities.length === 0) {
+            setFieldError('authEmail', 'This email ID is already registered. Please try to login.');
+            return;
+          }
           if (signUpData && signUpData.user) {
-            try { await sb.from('profiles').update({ mobile, full_name, username, streams: state.streams }).eq('id', signUpData.user.id); } catch (e) {}
+            try { localStorage.setItem('cal_last_pw_hash_' + signUpData.user.id, pwHash); } catch (e) {}
+            try { await sb.from('profiles').update({ mobile, full_name, username, streams: state.streams, last_password_hash: pwHash }).eq('id', signUpData.user.id); } catch (e) {}
           }
           okBox.textContent = '✓ Account created! Please verify your email and Sign In.';
           okBox.classList.remove('hidden');
           setTimeout(() => document.getElementById('authModal').classList.add('hidden'), 1800);
         } else {
           if (!password) { setFieldError('authPass', 'Please enter your password.'); return; }
-          if (!sb) { errBox.textContent = 'Cloud auth unavailable in offline preview.'; errBox.classList.remove('hidden'); return; }
+          if (!sb) { errBox.textContent = 'Cloud auth unavailable offline.'; errBox.classList.remove('hidden'); return; }
           const btn = document.getElementById('authSubmitBtn');
           btn.disabled = true;
           document.getElementById('authSubmitTxt').innerHTML = '<span class="cal-spinner"></span> Signing in...';
-          const { error } = await sb.auth.signInWithPassword({ email, password });
+          const { data: signInData, error } = await sb.auth.signInWithPassword({ email, password });
           btn.disabled = false;
           document.getElementById('authSubmitTxt').textContent = 'Sign In';
           if (error) {
+            const exists = await checkEmailRegistered(email);
+            if (exists === false) {
+              setFieldError('authEmail', 'You are not registered with us. Please create your account.');
+              return;
+            }
             const lockSt = recordFailedLogin(email);
             const left = Math.max(0, LOCK_MAX_ATTEMPTS - lockSt.count);
             if (left === 0) {
-              setFieldError('authPass', '5 failed attempts reached. Account locked for 30 minutes.');
+              setFieldError('authPass', 'Multiple wrong password attempts (5/5). Account locked for 30 minutes.');
               refreshLockoutUI(email);
-            } else if (left <= 2) {
-              setFieldError('authPass', `Incorrect email or password — only ${left} attempt${left===1?'':'s'} left before 30-min lock.`);
+              showToast('Multiple wrong password attempts — try again after 30 minutes.');
             } else {
-              setFieldError('authPass', 'Incorrect email or password. Tap × to clear and retry.');
+              // Correct email + wrong password -> Next screen with Email OTP / Continue with Email only
+              window.showWrongPwdScreen(email, left);
             }
             return;
           }
           clearFailedLogin(email);
+          if (signInData && signInData.user) {
+            const pwHash = await sha256Hex(password);
+            try { localStorage.setItem('cal_last_pw_hash_' + signInData.user.id, pwHash); } catch (e) {}
+          }
           document.getElementById('authModal').classList.add('hidden');
           showToast('Welcome back to Calibra!');
           await loadUserSession();
         }
       };
       document.getElementById('authSubmitBtn').addEventListener('click', handleAuthSubmit);
-      ['authEmail','authPass','authFullName','authUsername','authMobile'].forEach(id => {
+      ['authEmail','authPass','authPassConfirm','authFullName','authUsername','authMobile'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleAuthSubmit(); } });
       });
 
       const sendResetLink = async () => {
-        const email = document.getElementById('authEmail').value.trim();
+        const email = document.getElementById('authEmail').value.trim().toLowerCase();
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           setFieldError('authEmail', 'Enter your registered email first to receive a reset link.');
           return;
         }
         if (!sb) return;
+        const exists = await checkEmailRegistered(email);
+        if (exists === false) {
+          // Unregistered email -> show red text & redirect directly to Sign Up tab with email kept
+          window.setAuthTab('signup');
+          document.getElementById('authEmail').value = email;
+          setFieldError('authEmail', 'You are not registered with us. Please create your account.');
+          return;
+        }
+        try { localStorage.setItem('cal_last_reset_email', email); } catch (e) {}
         const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/' });
         if (error) setFieldError('authEmail', error.message);
         else {
           const okBox = document.getElementById('authOkBox');
-          okBox.textContent = '✓ Password reset link sent to ' + email;
+          okBox.textContent = '✓ Password reset link sent to ' + email + '. Check Inbox or Spam.';
           okBox.classList.remove('hidden');
         }
       };
@@ -4288,6 +4638,32 @@
       isRecoveryMode = false;
       history.replaceState(null, '', window.location.pathname);
     });
+    // Live strength & match on Reset Password Modal
+    bindInlineFields(document.getElementById('resetPasswordModal'));
+    const syncResetPwdUI = () => {
+      const p1 = document.getElementById('newPwdInp').value;
+      const p2 = document.getElementById('confirmPwdInp').value;
+      const stEl = document.getElementById('resetPwStrengthTxt');
+      const mtEl = document.getElementById('resetPwMatchTxt');
+      if (stEl) {
+        if (!p1) stEl.textContent = '';
+        else {
+          const r = evalStrongPassword(p1);
+          stEl.textContent = r.valid ? '✓ Strong Password' : 'Needs 8+ chars, A–Z, a–z, 0–9 & special char';
+          stEl.className = 'text-[11px] font-bold mt-1 ' + (r.valid ? 'text-emerald-600' : 'text-amber-600');
+        }
+      }
+      if (mtEl) {
+        if (!p2) mtEl.textContent = '';
+        else {
+          mtEl.textContent = p1 === p2 ? '✓ Passwords match' : '✗ Passwords do not match';
+          mtEl.className = 'text-[11px] font-bold mt-1 ' + (p1 === p2 ? 'text-emerald-600' : 'text-red-600');
+        }
+      }
+    };
+    document.getElementById('newPwdInp').addEventListener('input', syncResetPwdUI);
+    document.getElementById('confirmPwdInp').addEventListener('input', syncResetPwdUI);
+
     document.getElementById('saveNewPwdBtn').addEventListener('click', async () => {
       const errBox = document.getElementById('resetPwdErr');
       errBox.classList.add('hidden');
@@ -4296,36 +4672,499 @@
       if (!evalStrongPassword(p1).valid) { errBox.textContent = 'Password must be 8+ chars with Uppercase, Lowercase, Number & Special character.'; errBox.classList.remove('hidden'); return; }
       if (p1 !== p2) { errBox.textContent = 'Passwords do not match.'; errBox.classList.remove('hidden'); return; }
       if (!sb) { errBox.textContent = 'Auth unavailable offline.'; errBox.classList.remove('hidden'); return; }
+      const newHash = await sha256Hex(p1);
+      const { data: uData } = await sb.auth.getUser();
+      const uid = uData && uData.user ? uData.user.id : null;
+      const uEmail = (uData && uData.user && uData.user.email) || localStorage.getItem('cal_last_reset_email') || '';
+      const prevHash = uid ? localStorage.getItem('cal_last_pw_hash_' + uid) : '';
+      if (prevHash && newHash === prevHash) {
+        errBox.textContent = 'New password cannot be the same as your previous password.';
+        errBox.classList.remove('hidden');
+        return;
+      }
       const { error } = await sb.auth.updateUser({ password: p1 });
-      if (error) { errBox.textContent = error.message; errBox.classList.remove('hidden'); return; }
+      if (error) {
+        errBox.textContent = /same|different/i.test(error.message) ? 'New password cannot be the same as your previous password.' : error.message;
+        errBox.classList.remove('hidden');
+        return;
+      }
+      // Reset Password + Lockout Polish: immediately clear 30-min lockout for this email!
+      if (uEmail) clearFailedLogin(uEmail);
+      if (uid) {
+        try { localStorage.setItem('cal_last_pw_hash_' + uid, newHash); } catch (e) {}
+        try { await sb.from('profiles').update({ last_password_hash: newHash }).eq('id', uid); } catch (e) {}
+      }
       document.getElementById('resetPasswordModal').classList.add('hidden');
       isRecoveryMode = false;
       history.replaceState(null, '', window.location.pathname);
-      showToast('Password updated successfully! You are signed in.');
+      showToast('Password updated & account unlocked! You are signed in.');
       await loadUserSession();
     });
 
-    // Boot
+    // =========================================================================
+    // CALIBRA v2.4 CORE ENGINES:
+    // 1. Single-Step Back (History API)  2. Official CBT Sections
+    // 3. Mid-Exam Auto-Save & Resume     4. Single-Device Session Enforcement
+    // 5. Unified Edit Profile + Circular Photo Cropper  6. SHA-256 + Email RPC
+    // =========================================================================
+    async function sha256Hex(str) {
+      try {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(str)));
+        return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+      } catch (e) { return ''; }
+    }
+
+    async function checkEmailRegistered(email) {
+      if (!sb || !email) return null;
+      try {
+        const { data, error } = await sb.rpc('check_email_exists', { target_email: email.trim().toLowerCase() });
+        if (error) return null; // Graceful fallback if SQL RPC not yet run
+        return !!data;
+      } catch (e) { return null; }
+    }
+
+    function openAuthModal(mode) {
+      if (window.setAuthTab) window.setAuthTab(mode || 'signin');
+      document.getElementById('authModal').classList.remove('hidden');
+      pushNavState('modal:authModal');
+      refreshIcons();
+    }
+
+    // 1. Single-Step Back Navigation (History API + CBT Back-Guard + Double-Back Exit)
+    let lastHomeBackTs = 0;
+    function pushNavState(tag) {
+      try { history.pushState({ calNav: tag, ts: Date.now() }, ''); } catch (e) {}
+    }
+    window.addEventListener('popstate', () => {
+      // Priority 1: Active CBT Exam Back-Guard
+      if (state.cbt && state.cbt.active) {
+        pushNavState('cbt:active');
+        document.getElementById('cbtExitModal').classList.remove('hidden');
+        refreshIcons();
+        return;
+      }
+      // Priority 2: Wrong-Password screen -> 1 step back to Password Login
+      const wpView = document.getElementById('authWrongPwdView');
+      const authMod = document.getElementById('authModal');
+      if (authMod && !authMod.classList.contains('hidden') && wpView && !wpView.classList.contains('hidden')) {
+        if (window.hideWrongPwdScreen) window.hideWrongPwdScreen();
+        return;
+      }
+      // Priority 3: Topmost open modal
+      const modals = ['cropModal','editProfileModal','cbtExitModal','resumeExamModal','gateResetModal','deleteAccModal','adminModal','submitModal','genericModal','sciCalcModal','authModal'];
+      for (const id of modals) {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains('hidden')) {
+          el.classList.add('hidden');
+          return;
+        }
+      }
+      // Priority 4: Full-screen overlays (Instructions / Analysis)
+      const instV = document.getElementById('instructionsView');
+      if (instV && !instV.classList.contains('hidden')) { instV.classList.add('hidden'); return; }
+      const anaV = document.getElementById('analysisView');
+      if (anaV && !anaV.classList.contains('hidden')) {
+        anaV.classList.add('hidden');
+        document.getElementById('mainHeader').classList.remove('hidden');
+        document.getElementById('mobileBottomNav').classList.remove('hidden');
+        return;
+      }
+      // Priority 5: PYQ Drill-Down 1 step up (years -> gate_branches/authorities -> exams)
+      if (state.activeTab === 'tests' && state.testsSub === 'pyq' && state.pyqDrill && state.pyqDrill.stage !== 'exams') {
+        const d = state.pyqDrill;
+        if (d.stage === 'years') {
+          if (d.exam && d.exam.startsWith('GATE')) state.pyqDrill = { stage: 'gate_branches', exam: 'GATE', subExam: null };
+          else if (d.exam === 'DI' || d.exam === 'PHARMACIST') state.pyqDrill = { stage: 'authorities', exam: d.exam, subExam: null };
+          else state.pyqDrill = { stage: 'exams', exam: null, subExam: null };
+        } else {
+          state.pyqDrill = { stage: 'exams', exam: null, subExam: null };
+        }
+        renderTests();
+        return;
+      }
+      // Priority 6: Quiz / Revision sub-views 1 step up
+      if (state.activeTab === 'quiz' && state.quiz && state.quiz.subject) {
+        state.quiz.subject = null;
+        renderQuiz();
+        pushNavState('tab:quiz');
+        return;
+      }
+      if (state.activeTab === 'revision' && state.rev && state.rev.topic) {
+        state.rev.topic = null;
+        renderRevision();
+        pushNavState('tab:revision');
+        return;
+      }
+      // Priority 7: Any non-Home tab -> Home
+      if (state.activeTab !== 'home') {
+        switchTab('home', true);
+        pushNavState('tab:home');
+        return;
+      }
+      // Priority 8: On Home -> Double-Back to Exit
+      const now = Date.now();
+      if (now - lastHomeBackTs < 2000) {
+        history.back();
+      } else {
+        lastHomeBackTs = now;
+        pushNavState('tab:home');
+        showToast('Press back again to exit Calibra');
+      }
+    });
+
+    document.getElementById('cbtStayBtn').addEventListener('click', () => {
+      document.getElementById('cbtExitModal').classList.add('hidden');
+    });
+    document.getElementById('cbtExitSubmitBtn').addEventListener('click', () => {
+      document.getElementById('cbtExitModal').classList.add('hidden');
+      document.getElementById('cbtSubmitBtn').click();
+    });
+
+    // 2. Official Exam-Aware CBT Section Naming
+    function normalizeOfficialCbtSections(examCode, questions, label, testKey) {
+      const code = String(examCode || '').toUpperCase();
+      const isSubjectWise = /subject|chapter|custom/i.test(String(testKey || '')) && !/\b20\d\d\b/.test(String(label || ''));
+      if (isSubjectWise || code.startsWith('GATE')) return questions;
+      const cloned = questions.map(q => Object.assign({}, q));
+      if (code === 'GPAT') {
+        // Official NBEMS GPAT CBT: 5 time-bound sections (Section A, B, C, D, E), 25 Qs each (or proportional split)
+        const secNames = ['Section A', 'Section B', 'Section C', 'Section D', 'Section E'];
+        const n = cloned.length;
+        const numSecs = n >= 10 ? 5 : Math.max(1, Math.min(5, n));
+        const chunk = Math.ceil(n / numSecs);
+        cloned.forEach((q, idx) => {
+          const sIdx = Math.min(numSecs - 1, Math.floor(idx / chunk));
+          q.section = secNames[sIdx];
+        });
+        return cloned;
+      }
+      if (code.startsWith('NIPER')) {
+        // Official NIPER JEE CBT: Section A (General Aptitude) + Section B (Pharmaceutical Sciences)
+        const isGa = (q) => /aptitude|reasoning|english|gk|general|quant|non-pharma/i.test(String(q.subject || '') + ' ' + String(q.section || ''));
+        const hasGa = cloned.some(isGa);
+        const hasPh = cloned.some(q => !isGa(q));
+        cloned.forEach(q => {
+          if (hasGa && hasPh) q.section = isGa(q) ? 'Section A (Aptitude)' : 'Section B (Pharmacy)';
+          else q.section = 'Section A';
+        });
+        return cloned;
+      }
+      if (/^(DI|DRUG|PHARM|RRB|ESIC|AIIMS|RJDI|UPSCDI|TSDI|JHDI)/.test(code)) {
+        // Official Drug Inspector / Pharmacist CBT: Part I (Pharmacy) + Part II (General Aptitude & GK)
+        const isNonPh = (q) => /aptitude|reasoning|english|gk|general|quant|non-pharma|math/i.test(String(q.subject || '') + ' ' + String(q.section || ''));
+        const hasNon = cloned.some(isNonPh);
+        cloned.forEach(q => {
+          q.section = (hasNon && isNonPh(q)) ? 'Part II (General & GK)' : 'Part I (Pharmacy)';
+        });
+        return cloned;
+      }
+      return cloned;
+    }
+
+    // 3. Mid-Exam Auto-Save & Resume (Crash / Call Protection)
+    const EXAM_SNAP_KEY = 'cal_active_exam_v24';
+    function saveActiveExamSnapshot() {
+      if (!state.cbt || !state.cbt.active) return;
+      try {
+        const snap = {
+          examCode: state.cbt.examCode,
+          testKey: state.cbt.testKey,
+          liveTestId: state.cbt.liveTestId,
+          label: state.cbt.label,
+          mins: Math.ceil(state.cbt.totalSecs / 60),
+          questions: state.cbt.questions,
+          idx: state.cbt.idx,
+          answers: state.cbt.answers,
+          status: state.cbt.status,
+          qTime: state.cbt.qTime,
+          selectedOptional: state.cbt.selectedOptional,
+          remainingSecs: state.cbt.remainingSecs,
+          savedAt: Date.now()
+        };
+        localStorage.setItem(EXAM_SNAP_KEY, JSON.stringify(snap));
+      } catch (e) {}
+    }
+    function clearActiveExamSnapshot() {
+      try { localStorage.removeItem(EXAM_SNAP_KEY); } catch (e) {}
+    }
+    function checkResumeOngoingExam() {
+      try {
+        const raw = localStorage.getItem(EXAM_SNAP_KEY);
+        if (!raw) return;
+        const snap = JSON.parse(raw);
+        if (!snap || !snap.questions || !snap.questions.length || (Date.now() - (snap.savedAt || 0)) > 4 * 3600 * 1000) {
+          clearActiveExamSnapshot(); return;
+        }
+        const ansCnt = Object.keys(snap.answers || {}).length;
+        document.getElementById('resumeExamDesc').innerHTML = `<strong>${esc(snap.label)}</strong> was interrupted with <strong>${ansCnt}/${snap.questions.length}</strong> answered and <strong>${fmtClock(snap.remainingSecs)}</strong> left.`;
+        document.getElementById('resumeExamModal').classList.remove('hidden');
+        refreshIcons();
+        document.getElementById('discardResumeBtn').onclick = () => {
+          clearActiveExamSnapshot();
+          document.getElementById('resumeExamModal').classList.add('hidden');
+        };
+        document.getElementById('confirmResumeBtn').onclick = () => {
+          document.getElementById('resumeExamModal').classList.add('hidden');
+          startCbtExam({
+            examCode: snap.examCode, testKey: snap.testKey, liveTestId: snap.liveTestId,
+            label: snap.label, mins: snap.mins, questions: snap.questions,
+            _resume: snap
+          });
+        };
+      } catch (e) {}
+    }
+
+    // 4. Single-Device Active Session Enforcement (1 Email = 1 Device at a Time)
+    let sessionSubChannel = null;
+    function stopSingleDeviceWatcher() {
+      if (sessionSubChannel && sb) { try { sb.removeChannel(sessionSubChannel); } catch (e) {} sessionSubChannel = null; }
+    }
+    async function enforceSingleDeviceSession() {
+      if (!sb || !state.user) return;
+      let mySid = localStorage.getItem('cal_active_sid');
+      if (!mySid) {
+        mySid = 'cal_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+        try { localStorage.setItem('cal_active_sid', mySid); } catch (e) {}
+        try { await sb.from('profiles').update({ active_session_id: mySid }).eq('id', state.user.id); } catch (e) {}
+      } else if (state.profile && state.profile.active_session_id && state.profile.active_session_id !== mySid) {
+        // Already superseded by another device!
+        await triggerForceLogoutOtherDevice();
+        return;
+      } else {
+        try { await sb.from('profiles').update({ active_session_id: mySid }).eq('id', state.user.id); } catch (e) {}
+      }
+      stopSingleDeviceWatcher();
+      try {
+        sessionSubChannel = sb.channel('cal-session-' + state.user.id)
+          .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles', filter: 'id=eq.' + state.user.id }, async (payload) => {
+            const remoteSid = payload && payload.new ? payload.new.active_session_id : null;
+            const localSid = localStorage.getItem('cal_active_sid');
+            if (remoteSid && localSid && remoteSid !== localSid) {
+              await triggerForceLogoutOtherDevice();
+            }
+          })
+          .subscribe();
+      } catch (e) {}
+    }
+    async function triggerForceLogoutOtherDevice() {
+      stopSingleDeviceWatcher();
+      try { localStorage.removeItem('cal_active_sid'); } catch (e) {}
+      if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
+      state.user = null; state.profile = null;
+      updateHeaderUI(); renderCurrentTab();
+      showToast('Logged out: your account was signed in on another device.');
+    }
+    document.addEventListener('visibilitychange', async () => {
+      if (document.visibilityState === 'visible' && sb && state.user) {
+        const localSid = localStorage.getItem('cal_active_sid');
+        if (!localSid) return;
+        try {
+          const { data } = await sb.from('profiles').select('active_session_id').eq('id', state.user.id).single();
+          if (data && data.active_session_id && data.active_session_id !== localSid) {
+            await triggerForceLogoutOtherDevice();
+          }
+        } catch (e) {}
+      }
+    });
+
+    // 5. Unified Edit Profile Modal + Interactive Circular Photo Cropper
+    let pendingCroppedAvatar = null;
+    let cropState = { img: null, zoom: 1, dx: 0, dy: 0, dragging: false, startX: 0, startY: 0, baseScale: 1 };
+
+    function renderEditAvatarPreview() {
+      const wrap = document.getElementById('epAvatarPreview');
+      if (!wrap) return;
+      const src = pendingCroppedAvatar || getAvatarUrl();
+      if (src) wrap.innerHTML = `<img src="${src}" alt="Preview" class="w-full h-full object-cover" />`;
+      else wrap.innerHTML = `<span class="font-black text-xl">${esc(((state.profile && state.profile.full_name) || 'U').slice(0,2).toUpperCase())}</span>`;
+    }
+
+    function openEditProfileModal() {
+      if (!state.profile) { openAuthModal('signin'); return; }
+      const p = state.profile;
+      const addr = p.postal_address || getLocalAddress() || {};
+      pendingCroppedAvatar = null;
+      document.getElementById('epFullNameInp').value = p.full_name || '';
+      document.getElementById('epDobInp').value = p.dob || localStorage.getItem('cal_v24_dob') || '';
+      document.getElementById('epMobileInp').value = p.mobile || localStorage.getItem('cal_v23_mobile') || '';
+      document.getElementById('epPinInp').value = addr.pincode || '';
+      document.getElementById('epLine1Inp').value = addr.line1 || '';
+      document.getElementById('epLine2Inp').value = addr.line2 || '';
+      document.getElementById('epLandmarkInp').value = addr.landmark || '';
+      document.getElementById('epDistrictInp').value = addr.district || '';
+      document.getElementById('epStateInp').value = addr.state || '';
+      const poWrap = document.getElementById('epPoWrap');
+      const poSel = document.getElementById('epPoSel');
+      if (addr.postOffice) {
+        poSel.innerHTML = `<option value="${esc(addr.postOffice)}">${esc(addr.postOffice)}</option>`;
+        poWrap.classList.remove('hidden');
+      } else { poSel.innerHTML = ''; poWrap.classList.add('hidden'); }
+      document.getElementById('epSaveErr').classList.add('hidden');
+      ['epFullNameInp','epMobileInp','epPinInp','epLine1Inp','epLine2Inp','epLandmarkInp'].forEach(id => clearFieldState(id, false));
+      renderEditAvatarPreview();
+      bindInlineFields(document.getElementById('editProfileModal'));
+      document.getElementById('editProfileModal').classList.remove('hidden');
+      pushNavState('modal:editProfileModal');
+      refreshIcons();
+    }
+
+    document.getElementById('closeEditProfileBtn').addEventListener('click', () => document.getElementById('editProfileModal').classList.add('hidden'));
+    document.getElementById('cancelEditProfileBtn').addEventListener('click', () => document.getElementById('editProfileModal').classList.add('hidden'));
+    document.getElementById('epMobileInp').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); });
+
+    let epLastPin = '';
+    document.getElementById('epPinInp').addEventListener('input', async (e) => {
+      const pin = e.target.value.replace(/\D/g, '').slice(0, 6);
+      e.target.value = pin;
+      if (pin.length < 6) { epLastPin = ''; clearFieldState('epPinInp', false); return; }
+      if (pin === epLastPin) return;
+      epLastPin = pin;
+      const spin = document.getElementById('epPinSpin');
+      if (spin) spin.classList.remove('hidden');
+      try {
+        const res = await fetch('https://api.postalpincode.in/pincode/' + pin);
+        const json = await res.json();
+        const entry = Array.isArray(json) ? json[0] : null;
+        if (entry && entry.Status === 'Success' && entry.PostOffice && entry.PostOffice.length) {
+          const first = entry.PostOffice[0];
+          document.getElementById('epDistrictInp').value = first.District || '';
+          document.getElementById('epStateInp').value = first.State || '';
+          const poSel = document.getElementById('epPoSel');
+          const poWrap = document.getElementById('epPoWrap');
+          poSel.innerHTML = entry.PostOffice.map(po => `<option value="${esc(po.Name)}">${esc(po.Name)} (${esc(po.BranchType || 'PO')})</option>`).join('');
+          poWrap.classList.remove('hidden');
+          setFieldValid('epPinInp', `✓ ${first.District}, ${first.State}`);
+        } else {
+          setFieldError('epPinInp', 'Invalid 6-digit Pincode — please check and try again.');
+        }
+      } catch (err) {
+        setFieldError('epPinInp', 'Could not auto-fetch Pincode — enter District & State manually.');
+      }
+      if (spin) spin.classList.add('hidden');
+    });
+
+    document.getElementById('saveEditProfileBtn').addEventListener('click', async () => {
+      const full_name = document.getElementById('epFullNameInp').value.trim();
+      const dob = document.getElementById('epDobInp').value || null;
+      const mobile = document.getElementById('epMobileInp').value.replace(/\D/g, '');
+      const pin = document.getElementById('epPinInp').value.replace(/\D/g, '');
+      const line1 = document.getElementById('epLine1Inp').value.trim();
+      const line2 = document.getElementById('epLine2Inp').value.trim();
+      const landmark = document.getElementById('epLandmarkInp').value.trim();
+      const district = document.getElementById('epDistrictInp').value.trim();
+      const stateName = document.getElementById('epStateInp').value.trim();
+      const poSel = document.getElementById('epPoSel');
+      const postOffice = poSel && poSel.value ? poSel.value : '';
+
+      let ok = true;
+      if (full_name.length < 2) { setFieldError('epFullNameInp', 'Please enter your full name.'); ok = false; }
+      if (mobile && !/^[6-9]\d{9}$/.test(mobile)) { setFieldError('epMobileInp', 'Enter a valid 10-digit Indian mobile number.'); ok = false; }
+      if (pin && !/^\d{6}$/.test(pin)) { setFieldError('epPinInp', 'Enter a valid 6-digit Pincode.'); ok = false; }
+      if (!ok) return;
+
+      const addrObj = (pin || line1 || district) ? { line1, line2, landmark, postOffice, district, state: stateName, pincode: pin } : null;
+      const updateObj = { full_name, dob, mobile: mobile || null, postal_address: addrObj };
+      if (pendingCroppedAvatar) updateObj.avatar_url = pendingCroppedAvatar;
+
+      const btn = document.getElementById('saveEditProfileBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="cal-spinner"></span> Saving...';
+      if (addrObj) saveLocalAddress(addrObj);
+      try {
+        if (mobile) localStorage.setItem('cal_v23_mobile', mobile);
+        if (dob) localStorage.setItem('cal_v24_dob', dob);
+        if (pendingCroppedAvatar) { state.localAvatar = pendingCroppedAvatar; localStorage.setItem('pe_v2_avatar', pendingCroppedAvatar); }
+      } catch (e) {}
+
+      if (state.profile) Object.assign(state.profile, updateObj);
+      if (sb && state.user) {
+        try { await sb.from('profiles').update(updateObj).eq('id', state.user.id); } catch (e) {}
+      }
+      btn.disabled = false;
+      btn.textContent = 'Save Profile';
+      document.getElementById('editProfileModal').classList.add('hidden');
+      updateHeaderUI(); renderProfile(); refreshIcons();
+      showToast('Profile updated successfully!');
+    });
+
+    // Interactive Circular Photo Cropper (Touch + Mouse + Zoom)
+    function updateCropTransform() {
+      const imgEl = document.getElementById('cropImg');
+      if (!imgEl || !cropState.img) return;
+      const sc = cropState.baseScale * cropState.zoom;
+      imgEl.style.transform = `translate(calc(-50% + ${cropState.dx}px), calc(-50% + ${cropState.dy}px)) scale(${sc})`;
+      document.getElementById('cropZoomLbl').textContent = cropState.zoom.toFixed(1) + 'x';
+    }
+    document.getElementById('epPhotoInp').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          cropState.img = img;
+          cropState.baseScale = 240 / Math.min(img.width, img.height);
+          cropState.zoom = 1; cropState.dx = 0; cropState.dy = 0;
+          const imgEl = document.getElementById('cropImg');
+          imgEl.src = reader.result;
+          document.getElementById('cropZoomRange').value = '1';
+          updateCropTransform();
+          document.getElementById('cropModal').classList.remove('hidden');
+          pushNavState('modal:cropModal');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+    document.getElementById('cropZoomRange').addEventListener('input', (e) => {
+      cropState.zoom = parseFloat(e.target.value) || 1;
+      updateCropTransform();
+    });
+    const cropVp = document.getElementById('cropViewport');
+    const onCropStart = (x, y) => { cropState.dragging = true; cropState.startX = x - cropState.dx; cropState.startY = y - cropState.dy; };
+    const onCropMove = (x, y) => { if (!cropState.dragging) return; cropState.dx = x - cropState.startX; cropState.dy = y - cropState.startY; updateCropTransform(); };
+    const onCropEnd = () => { cropState.dragging = false; };
+    cropVp.addEventListener('mousedown', (e) => onCropStart(e.clientX, e.clientY));
+    window.addEventListener('mousemove', (e) => onCropMove(e.clientX, e.clientY));
+    window.addEventListener('mouseup', onCropEnd);
+    cropVp.addEventListener('touchstart', (e) => { if (e.touches[0]) onCropStart(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    window.addEventListener('touchmove', (e) => { if (cropState.dragging && e.touches[0]) onCropMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    window.addEventListener('touchend', onCropEnd);
+
+    document.getElementById('closeCropModalBtn').addEventListener('click', () => document.getElementById('cropModal').classList.add('hidden'));
+    document.getElementById('cancelCropBtn').addEventListener('click', () => document.getElementById('cropModal').classList.add('hidden'));
+    document.getElementById('applyCropBtn').addEventListener('click', () => {
+      if (!cropState.img) return;
+      const cv = document.createElement('canvas');
+      cv.width = 240; cv.height = 240;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 240, 240);
+      const sc = cropState.baseScale * cropState.zoom;
+      const drawW = cropState.img.width * sc;
+      const drawH = cropState.img.height * sc;
+      ctx.drawImage(cropState.img, 120 + cropState.dx - drawW / 2, 120 + cropState.dy - drawH / 2, drawW, drawH);
+      pendingCroppedAvatar = cv.toDataURL('image/jpeg', 0.84);
+      document.getElementById('cropModal').classList.add('hidden');
+      renderEditAvatarPreview();
+    });
+
+    // Boot (First-Visit Preview: NO instant login wall!)
     (async function boot() {
       initEvents();
-      switchTab('home');
+      switchTab('home', true);
+      try { history.replaceState({ calNav: 'tab:home' }, ''); } catch (e) {}
       if (sb && sb.auth && sb.auth.onAuthStateChange) {
         sb.auth.onAuthStateChange((event) => {
           if (event === 'PASSWORD_RECOVERY') openResetPasswordModal();
+          if (event === 'SIGNED_IN' && !state.user) loadUserSession();
         });
       }
       if (isRecoveryMode) openResetPasswordModal();
       await loadCloudData();
       await loadUserSession();
-      // Auto-open Login/Signup popup for first-time unauthenticated visitors (skip during password reset)
-      if (!state.user && !isRecoveryMode) {
-        try {
-          if (!sessionStorage.getItem('pe_v2_auth_prompted')) {
-            sessionStorage.setItem('pe_v2_auth_prompted', '1');
-            document.getElementById('authModal').classList.remove('hidden');
-          }
-        } catch (e) {}
-      }
+      if (!isRecoveryMode) checkResumeOngoingExam();
     })();
   </script>
 </body>

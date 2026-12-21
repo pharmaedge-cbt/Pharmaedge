@@ -1,10 +1,10 @@
 {
-  "name": "Calibra \u2014 Calibrate Your Prep. Crack the Exam.",
+  "name": "Welcome to Calibra 🙏🏻",
   "short_name": "Calibra",
   "description": "Accuracy First. Rank Next. Official CBT, PYQs & Practice for PG Competitive Exams.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0F172A",
+  "background_color": "#EEF2FF",
   "theme_color": "#4F46E5",
   "icons": [
     {

@@ -1,15 +1,23 @@
 {
-  "name": "PharmaEdge — Official CBT & PYQ Practice",
-  "short_name": "PharmaEdge",
-  "description": "Real CBT Mock Tests, Verified Official PYQs & Subject Quizzes for GPAT, GATE, Drug Inspector & Pharmacist.",
+  "name": "Calibra \u2014 Calibrate Your Prep. Crack the Exam.",
+  "short_name": "Calibra",
+  "description": "Accuracy First. Rank Next. Official CBT, PYQs & Practice for PG Competitive Exams.",
   "start_url": "/",
-  "scope": "/",
   "display": "standalone",
-  "background_color": "#F5F7FB",
+  "background_color": "#0F172A",
   "theme_color": "#4F46E5",
-  "orientation": "any",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

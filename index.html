@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#4F46E5" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="apple-touch-icon" href="/icon-192.png" />
-  <title>PharmaEdge — Official CBT, PYQs & Exam Practice</title>
+  <title>Calibra — Calibrate Your Prep. Crack the Exam.</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -72,17 +72,70 @@
       border: 1px solid #CBD5E1; background: #FFF; color: #0F172A; cursor: pointer;
     }
     .calc-key:active { background: #E2E8F0; }
+    /* Calibra v2.3 App-Grade Inline Validation, Clear Button & Profile Ring */
+    @keyframes calShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+    .cal-shake { animation: calShake 0.34s ease-in-out; }
+    .cal-field-wrap { position: relative; }
+    .cal-input {
+      width: 100%; padding: 0.65rem 2.3rem 0.65rem 0.85rem; font-size: 0.875rem;
+      border-radius: 0.85rem; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #0F172A;
+      transition: border-color .15s, box-shadow .15s; outline: none;
+    }
+    .cal-input:focus { border-color: #4F46E5; box-shadow: 0 0 0 3px rgba(79,70,229,0.14); }
+    .cal-input.is-error { border-color: #EF4444 !important; background: #FEF2F2; box-shadow: 0 0 0 3px rgba(239,68,68,0.12); }
+    .cal-input.is-valid { border-color: #10B981 !important; background: #F0FDF4; box-shadow: 0 0 0 3px rgba(16,185,129,0.12); }
+    .cal-clear-btn {
+      position: absolute; right: 0.55rem; top: 50%; transform: translateY(-50%);
+      width: 22px; height: 22px; border-radius: 9999px; background: #E2E8F0; color: #475569;
+      display: none; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;
+      cursor: pointer; border: none; line-height: 1; transition: background .12s, color .12s;
+    }
+    .cal-clear-btn:hover { background: #CBD5E1; color: #0F172A; }
+    .cal-clear-btn.is-err-btn { background: #FEE2E2; color: #DC2626; }
+    .cal-clear-btn.show { display: inline-flex; }
+    .cal-eye-btn {
+      position: absolute; right: 0.55rem; top: 50%; transform: translateY(-50%);
+      width: 26px; height: 26px; border-radius: 9999px; background: transparent; color: #64748B;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: none;
+    }
+    .cal-eye-btn:hover { color: #0F172A; background: #F1F5F9; }
+    .cal-clear-btn.with-eye { right: 2.25rem; }
+    .cal-input.with-eye { padding-right: 4.1rem; }
+    .cal-err-msg { display: none; font-size: 11px; font-weight: 600; color: #DC2626; margin-top: 4px; padding-left: 2px; }
+    .cal-err-msg.show { display: flex; align-items: center; gap: 4px; }
+    .cal-ok-msg { display: none; font-size: 11px; font-weight: 700; color: #059669; margin-top: 4px; padding-left: 2px; }
+    .cal-ok-msg.show { display: flex; align-items: center; gap: 4px; }
+    .pw-rule { font-size: 10.5px; font-weight: 600; color: #64748B; display: flex; align-items: center; gap: 4px; }
+    .pw-rule.pass { color: #059669; }
+    .pw-rule.fail { color: #DC2626; }
+    .cal-ring-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+    .cal-ring-svg { position: absolute; inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px); transform: rotate(-90deg); pointer-events: none; }
+    .cbt-sec-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 9px; font-size: 11px; font-weight: 700; flex-shrink: 0; border: 1px solid #CBD5E1; background: #FFF; color: #334155; cursor: pointer; transition: all .12s; }
+    .cbt-sec-pill.active { background: #4F46E5; color: #FFF; border-color: #4F46E5; }
+    .cbt-sec-pill.opt-unticked { background: #F8FAFC; color: #64748B; border-style: dashed; }
+    .cbt-sec-pill.active.opt-unticked { background: #334155; color: #FFF; border-color: #334155; border-style: solid; }
+    .cal-spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.35); border-top-color: #FFF; border-radius: 9999px; display: inline-block; animation: calSpin .65s linear infinite; }
+    @keyframes calSpin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+
+  <!-- OFFLINE INLINE BANNER -->
+  <div id="offlineBanner" class="hidden sticky top-0 z-[60] bg-amber-500 text-slate-950 text-xs font-extrabold text-center py-1.5 px-3 flex items-center justify-center gap-1.5">
+    <i data-lucide="wifi-off" class="w-3.5 h-3.5"></i> You are offline — practice continues locally; cloud sync will resume automatically.
+  </div>
 
   <!-- TOP APP BAR (Hidden during CBT Exam) -->
   <header id="mainHeader" class="sticky top-0 z-30 pe-card border-b shadow-sm">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
       <button id="brandHomeBtn" class="flex items-center gap-2.5 text-left">
-        <img src="data:image/png;base64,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" alt="PharmaEdge" class="w-10 h-10 rounded-xl shadow-sm object-cover shrink-0" />
+        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2306B6D4%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%238B5CF6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%230F172A%22/%3E%3Cpath%20d%3D%22M92%2038%20A38%2038%200%201%200%2092%2090%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M80%2048%20A24%2024%200%201%200%2080%2080%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.7%22/%3E%3Cpolygon%20points%3D%2264%2C26%2060%2C46%2068%2C46%22%20fill%3D%22%2338BDF8%22/%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%22102%22%20r%3D%224%22%20fill%3D%22%238B5CF6%22%20opacity%3D%220.7%22/%3E%3C/svg%3E" alt="Calibra" class="w-10 h-10 rounded-xl shadow-sm object-cover shrink-0" />
         <div>
-          <div class="font-extrabold text-base tracking-tight leading-none">PharmaEdge</div>
+          <div class="font-extrabold text-base tracking-tight leading-none flex items-center gap-1.5">Calibra <span class="hidden sm:inline text-[10px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded-md">Accuracy First. Rank Next.</span></div>
           <div id="headerStreamTag" class="text-[11px] text-slate-500 font-medium mt-0.5">Pharmacy • Official CBT</div>
         </div>
       </button>
@@ -103,8 +156,15 @@
         <button id="topAdminBtn" class="hidden px-2.5 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-bold flex items-center gap-1 hover:bg-purple-700">
           <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Admin</span>
         </button>
-        <button id="topAuthBtn" class="px-3 py-1.5 rounded-xl bg-teal-700 text-white text-xs font-bold flex items-center gap-2 hover:bg-teal-800">
-          <img id="topAuthAvatar" src="" alt="" class="hidden w-5 h-5 rounded-full object-cover border border-white/60" />
+        <button id="topAuthBtn" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold flex items-center gap-2 hover:bg-indigo-700 transition">
+          <span id="topAvatarRingWrap" class="cal-ring-wrap hidden w-6 h-6">
+            <svg id="topAvatarRingSvg" class="cal-ring-svg" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="16" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.6"></circle>
+              <circle id="topAvatarRingArc" cx="18" cy="18" r="16" fill="none" stroke="#FBBF24" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="40"></circle>
+            </svg>
+            <img id="topAuthAvatar" src="" alt="" class="hidden w-5 h-5 rounded-full object-cover" />
+            <span id="topAuthInitials" class="w-5 h-5 rounded-full bg-white/20 text-[9px] font-black flex items-center justify-center">U</span>
+          </span>
           <i id="topAuthIcon" data-lucide="log-in" class="w-4 h-4"></i>
           <span id="topAuthLabel">Sign In</span>
         </button>
@@ -116,9 +176,9 @@
   <div id="pwaInstallBanner" class="hidden max-w-6xl w-full mx-auto px-3 sm:px-5 pt-3">
     <div class="pe-card rounded-2xl p-3 shadow-sm flex items-center justify-between gap-3 border-indigo-200 bg-indigo-50/70">
       <div class="flex items-center gap-2.5 min-w-0">
-        <img src="data:image/png;base64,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" alt="PharmaEdge" class="w-10 h-10 rounded-xl shadow-sm object-cover shrink-0" />
+        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2306B6D4%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%238B5CF6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%230F172A%22/%3E%3Cpath%20d%3D%22M92%2038%20A38%2038%200%201%200%2092%2090%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M80%2048%20A24%2024%200%201%200%2080%2080%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.7%22/%3E%3Cpolygon%20points%3D%2264%2C26%2060%2C46%2068%2C46%22%20fill%3D%22%2338BDF8%22/%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%22102%22%20r%3D%224%22%20fill%3D%22%238B5CF6%22%20opacity%3D%220.7%22/%3E%3C/svg%3E" alt="Calibra" class="w-10 h-10 rounded-xl shadow-sm object-cover shrink-0" />
         <div class="min-w-0">
-          <div class="text-xs font-extrabold text-slate-900 truncate">Install PharmaEdge App</div>
+          <div class="text-xs font-extrabold text-slate-900 truncate">Install Calibra App</div>
           <div class="text-[11px] text-slate-600 truncate">Fast full-screen CBT &amp; 1-tap Home Screen access</div>
         </div>
       </div>
@@ -171,7 +231,7 @@
   <section id="cbtView" class="hidden fixed inset-0 z-40 bg-white flex flex-col">
     <!-- Top Slim Dark Bar -->
     <div class="bg-slate-900 text-white px-3 sm:px-4 h-11 flex items-center justify-between gap-2 shrink-0">
-      <div id="cbtTopTitle" class="text-xs sm:text-sm font-bold text-amber-300 truncate">PharmaEdge CBT</div>
+      <div id="cbtTopTitle" class="text-xs sm:text-sm font-bold text-amber-300 truncate">Calibra CBT</div>
       <div class="flex items-center gap-2 shrink-0">
         <button id="cbtCalcBtn" class="hidden px-2.5 py-1 rounded bg-indigo-600 hover:bg-indigo-500 text-[11px] font-bold flex items-center gap-1">
           <i data-lucide="calculator" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Calc</span>
@@ -307,42 +367,158 @@
     </button>
   </nav>
 
-  <!-- MODAL: AUTH (SIGN IN / SIGN UP + STREAM ONBOARDING) -->
-  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
-    <div class="pe-card rounded-2xl max-w-md w-full p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-3">
-        <div class="flex items-center gap-2.5">
-          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAABDo0lEQVR42u29ebBd2XXe91t7nzu/+T2MDaDR88AeSLbYTTbFmSJFUdRkOTIt27EVSbHkSuzYSdmJy3Zix46TSsqSVbKrFImSnIqteJJlibYmSrRoic2pmyLZjR7QGBt4ePNw353OsFf+ONM+Fw/AAx5It8y+VegG3j3v3nP22nsN3/rWWqKqSvFSVAEBFERANf9HeoVk/1U0vcz7bQCR6nsiUny2/wlXv673vqLed9/4daPvup2v639Xvhb5+6r5WnorWayTt/jF72efq3rVWvrrq1ddg7dmu9+jqiLVDXCrC/CNWOg3Xrd966pi9v8xbwj/j+xLBOOrmzde33Q6AHNtA6Dc/s3xn/dmuylrqq8L+WN8p+Fq1X671bt845/wG6pRb+L5RHe9u2/0vjD/WR/J17V/IrvenXzDjoZ+M2yA16Hqf/2Y/3QD/JG8+dedM/1HMBIS3tAA39SbFgEpNsAbWuCbcxOA8WHJN17fbL4LGPk6Cf/15FvcznvR23TNf+ogN1+Tr5sTeCPHaC/fe/1rFFW97jX+e9e6Lv/5jT6ruHYv63WDe9rrd93wOlX2Kz5xmub7btdJ26vgx6/7emxEzTKa+73mGx1BXGuNbnat9yQH/Ybp6jRrqNmuzXe3MYIx35zBiHMOp4ogGCM3FVZef+PqWCp+1yvSLP/eN8D+0r4KqHOoKtbaq96Pogjn9IbfPg6gjvsw1Yy6Vt7XsdWTsacqeAxXPad3ldzA+Mr1DbSiWGOp14Kr3ksSl9pla/bpme1NVqpKcNPIwS3udKA46Sur6zzzuef5wudf4MWXLrC8vE6/P0RdJt6cA+EvpgiSb3spjgpuLGWR7nopUhn5P9VnuWSiTr/LgKj3Gf7nUx6zDLtPCS/l/8soSrNfTZ9Rc6UmmhJrMMU92cDSaTc4OD/Dg3cd48lH7uftjz7IwbmZbL0UFTC3rOL3JvxviAlIkqQ48X/w2a/wi//kk/zup59j8fIacZJgjcHa9E9xKrOFz/8u2UprJvz852pIf6YUwpX8D9l7JpOpCioORFLha/Y9xhO4Zp8v3kaT9HO00CblZzokE67L9okp3hfJdJAoikk/zpB9v5KgREmSroE1HDu0wAefepwf+q4P8o7HHkrXziVYY79OBvmmTcDNO2BOHdYYTp++yP/yd36Of/urnyEMYyYm2jTq9XQR1YHLbihb9JyWJrnw88X1TqYzgoqmgs1OpOQbJ6dXGSlPsIKa9MNcBoCoCE4yZyr/HgFMKmzNtIyKZ24MuOzniHrBtBRaKf397Lske89qRcOokWxTGFQhjCN6oyGNWo2Pvetb+Fs/8id58OQxnHOIMV+XYF1RxDmnVT7a7YkGUgfP8Au/8Gv8jf/5Z1lb22JmZgIjQpI4XLYDq6Y1FWqphsXTwuWF6ckvT61kJ1lkN/XtCTLzIEy2SZxvbjJroP6ekfx7MiHmJif76FyjVPwMAyYzBw6TbRolp95IvqHE+yAUsamJTJyy2d1hbrLD3/2xP8WPft9H9hQVvC7CwFL46XP9lf/hJ/npf/SvmZ6eoF4LiOPkaofME4B6DymZes0Xqar2852gIKbcAHinODvVmpMmhYqmyDdbjomr5CYkfw9KMmz288x8iKRbSYyUO9F4+9mUjqQY7xnNmForNFWVBhoYSxQnbPX7/Lc/8FH+wV/64euHjfs4uqLq9GZ+/Xrxp6rinMMYw5//8f+dT3ziVzl0aJ4kD3fUF756J4DiNObnKT+pxanP7LlWnjY79Yby9IsW5kIzB8JlQjXeZihOrmQCkNLBV/HOdPa5rqJZshOZp1KMv5k9LWTye0+fS03592sJP/VVFGMtJrCsrG3y577z/fzcX/9vcKqF9rodYIZqQQnbAwJ2gxhVVUkSh7WWv/Y//jSf+MQnOXLkAHGcFOGdFkpYr97BY6pUfDdessVjF+HnC5p6NMWq53rNSbmZVEAtEAhiQYP076mvYIrvKh7R7CL87LyJd+T9p8k1TXobWjVbpM5oYfBk7OjlisEYHBAlCQsHZvj5T/42f/kffgJrTBohZK6HZmgo15HJjVw8U4RN+4B181AvCCz/7z/7dX7yH/5zDh+eI4piyufdhZsugsu9+7EwxhTeuGfvyyNYnPxcfaupCqFcdEHEpO9bQbI/ag1k/1crYNP3sen9qEk3TCl8LcJFKdS+Fpqj0FJIofY1e7bCJcwcTMQVz8Y4vpGZCSX97ChOmJuf5Sf+xa/xi7/+u1hrcC7JNo9c90DuRXa3JQpIEocxwrnzi7z7PX+eMEwIrCFxLj0R+bPmMZ1/akTGotfcDuc2M3fg8oXO9ITJT38qfMlUssvjczRV5ZKdcJvF5sam/kLmNKoPMakCLjth3o3nNj/bjbk6T1W/ljZASP0Cz39wfmQimectmWA0vcdcAmLSe3U+jkCmEVRp1izP/OO/z8kjBwsne78vLxm0v30gIvydv/tzrK5tU68HJBn4UwpWPVAk/zYZ/5BycxipePviayNTWOtU+OnRKjWJb/NFICA75RYJLFK3SKOGq1tcvYY0a1AP0veMTTeH0ey0ammSNDMvRkuThMk0Tm7PXfpH0hAwNytjj5iZJ8Fp+hySnXxf+Fr4uko9CFje3uFvfuKXbnCq9eZ8gP1GFqndNzz75Rf55V/+D8zMThBFcTVjlZ8z0fQBfW99zMwIqbCcKbdPYTyMeF4+YHNfqtQquV0Uky2kzU6gESSw0AiQZoO4FnDgxGEOnzxMXLNIow71GhoEYGwBKFXiO8+xE/UAY80xBy0jEMlRQClj7uzfmgs6V9PGZNpC8z1WRRlFCF3M9ESHf/V7z/Cll05nIaPbbxCYK7H9YwCf+PlfYziIsGJSmyxX4/bOF2am6iWz0Z5XUnrpSoHMi/E8ZzQVbKYiNI28KRR1Hv9nmwQjEARQs1APsO0mQ2t47/uf4l3ve5KBMQTtJlLPrgksGJNtgmwniYL1HDdP0GJzUAjPf9DCdCHZhvQc4dx5E9/XMKWZQHxwK/1Ca4RBGPJzn/zUbYLsM4D6VkkhaWLHsLm1zW9/6gt0Oq3U7ufZPt+jL+y4d7K09KxTwCRdPEE8Bzq3n16Rqkm9cEMZs/sgD9kpE5v7AAYJDFKvEbQaSKsBnQbv+NY388TTj2M7TbTVxDQb2FoAgQGb+wpaqPcyR5HjurlGyCHi7LuLZJMUZq/MSZT+cP5ceehZmjtTgbPzdXSqtDttfuu5r7LV62GN2XcafV9eRB7eff7zL3Dp4iqNeu3qjF4efoEXtpUOXQHtWnAGXBEo5ifElDY/c7JyHys3J+lmy9LKuRo2pbDEGiSwqBH6ccJmGPJ9H3svJ+69k+l7TvLO73wf/TBMN68xiLVpRJA5WbnDiOanu4wCEEXUFfAuBX4hnsNXRPmFX5nfq8s3tVQ3RgpFew5i5tc063UurG7whZdeLTbFPiwAwX6IBfnu++wzXyOM4gqKlydnHP5DjTl83nW+s1fck7dhcow911iZq1XE5Dme74znXIigYlIvWoSJ2Wnuffw+3vOeJ3jHU49zKYpZiuHJ/+Kj1O66kzOffY7Nr71EtLqBGCk8+LxCXo0UCUXJE1EoakxxjX/PYsaArgIpNMWGyDdO8fxe4sn/mZhUExgjhFHCMy+8zAff+lgR618zHNwlLe6/E9yM8Me/KCcxnHrxHNaaShW6r7ryLzeFL+DFvmOevmqO/+fefhY9ZsLPY2rNVKVKqVnUSyYZKanPmPQkTS1M87an38IDTzzKBROwNBixmTi2ghozb7qfA/0RvYuLRKsbGcScbSDNnDNNHVkxnsMqxks9l/lrX/hesrIUfu5DGN9MljY8T3OLlpFRoXiM8Py5i+XmuJ4Mr7E5csUR7M1V0F1BB2NSoV+5skYtsCW/zovzxcuk5V5BmRApnes8GVTaSz/5I8V7eQ4pX5A8jHHVg1+JMlQVW7dcOnuZn/oH/w+zJ36T9/+p7+Hwow+yKcrpL36VF/75rzJcXMUmCSawuDj2AoB0VwmANVUY21RzGIzdv+4S5jof46DECRQqyaYcVCrAJgSnYK3l8tpmhWNx07QxSSVi9mYqrr2Doiim1xtirPEYNf6De3wbkVIzZN5yEeapp+rFC6lMldHjJ2nE30SVWDunn2WbyhrinRFGHdPTLfqrW/zmP/nXXFzbZGV1k+f/v39LvNmlOdMBVZL+KPXscwQw89zSw15ucufh+IW373n/vvDFA7UwUt2kOdg0hniKl9HECyeNFbrDAXGS3JCgdD3NoCo3wwjaPQelzqWMH488gahfdOCBPul7ld3vs3D8sEcy9K6ylUyxCUzmhbsx1o6fOk6FKEQbfToPH+LwX3wHm9sjol88RbiyyatffhFUiTa7mCBg4o89SLvZYPkTn2NwegnbSiMBEs1Ofvo0zttw4qV0fQZRRTBe7OgED94u/QVXyYKX61AkjzyIG4E4cSROCey104HXMw25rxHcjsSiFCpMcOIqgWXBzClSqt6DqXipe6lk1QqbX+lXlOftq1k9vAgjVZsGsRB2h0gz4OCffIyZH3yU1eGIXs2id0/As0ssff7L6ef2I3h8lt6U4iYsR/6nb2PrV77G2iefxYUxwUQ7fQ5XAjXV7J/ip1R8E1UmtHIGEoUGLFLR46rZ42fkxBT1TVxR06X7Or5wlQa4RTDIt/lZIifFzDWFQ/MwxninU8dYsKZUlWrUc/SkEiL5KV31SRWiKWgjQjKMQJWZp08w+0NvZnDXBGcvLxPtxLQPzjD39ElWvnSFwYunwRgMwvxTd9GvO7qXVunXu0x/5wMcf+IE67/8JXaeu4AYg2kFqdOn7iqSSglSUclp4sX/bozfUFk3b518voCO5wVEPNMotyy2/Ff2YQJ2/9Ty9KvH4ROc0YoqRMdsY060KLx9LTS7y3DRPOpwpkgWp+YgAHWQ9EYoMPEtRzjwg4/hnjzAlfUtdk5fxmKZOjTHoWCW7S+fQqwhibPMnDVwaotDH76X5Tigt7zF6unLtOammPux9zJzaoWNX/9Dui9dThG5doAYm0HQrkI0HecRFDiIZ9pEqLKPvbSxv3HctYSbOcXFIt4CHyB32IPbIfQyXSJF2zM8TMBVQiIP5fNQEvFy5j4xW7OY0WTpelekVbPfjWLizQjTsky+4ygz3/8Q+uQBlsMhW+cvoSNHe2aCA9ML2K9s8to/+w3CDQczHaYOzmBE2FreZOXTL7L11XMsfO+b6dx1jI3lVQar24zWu7QPzzL/4x9g5uVlNv7DC/RfvkwUhQStGiaw6T07z+6bEvXU3Pm9yp2WihkRGfMVshC56hRmybQs77AfDDA3M8H+5S/FqS8WoMLkGSNxVE5+SYxQy1WLlJM6jEnteu48apSQ9CJwSuPoJNMfu4/J77ib6MEpVvo9ti9cJg4Tmu0Wh07eweyGZfXnvsrq77xCbXKS2qF5ZKLNX/jv/xSvJsK//HufoGaFaHmTiz/5Kebfcz9HPvQw3blZtl9bZvviEjs2oHNwhvk/9x5mr2zT+9IZel89R7i+jYhgG/UUQpbS9fWBpNyUicdT1LGQr0AL/TX0D7dISoaNM5O43wZ/umcNcP1Kk3FmS5nPH1Nr6gEmniOVCt+DizxwRIygTolHCS5KQJTGfIvpp47Qfv+dBE8eYjBnuNTt0Tt/iThKqLdazB06yHSvRvIvz3D6114k6oY0D84SzEyz02jwl//LjzJ1Yo6NPrzl4x/l2f/7l6jNTCI7fdZ+6wW2v3iG2Q88zKG3naQ3M2JnaYPepVWGdov6zCSdDz3G1LvfRHhmmZ3nzzE8v0zcHaQJliBAazaDsRkTZBnv+0QSAS955P9OyTksTJ/cXMr3etFAsOdzLrt/mDJWoFhx0qonX6VMfZKlR0vWTvaUsaKhS/+oIlYwEwHNuybpPHqQ9pNHqD06x/Bgjc1Rn631NcLTIyyG5nSHg7OzTG1bBr96niv/5muMzm8QzE1Sn58maLfpBgHf/x1P8/BT9/HLW4u8fMVx5G0Pc+Liezj/bz+FrdeozbSJN7ss/sKnaf7OArMffJxDbz7BUGN2ljYYLG0wWNwgaDVpH51l5r6jmGFMfGmd/pkrDF5bYrS5TTIapUK0gjEWl7GQKuGjlCHZ1ZS3MhOdaz8/qbRf4YvsAQfQjIUpcu0P84s50ly8Fhk9zTZOwc7Jiy6Q7ORnit8BmiCTNYL5CRonpmneM0Pt3incXZO4ww3CFqzGEb3tTUbnh7hECeoNpg/OMt2coHUlIvrkGa78xhn659YxgRAcnUYOT2MHsJ043v6W+/lj3/0k/2LnPEOEMIw5c/4c937ve9m5uMjKH3wp9TfumCRYNUSXNln6xU/T+N0DTD19P3OPHCeen2ew2WW4vsPO+SV6xlBrN2nMdug8/SYm9VG0PyLe3GG0ssFobYNos0vcHxKPRlkiqILvFHmBcadPTUZm8UEyxn0+uSU62J5Kw8oPkevgQVKtpPESGTlvX7yET8Gny58kUaRT4+j/+W6Gx5u4pkDHMgpgI4wYdPuE65vEoxjBUGvXmTwwxWS7w8ROQPLVDbq/+SXWn3mNaHVA0GpQOzKN3jmDnpiBF5cY9WIW7jjIx//Mu/l3/QusRQNcIiShEkWOs5cucOwHP8zWiy8Tnl+ERgd56iRyYQsWtwgvr7H8T38POz/J5KN3MfH4XUyeOEqcJAw2e4SbO/Q2luknggnq1Fstap0JWrOzdIygcZKas/6QS//+02gSV5JlXoq0AJVSEqt4YaNWr5Xd8Zs9FZfetjDQE6waL9OTa4C8HGoc3ZKSKOkSxU424PEZzm8tod2EZC1GE4cJAmr1Gs2pDq1mg6apU+867At9wmdOs/K5RQZnN3FhiGkH1I5NI0dm0ePTsNCBr17BLfVwEw2+/S+8j8+0ljmzscFErcEwhjgEEugubpEszHP4h76b8//rz2CW+9DZRh4+CgemMEvbyGoXtzNg/TOn2Pr8aZpH52g/cAfte44yefgQDiHqRyS9IcnOgP56FyIHYjCBReo1Zu45im3WibsREpTkzwpwVvhGUjrFlVoCqWADtxi8oeUG2AcjaCwBlIMzvvB9vNtPiBSUrwRsO8BFMYQJNbFMTLdoTLZouBrtIQRXRkSntug9e4W1r1whvLQDMZhGgJ1sEszMwvwEzLdxTYNrGnhhETm3zsjB+3/8Paw8JLx4+QzT9TZbcYQmBpcY4mHKLNg+d57pu+/k8J/9LhZ/5t9gL26iVjCHZ5GjC8j8HGz0cVs9XK/H8PIK/fOLSN1SX5imdedhWieO0lmYg6lJXOxIopioO8ANQ1wY40YRpl4rkcwKsJj9zUrm8GUM44x4mvsJznha4Wp7cFOvYN+xhKeOcqZrmiOXMvFBSZq8egMJOEVaAUlNcFFCc6rNsa02Gz/7MuFr2/TOd4lWQ5J+mCZlWhY72cI068jUBDLdhskGWjNZAYrA4ja8ssSg73jkT7+NiQ8f47NnX6LZaLMdQd0YiA3xKCCJFJwDl7B+6iUWvuUBZs49yeav/R7mfAy1GkxMgFPMVAfbbEN/Gu0PcMMeSTQk2thmtLLO1pdOYRp1gsk2tbkZ6vMzTD/xCIPlLcLNbXCkUYKqDx4WVPCCFVU4B65gDqtkJM6KubjVc1sAQbJv+Re4tno4gEgV8hTDVZX3WsbI0qqRiOIiR9AIiP9wlZV//BVqc00IBFMz1OcmsPUOpt5EWnW0aUjqWRg5ilFnkHYNHcXw8hLR5pCFdx7n2F96K2f7Wxw/coCGGjZ3QnrhEJNYNErQ0FHvTFA/cIAYR3dzi8nv/laGZ84zeP5V5MIqwX3t9EHCCEIQY7HNCaydQEJHEg6J3YDYDUjciHirR7S+zfbXXqF5x2FMo4WGCZKZNZUSPylLx0wV9sUrdMl4CGJ8msetI4H5Wb05S6LXR5Z94ZeExhTeVVFUTU7xLPRfju1L05KgKfLnBI2gNtcimGqkNymKiKVRmyOoTSJYJFYkdkisJbTsHPryEnRjJu5b4P6/+i7WTi9hfm+JrZ96nsFvXaTWsgzCEaM4Vcs6DAkm2sRfPcPoV54hOHWJ8PwVFj7+Uep3HsP1QpILy4hTSDJLljiIk9SBVUODCVo6i9GgGN5g2m2CTgeJ4jTKiUGcIEFwlQOvPhIqJXvCZbQvk9PflSqJdn9Hd+9O4LViSvXrWmQcB9cxT1WL3L+qpOSYHB+qpWXSmqQaIRnG6CDEPTCLm5lBvrREqF0cF2lwGGNraRo6ESRIBSJY4rPL6PoO1GvYoMapv/4p+mdWcU4Y9hPu/pEnmP62w2nVkoKGgoYJihBeWGLjX3+KYLKJBJba8WMYW0eCALfZJRGhNjcPLgGXoZpOkcQQuQE9VomTXhqpnDyK6w1JujtoFGEw6SZwYEyWwy2YxGWoJ17nkqKiyHq+lRnvnnFjNb9bZHBTuYAbAQp5CZTv2edMGlGv8N5j9JgcNzAmzRVYKdZEEFzs0ERxTUv8kfup3TmH/fRFwo0dEneRejxNbWY6TUE7ReoBycoWbnE9LQBRR+/VdRSHmW5SqwnKKE0TqyNOMrufOIgdREkK6XYa2OkJ1AnhhSuIpIRSUOL1DYytU2tPkeKxgnHCMFpl4LZwYURtZprmQ3cjM5MM//AU6hI0cYjmGyZNbGj+nKKFt+/bx0L4hrK0zniUs5tgguwmu9wEBHvR+zesL5MyQZO2cUmNixTxjKnYkCKl60PFGb0sJ8lr4lIDZQw6jBjdP0vnrnnav/EKgy9fZBRFKBF2bh5p1nHdPvGllTSz1wig0ySYaaOzzTQyOL2ELnaJk4goyTaXUyTW9LvCGBeFaKzIwjT27oPo2gC2B+j2AB2OIIoI11YxUqMWtCGJ6I1WCKNN3DCk89C9tB++j2gwhFFYprIThzhNE4eJFk6xFkxivxOGlvUTNkuT5zRz9RJhY5SymxG+HwjuHwdQLVutkHqq4vPnc8FrlfxYhDI5Pu48/FipdvcQYCekGwgT3/cQkw8cpPfJFwi3trHqCNwMqjG1wweg04B2HZoWbVo0ENTaItHkgCRWNCKtEyTFAXQUpRqooIIbpNNEGk1kahoZxTCIcIMRhDFJtMNwsEk02MbUasx/+ElkbobhymZaNWSDIrATlVT4mnLZ1WXevjVe4WTJviyriz3tq95ZMnub5nD9NnN7BoJkz16lnxKs8Pc0x7Z94eP9PDsliSAu1QASmFT9qUuZOJKenu7KNu7xQ8w+eoL+P3uW/ouLuGhEMDOJWZgrFlVjBwOFehpBaJQU/QWSRNFI0QCME4gUIpdVlxs0TCB06ChGYiDW1HmrtbA0iLZW6Pe3SHohrQfuZPbb3s5wc4fR5ZW0pkAze5+FcIjJBA84h1Pn0eK0mMHmPJsvMtYwIxO+yZlRsr/4/9aigOvgAJrBu6YoiTb4WaGc9aO+E+MzemKHUYOo4BxII0jvLskrQNKNZAPD6PI663GPib/yPqY/9hhxd4dwZYN4cQVGUQqaJFp4zO6lRVgf4ELBxUl6ImMgdEgmeAFclKKPut4jeXUJEZt6+UkagWgYMdy8wqi7RtzrMffBt3HoT3yE/vIm4ZVVJAhSwSea+hYZnVyMgTjBuMzp06SoJSyJITmPMb1nrdaUFqCawy8X2wcl7LYRQrKTnXfsKkrCpIQHixKorAZOVCrNFggEHSWYLExyoSKNWupExi4N7XJOvgNTs7iNASvd88x9z1s49vhdLP/M7xCtbUOSYOYmkdkJ1Aju4ip6aY146Jj7zruY/YEHWL2yk95DpGiUOmjRyjaTb3sTyeo2vedPY6MIMZba7AzGOeLuFtHOJvH2DsH0JHf98B+H+VlWv/ACEicYG6BRurlIMrMSJ+lkLmtTSFgFk5mAvL2M+ixqk598n1uknr3PKDd6dd3lrRBCbtPYuKxBg3g1KCKZCizxgKI8rOLtZn+3QjyIMVFmkuMEbdUwgUlVc5K2MpFspVySHlmjwtoXXmFwdIZ7f+JHmHziHsLVNeIrK7iVDXS9C0ubuKEy9d3HmfvbT3JpPWa4liDOQETqnCnEyzuMLnY5+LH3MfXmB1CnJCsb6GaPcGOd0doi4eoqk4/ex0N/48dJ2tOsfvb5tPgYIHap+UoydlDi0CTJwJsAjRx5FUxac1B148WUdQ8Vze4JPz80mvc6UKkadG5SK4jcpoER2WnPq3rStm+SNTzIW7qN+xN50UNWHTSIkVgQY0lCB+0aUrNImECcaQqnqQPlFDIvfvqBg2i0zeL5Cxz9az/AwT/zIeLhiGR5C13cRHsJrbfMM/9Xn+TcMyssbNX4nuMPczDoEI8cEqe+hW3UiJe36X7pPAc++F4aRw/gwhHh6irh+jrJKOLI93+E4z/6cVZfugDxgOkHjqWbMXGZ2k//2MwMqEsQa1PkL0wwmHRjRVGWOpeiOirvNlJR7Z7wNW8oYdQTvt6yz5ZvHHMrdmP3LzVFuJrHryKuaJEyRhzIOnZoQfNOeiEMFSsGN3JIp4Fp1ZBRgkRJevoTxTgKO2sD4cC3HOXgB04S97uc/9TnmPred3Hv3/tRggMzqWAsTP/wg1w5N+CQm+R773qQ4TBkaxgRuACJFIkMEiu2VYetkOGra8w88VgWnSTUD8xx/1/9Mabf904u/ubnCIcD5r7tYaaeuhtrg3SDxumpz+08sUPjBFOrYU0dN4oxkvLeXByVQJkXCovf5syUEHpeg+iMFhthr2f9en2CfCb+PsEgTYWtVXXmxJTAkOfN5ic/d34kMLhBjOzE1EyQYvntADPZRCOHGSRZejlLI2apxKQXsvHyMt2XV0m6I4wIl37nC5iH7+TA97yD0fI6zUfmMPfO03tliw8du4cWAb974RzDfkyQWCQxqSMYKQaDNZbo4hqNzjyNhVni9U2Ofsd7qR2/g8VPfxExhnirz9YrS2y/dAW3M0qjFqeY7P7UgcYRmiTYRgNjAjSKU1ZQEpEkceboaYU9XBSKmPHTnIfaplJlvXem9rVDwdvUprusXpQM33V+/R9SKWhwptzpIoA16ChBN0OCoJbCwHWLadi0aGOYpL/rPGKpU5JRTO/0OoOX10m2RxmaqAyurDO6soaLEur3TTKMhBlp88D0PC+urdEbJdRjC2Hm4ScUDqgkigwS2Emoz86COgZLqwxWNlJ/zBjizT7RK6uMTi3ihmH6+1m0o1lnGeIEF0dIrY7RWmoCbEASjYiTyCtn07KnYc4oFsqK4zyzavJScSnZQ9dJBxesIOSa4aJX2nhrcGIV5BGM0ZLGNA4MQOm8FI6PFlVBSRTjVocEJsBFCUkgTH7XQ2hDSS5vFhi5OM/BTEjDvjgNFcUpEkUIEG3vYKyB+Sb9nYQD9QmaEnBpcwcbCSYRiASJwCaSJpQih0RgQgc7MbbZAWuJtrqpAKIYidOMXhIm6CjCJJkddaX9FyeEG+tIo87C429JtUKcENQC4nCII/HInn6DqQwh9E9+AQhRaUJ1Vbn9TYBAvrt4ewpDspOfF0xWaOE5EmbTHjiFmvMbJmbM3+jKDsHjM4gTolFMfabB7J94nJFCdxin2b8grQBywxgSR2N+kuahGYavdUm2e2kg7RR1DkTTGsJIsYkQhY4odBAK1AwmBhMrxJJ57mAihVAIQsGoSbsQaOroySgi6o+wzSatQ/OYYUR0cRk3UGytjlFIogQjMHnfSSZad2OCIOUxOMHW6oSj1d35N7l9z2jlWghfyq6kRVbUR972R+k3++8PXLZ2KWrli5Rmpg4L4VMRfsXrtYbocpemrSNOiJ0SvrrG+j/5AoEYDr7jHlpHptGRw+2MaM61mfuWk6gY+pe7zD1xD+3jC8TdHdwoTONyAU0MJrFEobIzStBEMInBhIKJBRIpQ82Y9OcjxYaCSbL8hjG4YUjS69E5cZj5p95EeH4NcQFzb34TzdmZNPMXxrQPHWThicchsCx95j8SXllCRwniFFsLGA13qgJUr5eAlPUClYpnv9uY7MYJvPXXbSsNK6DJyjCGrCNn8Rymigl4TSRMEBBe7tKJhEAs0faQ1t3zSCJs/8opap0O0w8eoj03RRImSN0SbvZoTU/TPbdC7+Vlph44xszj92Lr9XRhreCcYCILsdANE5KI1PlzArFiYzLgRpFYMGHKRTCjMnPnkgTTajLzloeQMGHtt79AUG8zcfcxwvVNWkcO0ZqfR1Wotzpsv3CGtZe+jDGG1uwBko0BIgFYYTjYwRhbNIIqyJ9exxQn1X4D44U2BcS+TzDI63C4v48pnJXUsJdKwGuzIl4PQPGQqKLnc80QLndhO6JmayTdELMwSbAwhVEhubDJ8u+8nOLzokSrPRoTk2y/uITrDpHQ0f3KeaLFLdoHFtA4Se/LCRIKxMJgmJCMUkFLbDCxTcO3WDCxQTKfwMSSsn7izH9JHJ3DBxldXKb33GlsDNrr03/lAvXWBOHyBiRgwoT1P/gy0eo6WCWYmCKoTRDvDLFBQKIx4bCf9iLMFyLXnJSFoHmbnLxzet4tTUU95FD2xAm4vu6+LUigR2nUsvQr73t3lSeaAxvqVcIABIa4OyK5skOtXk9xgdkWjWNz6M4As9UjMEK8PsDtxERXdth+7jV0a4gouDimffQgtWabaHuQ8hPyjp+xQSKDulTlS2SwLkASiySCSSwmsdiIdAMkBhsKREkRt0YbPWq1Jq2jh3CjCBwk2z12XjhDvLqD68ckG30CApJRj3jUpzE9R0ADN4wIag3CqEccD1N6uM2BQc9JNmUjTTx/ADNeli4+vYb9jA67KRwgb/92bUJAmbIsGj1KWlRCUWAihcpTTEEKECNoGBOeWafRaqCRI1ZH894FNIzQlS1wDlMPsPUGyXZaDSRkdQUJkAgqtsTiRVKOYWgYdEO+cvYy/Z2QIAIdaQoCaRb6hRkqGIMLE9wgY/1IBu+OEgxBFjpmeX01CIa4NyQwdaytQyyEo20SF9OZPQj9BGKwzSb9wSaqSdbyhuLkl8IvD4ZkI3JUXLW+0oxVFO9BzV8PwLsFRtDuQ89FM2cQr9WJSHm/ecJI8wf3tmAOIQbC8NU1Jt9/D1YM4daQ9l3zUBPYGkIs6SkOHTYIcIMw9StsatONWNwgREeJNwvI0DgwQ7y0zZloSG1qgtZkyic0zmJHbUw3wowEG4LtDYldn4btYJxNyxycYIcJDCOsmlTwzqBJgiYh1lp0FKFR2sUkcgOMtbQnZok2e1gMQbNGf3s963/gnz2tjL7xmz658ZE2Rdmd7DkVLDcgjN4WJ7AYl2O1rFqVMrmB57iUu96VD5ehiNIICM9vYPuOoNkgXOvROThNcGCKZHOErPWpv2USjWIa021qrTb9KxsQK4EJGLy2RH16Kt0IkcM0mySv9Rg9fx4zEIJaG40iVGoIFhcpNFwai480JX/Ox2gHeskKw94mptZI43tqJN0Bo80uYizqwNo6rQMLhL0uxlhMvcFGtMUoHtCYmKYZTNDfXCWo1XE2oTfcRGqBh424DPCRoptXng0sm1FT6TkU4FdW7wH+v8HswWCsxusalV83aE48VttfCl/L/D9ZY1Ika6qQAkF+WtMElmijR3xhk/pCk96lTeLDNZr330H/1CILb74HN4yRMKE1P0u0EzJ5z530zi2iwxFTx44iWEaLq2mM224wfO4SO595FWnVkU4bbddhogWdTkoeMWBjhcEA3emioxEajdDhkFqjjQ2aAAwWV2lOz0F7ip3XXsPWm0wdvoOwu0Vraj5N9+KYu/c+dl66wsTBE8jQEPdGtObnGCRdRsmAmqmXpO686UHB98vNo/NqAxR3DYHKNXbA3no/pnILbrSNZA9VQ9Wu3l4bdi+0UTFllrtowe7RoikfePi1yzS+/SF6DobbA6a//XGaxw/S/cKLJJMTSC2gMTtF564TxGFCa36e9tQko6U1umcvMftEGwlS8kfn7Qu03nYIF6c8/mZrisn6JJO1KSabk8TOsNMf0R326Y2GDEch0TDEiDB67hSD576aBgIbXbZOvcTUseMs3PMgw+0uJAntiVl6lxcZbm6gSUTSGHDs3ifpHDxMeHYDVKl1mqwOXivVceYHkDee9GYE4PcMHlPf4ndQvw4jaG+9H/fMCZQbvz/WFl3HHEPFVquIjHiFDX7/f8XUa/RPXaHzgYcJmg3izQFy1zybv3+K0dlF2m9/CHv4AOFGj9HWS8zcdxetqSnWn3sBTcAE9dR5ckmqpt8yjfv4EYYbSohlVjtY0yGixQ4t4rBONGqTRFPIKCHYTJBeiN53FNPv4T73RTSJMU6xtsbw0hKjS8vM3f8gcW/AxvnToEq91mEQXWHl0vMMRpvcN/dd9Ld6BPUmNIXtjeU0KaSuZAEXcxC9uUOVoVVV4eMRR9LP2CcpBLk9PoDmPe/FL2zIY1nrFRB78wI8WFg9cih1YbTaJbm4RevAFP2L64y6AzoPHyW6uESytEFwcAGp1WAYMnptCZ2YIAkT6u1O6gSGDo3T3j8aObZXN5lZrPP+yZM8u73K5XiDum1D0kQGdcwITD9GejF6eYBuj9L5R1HG6YtdGgU4g601Sfo9hmubhN1tJHaYWh0SZRCtY4KAyfkjxCvbJIOQ9vwsfbYZRl2sbYz1QBKvjcxYVzBfUD4pxKSOsN5s7v/rCQRVExN+azNTIYyWIaDXH1ikHKiYpTwFof/lC7QmOqDCcGmTziMnMJ0mbnuAbg8xKpjYYcRiTA2LzfiDmubis176NnOyjtem+NFDT3C8NkEUR9hRiB30CXoDgl6IHTlskuYGTFZkUswRShSJMtclAasBxtQwYlMOQGyI4j5D18PWW8xMn2CwvJmGWZMd1geveUG3FKgoub0XvWpCKZU+SmWLuUp/wtvgvN+WdLBIGZoUXqxPdDRe+zPRssrF75uXe7tOMc0avRcvYTaHNNpNwvUeOtNh4s334AYh8eJKlsRJS5Bt0EyZQvkGCFPsPW3iJdQiw3AUc3a0wSCKkGGC64dof4TujGBnhPZHMIgxvRgziAsWUlGKN3JFKRqJEtgaRi0aA4ljZ7RIHIXMHLmPIJog6vapNZqEjSFbgyVsrX5V40ihOmBCTTpTocwOZsSZoteQVz1kxrqEfb2BoGv5BjLWq059lqtPbsh4g0WCyIg3KcyfCqZIICS9Ab1nz9Kem0Yd9Dd6TD79EKYeEC+vkKxvYup1Zu66l+k776I5M4OGUVq/N4pTogcp7dvEaci3E0UkoWJCkFDRkYNhkuIGI03xhdCloFJWmGfIgKLIYRJBhzH1zjQTh04ydfQ+gqDBcLROf7SCDeosHHyIcGUHcdCcnmY9fo1Yw2IhippJXDrRrEL9zeDx3DE045x7z/lT5XbMfDV7s/HXJiD5XS9L3p8py5oy9k8+u0+RIjRUxkajFBwJh23W6T73KnU1NCbbxCs9mOzQfvgY2hsRLS6nToytpb+Z5Kcz4/knadmXOsE4SxLD5iAkCR02Mhk8LEhoIBRMnCKDJPnY2HR0W1o2DsQp0pjy/sA6S00tooadeIk4DplZuJP6sEm41SVotHCTsDZ4DWvqZd4DUkewiqJnY2Syo2PFKwMriTPXbEK9e4Ym20zXTxrdHifQ632bAz4l2KflVE5cMUW76B8k5URv8Ttq1QzRVo/eV84w8fg9bL14md5r60y9/U30X7hAst3DrXdZ/fJXUoJob5A2b0xcuhGcgySGyGFcnSQSNgYjohAkttlGMWkiKPEELCYFemwtMyEuKwBN2cPWWJJul+UvPoNJhEG8zlB2qDU6HDr4JgbnltHY0To4w4peIkwGWGkU6j6fcuAzfZ2U3cjFmkob2LI59tjwqRt5AZUpfdcm85i92vjruR1auBPGs/kpjl0khHKVYLyUoMkvznsDe+bCgW3W2friS9RiJeg0Cdd30GaL6Xc+ThLGjJaWSLZ2UuFjMM5kKl+ROEFdDIlgqOOcsD4YEI4cJjKp8CODiVNegElsmhpG0KAGtp7OItIkdSgTxWbFoAaL9gdEw222dJE4iTl0/DHsTkDY7VKr19EpZXlwFiNByXz2e/94Mw7yWgqxpoKLqMjuuZaxBlO74gH+AMzrmHGzvyCigHC8kIVKzXs2zyMDMEwxScPZfNiCjjVKLEvOTc0Q7/TZfOYFJg7NIyi9S6tMve0RGscPEm1uMlh8LfPGQZxJqddhnBVdKG7gCKRFP3Ks9IckI5BQMJHBxOkfSUxGL0uLN6jX0GYdHYUZo4nUscxyAMYJloD15CKD0QYTU0c4MPUA/ddWMBjaC7MsujOMkkGxwdNRcnjd0srafwq17wvfKxYxuzSWvFHBbgV4+bo4gbuQQWzJ8FEhz9WlmUEjBZ237B2kXlZLS55gPmVLFdOss/WHr8BGn+bcLEk/pL+6ycIHnkStMNpcY7S+QmAbKWU8ATcMsbU6EhjiSz3q0qQ/irm0vQNJKvDCB0gkJYSqoCOH2oC4WSeZaMHiMlJrEEgDNwrTrKAKgauznSyywyoiASfueAvRpS2SMKLRmWYwPWJldI7A1sgLJdTvombKeUcpBJ5lQzUbdeuZf8mrpsUPC6VkWH0jnMA9pp28MK88z4Wws/tNhyyYsn0cfs27esBHNlQx8w/W/uOzTMzNYmo1+pdXkYk28+96K0kY0VtfIup1s3m+ihuGNBqT2E6b8MUVdE2xtSarmzsMR44gDgpKmMTZjhwpGgkusERH5omjIe7lV6HToWFncKMIUQicZeC2WOcScRRy7PhbafTa9FdWCWyDxuFpLoy+loFfpjj5FfaPdyqNNR4/guqALFuOlykmi1VSwfvrEXSbSsOknLs8tiEqE7YKuFeKk+5fm9PDTBZROM3r58DWa/QvXWHn+VeYOnworRJ+9TIzjz7M9MP3k/T7bC6fIRkNMMaSjIbUa9M0JueI17boffKrNE7cifYcjAQbWyQjieBSdrD2E2jWiWuW8KlHcL/xW7C+SrM5R0OncKMRgasRRTss6yuEyZD5A/dxsHkvOxevIGrpzM+wHJylG69ijUVJKlW8BZsng0aNNR7jt6z+yecJelX1xaZJf3//XJ48HDW3snOupQFc7u2LehUtfsLoaoev3NFaDlFEi9bwoGmPnFaDlS99GXZ6tOfn0EHM9rklDr/vaZoHF4h722ytvIpGMVYt2o+ZnDoKrYD+J7+IPr9M51seQ4eKDBwmtikjaATshKAQBZbwY++G0y/Cr/0WtJtMBUeQXoyNAxIXssirDOMundYBTh56iv75ZVzoaE1MMZjtcTF8kcDUSl6EB/IU44gl7fmTh2jp4MlSMCbvnZNWw1W7ruCZ2X0CQbdUGLI7McTnq+XC9+pajHhDHcbySBk2TtZY2WmZg8wTIs4zVouf+SzNiUlqE5NEW326l9c5+qH3EUxMMhp02Vw/m84OGAxo2mmanQM4I2z9o0+SvLxE7Z1P4A4dwjkDQ4eLlGiiyeChkwy/7z0kZ1/G/cTP4upCq3GACTePG4xIxHFFXmHotmnUp7n7+LsZnd8k6oXUGh040uB08pWS8ex74mWrNG9wdOnKF6wdv5eyNy/ArwQSI1f74bd6aG8bDpCpKJPNxFEfFcwmgMhuacqx7uHqqte4fIyqyUqZawFhd5uVz32eQ+94J1uvvka4vIlVy/EPf5CLv/6bjAZbrMtpZjonqcWW+an7WEMZDbdY/8lfovHkmwje9XZ468NEQQMhIFElWl3C/dwn4LNfxDVqtFoHOVh7EOklhDpk2bzCQLeo19rcc/J96OKI0VYXa+s0j07zinmWUdIlkFo5x2gXb13G2FCuovZNYSLUg4z92cnVUXyyL+HvqVm0ry5EducGFBMwxjKUKavFVRy9CieAtPGhy9fAeNRodpkJ5JSg0WDn0gVqX5tk7oHH6L5ynsHiGnL4ACe+7cNc/NSnGPY3WHcxs82TNHWWhYkHWDdn6Y+WGf7HzyGffRZ79CgszKd2dnUDd+kimkTI5AQT9QPM2/uo9QP6bo1l+yrDZJt6bYJ7Tr4Ps+QYrm1iTEDnyBznmy+y5a4QmHp657lxHbP941RvZwTNxs8Ya4rriqEYlSSRN2FNxKOG33gfXHOopN5Ej6Drhp3+MKhc0FYqac+KxsrMgfEcH5M7jBmay1WFETmbWLGNFusvvUDQbDF98h62Tl9geHkVc2CBE+/7EBc/8ynC7U3WOcOMO0EnWWAuOElTO/Sm1ojdEF1ZQxeXUpJGUMNMTFKXFhMcYNIdxoTCtlxmLTjPKO7Ras5y14l3IUsJw/VNRCwTRxZYnDrLUnImO/kpB7HIcl5DCJoXhuY0sIxL6fBa5485z7mZMFnDzbyZhAe47MoK2mO7+L32ChZ2pZBJ5W48CrNWVF7ZHMIh+clHC9XnNKOL5biBVqeBlQuoBK0Wy88/B2KYOnGSnbOvMVxcpT4zzYl3fojFZ3+f3sprbHCGKOkxYQ7R4QDtYIFYR6zLGSI7QIGatDhg76WuLWwSELsRa+YSW3aJJAqZnjrOnYefIrrUY7S5jbGWzpEDXJm5yMXkRQKpFw6wfxAKUryRcqaiUPhL4tX6FdcW6lSLbmDjB4exOYk3OzKu1OiFD3Ar8eT4xCr1hjjuoja868qHlgIicDlR0o47PFLdbt6oGVNvcOX5Z+EhZfrESXbOXWK0vokOY4699b2snv4yq2dfYMNdYGi7zMoJGkxRp4UUrc3BqKEetzAaMJAt1oIL9HUDjZQjB9/EkclH6Z9bJeoNMDagc+QAizPnuJicSk++oTL9U8fJsp5AikmpWZxfTFulWjyTP6fzD4/RMb9if02i9ukElhpA0x5oBdul8sB+MYg3U9flDKKCC1+yhHW8mCTDrP12dLmzaRsNrrz0HO7uiPk772fn/BXi7S69UcjBk2+mM7XAa6c+Tz9cI6mPmJTDdNyB7GPTBpCqkGjIprnEtlkiTAbUgzbH73gr08kRdl69QhKNsPUm7UNzvDb1CpfdywTSqPDzEn9V/KlhvpnMPXtbdv9Wr/FTwaU0MjY1LOfvFLEWtwML3HcUYI3BWFvO7t1ltlBRKWjKsC4fNJk2jK4K33iNptV3KPM6elNF04J6g+WzzxMPBxw6/jjDxXWi7W22zpynM3+Ie9/6EZbOPMfWyjk27HkGZpNE4+K+nIlZ4iUG2oUY5mbu4ujcY5h1x/bKZVSh3pqgdqTDq82vsuouUjONShFnNfnmDbPGb+WTmjsxZQKoPPla4VK6qz7PKwgRsGKxIv/pNkAu5MBaOp1GdqKNF8FTzAz0WUO5U6jkO9xVih9krOy5rCI2lHWI1Q2iCrV6g40rZxgOu9xx8m0E9QaD5TV2rizRaE9w7K63M71wgqVzf8igv4YNGhhTQwhwGhLGQ1rNGQ4tPMKUOUp4YYthrwdGaE/PEh10vFD7Aj3doCaNrGhj3N6XWbqidEtKhm/e7VvxxsmPefs6Xvk7JvwUQ3BMNhrU8gaYt9AtPNd8+9IAzjmMMRw+MEfsXk5tdqLVPLS40jbm8G7R5aLMcxdeK+Klj8tBUzmyVnYb8ZupZThBo0l/Z50zL32aO068haljd9C/skrY2yEeDOlMzXL3gx9gfeU068uvksQRiKFmGxw++CBzrTvRzYTexmJKSqm3aM3NsD67whnzNRKNqJnM4fP8mIrwi/nGWh39ZqTM6qnPkfSCZC9NPO6xVVrtJI47pqdLGeyxGYTcGi38OhsgSya86e4T/KvffmYMnNCCMIpX+YJnxfBII2aXcqciZ14Zvkil7UweFbisq2jKvUu4cPZzLCzczcGjD5CsDxltbtFbWcHWGszO3M/s3P2srZ6GKOHAxH2YHRhe3MCNRoi1NCdmYKHO2dYpVuQ8hoCasWW5FqXwUwyDysxfHwMoQj3NCmZFq8M08kSPGfOZxXg+lucbOeXRw3cUMrA3GCG/W1SQH7ibbBe/Ox/w7Y89SL2WTcHIR8YiKcybO3zeorkxFVeZ+F2USUuR9VJT1hAUhkHKdrTOeIzj7Dob1FhdPcN2d5kjCw8x0TxAuL5D1Ouzs7RErdFmvnMPNooJz2+ThKOUld6apD4zweb0Ghfsiwxlh4B61uRSCmZvwYJSKg0f8rKuDLdCbMmSdkXK21QQPt2Nnlv0BNJKHsABWMs777wru0xuILNrF4/cJBB09QflCZunHrmf44cXWN7YIgikcvJdHs6pN0DZrxzeLTap9Mejwo0r4umsDWuZZ6hGHs4pJqgTJgPOXvkiMxOHObRwPxPtQww3t4mGPaKdXloI4oRas01jeprR9JDT9a+xwSIilhqNUp0XEcyYXs2LOYuunul9GluaNz83oL7LeFVKzm8YmaXXs6e2CFEcc3R2jrefvPv6G0Bv1Cxab7ZR5NXkQhEhSRwzkxN88KnH6Pb7WGvTUa/5yNSi5k1wGetFxU+USAmA5Cc/bztbnGoZgx207Dtc+RwdQycVYwOCoMZWf4nTq3/AIi9hDtSZmDtIvd4iaLTpHDgIxxpcXHiFU/XPss4iVuop9atIa3upXJ9qN1axg5e/EKmOuRd/mgpS7aTP1Ry+YmJI9m9rBB2N+OgDjzDTapM4d20h7wEevsm6gGskH7If/fD3foh2s1Z4vkVCRPFSoyVq6Xv74te+G69/rg96qJQTSLKeRP6pzMGknGkjBUUxRRatTccjrfTPcbr7B1ypv4IcrCHHG1w6+CovNZ9hWc6iCAF5Orfs6l0pXvExCS1VeO6niE1tvsu0gk+TL5tBSKVwNv+S9OBkPo9UdAUJENRq/Pm3f+u+gaDbxgiyxuCc460P3ssf++A72djpZ4tdagHnLVx6CMyYackmZeX9BbhqnprnD6SapCiurJz7bJNYLXPmGbXMZSfZBHWcwMroPK9En+el2ue5IudIUCz1CsvZP/luzNsvNrdUkzNiJFXLWrJ4Cp6kV+ChMk7glLI7mEjRYCP/tcBYon6P73vsrbz12AkSVay5rRtgX8PIUVX+5g9/nPmZKSKXpIme3CEy3hQxPx0qUhky7bzZQ3mhiA+OaNFcQStRgMOrNzRSoohZm5gqfJr6J9bUs7KshIA6lQaMoiXs6lGyCmEZqWiBosjVmjS7WbZOLKOg7LPSzXu1zU8Fn2SnXitV2VaExCVMttr83Q9/bOzp94flmj0bjevtIpNSuO6+4zB//y/8ada3dxBrUq859wVyUEh3c/i8mLpAAcXLZpXjVSQrkCzBllzgmkUdVLJx6lffFCewVO+qpuTjZdVLObonXhq2gvCpB9gURI6MypY9oBuH671JoON0ugJKzwAywS/oSHkCcb/H//Wx7+fehYOpgyu3YwvcRlKoNYY4SfizH/0Af/EHvpOVjU1qNevJW7zIr+rtF8kgb6QsnmOnUs7IqXYdl0KgYko1KvnYNa+ervy7Zk2XMjRd/OYMWunPV8EeKj/Xii9gjCm7no0nrnJnrsjqlY2zZJdopwoqC3UbEG5v82Pv/iA/8tS3kjhXxP0lx/DGLePGiSG5lhFV1du1CVRT/p4AP/S//RS/+O9+l4X5OVz+c/UqXYxXBCFSbYREWTxZRA+VpFKZWvYTTCX0rJXCi0Lx5I18rR/B2fJEG60icp7w/UyfFgOyxpo74PX78wdp291CagHjrtntTzBYYwi3N/mBtz3NP/3BH0rRTmOKMLiA2K8R8u1livieNsDeWo6UkGW+uP/dT32Cn/xX/56ZiQ61ICBOkrQJop8bEG9IUrHvS99As6xZFUUsbbX4eQRK8MgVJkC8jeYqwhBJR9QUSOIuDSyL1LV6GIbkQy/TxpeOMqVbnaKONxvIi/GL5I9eBXCBEhhL7BLcoM9//fR7+env+3g5YDNfhxsKV6+5MSoQxl41gI5VAO2OEl59cz/7q7/FX//ZX2K1u8P0ZAdrhMS5wrlzY2bRj52d9U51PpRCvCpi408hL3MErsgxlLRrNXm6mopt1yzPPo43VIRf8Bs9c+bBr+rxHyvsXeN5+zlCPKYN8pSvQTBiiJ3ihn2mO23+j498Lz/6jnfvIuzrC3fv19xgA+zl5F97oiholix6+eJl/tbP/xK/8vtfZJQkTLRb1Go1b3G18jlqpJikWR4MX/ipupYxGDn93bHEiab0NDVVfnX+a65wUuWqZkyVzJwXuhVq2AeHPFCIPITMAgrN+NdivAmglC3hVCFMYnQ4BGv544+8mb/zke/mgYOHSVSzWon9cTb2ZQL280oSh80qXH7/a6f4+X//u3zqD1/g4toGSTZTJ7C2cKQwks76G3Oi1bOzOWuorCxKy87y0LFAIcnL0nz6mheJmKq9d5628ckb1V59pvIRVc6i1+TJGwCbt3apdM/XbGqpcxAEHJqe4aP3Pch/9eS38vRd96Rr5zl8t/t10yZgv1lDMgcGYGVri8+deoXPvXiaUxcvcWVji/4oJFFXdhitJH0pkDEZH58upedcOmBaCNjtkl4VynAQv19B3qfHJ7dKCTiNkzULoMc3HzKeuCpRxDJsNnRqdY5MTvLIwSM8ffJu3nHyHg5MTGbr5VI38DaFetc1Ed+IDeDzBzQLGcdfcZKkAxV17xRVfyfrWCJadrluHPHwnUu/DEuuhalrxVe75k1epb3GLjXGUDP2am3pMor4DaeD667+1i1BeLe2AW5GRNcOFzWzb+brpOZe76/EaVYXkJ72mxXiuOhu+vdzHGDPYd5t2gDXOzXlP7RqY8dpT9dqWn2N8PTqa8aeoUjz7eEzbvq7dlNZe1vz68lmPxvgtvsAviq6nlrKH+iGI+n3oNpU1Qvp9hfJ7EeN3syz7fm55ObKvuQ6vIDKEOpr5wJuhglw40W4HjK1Z/u0hw3CdRa6gGav8716EwWWe73/vZ7Y611z/XvWagAi17lOrn1PmQZwekN1vgfW6e06RXv2XrnR7DzlRomuvd7z3k/t9WHZCmfwNpz+G/Vu2qMTuIcN8Lp77cUH2UOT69u0iLcWt3ydV2iPG2nMB/jG3Nwbr9fHEdpldrB8Pb/ujdfrRfge2HKbooDXg+Z4Q3vdyuv2zQ5+4/VHdQPsfwDh6+P1xia8FZNsbtsM0jdef2Q8Ht/omzfE9c2ni/zw8I0N8IYP8Mbrm9VEVXIBe6EWv57sn171d31dL/heB73qNf91+1ZMcgoe8P8DI2itqpGNA9gAAAAASUVORK5CYII=" alt="PharmaEdge" class="w-9 h-9 rounded-xl object-cover shadow-sm" />
+  <!-- MODAL: AUTH (APP-GRADE SIGN IN / SIGN UP + MOBILE + STRONG PW + LOCKOUT) -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="pe-card rounded-3xl max-w-md w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <!-- Sleek Brand Hero Header -->
+      <div class="relative bg-gradient-to-br from-slate-900 via-indigo-950 to-indigo-900 text-white px-5 pt-5 pb-4 shrink-0">
+        <button id="closeAuthModalBtn" class="absolute top-3.5 right-3.5 p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition" title="Explore Preview"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <div class="flex items-center gap-3">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2306B6D4%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%238B5CF6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%230F172A%22/%3E%3Cpath%20d%3D%22M92%2038%20A38%2038%200%201%200%2092%2090%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M80%2048%20A24%2024%200%201%200%2080%2080%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.7%22/%3E%3Cpolygon%20points%3D%2264%2C26%2060%2C46%2068%2C46%22%20fill%3D%22%2338BDF8%22/%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%22102%22%20r%3D%224%22%20fill%3D%22%238B5CF6%22%20opacity%3D%220.7%22/%3E%3C/svg%3E" alt="Calibra" class="w-12 h-12 rounded-2xl shadow-lg ring-2 ring-cyan-400/40 object-cover shrink-0" />
           <div>
-            <h3 class="text-base font-extrabold leading-tight">Welcome to PharmaEdge</h3>
-            <div class="text-[11px] text-slate-500">Sign in to track scores, rank &amp; revision</div>
+            <div class="text-lg font-black tracking-tight leading-none">Calibra</div>
+            <div class="text-[11.5px] text-cyan-200 font-semibold mt-1">Calibrate Your Prep. Crack the Exam.</div>
           </div>
         </div>
-        <button id="closeAuthModalBtn" class="p-1 text-slate-400 hover:text-slate-700" title="Explore Preview"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-      <div class="flex gap-1.5 mb-4 p-1 bg-slate-100 rounded-xl text-xs font-bold">
-        <button id="authTabIn" class="flex-1 py-2 rounded-lg bg-white text-indigo-700 shadow-sm">Sign In</button>
-        <button id="authTabUp" class="flex-1 py-2 rounded-lg text-slate-600">Create Account</button>
-      </div>
-      <div id="authUpFields" class="hidden space-y-2.5 mb-2.5">
-        <input id="authFullName" type="text" placeholder="Full Name (e.g., Anoop Shukla)" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white text-slate-900" />
-        <input id="authUsername" type="text" placeholder="Custom User ID (e.g., anoop_gpat)" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white text-slate-900" />
-        <input id="authRefInput" type="text" placeholder="Referral Code (Optional)" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white text-slate-900 uppercase" />
-        <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200">
-          <div class="text-[11px] font-bold text-indigo-900 mb-2">Which stream(s) are you preparing for?</div>
-          <div class="flex flex-wrap gap-2" id="authStreamChecks">
-            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-slate-800 cursor-pointer"><input type="checkbox" value="Pharmacy" checked class="accent-indigo-600" /> Pharmacy</label>
-            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-slate-800 cursor-pointer"><input type="checkbox" value="Life Sciences" class="accent-indigo-600" /> Life Sciences</label>
-            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-slate-800 cursor-pointer"><input type="checkbox" value="Engineering" class="accent-indigo-600" /> Engineering</label>
-          </div>
+        <div class="flex gap-1.5 mt-4 p-1 bg-white/10 rounded-xl text-xs font-bold">
+          <button id="authTabIn" class="flex-1 py-2 rounded-lg bg-white text-indigo-900 shadow-sm transition">Sign In</button>
+          <button id="authTabUp" class="flex-1 py-2 rounded-lg text-indigo-100 hover:text-white transition">Create Account</button>
         </div>
       </div>
-      <div class="space-y-2.5">
-        <input id="authEmail" type="email" placeholder="Email Address" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white text-slate-900" />
-        <input id="authPass" type="password" placeholder="Password (min 6 chars)" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white text-slate-900" />
-        <div id="authErrBox" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg p-2.5"></div>
-        <button id="authSubmitBtn" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-extrabold hover:bg-indigo-700">Sign In</button>
-        <button id="authForgotBtn" class="w-full text-xs text-indigo-600 font-semibold hover:underline">Forgot Password? Send Reset Email</button>
+
+      <!-- Scrollable Form Body -->
+      <div class="p-5 overflow-y-auto space-y-3">
+        <!-- Lockout Countdown Banner (5 failed attempts -> 30 min lock) -->
+        <div id="authLockBanner" class="hidden p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-800 space-y-2">
+          <div class="flex items-start gap-2">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-red-600 shrink-0 mt-0.5"></i>
+            <div class="text-xs leading-snug">
+              <div class="font-extrabold text-red-700">Account Temporarily Locked</div>
+              <div class="mt-0.5">Too many failed password attempts (5/5). Try again in <strong id="authLockTimer" class="font-mono text-red-700">30:00</strong>.</div>
+            </div>
+          </div>
+          <button id="authLockForgotBtn" type="button" class="w-full py-1.5 rounded-lg bg-white border border-red-300 text-red-700 text-xs font-extrabold hover:bg-red-100">Forgot Password? Reset Now</button>
+        </div>
+
+        <!-- Sign Up Extra Fields -->
+        <div id="authUpFields" class="hidden space-y-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Full Name</label>
+            <div class="cal-field-wrap">
+              <input id="authFullName" type="text" autocomplete="name" placeholder="e.g., Anoop Shukla" class="cal-input" />
+              <button type="button" class="cal-clear-btn" data-clear="authFullName" aria-label="Clear">×</button>
+            </div>
+            <div id="authFullNameErr" class="cal-err-msg"></div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Username (Unique ID)</label>
+            <div class="cal-field-wrap">
+              <input id="authUsername" type="text" autocomplete="username" placeholder="e.g., anoop_pg27" class="cal-input" />
+              <button type="button" class="cal-clear-btn" data-clear="authUsername" aria-label="Clear">×</button>
+            </div>
+            <div id="authUsernameErr" class="cal-err-msg"></div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Mobile Number <span class="text-slate-400 font-medium">(10-digit Indian)</span></label>
+            <div class="cal-field-wrap flex items-center">
+              <span class="px-2.5 py-2.5 text-xs font-extrabold text-slate-600 bg-slate-100 border border-r-0 border-slate-300 rounded-l-[0.85rem]">+91</span>
+              <div class="cal-field-wrap flex-1">
+                <input id="authMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" class="cal-input !rounded-l-none" />
+                <button type="button" class="cal-clear-btn" data-clear="authMobile" aria-label="Clear">×</button>
+              </div>
+            </div>
+            <div id="authMobileErr" class="cal-err-msg"></div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Referral Code <span class="text-slate-400 font-medium">(Optional)</span></label>
+            <div class="cal-field-wrap">
+              <input id="authRefInput" type="text" placeholder="Enter referral code" class="cal-input uppercase" />
+              <button type="button" class="cal-clear-btn" data-clear="authRefInput" aria-label="Clear">×</button>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+            <div class="text-[11px] font-bold text-indigo-900 mb-2">Which stream(s) are you preparing for?</div>
+            <div class="flex flex-wrap gap-2" id="authStreamChecks">
+              <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-slate-800 cursor-pointer"><input type="checkbox" value="Pharmacy" checked class="accent-indigo-600" /> Pharmacy</label>
+              <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-slate-800 cursor-pointer"><input type="checkbox" value="Life Sciences" class="accent-indigo-600" /> Life Sciences</label>
+              <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-slate-800 cursor-pointer"><input type="checkbox" value="Engineering" class="accent-indigo-600" /> Engineering</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email / Username Field -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1" id="authEmailLabel">Email Address</label>
+          <div class="cal-field-wrap">
+            <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" class="cal-input" />
+            <button type="button" class="cal-clear-btn" data-clear="authEmail" aria-label="Clear">×</button>
+          </div>
+          <div id="authEmailErr" class="cal-err-msg"></div>
+        </div>
+
+        <!-- Password Field with Eye Toggle + Clear × + Bank-Grade Strength Meter -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Password</label>
+          <div class="cal-field-wrap">
+            <input id="authPass" type="password" autocomplete="current-password" placeholder="Enter your password" class="cal-input with-eye" />
+            <button type="button" class="cal-clear-btn with-eye" data-clear="authPass" aria-label="Clear">×</button>
+            <button type="button" class="cal-eye-btn" data-eye="authPass" aria-label="Toggle password"><i data-lucide="eye" class="w-4 h-4"></i></button>
+          </div>
+          <div id="authPassErr" class="cal-err-msg"></div>
+
+          <!-- Bank-Grade Strong Password Live Meter (shown in Sign Up mode) -->
+          <div id="authPwPolicyBox" class="hidden mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between text-[10.5px] font-bold">
+              <span class="text-slate-500">Password Strength</span>
+              <span id="authPwStrengthLbl" class="text-slate-400">Required</span>
+            </div>
+            <div class="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+              <div id="authPwStrengthBar" class="h-full w-0 bg-red-500 transition-all duration-200"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-1 pt-0.5">
+              <div id="pwr-len" class="pw-rule">○ 8+ characters</div>
+              <div id="pwr-up" class="pw-rule">○ Uppercase (A–Z)</div>
+              <div id="pwr-lo" class="pw-rule">○ Lowercase (a–z)</div>
+              <div id="pwr-num" class="pw-rule">○ Number (0–9)</div>
+              <div id="pwr-sp" class="pw-rule col-span-2">○ Special char (!@#$%^&amp;*)</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="authErrBox" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
+        <div id="authOkBox" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5"></div>
+
+        <button id="authSubmitBtn" class="w-full py-3 rounded-xl bg-indigo-600 text-white text-sm font-extrabold hover:bg-indigo-700 active:scale-[0.99] transition flex items-center justify-center gap-2 shadow-sm">
+          <span id="authSubmitTxt">Sign In</span>
+        </button>
+
+        <button id="authForgotBtn" type="button" class="w-full text-xs text-indigo-600 font-bold hover:underline py-0.5">Forgot Password? Send Reset Email</button>
+
+        <div class="pt-2 border-t border-slate-100 text-center text-[10.5px] font-semibold text-slate-400">
+          Master Exam Precision with Calibra.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: OFFICIAL GATE OPTIONAL SECTION RESET / SWITCH CONFIRMATION -->
+  <div id="gateResetModal" class="hidden fixed inset-0 z-[70] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="pe-card rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-start gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div>
+        <div>
+          <h3 id="gateResetTitle" class="text-sm font-extrabold text-slate-900">Deselect Optional Section?</h3>
+          <p id="gateResetDesc" class="text-xs text-slate-600 mt-1 leading-relaxed">Deselecting the checkbox will DELETE all the answers for questions in this Section. Do you want to deselect this Section?</p>
+        </div>
+      </div>
+      <div id="gateResetTableWrap" class="hidden"></div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="gateResetBackBtn" class="px-4 py-2 text-xs font-extrabold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">BACK</button>
+        <button id="gateResetConfirmBtn" class="px-4 py-2 text-xs font-extrabold rounded-xl bg-red-600 text-white hover:bg-red-700">RESET</button>
       </div>
     </div>
   </div>
@@ -388,7 +564,7 @@
     <div class="pe-card rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
         <div class="flex items-center gap-2 font-extrabold text-sm">
-          <i data-lucide="shield-check" class="w-4 h-4 text-purple-400"></i> PharmaEdge Admin Panel
+          <i data-lucide="shield-check" class="w-4 h-4 text-purple-400"></i> Calibra Admin Panel
         </div>
         <button id="closeAdminModalBtn" class="px-2.5 py-1 rounded bg-slate-800 text-xs font-bold hover:bg-slate-700">Close</button>
       </div>
@@ -483,6 +659,7 @@
       { code:'GATE_PE', short:'PE', name:'Petroleum Engineering', stream:'Engineering' },
       { code:'GATE_PH', short:'PH', name:'Physics', stream:'Engineering' },
       { code:'GATE_PI', short:'PI', name:'Production & Industrial', stream:'Engineering' },
+      { code:'GATE_RA', short:'RA', name:'Robotics & Automation', stream:'Engineering' },
       { code:'GATE_ST', short:'ST', name:'Statistics', stream:'Engineering' },
       { code:'GATE_TF', short:'TF', name:'Textile & Fibre Science', stream:'Engineering' },
       { code:'GATE_XE', short:'XE', name:'Engineering Sciences', stream:'Engineering' },
@@ -497,7 +674,8 @@
       GATE_XL: { name:'GATE XL', full:'GATE Life Sciences (P + 2 Opt)', streams:['Pharmacy','Life Sciences'], icon:'dna', color:'bg-purple-50 text-purple-700 border-purple-200', qs:65, mins:180, marks:100, pos:1, neg:0.33, hasCalc:true },
       GATE_BT: { name:'GATE BT', full:'GATE Biotechnology', streams:['Pharmacy','Life Sciences'], icon:'microscope', color:'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200', qs:65, mins:180, marks:100, pos:1, neg:0.33, hasCalc:true },
       DI: { name:'Drug Inspector', full:'UPSC / State Drug Inspector', streams:['Pharmacy'], icon:'shield-alert', color:'bg-amber-50 text-amber-700 border-amber-200', qs:150, mins:120, marks:150, pos:1, neg:0.33, hasCalc:false, authorities:['All DI','UPSC DI','UPPSC DI','MP DI','Bihar DI','Jharkhand DI'] },
-      PHARMACIST: { name:'Pharmacist', full:'AIIMS / RRB / State Pharmacist', streams:['Pharmacy'], icon:'stethoscope', color:'bg-emerald-50 text-emerald-700 border-emerald-200', qs:100, mins:90, marks:100, pos:1, neg:0.33, hasCalc:false, authorities:['All Pharmacist','AIIMS','RRB','UP Pharmacist','MP Pharmacist','Bihar Pharmacist','ESIC'] }
+      PHARMACIST: { name:'Pharmacist', full:'AIIMS / RRB / State Pharmacist', streams:['Pharmacy'], icon:'stethoscope', color:'bg-emerald-50 text-emerald-700 border-emerald-200', qs:100, mins:90, marks:100, pos:1, neg:0.33, hasCalc:false, authorities:['All Pharmacist','AIIMS','RRB','UP Pharmacist','MP Pharmacist','Bihar Pharmacist','ESIC'] },
+      NON_PHARMA: { name:'Non-Pharma', full:'General Aptitude, Maths, Reasoning, English & GK/GS', streams:['Pharmacy','Life Sciences','Engineering'], icon:'brain', color:'bg-teal-50 text-teal-700 border-teal-200', qs:50, mins:60, marks:50, pos:1, neg:0.25, hasCalc:true }
     };
 
     const GATE_XL_OPTS = [
@@ -508,10 +686,222 @@
       { key:'XL-U Food Tech', label:'XL-U / XL5 — Food Technology (19 Qs, 30M)' }
     ];
 
+    // Official IIT Madras GATE 2027 Branch-Wise Section Rules (Double-Verified)
+    const GATE_BRANCH_RULES = {
+      GATE_XL: { maxOptional: 2, compulsoryPatterns: ['general aptitude', 'ga', 'xl-p', 'xl0', 'chemistry'], note: 'General Aptitude (15M) + Chemistry XL0/XL-P (25M) compulsory. Tick checkboxes for any 2 optional sections (30M each) inside the exam.' },
+      GATE_XE: { maxOptional: 2, compulsoryPatterns: ['general aptitude', 'ga', 'xe-a', 'xe0', 'engineering mathematics'], note: 'General Aptitude (15M) + Engineering Mathematics XE0 (15M) compulsory. Tick checkboxes for any 2 optional sections (35M each) inside the exam.' },
+      GATE_AR: { maxOptional: 1, compulsoryPatterns: ['general aptitude', 'ga', 'part a'], note: 'General Aptitude (15M) + Part A (60M) compulsory. Tick checkbox for 1 optional section (B1/B2, 25M) inside the exam.' },
+      GATE_GE: { maxOptional: 1, compulsoryPatterns: ['general aptitude', 'ga', 'part a'], note: 'General Aptitude (15M) + Part A (55M) compulsory. Tick checkbox for 1 optional section (B1/B2, 30M) inside the exam.' },
+      GATE_RA: { maxOptional: 1, compulsoryPatterns: ['general aptitude', 'ga', 'part a'], note: 'General Aptitude (15M) + Part A (60M) compulsory. Tick checkbox for 1 optional section (B1/B2, 25M) inside the exam.' }
+    };
+    function getGateBranchRule(examCode) {
+      if (!examCode || !String(examCode).startsWith('GATE')) return null;
+      return GATE_BRANCH_RULES[examCode] || {
+        maxOptional: 0,
+        compulsoryPatterns: [],
+        note: '2 Compulsory Sections: General Aptitude (15M) + Core Subject (85M; includes 13M Engg. Math for Engg/BT papers). No optional section checkboxes.'
+      };
+    }
+    function isCompulsoryGateSection(examCode, secName) {
+      const rule = getGateBranchRule(examCode);
+      if (!rule || rule.maxOptional === 0) return true;
+      const s = String(secName || '').toLowerCase();
+      return rule.compulsoryPatterns.some(p => s === p || s.includes(p));
+    }
+
+    // Standard Cross-Exam Short Form Map (GPAT, RJDI, UPSCDI, TSDI, JHDI, Pharmacist, etc.)
+    const EXAM_SHORT_MAP = {
+      'GPAT': 'GPAT', 'NIPER': 'NIPER', 'NIPER JEE': 'NIPER',
+      'GATE_XL': 'GATE XL', 'GATE XL': 'GATE XL', 'GATE_BT': 'GATE BT', 'GATE BT': 'GATE BT',
+      'GATE_CS': 'GATE CS', 'GATE CS': 'GATE CS', 'CUET_PG': 'CUET PG', 'IIT_BHU': 'IIT-BHU',
+      'RAJASTHAN DI': 'RJDI', 'RJDI': 'RJDI', 'RAJASTHAN DRUG INSPECTOR': 'RJDI',
+      'UPSC DI': 'UPSCDI', 'UPSCDI': 'UPSCDI', 'UPSC_DI': 'UPSCDI', 'UPSC DRUG INSPECTOR': 'UPSCDI',
+      'TELANGANA DI': 'TSDI', 'TSDI': 'TSDI', 'TELANGANA DRUG INSPECTOR': 'TSDI',
+      'JHARKHAND DI': 'JHDI', 'JHDI': 'JHDI', 'JHARKHAND DRUG INSPECTOR': 'JHDI',
+      'UPPSC DI': 'UPDI', 'UP DI': 'UPDI', 'MP DI': 'MPDI', 'BIHAR DI': 'BRDI', 'GUJARAT DI': 'GJDI',
+      'AIIMS PHARMACIST': 'AIIMS Ph.', 'AIIMS': 'AIIMS Ph.', 'RRB PHARMACIST': 'RRB Ph.', 'RRB': 'RRB Ph.',
+      'ESIC PHARMACIST': 'ESIC Ph.', 'ESIC': 'ESIC Ph.', 'DSSSB PHARMACIST': 'DSSSB Ph.', 'UP PHARMACIST': 'UP Ph.'
+    };
+    function toExamShort(raw) {
+      const clean = String(raw || '').trim();
+      if (!clean) return '';
+      const up = clean.toUpperCase();
+      return EXAM_SHORT_MAP[up] || clean;
+    }
+
+    // Bank-Grade Password Validator + Inline Field Validation Helpers
+    function evalStrongPassword(pw) {
+      const s = String(pw || '');
+      const checks = {
+        len: s.length >= 8,
+        up: /[A-Z]/.test(s),
+        lo: /[a-z]/.test(s),
+        num: /[0-9]/.test(s),
+        sp: /[^A-Za-z0-9]/.test(s)
+      };
+      const score = Object.values(checks).filter(Boolean).length;
+      return { checks, score, valid: score === 5 };
+    }
+    function setFieldError(inputId, msg) {
+      const inp = document.getElementById(inputId);
+      const err = document.getElementById(inputId + 'Err');
+      const clr = document.querySelector(`.cal-clear-btn[data-clear="${inputId}"]`);
+      if (inp) {
+        inp.classList.remove('is-valid', 'cal-shake');
+        void inp.offsetWidth;
+        inp.classList.add('is-error', 'cal-shake');
+      }
+      if (err) { err.textContent = msg; err.classList.add('show'); }
+      if (clr) { clr.classList.add('show', 'is-err-btn'); }
+    }
+    function setFieldValid(inputId, okMsg) {
+      const inp = document.getElementById(inputId);
+      const err = document.getElementById(inputId + 'Err');
+      const ok = document.getElementById(inputId + 'Ok');
+      const clr = document.querySelector(`.cal-clear-btn[data-clear="${inputId}"]`);
+      if (inp) { inp.classList.remove('is-error', 'cal-shake'); inp.classList.add('is-valid'); }
+      if (err) { err.textContent = ''; err.classList.remove('show'); }
+      if (ok && okMsg) { ok.textContent = okMsg; ok.classList.add('show'); }
+      if (clr) { clr.classList.remove('is-err-btn'); }
+    }
+    function clearFieldState(inputId, wipeValue) {
+      const inp = document.getElementById(inputId);
+      const err = document.getElementById(inputId + 'Err');
+      const ok = document.getElementById(inputId + 'Ok');
+      const clr = document.querySelector(`.cal-clear-btn[data-clear="${inputId}"]`);
+      if (inp) {
+        if (wipeValue) { inp.value = ''; inp.focus(); }
+        inp.classList.remove('is-error', 'is-valid', 'cal-shake');
+      }
+      if (err) { err.textContent = ''; err.classList.remove('show'); }
+      if (ok) { ok.textContent = ''; ok.classList.remove('show'); }
+      if (clr) {
+        clr.classList.remove('is-err-btn');
+        if (!inp || !inp.value) clr.classList.remove('show');
+      }
+    }
+    function bindInlineFields(root) {
+      const scope = root || document;
+      scope.querySelectorAll('.cal-clear-btn').forEach(btn => {
+        if (btn.dataset.wired) return;
+        btn.dataset.wired = '1';
+        const targetId = btn.dataset.clear;
+        const inp = document.getElementById(targetId);
+        if (inp) {
+          const syncBtn = () => {
+            if (inp.value && inp.value.length) btn.classList.add('show');
+            else if (!inp.classList.contains('is-error')) btn.classList.remove('show');
+          };
+          inp.addEventListener('input', () => {
+            if (inp.classList.contains('is-error')) clearFieldState(targetId, false);
+            syncBtn();
+          });
+          syncBtn();
+        }
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          clearFieldState(targetId, true);
+          if (inp) inp.dispatchEvent(new Event('input'));
+        });
+      });
+      scope.querySelectorAll('.cal-eye-btn').forEach(btn => {
+        if (btn.dataset.wired) return;
+        btn.dataset.wired = '1';
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById(btn.dataset.eye);
+          if (!inp) return;
+          const isPwd = inp.type === 'password';
+          inp.type = isPwd ? 'text' : 'password';
+          btn.innerHTML = `<i data-lucide="${isPwd ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+          refreshIcons();
+        });
+      });
+    }
+
+    // 5-Attempt 30-Minute Brute-Force Lockout Manager
+    const LOCK_MAX_ATTEMPTS = 5;
+    const LOCK_DURATION_MS = 30 * 60 * 1000;
+    let authLockInterval = null;
+    function getLockKey(email) { return 'cal_lock_' + String(email || 'global').trim().toLowerCase(); }
+    function getLockState(email) {
+      try {
+        const raw = localStorage.getItem(getLockKey(email));
+        const obj = raw ? JSON.parse(raw) : { count: 0, lockedUntil: 0 };
+        if (obj.lockedUntil && Date.now() >= obj.lockedUntil) {
+          localStorage.removeItem(getLockKey(email));
+          return { count: 0, lockedUntil: 0 };
+        }
+        return obj;
+      } catch (e) { return { count: 0, lockedUntil: 0 }; }
+    }
+    function recordFailedLogin(email) {
+      const st = getLockState(email);
+      st.count = (st.count || 0) + 1;
+      if (st.count >= LOCK_MAX_ATTEMPTS) st.lockedUntil = Date.now() + LOCK_DURATION_MS;
+      try { localStorage.setItem(getLockKey(email), JSON.stringify(st)); } catch (e) {}
+      return st;
+    }
+    function clearFailedLogin(email) {
+      try { localStorage.removeItem(getLockKey(email)); } catch (e) {}
+    }
+    function refreshLockoutUI(email) {
+      clearInterval(authLockInterval);
+      const banner = document.getElementById('authLockBanner');
+      const timerEl = document.getElementById('authLockTimer');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      if (!banner || !submitBtn) return false;
+      const st = getLockState(email);
+      if (st.lockedUntil && Date.now() < st.lockedUntil && state.authMode === 'signin') {
+        banner.classList.remove('hidden');
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        const tick = () => {
+          const rem = Math.max(0, Math.ceil((st.lockedUntil - Date.now()) / 1000));
+          const m = Math.floor(rem / 60), s = rem % 60;
+          if (timerEl) timerEl.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+          if (rem <= 0) {
+            clearInterval(authLockInterval);
+            clearFailedLogin(email);
+            banner.classList.add('hidden');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+          }
+        };
+        tick();
+        authLockInterval = setInterval(tick, 1000);
+        return true;
+      } else {
+        banner.classList.add('hidden');
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        return false;
+      }
+    }
+
+    // Profile Completion Calculator (for subtle circular progress ring)
+    function getProfileCompletion() {
+      const p = state.profile;
+      if (!p) return { pct: 0, missing: ['Sign In'] };
+      const addr = p.postal_address || getLocalAddress();
+      const mob = p.mobile || localStorage.getItem('cal_v23_mobile') || '';
+      const checks = [
+        { ok: !!(p.full_name && p.full_name.trim().length >= 2), label: 'Full Name' },
+        { ok: /^[6-9]\d{9}$/.test(String(mob).replace(/\D/g, '')), label: 'Mobile Number' },
+        { ok: !!getAvatarUrl(), label: 'Profile Photo' },
+        { ok: !!(addr && addr.line1 && /^\d{6}$/.test(String(addr.pincode || '')) && addr.district && addr.state), label: 'Postal Address' }
+      ];
+      const done = checks.filter(c => c.ok).length;
+      return { pct: Math.round((done / checks.length) * 100), missing: checks.filter(c => !c.ok).map(c => c.label) };
+    }
+    function getLocalAddress() {
+      try { return JSON.parse(localStorage.getItem('cal_v23_address') || 'null'); } catch (e) { return null; }
+    }
+
     // Verified Fallback Starter Bank (Auto-replaced by Supabase live `questions` table)
     const FALLBACK_QUESTIONS = [
-      { id:'GPAT-2022-001', exam:'GPAT', subExam:'GPAT', year:2022, section:'Pharmacology', subject:'Pharmacology', chapter:'Drug Metabolism', qType:'MCQ', marks:4, neg:1, difficulty:'Easy', q:'Which pair represents the most common Phase I and Phase II drug biotransformation reactions respectively?', opts:{A:'Oxidation and Glucuronidation',B:'Reduction and Acetylation',C:'Hydrolysis and Sulfation',D:'Oxidation and Methylation'}, ans:'A', exp:'CYP450-mediated oxidation is the predominant Phase I reaction, and UGT-catalyzed glucuronidation is the primary Phase II conjugation pathway.' },
-      { id:'GPAT-2022-002', exam:'GPAT', subExam:'GPAT', year:2022, section:'Pharmacology', subject:'Pharmacology', chapter:'Cardiovascular System', qType:'MCQ', marks:4, neg:1, difficulty:'Medium', q:'Which drug exhibits both positive inotropic and negative chronotropic cardiac actions?', opts:{A:'Dobutamine',B:'Isoprenaline',C:'Digoxin',D:'Epinephrine'}, ans:'C', exp:'Digoxin blocks Na+/K+-ATPase to raise intracellular Ca2+ (positive inotropy) while increasing vagal tone to slow heart rate (negative chronotropy).' },
+      { id:'GPAT-2022-001', exam:'GPAT', subExam:'GPAT', year:2022, alsoAskedIn:['RJDI', 'UPSCDI'], section:'Pharmacology', subject:'Pharmacology', chapter:'Drug Metabolism', qType:'MCQ', marks:4, neg:1, difficulty:'Easy', q:'Which pair represents the most common Phase I and Phase II drug biotransformation reactions respectively?', opts:{A:'Oxidation and Glucuronidation',B:'Reduction and Acetylation',C:'Hydrolysis and Sulfation',D:'Oxidation and Methylation'}, ans:'A', exp:'CYP450-mediated oxidation is the predominant Phase I reaction, and UGT-catalyzed glucuronidation is the primary Phase II conjugation pathway.' },
+      { id:'GPAT-2022-002', exam:'GPAT', subExam:'GPAT', year:2022, alsoAskedIn:['TSDI', 'JHDI'], section:'Pharmacology', subject:'Pharmacology', chapter:'Cardiovascular System', qType:'MCQ', marks:4, neg:1, difficulty:'Medium', q:'Which drug exhibits both positive inotropic and negative chronotropic cardiac actions?', opts:{A:'Dobutamine',B:'Isoprenaline',C:'Digoxin',D:'Epinephrine'}, ans:'C', exp:'Digoxin blocks Na+/K+-ATPase to raise intracellular Ca2+ (positive inotropy) while increasing vagal tone to slow heart rate (negative chronotropy).' },
       { id:'GPAT-2022-003', exam:'GPAT', subExam:'GPAT', year:2022, section:'Pharmacology', subject:'Pharmacology', chapter:'Heart Failure', qType:'MCQ', marks:4, neg:1, difficulty:'Easy', q:'Which drug class is clinically established as first-line therapy in heart failure to reduce hospitalization and slow disease progression?', opts:{A:'Loop Diuretics',B:'ACE Inhibitors (ACEIs)',C:'Calcium Channel Blockers',D:'Cardiac Glycosides'}, ans:'B', exp:'ACE inhibitors lower preload, afterload, and maladaptive remodeling, improving survival and reducing hospitalizations in HFrEF.' },
       { id:'GPAT-2022-004', exam:'GPAT', subExam:'GPAT', year:2022, section:'Pharmacology', subject:'Pharmacology', chapter:'Endocrine Pharmacology', qType:'MCQ', marks:4, neg:1, difficulty:'Easy', q:'Which renal glucose transporter is targeted by gliflozins for Type-2 diabetes mellitus therapy?', opts:{A:'SGLT2',B:'GLUT4',C:'SGLT1',D:'GLUT2'}, ans:'A', exp:'SGLT2 in the proximal renal tubule mediates ~90% of glucose reabsorption; inhibiting it induces therapeutic glycosuria.' },
       { id:'GXL-2026-GA01', exam:'GATE_XL', subExam:'GATE_XL', year:2026, section:'General Aptitude', subject:'General Aptitude', chapter:'Quantitative Aptitude', qType:'MCQ', marks:1, neg:0.33, difficulty:'Easy', q:'A bacterial culture doubles every 30 minutes. How many fold will its initial population increase after 3 hours?', opts:{A:'32',B:'64',C:'128',D:'16'}, ans:'B', exp:'Three hours equals six 30-minute generations, giving 2^6 = 64 times the initial population.' },
@@ -648,6 +1038,7 @@
       if (s.has('Engineering')) {
         if (!out.includes('GATE')) out.push('GATE');
       }
+      if (!out.includes('NON_PHARMA')) out.push('NON_PHARMA');
       return out;
     }
     function getVisibleGateBranches() {
@@ -732,6 +1123,10 @@
             marks: Number(r.marks) || 1,
             neg: Number(r.neg_marks) || 0,
             difficulty: r.difficulty || 'Medium',
+            sourceType: r.source_type || 'Verified PYQ',
+            alsoAskedIn: Array.isArray(r.also_asked_in) ? r.also_asked_in : (typeof r.also_asked_in === 'string' && r.also_asked_in.trim() ? r.also_asked_in.split(/[,;|]/).map(s => s.trim()).filter(Boolean) : []),
+
+            officialKeyStatus: r.official_key_status || '',
             q: r.question_text,
             opts: r.option_a ? { A:r.option_a, B:r.option_b, C:r.option_c, D:r.option_d } : {},
             ans: r.correct_answer || '',
@@ -765,7 +1160,7 @@
             full_name: state.user.email.split('@')[0],
             username: state.user.email.split('@')[0],
             email: state.user.email,
-            roll_id: 'PE-2027-USER',
+            roll_id: 'CAL-2027-USER',
             role: 'student',
             is_pro: false,
             streams: state.streams
@@ -776,7 +1171,7 @@
           }
           // Generate referral code if missing
           if (!state.profile.referral_code) {
-            const rc = 'PE-' + (state.profile.username || 'USER').replace(/[^a-zA-Z0-9]/g, '').slice(0, 5).toUpperCase() + String(Math.floor(10 + Math.random() * 89));
+            const rc = 'CAL-' + (state.profile.username || 'USER').replace(/[^a-zA-Z0-9]/g, '').slice(0, 5).toUpperCase() + String(Math.floor(10 + Math.random() * 89));
             state.profile.referral_code = rc;
             try { await sb.from('profiles').update({ referral_code: rc }).eq('id', state.user.id); } catch (e) {}
           }
@@ -822,16 +1217,29 @@
       const admBtn = document.getElementById('topAdminBtn');
       const authLabel = document.getElementById('topAuthLabel');
       const avImg = document.getElementById('topAuthAvatar');
+      const avInit = document.getElementById('topAuthInitials');
+      const avWrap = document.getElementById('topAvatarRingWrap');
+      const avArc = document.getElementById('topAvatarRingArc');
       const avIcon = document.getElementById('topAuthIcon');
       const avUrl = getAvatarUrl();
       if (state.user && state.profile) {
         authLabel.textContent = state.profile.full_name ? state.profile.full_name.split(' ')[0] : ('@' + (state.profile.username || 'Account'));
         admBtn.classList.toggle('hidden', !isAdmin());
-        if (avUrl) { avImg.src = avUrl; avImg.classList.remove('hidden'); avIcon.classList.add('hidden'); }
-        else { avImg.classList.add('hidden'); avIcon.classList.remove('hidden'); }
+        avWrap.classList.remove('hidden');
+        avIcon.classList.add('hidden');
+        if (avUrl) { avImg.src = avUrl; avImg.classList.remove('hidden'); avInit.classList.add('hidden'); }
+        else { avImg.classList.add('hidden'); avInit.classList.remove('hidden'); avInit.textContent = (state.profile.full_name || 'U').slice(0,2).toUpperCase(); }
+        const comp = getProfileCompletion();
+        const dash = 100.5 * (1 - comp.pct / 100);
+        if (avArc) {
+          avArc.setAttribute('stroke-dashoffset', dash.toFixed(1));
+          avArc.setAttribute('stroke', comp.pct >= 100 ? '#34D399' : '#FBBF24');
+        }
+        document.getElementById('topAuthBtn').title = comp.pct < 100 ? `Profile ${comp.pct}% complete (Missing: ${comp.missing.join(', ')})` : 'Profile 100% complete';
       } else {
         authLabel.textContent = 'Sign In';
         admBtn.classList.add('hidden');
+        avWrap.classList.add('hidden');
         avImg.classList.add('hidden');
         avIcon.classList.remove('hidden');
       }
@@ -1513,19 +1921,76 @@
     // =========================================================================
     // 8. TAB 3: QUIZ (Exam -> Subject -> Optional Topic, NO Year, NO Audio, Scroll Feed)
     // =========================================================================
+
+    // Subtle inline source/year + cross-exam suffix at the END of question line (NEVER in active exam/question slip)
+    function formatSourceSuffix(q, mode, testLabel) {
+      if (mode === 'exam' || mode === 'slip') return '';
+      const src = String(q.sourceType || '').toLowerCase();
+      const isReplacement = src.includes('replacement') || src.includes('model');
+      const exName = toExamShort(EXAM_META[q.exam] ? EXAM_META[q.exam].name : q.exam);
+      const baseTag = isReplacement ? 'Practice MCQ' : `${exName} ${q.year || ''}`.trim();
+      const crossList = (q.alsoAskedIn || []).map(toExamShort).filter(x => x && x.toUpperCase() !== exName.toUpperCase());
+      const crossStr = crossList.length ? `Also: ${[...new Set(crossList)].join(', ')}` : '';
+      if (mode === 'solution' && testLabel) {
+        const tl = String(testLabel).toLowerCase();
+        const sameExam = tl.includes(String(q.exam || '').toLowerCase()) || tl.includes(exName.toLowerCase());
+        const sameYear = q.year && tl.includes(String(q.year));
+        const isYearPyq = tl.includes('pyq') && sameExam && sameYear;
+        if (isYearPyq && !isReplacement) {
+          return crossStr ? ` [${crossStr}]` : '';
+        }
+      }
+      const combined = crossStr ? `${baseTag} • ${crossStr}` : baseTag;
+      return combined ? ` [${combined}]` : '';
+    }
+
+    // Helper: detect Non-Pharma question
+    function isNonPharmaQuestion(q) {
+      if (!q) return false;
+      if (q.exam === 'NON_PHARMA') return true;
+      const s = String(q.subject || q.section || '').toLowerCase();
+      return ['general aptitude', 'aptitude', 'quantitative', 'reasoning', 'verbal', 'english', 'gk', 'general knowledge', 'general science', 'mathematics', 'maths'].some(k => s.includes(k));
+    }
+
     function renderQuiz() {
       const box = document.getElementById('tab-quiz');
-      const exams = [...new Set(state.allQuestions.map(q => q.exam))];
-      if (!exams.includes(state.quizState.exam) && exams.length) state.quizState.exam = exams[0];
-      const exQs = state.allQuestions.filter(q => q.exam === state.quizState.exam);
+      if (!state.quizState.focus) state.quizState.focus = 'ALL'; // ALL | PHARMA | NON_PHARMA
+      const allowedSet = new Set(getStreamExams());
+      const isExamAllowed = (ex) => {
+        if (ex === 'NON_PHARMA') return true;
+        if (ex.startsWith('GATE')) return allowedSet.has('GATE');
+        return allowedSet.has(ex);
+      };
+      let streamQuestions = state.allQuestions.filter(q => isExamAllowed(q.exam));
+      if (state.quizState.focus === 'NON_PHARMA') {
+        streamQuestions = state.allQuestions.filter(q => isNonPharmaQuestion(q));
+      } else if (state.quizState.focus === 'PHARMA') {
+        streamQuestions = streamQuestions.filter(q => !isNonPharmaQuestion(q));
+      }
+      const rawExams = [...new Set(streamQuestions.map(q => q.exam))];
+      const exams = ['ALL_EXAMS', ...rawExams];
+      if (!exams.includes(state.quizState.exam)) state.quizState.exam = 'ALL_EXAMS';
+      const exQs = state.quizState.exam === 'ALL_EXAMS'
+        ? streamQuestions
+        : streamQuestions.filter(q => q.exam === state.quizState.exam);
       const subjects = [...new Set(exQs.map(q => q.subject))];
-      if (state.quizState.subject && !subjects.includes(state.quizState.subject)) state.quizState.subject = null;
+      if (state.quizState.subject && state.quizState.subject !== '__ALL_SUBS__' && !subjects.includes(state.quizState.subject)) state.quizState.subject = null;
 
       let contentHtml = '';
       if (!state.quizState.subject) {
         contentHtml = `
-          <div class="text-xs font-bold text-slate-500 mb-2">Choose Subject (${EXAM_META[state.quizState.exam] ? EXAM_META[state.quizState.exam].name : state.quizState.exam})</div>
+          <div class="text-xs font-bold text-slate-500 mb-2">Choose Subject (${state.quizState.exam === 'ALL_EXAMS' ? 'All Exams Mix PYQ' : (EXAM_META[state.quizState.exam] ? EXAM_META[state.quizState.exam].name : state.quizState.exam)})</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <button data-qsub="__ALL_SUBS__" class="qsub-card pe-card rounded-2xl p-4 text-left border-teal-300 bg-teal-50/40 hover:border-teal-500 transition flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 rounded-xl bg-teal-700 text-white font-black text-xs flex items-center justify-center shrink-0">MIX</span>
+                <div class="min-w-0">
+                  <div class="font-extrabold text-sm truncate">${state.quizState.exam === 'ALL_EXAMS' ? 'All Exams Mixed PYQs' : 'All Subjects (Mix Quiz)'}</div>
+                  <div class="text-[11px] text-slate-500">${exQs.length < 25 ? 'Practice Open' : exQs.length + ' Questions'} • Mixed Feed</div>
+                </div>
+              </div>
+              <i data-lucide="shuffle" class="w-4 h-4 text-teal-700 shrink-0"></i>
+            </button>
             ${subjects.map((sub, i) => {
               const cnt = exQs.filter(q => q.subject === sub).length;
               return `
@@ -1542,7 +2007,7 @@
             }).join('')}
           </div>`;
       } else {
-        const subQs = exQs.filter(q => q.subject === state.quizState.subject);
+        const subQs = state.quizState.subject === '__ALL_SUBS__' ? exQs : exQs.filter(q => q.subject === state.quizState.subject);
         const topics = [...new Set(subQs.map(q => q.chapter))];
         const feedQs = state.quizState.topic === 'ALL' ? subQs : subQs.filter(q => q.chapter === state.quizState.topic);
         contentHtml = `
@@ -1551,7 +2016,7 @@
               <i data-lucide="arrow-left" class="w-4 h-4"></i> All Subjects
             </button>
             <div class="flex items-center gap-2">
-              <span class="text-xs font-extrabold">${esc(state.quizState.subject)}</span>
+              <span class="text-xs font-extrabold">${state.quizState.subject === '__ALL_SUBS__' ? (state.quizState.exam === 'ALL_EXAMS' ? 'All Exams Mix' : 'All Subjects Mix') : esc(state.quizState.subject)}</span>
               <select id="quizTopicSel" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-900">
                 <option value="ALL">All Topics (${subQs.length})</option>
                 ${topics.map(t => `<option value="${esc(t)}" ${state.quizState.topic===t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
@@ -1564,13 +2029,29 @@
       }
 
       box.innerHTML = `
+        <!-- 3-Way Focus Mode: All | Pharma Only | Non-Pharma Only -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="inline-flex p-1 rounded-xl bg-slate-200/70 gap-1 text-[11px] font-extrabold">
+            <button data-qfocus="ALL" class="qfocus-pill px-3 py-1.5 rounded-lg transition ${state.quizState.focus==='ALL' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600'}">All (Mix)</button>
+            <button data-qfocus="PHARMA" class="qfocus-pill px-3 py-1.5 rounded-lg transition ${state.quizState.focus==='PHARMA' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600'}">Core / Pharma Only</button>
+            <button data-qfocus="NON_PHARMA" class="qfocus-pill px-3 py-1.5 rounded-lg transition ${state.quizState.focus==='NON_PHARMA' ? 'bg-teal-700 text-white shadow-sm' : 'text-slate-600'}">Non-Pharma Only</button>
+          </div>
+          ${state.quizState.focus === 'NON_PHARMA' ? '<span class="text-[11px] font-bold text-teal-700">GA, Reasoning, Quant, English &amp; GK — zero Pharma Qs</span>' : ''}
+        </div>
         <div class="flex items-center gap-2 overflow-x-auto hide-scroll pb-1">
           ${exams.map(ex => `
-            <button data-qex="${ex}" class="qex-pill px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border ${state.quizState.exam===ex ? 'bg-indigo-600 text-white border-indigo-600' : 'pe-card text-slate-600'}">${EXAM_META[ex] ? EXAM_META[ex].name : ex}</button>`).join('')}
+            <button data-qex="${ex}" class="qex-pill px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border ${state.quizState.exam===ex ? 'bg-indigo-600 text-white border-indigo-600' : 'pe-card text-slate-600'}">${ex === 'ALL_EXAMS' ? 'All Exams (Mix)' : (EXAM_META[ex] ? EXAM_META[ex].name : ex)}</button>`).join('')}
         </div>
         ${contentHtml}
       `;
 
+      box.querySelectorAll('.qfocus-pill').forEach(b => b.addEventListener('click', () => {
+        state.quizState.focus = b.dataset.qfocus;
+        state.quizState.exam = 'ALL_EXAMS';
+        state.quizState.subject = null;
+        state.quizState.topic = 'ALL';
+        renderQuiz(); refreshIcons();
+      }));
       box.querySelectorAll('.qex-pill').forEach(b => b.addEventListener('click', () => {
         state.quizState.exam = b.dataset.qex;
         state.quizState.subject = null;
@@ -1621,7 +2102,7 @@
               <i data-lucide="bookmark" class="w-4 h-4"></i>
             </button>
           </div>
-          <div class="text-sm font-semibold leading-relaxed mb-3.5">${esc(q.q)}</div>
+          <div class="text-sm font-semibold leading-relaxed mb-3.5 flex flex-wrap items-baseline justify-between gap-x-2"><span>${esc(q.q)}</span>${ansObj && formatSourceSuffix(q, 'quiz', '') ? `<span class="text-[11px] font-medium text-slate-400 ml-auto shrink-0">${esc(formatSourceSuffix(q, 'quiz', ''))}</span>` : ''}</div>
           ${optKeys.length ? `
             <div class="space-y-2">
               ${optKeys.map(k => {
@@ -1814,25 +2295,115 @@
       const refCode = (p && p.referral_code) || 'SIGN-IN-FIRST';
 
       box.innerHTML = `
-        <!-- Account Card -->
+        <!-- Account Card with Subtle Circular Completion Ring -->
+        ${(() => {
+          const comp = getProfileCompletion();
+          const dashOff = (169.6 * (1 - comp.pct / 100)).toFixed(1);
+          const ringColor = comp.pct >= 100 ? '#10B981' : '#F59E0B';
+          return `
         <div class="pe-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3.5 min-w-0">
-            <label class="relative w-14 h-14 rounded-2xl bg-teal-700 text-white font-black text-base flex items-center justify-center shrink-0 overflow-hidden cursor-pointer border-2 border-teal-200 group" title="Upload Profile Photo">
-              ${getAvatarUrl() ? `<img src="${getAvatarUrl()}" alt="Profile" class="w-full h-full object-cover" />` : `<span>${p ? esc((p.full_name || 'U').slice(0, 2).toUpperCase()) : 'PE'}</span>`}
-              <span class="absolute inset-x-0 bottom-0 bg-slate-900/70 text-[9px] text-white text-center py-0.5 font-bold">Photo</span>
-              <input id="avatarUploadInp" type="file" accept="image/*" class="hidden" />
-            </label>
+            <div class="cal-ring-wrap w-16 h-16 shrink-0" title="${p ? (comp.pct < 100 ? 'Profile ' + comp.pct + '% complete' : 'Profile 100% complete') : 'Sign in'}">
+              ${p ? `
+              <svg class="cal-ring-svg" viewBox="0 0 60 60">
+                <circle cx="30" cy="30" r="27" fill="none" stroke="#E2E8F0" stroke-width="3.2"></circle>
+                <circle cx="30" cy="30" r="27" fill="none" stroke="${ringColor}" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="${dashOff}"></circle>
+              </svg>` : ''}
+              <label class="relative w-14 h-14 rounded-full bg-indigo-700 text-white font-black text-base flex items-center justify-center shrink-0 overflow-hidden cursor-pointer group" title="Upload Profile Photo">
+                ${getAvatarUrl() ? `<img src="${getAvatarUrl()}" alt="Profile" class="w-full h-full object-cover" />` : `<span>${p ? esc((p.full_name || 'U').slice(0, 2).toUpperCase()) : 'CL'}</span>`}
+                <span class="absolute inset-x-0 bottom-0 bg-slate-900/70 text-[8.5px] text-white text-center py-0.5 font-bold">Photo</span>
+                <input id="avatarUploadInp" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
             <div class="min-w-0">
-              <div class="font-extrabold text-base truncate">${p ? esc(p.full_name || p.username) : 'Guest Student'}</div>
+              <div class="font-extrabold text-base truncate flex items-center gap-2">
+                <span>${p ? esc(p.full_name || p.username) : 'Guest Student'}</span>
+                ${p && comp.pct < 100 ? `<a href="#postalAddressCard" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 shrink-0">${comp.pct}% Profile</a>` : (p ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">✓ Complete</span>` : '')}
+              </div>
               <div class="text-xs text-slate-500 truncate">${p ? `@${esc(p.username)} • ${esc(p.email)}` : 'Sign in to sync scores, rank & revision bank'}</div>
-              ${p ? `<div class="flex items-center gap-2 mt-1"><span class="text-[10px] font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded">${esc(p.roll_id || 'PE-2027')}</span><span class="text-[10px] font-bold px-2 py-0.5 rounded ${p.is_pro ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${p.is_pro ? 'Pro Pass Active' : 'Free Plan'}</span></div>` : ''}
+              ${p ? `<div class="flex flex-wrap items-center gap-2 mt-1"><span class="text-[10px] font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded">${esc(p.roll_id || 'CAL-2027')}</span><span class="text-[10px] font-bold px-2 py-0.5 rounded ${p.is_pro ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${p.is_pro ? 'Pro Pass Active' : 'Free Plan'}</span>${comp.pct < 100 ? `<span class="text-[10px] text-slate-400">Add: ${esc(comp.missing.join(', '))}</span>` : ''}</div>` : ''}
             </div>
           </div>
           <div class="flex items-center gap-2">
             ${isAdmin() ? `<button id="profAdminBtn" class="px-3.5 py-2 rounded-xl bg-purple-600 text-white text-xs font-extrabold">Admin Panel</button>` : ''}
             ${p ? `<button id="profSignOutBtn" class="px-3.5 py-2 rounded-xl bg-red-50 text-red-600 border border-red-200 text-xs font-bold">Sign Out</button>` : `<button id="profSignInBtn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">Sign In / Sign Up</button>`}
           </div>
-        </div>
+        </div>`;
+        })()}
+
+        <!-- Complete Postal Address & Contact Details (Pincode Auto-Fetch) -->
+        ${(() => {
+          const savedAddr = (p && p.postal_address) || getLocalAddress() || {};
+          const savedMob = (p && p.mobile) || localStorage.getItem('cal_v23_mobile') || '';
+          return `
+        <div id="postalAddressCard" class="pe-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-indigo-600"></i> Contact &amp; Complete Postal Address
+            </div>
+            <span id="addrSavedBadge" class="text-[10px] font-bold ${savedAddr.pincode ? 'text-emerald-600' : 'text-amber-600'}">${savedAddr.pincode ? '✓ Saved' : 'Incomplete'}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Mobile Number (+91)</label>
+              <div class="cal-field-wrap">
+                <input id="profMobileInp" type="tel" inputmode="numeric" maxlength="10" value="${esc(savedMob)}" placeholder="10-digit mobile number" class="cal-input !py-2 !text-xs" />
+                <button type="button" class="cal-clear-btn" data-clear="profMobileInp" aria-label="Clear">×</button>
+              </div>
+              <div id="profMobileInpErr" class="cal-err-msg"></div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">6-Digit Pincode <span id="pinSpin" class="hidden text-indigo-600 font-semibold">(Fetching...)</span></label>
+              <div class="cal-field-wrap">
+                <input id="addrPinInp" type="text" inputmode="numeric" maxlength="6" value="${esc(savedAddr.pincode || '')}" placeholder="e.g., 226001" class="cal-input !py-2 !text-xs font-mono" />
+                <button type="button" class="cal-clear-btn" data-clear="addrPinInp" aria-label="Clear">×</button>
+              </div>
+              <div id="addrPinInpErr" class="cal-err-msg"></div>
+              <div id="addrPinInpOk" class="cal-ok-msg"></div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">House / Flat / Building No.</label>
+              <div class="cal-field-wrap">
+                <input id="addrLine1Inp" type="text" value="${esc(savedAddr.line1 || '')}" placeholder="House No., Floor, Building" class="cal-input !py-2 !text-xs" />
+                <button type="button" class="cal-clear-btn" data-clear="addrLine1Inp" aria-label="Clear">×</button>
+              </div>
+              <div id="addrLine1InpErr" class="cal-err-msg"></div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Street / Area / Locality</label>
+              <div class="cal-field-wrap">
+                <input id="addrLine2Inp" type="text" value="${esc(savedAddr.line2 || '')}" placeholder="Colony, Road, Village/Town" class="cal-input !py-2 !text-xs" />
+                <button type="button" class="cal-clear-btn" data-clear="addrLine2Inp" aria-label="Clear">×</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Landmark <span class="text-slate-400 font-normal">(Optional)</span></label>
+              <div class="cal-field-wrap">
+                <input id="addrLandmarkInp" type="text" value="${esc(savedAddr.landmark || '')}" placeholder="Near school, hospital, etc." class="cal-input !py-2 !text-xs" />
+                <button type="button" class="cal-clear-btn" data-clear="addrLandmarkInp" aria-label="Clear">×</button>
+              </div>
+            </div>
+            <div id="addrPoWrap" class="${savedAddr.postOffice ? '' : 'hidden'}">
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Post Office / Locality</label>
+              <select id="addrPoSel" class="cal-input !py-2 !text-xs !pr-3">
+                ${savedAddr.postOffice ? `<option value="${esc(savedAddr.postOffice)}">${esc(savedAddr.postOffice)}</option>` : ''}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">District <span class="text-slate-400 font-normal">(Auto-filled)</span></label>
+              <input id="addrDistrictInp" type="text" value="${esc(savedAddr.district || '')}" placeholder="Auto-fetched from Pincode" class="cal-input !py-2 !text-xs !pr-3 bg-slate-50" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">State <span class="text-slate-400 font-normal">(Auto-filled)</span></label>
+              <input id="addrStateInp" type="text" value="${esc(savedAddr.state || '')}" placeholder="Auto-fetched from Pincode" class="cal-input !py-2 !text-xs !pr-3 bg-slate-50" />
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div id="addrSaveOk" class="cal-ok-msg"></div>
+            <button id="saveAddressBtn" class="ml-auto px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold hover:bg-indigo-700 transition">Save Postal Address</button>
+          </div>
+        </div>`;
+        })()}
 
         <!-- My Exam Streams (Multi-Select) -->
         <div class="pe-card rounded-2xl p-4 space-y-3">
@@ -1857,10 +2428,17 @@
             <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
               <i data-lucide="crown" class="w-4 h-4 text-amber-500"></i> Subscription &amp; Pro Pass
             </div>
-            <p class="text-xs text-slate-600">Have an Admin-issued PharmaEdge Pro Pass Code? Redeem it below:</p>
-            <div class="flex gap-2">
-              <input id="redeemCodeInp" type="text" placeholder="Enter Pass Code" class="flex-1 px-3 py-2 text-xs font-bold uppercase rounded-xl border border-slate-300 bg-white text-slate-900" />
-              <button id="redeemCodeBtn" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Activate</button>
+            <p class="text-xs text-slate-600">Have an Admin-issued Calibra Pro Pass Code? Redeem it below:</p>
+            <div class="flex gap-2 items-start">
+              <div class="flex-1">
+                <div class="cal-field-wrap">
+                  <input id="redeemCodeInp" type="text" placeholder="Enter Pass Code" class="cal-input !py-2 !text-xs font-bold uppercase" />
+                  <button type="button" class="cal-clear-btn" data-clear="redeemCodeInp" aria-label="Clear">×</button>
+                </div>
+                <div id="redeemCodeInpErr" class="cal-err-msg"></div>
+                <div id="redeemCodeInpOk" class="cal-ok-msg"></div>
+              </div>
+              <button id="redeemCodeBtn" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 shrink-0">Activate</button>
             </div>
           </div>
 
@@ -1882,9 +2460,17 @@
             <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
               <i data-lucide="key-round" class="w-4 h-4 text-indigo-600"></i> Change Password
             </div>
-            <div class="flex gap-2">
-              <input id="newPassInp" type="password" placeholder="New Password (min 6 chars)" class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white text-slate-900" />
-              <button id="updatePassBtn" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Update</button>
+            <div class="flex gap-2 items-start">
+              <div class="flex-1">
+                <div class="cal-field-wrap">
+                  <input id="newPassInp" type="password" placeholder="Strong password (8+ chars, A-z, 0-9, !@#)" class="cal-input with-eye !py-2 !text-xs" />
+                  <button type="button" class="cal-clear-btn with-eye" data-clear="newPassInp" aria-label="Clear">×</button>
+                  <button type="button" class="cal-eye-btn" data-eye="newPassInp" aria-label="Toggle"><i data-lucide="eye" class="w-3.5 h-3.5"></i></button>
+                </div>
+                <div id="newPassInpErr" class="cal-err-msg"></div>
+                <div id="newPassInpOk" class="cal-ok-msg"></div>
+              </div>
+              <button id="updatePassBtn" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0">Update</button>
             </div>
           </div>
           <div class="pe-card rounded-2xl p-4 flex items-center justify-between">
@@ -1964,28 +2550,121 @@
         updateHeaderUI(); renderProfile(); refreshIcons(); showToast('Streams updated!');
       }));
 
-      document.getElementById('copyRefBtn').addEventListener('click', () => copyText(`Join PharmaEdge CBT & Official PYQ Practice using my referral code ${refCode}: https://pharmaedge.pharmaedge.workers.dev`));
+      document.getElementById('copyRefBtn').addEventListener('click', () => copyText(`Join Calibra CBT & Official PYQ Practice using my referral code ${refCode}: https://pharmaedge.pharmaedge.workers.dev`));
       document.getElementById('toggleDarkBtn').addEventListener('click', () => {
         const dark = document.documentElement.classList.toggle('dark');
         try { localStorage.setItem('pe_v2_dark', dark ? '1' : '0'); } catch (e) {}
         renderProfile(); refreshIcons();
       });
+      bindInlineFields(box);
+      // India Post Pincode Auto-Fetch (District + State + Post Office)
+      const pinInp = document.getElementById('addrPinInp');
+      if (pinInp) {
+        let lastPin = '';
+        pinInp.addEventListener('input', async () => {
+          const pin = pinInp.value.replace(/\D/g, '').slice(0, 6);
+          if (pinInp.value !== pin) pinInp.value = pin;
+          if (pin.length < 6) { lastPin = ''; clearFieldState('addrPinInp', false); return; }
+          if (pin === lastPin) return;
+          lastPin = pin;
+          const sp = document.getElementById('pinSpin');
+          if (sp) sp.classList.remove('hidden');
+          try {
+            const res = await fetch('https://api.postalpincode.in/pincode/' + pin);
+            const arr = await res.json();
+            const item = Array.isArray(arr) ? arr[0] : null;
+            if (item && item.Status === 'Success' && item.PostOffice && item.PostOffice.length) {
+              const first = item.PostOffice[0];
+              document.getElementById('addrDistrictInp').value = first.District || '';
+              document.getElementById('addrStateInp').value = first.State || '';
+              const poSel = document.getElementById('addrPoSel');
+              const poWrap = document.getElementById('addrPoWrap');
+              if (poSel && poWrap) {
+                poSel.innerHTML = item.PostOffice.map(po => `<option value="${esc(po.Name)}">${esc(po.Name)} (${esc(po.Block || po.District)})</option>`).join('');
+                poWrap.classList.remove('hidden');
+              }
+              setFieldValid('addrPinInp', `✓ ${first.District}, ${first.State}`);
+            } else {
+              setFieldError('addrPinInp', 'Invalid 6-digit Pincode — please check and try again.');
+            }
+          } catch (e) {
+            setFieldError('addrPinInp', 'Could not auto-fetch Pincode right now — enter District & State manually.');
+          } finally {
+            if (sp) sp.classList.add('hidden');
+          }
+        });
+      }
+      const saveAddrBtn = document.getElementById('saveAddressBtn');
+      if (saveAddrBtn) {
+        saveAddrBtn.addEventListener('click', async () => {
+          const mob = document.getElementById('profMobileInp').value.replace(/\D/g, '');
+          const pin = document.getElementById('addrPinInp').value.replace(/\D/g, '');
+          const line1 = document.getElementById('addrLine1Inp').value.trim();
+          const line2 = document.getElementById('addrLine2Inp').value.trim();
+          const landmark = document.getElementById('addrLandmarkInp').value.trim();
+          const district = document.getElementById('addrDistrictInp').value.trim();
+          const stName = document.getElementById('addrStateInp').value.trim();
+          const poSel = document.getElementById('addrPoSel');
+          const postOffice = poSel ? poSel.value : '';
+          let ok = true;
+          if (mob && !/^[6-9]\d{9}$/.test(mob)) { setFieldError('profMobileInp', 'Enter a valid 10-digit Indian mobile number.'); ok = false; }
+          if (!/^\d{6}$/.test(pin)) { setFieldError('addrPinInp', 'Enter a valid 6-digit Pincode.'); ok = false; }
+          if (!line1) { setFieldError('addrLine1Inp', 'Enter House / Flat / Building number.'); ok = false; }
+          if (!ok) return;
+          const addrObj = { line1, line2, landmark, postOffice, pincode: pin, district, state: stName };
+          try {
+            localStorage.setItem('cal_v23_address', JSON.stringify(addrObj));
+            if (mob) localStorage.setItem('cal_v23_mobile', mob);
+          } catch (e) {}
+          if (state.profile) {
+            state.profile.postal_address = addrObj;
+            if (mob) state.profile.mobile = mob;
+          }
+          if (sb && state.user) {
+            try {
+              await sb.from('profiles').update({ mobile: mob || null, postal_address: addrObj }).eq('id', state.user.id);
+            } catch (e) {}
+          }
+          const okEl = document.getElementById('addrSaveOk');
+          if (okEl) { okEl.textContent = '✓ Postal address saved!'; okEl.classList.add('show'); }
+          updateHeaderUI(); renderProfile(); refreshIcons();
+        });
+      }
       document.getElementById('updatePassBtn').addEventListener('click', async () => {
-        if (!sb || !state.user) { showToast('Please Sign In first.'); return; }
-        const np = document.getElementById('newPassInp').value.trim();
-        if (np.length < 6) { showToast('Password must be at least 6 characters.'); return; }
+        if (!sb || !state.user) { setFieldError('newPassInp', 'Please Sign In first.'); return; }
+        const np = document.getElementById('newPassInp').value;
+        const pwCheck = evalStrongPassword(np);
+        if (!pwCheck.valid) {
+          setFieldError('newPassInp', 'Password must be 8+ chars with Uppercase, Lowercase, Number & Special char.');
+          return;
+        }
         const { error } = await sb.auth.updateUser({ password: np });
-        if (error) showToast(error.message);
-        else { document.getElementById('newPassInp').value = ''; showToast('Password updated successfully!'); }
+        if (error) setFieldError('newPassInp', error.message);
+        else {
+          clearFieldState('newPassInp', true);
+          setFieldValid('newPassInp', '✓ Password updated securely!');
+        }
       });
-      document.getElementById('redeemCodeBtn').addEventListener('click', async () => {
-        if (!sb || !state.user) { showToast('Please Sign In first.'); return; }
-        const code = document.getElementById('redeemCodeInp').value.trim().toUpperCase();
-        if (!code) return;
+      const redeemBtn = document.getElementById('redeemCodeBtn');
+      const redeemInp = document.getElementById('redeemCodeInp');
+      const doRedeem = async () => {
+        if (!sb || !state.user) { setFieldError('redeemCodeInp', 'Please Sign In to redeem a Pro Pass code.'); return; }
+        const code = redeemInp.value.trim().toUpperCase();
+        if (!code) { setFieldError('redeemCodeInp', 'Enter a pass code first.'); return; }
+        redeemBtn.disabled = true;
+        redeemBtn.innerHTML = '<span class="cal-spinner"></span>';
         const { data, error } = await sb.rpc('redeem_pass_code', { p_code: code });
-        if (error) showToast(error.message);
-        else { showToast(data || 'Pro Pass Activated!'); await loadUserSession(); }
-      });
+        redeemBtn.disabled = false;
+        redeemBtn.textContent = 'Activate';
+        if (error) {
+          setFieldError('redeemCodeInp', error.message || 'Invalid or already redeemed promo code.');
+        } else {
+          setFieldValid('redeemCodeInp', '✓ ' + (data || 'Pro Pass Activated!'));
+          await loadUserSession();
+        }
+      };
+      redeemBtn.addEventListener('click', doRedeem);
+      redeemInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doRedeem(); } });
       document.getElementById('sendContactBtn').addEventListener('click', () => sendUserMessage('contact', 'contactMsgInp'));
       document.getElementById('sendSuggestBtn').addEventListener('click', () => sendUserMessage('suggestion', 'suggestMsgInp'));
       const avInp = document.getElementById('avatarUploadInp');
@@ -2050,19 +2729,7 @@
     // =========================================================================
     function prepareCbtLaunch(examCode, label, testKey, questions, liveTestId, customMins) {
       if (!questions || !questions.length) { showToast('No questions available yet.'); return; }
-      if (examCode === 'GATE_XL') {
-        const optSecs = GATE_XL_OPTS.filter(o => questions.some(q => q.section === o.key));
-        if (optSecs.length >= 2) {
-          state.pendingLaunch = { examCode, label, testKey, questions, liveTestId, customMins };
-          const box = document.getElementById('gateXlCheckboxes');
-          box.innerHTML = GATE_XL_OPTS.map((o, i) => `
-            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 text-xs font-bold cursor-pointer">
-              <input type="checkbox" value="${esc(o.key)}" class="gxl-opt accent-indigo-600" ${i < 2 ? 'checked' : ''} /> ${esc(o.label)}
-            </label>`).join('');
-          document.getElementById('gateXlModal').classList.remove('hidden');
-          return;
-        }
-      }
+      // Real GATE XL CBT behavior: show ALL compulsory + optional sections inside the exam directly (no pre-exam section lock).
       showInstructionsScreen({ examCode, label, testKey, questions, liveTestId, customMins });
     }
 
@@ -2095,7 +2762,7 @@
           <ul class="list-disc pl-5 space-y-1">
             <li>Click <strong>Save &amp; Next</strong> to save your answer and move to the next question.</li>
             <li>Click <strong>Mark &amp; Next</strong> to flag a question for review.</li>
-            <li>${cfg.examCode.startsWith('GATE') ? 'GATE Marking: 1-mark MCQ (-1/3), 2-mark MCQ (-2/3), MSQ &amp; NAT have zero negative marking (no partial marks in MSQ).' : 'Each question displays its exact positive and negative marking in the header.'}</li>
+            <li>${cfg.examCode.startsWith('GATE') ? (getGateBranchRule(cfg.examCode).note + ' Marking: 1-mark MCQ (-1/3), 2-mark MCQ (-2/3); MSQ &amp; NAT have 0 negative marking.') : 'Each question displays its exact positive and negative marking in the header.'}</li>
             <li>Detailed Analysis, Leaderboard, Difficulty %, and Continuous Scroll Solutions unlock immediately after submission${cfg.liveTestId ? ' (Live Test Leaderboard unlocks after the 24-hour window).' : '.'}</li>
           </ul>
         </div>`;
@@ -2110,11 +2777,16 @@
       document.getElementById('pwaInstallBanner').classList.add('hidden');
 
       const secs = [...new Set(cfg.questions.map(q => q.section || 'General'))];
+      const gateRule = getGateBranchRule(cfg.examCode);
+      const optSecs = (gateRule && gateRule.maxOptional > 0) ? secs.filter(s => !isCompulsoryGateSection(cfg.examCode, s)) : [];
       const totalSecs = (cfg.mins || 60) * 60;
       clearInterval(state.cbt.timerId);
       state.cbt = {
         active: true, examCode: cfg.examCode, testKey: cfg.testKey, liveTestId: cfg.liveTestId || null,
         label: cfg.label, questions: cfg.questions, sections: secs, activeSection: secs[0] || 'General',
+        gateMaxOptional: (gateRule && optSecs.length > gateRule.maxOptional) ? gateRule.maxOptional : 0,
+        optionalSections: optSecs,
+        selectedOptional: [], // Official GATE CBT: candidate ticks checkboxes inside exam!
         idx: 0, answers: {}, status: {}, qTime: {}, lastEnterTs: Date.now(),
         remainingSecs: totalSecs, totalSecs, timerId: null, paletteOpen: window.innerWidth >= 1024
       };
@@ -2130,7 +2802,7 @@
       const cTxt = document.getElementById('cbtSideAvatar');
       if (avUrl) { cImg.src = avUrl; cImg.classList.remove('hidden'); cTxt.classList.add('hidden'); }
       else { cImg.classList.add('hidden'); cTxt.classList.remove('hidden'); cTxt.textContent = nm.slice(0, 2).toUpperCase(); }
-      document.getElementById('cbtSideRoll').textContent = (state.profile && state.profile.roll_id) || 'PE-2027-0000';
+      document.getElementById('cbtSideRoll').textContent = (state.profile && state.profile.roll_id) || 'CAL-2027-0000';
 
       applyPaletteVisibility();
       document.getElementById('cbtView').classList.remove('hidden');
@@ -2183,13 +2855,58 @@
     function renderCbtScreen() {
       const c = state.cbt;
       const q = c.questions[c.idx];
-      // Section tabs
-      document.getElementById('cbtSectionTabs').innerHTML = c.sections.map(sec => `
-        <button data-csec="${esc(sec)}" class="csec-btn px-3 py-1 rounded-lg text-[11px] font-bold shrink-0 ${c.activeSection===sec ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}">${esc(sec)}</button>`).join('');
-      document.querySelectorAll('.csec-btn').forEach(b => b.addEventListener('click', () => {
+      // Official Branch-Aware Section Tabs (with In-Exam Checkboxes for GATE XL / XE / AR / GE / RA)
+      const isSecOptional = (sec) => c.gateMaxOptional > 0 && c.optionalSections.includes(sec);
+      const isSecTicked = (sec) => !isSecOptional(sec) || c.selectedOptional.includes(sec);
+      const activeLocked = !isSecTicked(c.activeSection);
+
+      document.getElementById('cbtSectionTabs').innerHTML = c.sections.map(sec => {
+        const opt = isSecOptional(sec);
+        const ticked = isSecTicked(sec);
+        const isAct = c.activeSection === sec;
+        return `
+          <div data-csec="${esc(sec)}" class="csec-btn cbt-sec-pill ${isAct ? 'active' : ''} ${opt && !ticked ? 'opt-unticked' : ''}">
+            ${opt ? `<input type="checkbox" data-optchk="${esc(sec)}" class="cbt-opt-chk w-3.5 h-3.5 accent-emerald-500 cursor-pointer" ${ticked ? 'checked' : ''} title="Tick to select optional section (max ${c.gateMaxOptional})" />` : ''}
+            <span>${esc(sec)}</span>
+          </div>`;
+      }).join('');
+
+      document.querySelectorAll('.csec-btn').forEach(b => b.addEventListener('click', (e) => {
+        if (e.target && e.target.classList.contains('cbt-opt-chk')) return;
         const firstIdx = c.questions.findIndex(x => (x.section || 'General') === b.dataset.csec);
         if (firstIdx >= 0) goToCbtQ(firstIdx);
       }));
+
+      // Official GATE Optional Checkbox Handler (Tick up to maxOptional; Uncheck/Switch -> Official RESET / BACK modal)
+      document.querySelectorAll('.cbt-opt-chk').forEach(chk => chk.addEventListener('change', (e) => {
+        e.stopPropagation();
+        const sec = chk.dataset.optchk;
+        const wantsCheck = chk.checked;
+        if (wantsCheck) {
+          if (c.selectedOptional.length < c.gateMaxOptional) {
+            c.selectedOptional.push(sec);
+            const firstIdx = c.questions.findIndex(x => (x.section || 'General') === sec);
+            if (firstIdx >= 0) goToCbtQ(firstIdx); else renderCbtScreen();
+          } else {
+            chk.checked = false;
+            openGateSwitchModal(sec);
+          }
+        } else {
+          chk.checked = true; // Keep checked until confirmed via official RESET button
+          openGateResetModal(sec);
+        }
+      }));
+
+      // Disable Save & Next / Mark & Next when viewing an unticked optional section (Official GATE Instruction #15)
+      const saveBtn = document.getElementById('cbtSaveNextBtn');
+      const markBtn = document.getElementById('cbtMarkNextBtn');
+      const clrBtn = document.getElementById('cbtClearBtn');
+      [saveBtn, markBtn, clrBtn].forEach(btn => {
+        if (!btn) return;
+        btn.disabled = activeLocked;
+        btn.classList.toggle('opacity-40', activeLocked);
+        btn.classList.toggle('cursor-not-allowed', activeLocked);
+      });
 
       // Header & Marks (ZERO difficulty / attempt% during attempt!)
       document.getElementById('cbtQHeader').textContent = `Question No. ${c.idx + 1} (${q.qType})`;
@@ -2203,8 +2920,13 @@
       // Options area (MCQ / MSQ / NAT)
       const optBox = document.getElementById('cbtOptionsArea');
       const curAns = c.answers[c.idx];
+      const lockBanner = activeLocked ? `
+        <div class="mb-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold flex items-center justify-between gap-2">
+          <span>View-Only Mode: Tick the checkbox next to <strong>${esc(c.activeSection)}</strong> in the top bar to attempt &amp; save answers (max ${c.gateMaxOptional} optional sections).</span>
+          <button type="button" id="quickTickSecBtn" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold shrink-0">Tick Section</button>
+        </div>` : '';
       if (q.qType === 'NAT') {
-        optBox.innerHTML = `
+        optBox.innerHTML = lockBanner + `
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 max-w-xs space-y-3">
             <label class="text-xs font-bold text-slate-600 block">Enter Numerical Answer:</label>
             <input id="natInput" type="text" value="${esc(curAns || '')}" placeholder="e.g., 0.17" class="w-full px-3 py-2.5 text-base font-mono font-bold bg-white border border-slate-300 rounded-xl text-slate-900" />
@@ -2223,7 +2945,7 @@
         }));
       } else if (q.qType === 'MSQ') {
         const chosenSet = new Set(Array.isArray(curAns) ? curAns : []);
-        optBox.innerHTML = Object.entries(q.opts || {}).filter(([,v]) => v).map(([k, v]) => `
+        optBox.innerHTML = lockBanner + Object.entries(q.opts || {}).filter(([,v]) => v).map(([k, v]) => `
           <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${chosenSet.has(k) ? 'border-indigo-500 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
             <input type="checkbox" value="${k}" class="msq-chk mt-0.5 accent-indigo-600" ${chosenSet.has(k) ? 'checked' : ''} />
             <span class="text-sm text-slate-800"><strong>${k}.</strong> ${esc(v)}</span>
@@ -2234,7 +2956,7 @@
           renderCbtScreen();
         }));
       } else {
-        optBox.innerHTML = Object.entries(q.opts || {}).filter(([,v]) => v).map(([k, v]) => `
+        optBox.innerHTML = lockBanner + Object.entries(q.opts || {}).filter(([,v]) => v).map(([k, v]) => `
           <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${curAns === k ? 'border-indigo-500 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
             <input type="radio" name="cbtMcq" value="${k}" class="mcq-rad mt-0.5 accent-indigo-600" ${curAns === k ? 'checked' : ''} />
             <span class="text-sm text-slate-800"><strong>${k}.</strong> ${esc(v)}</span>
@@ -2243,6 +2965,15 @@
           c.answers[c.idx] = rad.value;
           renderCbtScreen();
         }));
+      }
+
+      if (activeLocked) {
+        optBox.querySelectorAll('input, .nat-key').forEach(el => { el.disabled = true; });
+        const qt = document.getElementById('quickTickSecBtn');
+        if (qt) qt.addEventListener('click', () => {
+          const chk = document.querySelector(`.cbt-opt-chk[data-optchk="${c.activeSection.replace(/"/g, '\"')}"]`);
+          if (chk) { chk.checked = true; chk.dispatchEvent(new Event('change')); }
+        });
       }
 
       // Update Legend & Palette Grid
@@ -2300,6 +3031,65 @@
       return { state: ok ? 'correct' : 'wrong', marks: ok ? q.marks : -Math.abs(q.neg || 0), chosenStr: chosen };
     }
 
+    function resetGateSectionAnswers(secName) {
+      const c = state.cbt;
+      c.questions.forEach((q, i) => {
+        if ((q.section || 'General') === secName) {
+          delete c.answers[i];
+          c.status[i] = 'not-visited';
+        }
+      });
+      c.selectedOptional = c.selectedOptional.filter(s => s !== secName);
+    }
+    function openGateResetModal(secName) {
+      const modal = document.getElementById('gateResetModal');
+      document.getElementById('gateResetTitle').textContent = `Deselect "${secName}"?`;
+      document.getElementById('gateResetDesc').textContent = 'Deselecting the checkbox will DELETE all the answers for questions in this Section. Do you want to deselect this Section?';
+      const tbl = document.getElementById('gateResetTableWrap');
+      tbl.classList.add('hidden'); tbl.innerHTML = '';
+      modal.classList.remove('hidden');
+      document.getElementById('gateResetBackBtn').onclick = () => modal.classList.add('hidden');
+      document.getElementById('gateResetConfirmBtn').onclick = () => {
+        resetGateSectionAnswers(secName);
+        modal.classList.add('hidden');
+        renderCbtScreen();
+      };
+      refreshIcons();
+    }
+    function openGateSwitchModal(newSecName) {
+      const c = state.cbt;
+      const modal = document.getElementById('gateResetModal');
+      document.getElementById('gateResetTitle').textContent = `Switch Optional Section to "${newSecName}"`;
+      document.getElementById('gateResetDesc').textContent = `You already selected ${c.gateMaxOptional} optional section(s). Choose one section below to RESET (its saved answers will be deleted) and replace with ${newSecName}:`;
+      const tbl = document.getElementById('gateResetTableWrap');
+      tbl.innerHTML = `
+        <div class="rounded-xl border border-slate-200 overflow-hidden text-xs">
+          <table class="w-full text-left">
+            <thead class="bg-slate-100 text-[10px] uppercase"><tr><th class="p-2">Reset</th><th class="p-2">Selected Section</th><th class="p-2 text-right">Answered Qs</th></tr></thead>
+            <tbody class="divide-y divide-slate-200">
+              ${c.selectedOptional.map((s, idx) => {
+                const ansCount = c.questions.reduce((acc, q, i) => acc + ((q.section === s && hasResponse(i)) ? 1 : 0), 0);
+                return `<tr><td class="p-2"><input type="radio" name="gateResetPick" value="${esc(s)}" ${idx===0?'checked':''} class="accent-red-600" /></td><td class="p-2 font-bold">${esc(s)}</td><td class="p-2 text-right font-mono font-bold">${ansCount}</td></tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>`;
+      tbl.classList.remove('hidden');
+      modal.classList.remove('hidden');
+      document.getElementById('gateResetBackBtn').onclick = () => modal.classList.add('hidden');
+      document.getElementById('gateResetConfirmBtn').onclick = () => {
+        const picked = document.querySelector('input[name="gateResetPick"]:checked');
+        if (picked) {
+          resetGateSectionAnswers(picked.value);
+          c.selectedOptional.push(newSecName);
+        }
+        modal.classList.add('hidden');
+        const firstIdx = c.questions.findIndex(x => (x.section || 'General') === newSecName);
+        if (firstIdx >= 0) goToCbtQ(firstIdx); else renderCbtScreen();
+      };
+      refreshIcons();
+    }
+
     async function finalizeCbtSubmission() {
       recordCurrentQTime();
       clearInterval(state.cbt.timerId);
@@ -2315,7 +3105,14 @@
       const items = [];
       const qaInserts = [];
 
-      c.questions.forEach((q, i) => {
+      // Official GATE CBT: only Compulsory + Ticked Optional sections are evaluated!
+      const evalQs = c.questions.map((q, i) => ({ q, i })).filter(({ q }) => {
+        if (!c.gateMaxOptional) return true;
+        const sec = q.section || 'General';
+        return isCompulsoryGateSection(c.examCode, sec) || c.selectedOptional.includes(sec);
+      });
+
+      evalQs.forEach(({ q, i }) => {
         maxMarks += q.marks;
         const sec = q.section || 'General';
         if (!secStats[sec]) secStats[sec] = { total:0, maxMarks:0, pos:0, neg:0, skippedMarks:0, correct:0, wrong:0, skipped:0, timeSec:0 };
@@ -2659,7 +3456,7 @@
                     <button data-solbm="${esc(q.id)}" class="sol-bm-btn p-1 rounded ${bm ? 'text-amber-500' : 'text-slate-400'}"><i data-lucide="bookmark" class="w-4 h-4"></i></button>
                   </div>
                 </div>
-                <div class="text-sm font-medium leading-relaxed">${esc(q.q)}</div>
+                <div class="text-sm font-medium leading-relaxed flex flex-wrap items-baseline justify-between gap-x-2"><span>${esc(q.q)}</span>${formatSourceSuffix(q, 'solution', r.label) ? `<span class="text-[11px] font-normal text-slate-400 ml-auto shrink-0">${esc(formatSourceSuffix(q, 'solution', r.label))}</span>` : ''}</div>
                 ${opts.length ? `
                   <div class="space-y-2">
                     ${opts.map(([k, v]) => {
@@ -2851,12 +3648,13 @@
         box.innerHTML = `
           <div class="font-extrabold text-sm mb-2">Registered Students (${(data || []).length})</div>
           <div class="overflow-x-auto"><table class="w-full text-left">
-            <thead class="bg-slate-100 uppercase text-[10px]"><tr><th class="p-2">Name</th><th class="p-2">Email</th><th class="p-2">Streams</th><th class="p-2">Plan</th><th class="p-2">Actions</th></tr></thead>
+            <thead class="bg-slate-100 uppercase text-[10px]"><tr><th class="p-2">Name</th><th class="p-2">Mobile</th><th class="p-2">Email / City</th><th class="p-2">Streams</th><th class="p-2">Plan</th><th class="p-2">Actions</th></tr></thead>
             <tbody class="divide-y divide-slate-200">
               ${(data || []).map(u => `
                 <tr>
                   <td class="p-2 font-bold">${esc(u.full_name || u.username)}</td>
-                  <td class="p-2">${esc(u.email)}</td>
+                  <td class="p-2 font-mono text-[11px] font-bold text-slate-700">${u.mobile ? '+91 ' + esc(u.mobile) : '<span class="text-slate-400">—</span>'}</td>
+                  <td class="p-2"><div>${esc(u.email)}</div>${u.postal_address && u.postal_address.pincode ? `<div class="text-[10px] text-slate-500">${esc(u.postal_address.district || '')}, ${esc(u.postal_address.state || '')} (${esc(u.postal_address.pincode)})</div>` : ''}</td>
                   <td class="p-2">${(u.streams || ['Pharmacy']).join(', ')}</td>
                   <td class="p-2 font-bold ${u.is_pro ? 'text-emerald-600' : 'text-slate-400'}">${u.is_pro ? 'Pro' : 'Free'}</td>
                   <td class="p-2 flex gap-1.5">
@@ -2885,7 +3683,7 @@
             ${(data || []).map(c => `<div class="p-2.5 rounded-xl border border-slate-200 flex justify-between"><span class="font-mono font-bold">${esc(c.code)}</span><span class="${c.is_used ? 'text-slate-400' : 'text-emerald-600 font-bold'}">${c.is_used ? 'Redeemed' : 'Active'}</span></div>`).join('')}
           </div>`;
         document.getElementById('genCodeBtn').addEventListener('click', async () => {
-          const code = document.getElementById('newCodeInp').value.trim().toUpperCase() || ('PEPRO-' + Math.random().toString(36).substring(2, 8).toUpperCase());
+          const code = document.getElementById('newCodeInp').value.trim().toUpperCase() || ('CALPRO-' + Math.random().toString(36).substring(2, 8).toUpperCase());
           const { error } = await sb.from('pass_codes').insert({ code, created_by: state.user.id });
           if (error) showToast(error.message);
           else { showToast('Generated: ' + code); renderAdminTab(); }
@@ -2928,7 +3726,7 @@
                   <div class="p-3.5 rounded-xl border border-slate-200 space-y-2">
                     <div class="flex flex-wrap justify-between gap-2">
                       <span class="font-bold">${esc(m.user_name)} (${esc(m.user_email)})</span>
-                      <a href="mailto:${esc(m.user_email)}?subject=PharmaEdge%20Support%20Reply" class="text-indigo-600 font-bold hover:underline">Reply via Gmail</a>
+                      <a href="mailto:${esc(m.user_email)}?subject=Calibra%20Support%20Reply" class="text-indigo-600 font-bold hover:underline">Reply via Gmail</a>
                     </div>
                     <div class="text-slate-800">${esc(m.message)}</div>
                     ${m.admin_reply ? `<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold">Your Reply: ${esc(m.admin_reply)}</div>` : ''}
@@ -3076,10 +3874,14 @@
         log.textContent = '0 rows fetched. Make sure the Google Sheet is shared as "Anyone with the link -> Viewer".';
         return;
       }
-      const { error } = await sb.from('questions').upsert(batch, { onConflict: 'q_id' });
+      // Deduplicate by q_id (later separate exam sheets override older starter master rows)
+      const dedupMap = new Map();
+      batch.forEach(row => dedupMap.set(row.q_id, row));
+      const cleanBatch = Array.from(dedupMap.values());
+      const { error } = await sb.from('questions').upsert(cleanBatch, { onConflict: 'q_id' });
       if (error) log.textContent = 'Sync Error: ' + error.message;
       else {
-        log.textContent = `SUCCESS! Synced ${batch.length} verified questions into PharmaEdge Live DB!`;
+        log.textContent = `SUCCESS! Synced ${cleanBatch.length} unique verified questions into Calibra Live DB!`;
         await loadCloudData();
         renderCurrentTab();
       }
@@ -3101,51 +3903,174 @@
       document.getElementById('closeAdminModalBtn').addEventListener('click', () => document.getElementById('adminModal').classList.add('hidden'));
       document.querySelectorAll('.adm-tab').forEach(b => b.addEventListener('click', () => { state.adminTab = b.dataset.admtab; renderAdminTab(); }));
 
-      // Auth tabs & submit
-      document.getElementById('authTabIn').addEventListener('click', () => {
-        state.authMode = 'signin';
-        document.getElementById('authUpFields').classList.add('hidden');
-        document.getElementById('authSubmitBtn').textContent = 'Sign In';
-        document.getElementById('authTabIn').className = 'flex-1 py-2 rounded-lg bg-white text-indigo-700 shadow-sm';
-        document.getElementById('authTabUp').className = 'flex-1 py-2 rounded-lg text-slate-600';
+      // Auth tabs, live password policy, inline validation, clear ×, and 5-attempt 30-min lockout
+      bindInlineFields(document.getElementById('authModal'));
+      const updatePwPolicyUI = () => {
+        const pw = document.getElementById('authPass').value;
+        const res = evalStrongPassword(pw);
+        const map = { len:'pwr-len', up:'pwr-up', lo:'pwr-lo', num:'pwr-num', sp:'pwr-sp' };
+        Object.entries(map).forEach(([k, id]) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.toggle('pass', res.checks[k]);
+          el.classList.toggle('fail', pw.length > 0 && !res.checks[k]);
+          el.textContent = (res.checks[k] ? '✓ ' : '○ ') + el.textContent.slice(2);
+        });
+        const bar = document.getElementById('authPwStrengthBar');
+        const lbl = document.getElementById('authPwStrengthLbl');
+        const widths = ['0%', '20%', '40%', '65%', '85%', '100%'];
+        const colors = ['bg-slate-300', 'bg-red-500', 'bg-orange-500', 'bg-amber-500', 'bg-blue-500', 'bg-emerald-500'];
+        const names = ['Required', 'Very Weak', 'Weak', 'Fair', 'Almost Strong', 'Strong ✓'];
+        if (bar) { bar.style.width = widths[res.score]; bar.className = 'h-full transition-all duration-200 ' + colors[res.score]; }
+        if (lbl) { lbl.textContent = names[res.score]; lbl.className = res.valid ? 'text-emerald-600' : (pw.length ? 'text-red-600' : 'text-slate-400'); }
+      };
+      document.getElementById('authPass').addEventListener('input', () => {
+        if (state.authMode === 'signup') updatePwPolicyUI();
       });
-      document.getElementById('authTabUp').addEventListener('click', () => {
-        state.authMode = 'signup';
-        document.getElementById('authUpFields').classList.remove('hidden');
-        document.getElementById('authSubmitBtn').textContent = 'Create PharmaEdge Account';
-        document.getElementById('authTabUp').className = 'flex-1 py-2 rounded-lg bg-white text-indigo-700 shadow-sm';
-        document.getElementById('authTabIn').className = 'flex-1 py-2 rounded-lg text-slate-600';
+      document.getElementById('authEmail').addEventListener('input', () => {
+        if (state.authMode === 'signin') refreshLockoutUI(document.getElementById('authEmail').value.trim());
       });
-      document.getElementById('authSubmitBtn').addEventListener('click', async () => {
+      document.getElementById('authMobile').addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+      });
+
+      const setAuthTab = (mode) => {
+        state.authMode = mode;
+        ['authFullName','authUsername','authMobile','authEmail','authPass'].forEach(id => clearFieldState(id, false));
+        document.getElementById('authErrBox').classList.add('hidden');
+        document.getElementById('authOkBox').classList.add('hidden');
+        if (mode === 'signin') {
+          document.getElementById('authUpFields').classList.add('hidden');
+          document.getElementById('authPwPolicyBox').classList.add('hidden');
+          document.getElementById('authSubmitTxt').textContent = 'Sign In';
+          document.getElementById('authTabIn').className = 'flex-1 py-2 rounded-lg bg-white text-indigo-900 shadow-sm transition';
+          document.getElementById('authTabUp').className = 'flex-1 py-2 rounded-lg text-indigo-100 hover:text-white transition';
+          refreshLockoutUI(document.getElementById('authEmail').value.trim());
+        } else {
+          document.getElementById('authUpFields').classList.remove('hidden');
+          document.getElementById('authPwPolicyBox').classList.remove('hidden');
+          document.getElementById('authLockBanner').classList.add('hidden');
+          const sbBtn = document.getElementById('authSubmitBtn');
+          sbBtn.disabled = false; sbBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+          document.getElementById('authSubmitTxt').textContent = 'Create Calibra Account';
+          document.getElementById('authTabUp').className = 'flex-1 py-2 rounded-lg bg-white text-indigo-900 shadow-sm transition';
+          document.getElementById('authTabIn').className = 'flex-1 py-2 rounded-lg text-indigo-100 hover:text-white transition';
+          updatePwPolicyUI();
+        }
+      };
+      document.getElementById('authTabIn').addEventListener('click', () => setAuthTab('signin'));
+      document.getElementById('authTabUp').addEventListener('click', () => setAuthTab('signup'));
+
+      const handleAuthSubmit = async () => {
         const errBox = document.getElementById('authErrBox');
-        errBox.classList.add('hidden');
+        const okBox = document.getElementById('authOkBox');
+        errBox.classList.add('hidden'); okBox.classList.add('hidden');
         const email = document.getElementById('authEmail').value.trim();
         const password = document.getElementById('authPass').value;
-        if (!email || password.length < 6) { errBox.textContent = 'Enter valid email & 6+ character password.'; errBox.classList.remove('hidden'); return; }
-        if (!sb) { errBox.textContent = 'Cloud auth unavailable in offline preview.'; errBox.classList.remove('hidden'); return; }
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setFieldError('authEmail', 'Enter a valid email address (e.g., name@gmail.com).');
+          return;
+        }
+        if (state.authMode === 'signin' && refreshLockoutUI(email)) return;
+
         if (state.authMode === 'signup') {
-          const full_name = document.getElementById('authFullName').value.trim() || email.split('@')[0];
-          const username = document.getElementById('authUsername').value.trim() || email.split('@')[0];
+          const full_name = document.getElementById('authFullName').value.trim();
+          const username = document.getElementById('authUsername').value.trim();
+          const mobile = document.getElementById('authMobile').value.replace(/\D/g, '');
+          let valid = true;
+          if (full_name.length < 2) { setFieldError('authFullName', 'Please enter your full name.'); valid = false; }
+          if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) { setFieldError('authUsername', 'Use 3–24 letters, numbers, or underscore (no spaces).'); valid = false; }
+          if (!/^[6-9]\d{9}$/.test(mobile)) { setFieldError('authMobile', 'Enter a valid 10-digit Indian mobile number.'); valid = false; }
+          const pwCheck = evalStrongPassword(password);
+          if (!pwCheck.valid) {
+            updatePwPolicyUI();
+            setFieldError('authPass', 'Create a strong password meeting all 5 bank-grade rules below.');
+            valid = false;
+          }
+          if (!valid) return;
+          if (!sb) { errBox.textContent = 'Cloud auth unavailable in offline preview.'; errBox.classList.remove('hidden'); return; }
           const pickedStreams = [...document.querySelectorAll('#authStreamChecks input:checked')].map(x => x.value);
           if (pickedStreams.length) { state.streams = pickedStreams; try { localStorage.setItem('pe_v2_streams', JSON.stringify(state.streams)); } catch (e) {} }
-          const { error } = await sb.auth.signUp({ email, password, options: { data: { full_name, username } } });
-          if (error) { errBox.textContent = error.message; errBox.classList.remove('hidden'); return; }
-          showToast('Account created! Check email to verify & sign in.');
-          document.getElementById('authModal').classList.add('hidden');
+          try { localStorage.setItem('cal_v23_mobile', mobile); } catch (e) {}
+
+          const btn = document.getElementById('authSubmitBtn');
+          btn.disabled = true;
+          document.getElementById('authSubmitTxt').innerHTML = '<span class="cal-spinner"></span> Creating...';
+          const { data: signUpData, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, username, mobile } } });
+          btn.disabled = false;
+          document.getElementById('authSubmitTxt').textContent = 'Create Calibra Account';
+          if (error) {
+            if (/already|registered/i.test(error.message)) setFieldError('authEmail', 'This email is already registered. Try Sign In.');
+            else { errBox.textContent = error.message; errBox.classList.remove('hidden'); }
+            return;
+          }
+          if (signUpData && signUpData.user) {
+            try { await sb.from('profiles').update({ mobile, full_name, username, streams: state.streams }).eq('id', signUpData.user.id); } catch (e) {}
+          }
+          okBox.textContent = '✓ Account created! Please verify your email and Sign In.';
+          okBox.classList.remove('hidden');
+          setTimeout(() => document.getElementById('authModal').classList.add('hidden'), 1800);
         } else {
+          if (!password) { setFieldError('authPass', 'Please enter your password.'); return; }
+          if (!sb) { errBox.textContent = 'Cloud auth unavailable in offline preview.'; errBox.classList.remove('hidden'); return; }
+          const btn = document.getElementById('authSubmitBtn');
+          btn.disabled = true;
+          document.getElementById('authSubmitTxt').innerHTML = '<span class="cal-spinner"></span> Signing in...';
           const { error } = await sb.auth.signInWithPassword({ email, password });
-          if (error) { errBox.textContent = error.message; errBox.classList.remove('hidden'); return; }
+          btn.disabled = false;
+          document.getElementById('authSubmitTxt').textContent = 'Sign In';
+          if (error) {
+            const lockSt = recordFailedLogin(email);
+            const left = Math.max(0, LOCK_MAX_ATTEMPTS - lockSt.count);
+            if (left === 0) {
+              setFieldError('authPass', '5 failed attempts reached. Account locked for 30 minutes.');
+              refreshLockoutUI(email);
+            } else if (left <= 2) {
+              setFieldError('authPass', `Incorrect email or password — only ${left} attempt${left===1?'':'s'} left before 30-min lock.`);
+            } else {
+              setFieldError('authPass', 'Incorrect email or password. Tap × to clear and retry.');
+            }
+            return;
+          }
+          clearFailedLogin(email);
           document.getElementById('authModal').classList.add('hidden');
-          showToast('Welcome back to PharmaEdge!');
+          showToast('Welcome back to Calibra!');
           await loadUserSession();
         }
+      };
+      document.getElementById('authSubmitBtn').addEventListener('click', handleAuthSubmit);
+      ['authEmail','authPass','authFullName','authUsername','authMobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleAuthSubmit(); } });
       });
-      document.getElementById('authForgotBtn').addEventListener('click', async () => {
+
+      const sendResetLink = async () => {
         const email = document.getElementById('authEmail').value.trim();
-        if (!email || !sb) { showToast('Enter your email first.'); return; }
-        const { error } = await sb.auth.resetPasswordForEmail(email);
-        showToast(error ? error.message : 'Password reset link sent to your email!');
-      });
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setFieldError('authEmail', 'Enter your registered email first to receive a reset link.');
+          return;
+        }
+        if (!sb) return;
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/' });
+        if (error) setFieldError('authEmail', error.message);
+        else {
+          const okBox = document.getElementById('authOkBox');
+          okBox.textContent = '✓ Password reset link sent to ' + email;
+          okBox.classList.remove('hidden');
+        }
+      };
+      document.getElementById('authForgotBtn').addEventListener('click', sendResetLink);
+      document.getElementById('authLockForgotBtn').addEventListener('click', sendResetLink);
+
+      // Online / Offline Inline Banner Listener
+      const syncOnlineBanner = () => {
+        const ob = document.getElementById('offlineBanner');
+        if (ob) ob.classList.toggle('hidden', navigator.onLine !== false);
+      };
+      window.addEventListener('online', syncOnlineBanner);
+      window.addEventListener('offline', syncOnlineBanner);
+      syncOnlineBanner();
 
       // GATE XL Modal
       document.getElementById('cancelGateXlBtn').addEventListener('click', () => document.getElementById('gateXlModal').classList.add('hidden'));
@@ -3275,7 +4200,7 @@
           state.deferredInstallPrompt = null;
           document.getElementById('pwaInstallBanner').classList.add('hidden');
         } else {
-          showToast('Tap Chrome Menu (⋮) → "Add to Home screen" to install PharmaEdge!');
+          showToast('Tap Chrome Menu (⋮) → "Add to Home screen" to install Calibra!');
         }
       };
       document.getElementById('pwaInstallNowBtn').addEventListener('click', triggerInstall);
@@ -3291,7 +4216,7 @@
       const ctx = cv.getContext('2d');
       ctx.fillStyle = '#4F46E5'; ctx.fillRect(0, 0, 900, 480);
       ctx.fillStyle = '#FFFFFF'; ctx.fillRect(36, 36, 828, 408);
-      ctx.fillStyle = '#4F46E5'; ctx.font = 'bold 28px Inter, sans-serif'; ctx.fillText('PharmaEdge Official Scorecard', 70, 95);
+      ctx.fillStyle = '#4F46E5'; ctx.font = 'bold 28px Inter, sans-serif'; ctx.fillText('Calibra Official Scorecard', 70, 95);
       ctx.fillStyle = '#0F172A'; ctx.font = 'bold 24px Inter, sans-serif'; ctx.fillText(r.label.slice(0, 48), 70, 140);
       ctx.fillStyle = '#64748B'; ctx.font = '18px Inter, sans-serif'; ctx.fillText(`Candidate: ${(state.profile && state.profile.full_name) || 'Student'} • Accuracy: ${r.accuracy}% • Time: ${fmtTime(r.timeTakenSec)}`, 70, 178);
       ctx.fillStyle = '#EEF2FF'; ctx.fillRect(70, 215, 760, 140);
@@ -3300,7 +4225,7 @@
       ctx.fillStyle = '#64748B'; ctx.font = '16px Inter, sans-serif'; ctx.fillText('Practice free official PYQs & Real CBT Mocks at pharmaedge.pharmaedge.workers.dev', 70, 405);
       const a = document.createElement('a');
       a.href = cv.toDataURL('image/png');
-      a.download = `PharmaEdge_Scorecard_${Date.now()}.png`;
+      a.download = `Calibra_Scorecard_${Date.now()}.png`;
       a.click();
       showToast('Scorecard PNG downloaded!');
     }
@@ -3331,19 +4256,50 @@
       showToast('Verified deletion request sent to Admin!');
     });
 
-    if ('serviceWorker' in navigator && location.protocol === 'https:') {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
-      });
+    // Password Recovery Modal Controls
+    let isRecoveryMode = /type=recovery/.test(window.location.hash || '') || /type=recovery/.test(window.location.search || '');
+    function openResetPasswordModal() {
+      isRecoveryMode = true;
+      document.getElementById('authModal').classList.add('hidden');
+      document.getElementById('resetPasswordModal').classList.remove('hidden');
+      refreshIcons();
     }
+    document.getElementById('closeResetPwdBtn').addEventListener('click', () => {
+      document.getElementById('resetPasswordModal').classList.add('hidden');
+      isRecoveryMode = false;
+      history.replaceState(null, '', window.location.pathname);
+    });
+    document.getElementById('saveNewPwdBtn').addEventListener('click', async () => {
+      const errBox = document.getElementById('resetPwdErr');
+      errBox.classList.add('hidden');
+      const p1 = document.getElementById('newPwdInp').value;
+      const p2 = document.getElementById('confirmPwdInp').value;
+      if (!evalStrongPassword(p1).valid) { errBox.textContent = 'Password must be 8+ chars with Uppercase, Lowercase, Number & Special character.'; errBox.classList.remove('hidden'); return; }
+      if (p1 !== p2) { errBox.textContent = 'Passwords do not match.'; errBox.classList.remove('hidden'); return; }
+      if (!sb) { errBox.textContent = 'Auth unavailable offline.'; errBox.classList.remove('hidden'); return; }
+      const { error } = await sb.auth.updateUser({ password: p1 });
+      if (error) { errBox.textContent = error.message; errBox.classList.remove('hidden'); return; }
+      document.getElementById('resetPasswordModal').classList.add('hidden');
+      isRecoveryMode = false;
+      history.replaceState(null, '', window.location.pathname);
+      showToast('Password updated successfully! You are signed in.');
+      await loadUserSession();
+    });
+
     // Boot
     (async function boot() {
       initEvents();
       switchTab('home');
+      if (sb && sb.auth && sb.auth.onAuthStateChange) {
+        sb.auth.onAuthStateChange((event) => {
+          if (event === 'PASSWORD_RECOVERY') openResetPasswordModal();
+        });
+      }
+      if (isRecoveryMode) openResetPasswordModal();
       await loadCloudData();
       await loadUserSession();
-      // Auto-open Login/Signup popup for first-time unauthenticated visitors
-      if (!state.user) {
+      // Auto-open Login/Signup popup for first-time unauthenticated visitors (skip during password reset)
+      if (!state.user && !isRecoveryMode) {
         try {
           if (!sessionStorage.getItem('pe_v2_auth_prompted')) {
             sessionStorage.setItem('pe_v2_auth_prompted', '1');
@@ -3353,5 +4309,24 @@
       }
     })();
   </script>
+
+  <!-- DEDICATED PASSWORD RECOVERY MODAL (Fixes Reset Loop) -->
+  <div id="resetPasswordModal" class="hidden fixed inset-0 z-[95] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Set New Password</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Choose a strong password (6+ characters) for your Calibra account.</p>
+        </div>
+        <button id="closeResetPwdBtn" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="resetPwdErr" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700"></div>
+      <div class="space-y-3">
+        <input id="newPwdInp" type="password" placeholder="New password (6+ chars)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900" />
+        <input id="confirmPwdInp" type="password" placeholder="Confirm new password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900" />
+      </div>
+      <button id="saveNewPwdBtn" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm">Update Password</button>
+    </div>
+  </div>
 </body>
 </html>

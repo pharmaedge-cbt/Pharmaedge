@@ -1198,13 +1198,42 @@
       }
     }
 
+    // Per-User Storage Isolation Helpers (prevents avatar/profile/bookmark leaks across accounts on same device)
+    function userKey(base) {
+      const uid = state.user && state.user.id ? state.user.id : null;
+      return uid ? `${base}_${uid}` : null;
+    }
+    function getUserStore(base) {
+      const k = userKey(base);
+      if (!k) return '';
+      try { return localStorage.getItem(k) || ''; } catch (e) { return ''; }
+    }
+    function setUserStore(base, val) {
+      const k = userKey(base);
+      if (!k) return;
+      try {
+        if (val == null || val === '') localStorage.removeItem(k);
+        else localStorage.setItem(k, String(val));
+      } catch (e) {}
+    }
+    function clearUserSessionState() {
+      state.user = null;
+      state.profile = null;
+      state.localAvatar = '';
+      state.bookmarks = [];
+      state.wrongLog = [];
+      state.attemptsHistory = [];
+      state.myMessages = [];
+      state.quizState.answered = {};
+    }
+
     // Profile Completion Calculator (for subtle circular progress ring)
     function getProfileCompletion() {
       const p = state.profile;
       if (!p) return { pct: 0, missing: ['Sign In'] };
       const addr = p.postal_address || getLocalAddress() || {};
-      const mob = p.mobile || localStorage.getItem('cal_v23_mobile') || '';
-      const dob = p.dob || localStorage.getItem('cal_v24_dob') || '';
+      const mob = p.mobile || getUserStore('cal_v23_mobile') || '';
+      const dob = p.dob || getUserStore('cal_v24_dob') || '';
       const hasName = !!(p.full_name && p.full_name.trim().length >= 2);
       const hasMob = /^[6-9]\d{9}$/.test(String(mob).replace(/\D/g, ''));
       const hasDob = !!dob;
@@ -1221,10 +1250,12 @@
       return { pct: Math.round((done / items.length) * 100), missing: items.filter(x => !x[0]).map(x => x[1]) };
     }
     function getLocalAddress() {
-      try { return JSON.parse(localStorage.getItem('cal_v23_address') || 'null'); } catch (e) { return null; }
+      const raw = getUserStore('cal_v23_address');
+      if (!raw) return null;
+      try { return JSON.parse(raw); } catch (e) { return null; }
     }
     function saveLocalAddress(obj) {
-      try { localStorage.setItem('cal_v23_address', JSON.stringify(obj)); } catch (e) {}
+      setUserStore('cal_v23_address', obj ? JSON.stringify(obj) : '');
     }
 
     // Verified Fallback Starter Bank (Auto-replaced by Supabase live `questions` table)
@@ -1267,7 +1298,7 @@
       },
       myMessages: [],
       localAvatar: '',
-      quizState: { exam:'GPAT', subject:null, topic:'ALL', answered:{} },
+      quizState: { exam:'GPAT', subject:null, topic:'ALL', answered:{}, shuffleSeed: newShuffleSeed(), shuffleQs: false, qOrderSeed: newShuffleSeed(), wrongFirst: false },
       revTab: 'attempted', // 'attempted' | 'wrong' | 'saved'
       revOpenTopic: null,
       user: null,
@@ -1298,15 +1329,13 @@
     try {
       const savedStreams = localStorage.getItem('pe_v2_streams');
       if (savedStreams) state.streams = JSON.parse(savedStreams);
-      const savedBm = localStorage.getItem('pe_v2_bookmarks');
-      if (savedBm) state.bookmarks = JSON.parse(savedBm);
-      const savedWrong = localStorage.getItem('pe_v2_wrong');
-      if (savedWrong) state.wrongLog = JSON.parse(savedWrong);
       if (localStorage.getItem('pe_v2_dark') === '1') document.documentElement.classList.add('dark');
-      const savedAv = localStorage.getItem('pe_v2_avatar');
-      if (savedAv) state.localAvatar = savedAv;
       const savedSet = localStorage.getItem('pe_v2_settings');
       if (savedSet) state.appSettings = { ...state.appSettings, ...JSON.parse(savedSet) };
+      // Clean up legacy unscoped user keys so prior accounts on this device never bleed into new accounts
+      ['pe_v2_avatar', 'cal_v23_mobile', 'cal_v24_dob', 'cal_v23_address'].forEach(k => {
+        try { localStorage.removeItem(k); } catch (e) {}
+      });
     } catch (e) {}
 
     // =========================================================================
@@ -1343,6 +1372,176 @@
     function esc(str) {
       return String(str == null ? '' : str)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // === Calibra v2.4.7: Smart Question Formatter (Match / Assertion-Reason / Statements) & Smart Option Shuffler ===
+    function newShuffleSeed() {
+      return ((Date.now() & 0xffffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
+    }
+
+    function shouldLockOptionOrder(q) {
+      if (!q || q.qType === 'NAT' || !q.opts) return true;
+      const vals = Object.values(q.opts).filter(Boolean).map(v => String(v).trim());
+      if (vals.length < 2) return true;
+      const lockRe = /\b(both\s*\(?[a-d1-4]\)?\s*(?:and|&|,)\s*\(?[a-d1-4]\)?|only\s*\(?[a-d]\)?\s*(?:and|&)\s*\(?[a-d]\)?|\(?[a-d]\)?\s*(?:and|&)\s*\(?[a-d]\)?\s*(?:only|both)|all\s+(?:of\s+)?(?:the\s+)?(?:above|following|these|them)|all\s+are\s+(?:correct|true|false)|above\s+all|none\s+(?:of\s+)?(?:the\s+)?(?:above|following|these|them)|options?\s*\(?[a-d]\)?|both\s+(?:the\s+)?above)\b/i;
+      return vals.some(v => lockRe.test(v));
+    }
+
+    function getShuffledOptions(q, seed) {
+      const entries = Object.entries(q && q.opts ? q.opts : {}).filter(([, v]) => v);
+      if (!entries.length) return [];
+      const labels = ['A', 'B', 'C', 'D', 'E', 'F'];
+      if (!seed || shouldLockOptionOrder(q)) {
+        return entries.map(([origKey, text], idx) => ({ label: labels[idx] || origKey, origKey, text }));
+      }
+      // Deterministic hash combining session seed + question id
+      const idStr = String(q.id || q.q || '');
+      let h = (Number(seed) ^ 0x9e3779b9) >>> 0;
+      for (let i = 0; i < idStr.length; i++) {
+        h = Math.imul(h ^ idStr.charCodeAt(i), 0x85ebca6b) >>> 0;
+        h ^= h >>> 13;
+      }
+      const arr = entries.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
+        const j = h % (i + 1);
+        const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+      return arr.map(([origKey, text], idx) => ({ label: labels[idx] || origKey, origKey, text }));
+    }
+
+
+    function shuffleListSeeded(list, seed) {
+      const arr = (list || []).slice();
+      if (arr.length < 2) return arr;
+      let h = (Number(seed) ^ 0x9e3779b9) >>> 0;
+      for (let i = arr.length - 1; i > 0; i--) {
+        h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
+        const j = h % (i + 1);
+        const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+      return arr;
+    }
+
+    function formatQuestionHtml(raw) {
+      const text = String(raw || '').trim();
+      if (!text) return '';
+
+      // 1. Assertion (A) & Reason (R) formatting
+      const arRe = /([\s\S]*?)\b(Assertion\s*(?:\(A\)|\[A\])?\s*:)\s*([\s\S]+?)\s*\b(Reason\s*(?:\(R\)|\[R\])?\s*:)\s*([\s\S]+)/i;
+      const arM = text.match(arRe);
+      if (arM) {
+        const intro = arM[1].trim();
+        const aLabel = arM[2].trim();
+        const aBody = arM[3].trim();
+        const rLabel = arM[4].trim();
+        let rBody = arM[5].trim();
+        let tail = '';
+        const tailRe = /([\s\S]+?[.?!])\s+((?:In light of|Choose|Select|Which of the following|Based on|Identify|Mark|Pick)[\s\S]+)$/i;
+        const tM = rBody.match(tailRe);
+        if (tM) { rBody = tM[1].trim(); tail = tM[2].trim(); }
+        return `
+          <div class="space-y-2.5 text-left">
+            ${intro ? `<div class="leading-relaxed">${esc(intro)}</div>` : ''}
+            <div class="pl-3 py-1.5 rounded-r-lg border-l-[3px] border-indigo-500 bg-indigo-50/40 leading-relaxed"><span class="font-extrabold text-indigo-700">${esc(aLabel)}</span> ${esc(aBody)}</div>
+            <div class="pl-3 py-1.5 rounded-r-lg border-l-[3px] border-teal-500 bg-teal-50/40 leading-relaxed"><span class="font-extrabold text-teal-700">${esc(rLabel)}</span> ${esc(rBody)}</div>
+            ${tail ? `<div class="pt-0.5 leading-relaxed font-semibold text-slate-800">${esc(tail)}</div>` : ''}
+          </div>`;
+      }
+
+      // 2. Statement I & Statement II formatting
+      const stRe = /([\s\S]*?)\b(Statement\s*(?:I|1|\(I\)|\(1\))\s*:)\s*([\s\S]+?)\s*\b(Statement\s*(?:II|2|\(II\)|\(2\))\s*:)\s*([\s\S]+)/i;
+      const stM = text.match(stRe);
+      if (stM) {
+        const intro = stM[1].trim();
+        const s1Label = stM[2].trim(), s1Body = stM[3].trim();
+        const s2Label = stM[4].trim();
+        let s2Body = stM[5].trim(), tail = '';
+        const tailRe = /([\s\S]+?[.?!])\s+((?:In light of|Choose|Select|Which of the following|Based on)[\s\S]+)$/i;
+        const tM = s2Body.match(tailRe);
+        if (tM) { s2Body = tM[1].trim(); tail = tM[2].trim(); }
+        return `
+          <div class="space-y-2.5 text-left">
+            ${intro ? `<div class="leading-relaxed">${esc(intro)}</div>` : ''}
+            <div class="pl-3 py-1.5 rounded-r-lg border-l-[3px] border-indigo-500 bg-indigo-50/40 leading-relaxed"><span class="font-extrabold text-indigo-700">${esc(s1Label)}</span> ${esc(s1Body)}</div>
+            <div class="pl-3 py-1.5 rounded-r-lg border-l-[3px] border-teal-500 bg-teal-50/40 leading-relaxed"><span class="font-extrabold text-teal-700">${esc(s2Label)}</span> ${esc(s2Body)}</div>
+            ${tail ? `<div class="pt-0.5 leading-relaxed font-semibold text-slate-800">${esc(tail)}</div>` : ''}
+          </div>`;
+      }
+
+      // 3. Match the Following formatting (2-column clean layout without noisy headers)
+      if (/\bmatch\b/i.test(text)) {
+        // Format A: Inline pairs e.g. "Intro: (A) Sumatriptan - I) 5-HT4 agonist; (B) Ketanserin - II) ..."
+        const pairRe = /\(([A-D])\)\s*([^;]+?)\s*(?:-|–|—)\s*\(?([IVX]+|[1-4])\)\s*([^;]+)/gi;
+        const inlinePairs = [];
+        let firstIdx = -1, lastEnd = -1, m;
+        while ((m = pairRe.exec(text)) !== null) {
+          if (firstIdx < 0) firstIdx = m.index;
+          lastEnd = pairRe.lastIndex;
+          inlinePairs.push({ lTag: `(${m[1].toUpperCase()})`, lVal: m[2].trim(), rTag: `(${m[3].toUpperCase()})`, rVal: m[4].trim().replace(/[.;]+$/, '') });
+        }
+        if (inlinePairs.length >= 2) {
+          const intro = text.slice(0, firstIdx).trim();
+          const tail = text.slice(lastEnd).replace(/^[.;\s]+/, '').trim();
+          const rows = inlinePairs.map(p => `
+            <tr class="divide-x divide-slate-200">
+              <td class="px-3 py-2 align-top w-1/2 text-slate-800"><span class="font-extrabold text-indigo-700 mr-1">${esc(p.lTag)}</span>${esc(p.lVal)}</td>
+              <td class="px-3 py-2 align-top w-1/2 text-slate-800"><span class="font-extrabold text-teal-700 mr-1">${esc(p.rTag)}</span>${esc(p.rVal)}</td>
+            </tr>`).join('');
+          return `
+            <div class="space-y-2.5 text-left">
+              ${intro ? `<div class="leading-relaxed">${esc(intro)}</div>` : ''}
+              <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50/70">
+                <table class="w-full text-xs sm:text-sm border-collapse"><tbody class="divide-y divide-slate-200">${rows}</tbody></table>
+              </div>
+              ${tail ? `<div class="pt-0.5 leading-relaxed font-semibold text-slate-800">${esc(tail)}</div>` : ''}
+            </div>`;
+        }
+
+        // Format B: Two groups separated by "with" e.g. "Intro: (A) ..., (B) ... with (1) ..., (2) ..."
+        const grpM = text.match(/^([\s\S]*?)(\(A\)[\s\S]+?)\s+with\s+(\((?:1|I)\)[\s\S]+)$/i);
+        if (grpM) {
+          const intro = grpM[1].trim();
+          const leftStr = grpM[2].trim();
+          let rightStr = grpM[3].trim(), tail = '';
+          const tM = rightStr.match(/([\s\S]+?[.?!])\s+((?:Choose|Select|Which)[\s\S]+)$/i);
+          if (tM) { rightStr = tM[1].trim(); tail = tM[2].trim(); }
+          const splitGroup = (s, tagRe) => {
+            const out = [], matches = [...s.matchAll(tagRe)];
+            for (let i = 0; i < matches.length; i++) {
+              const start = matches[i].index + matches[i][0].length;
+              const end = i + 1 < matches.length ? matches[i + 1].index : s.length;
+              out.push({ tag: matches[i][0].trim(), val: s.slice(start, end).trim().replace(/[,;.]+$/, '') });
+            }
+            return out;
+          };
+          const lefts = splitGroup(leftStr, /\([A-D]\)/gi);
+          const rights = splitGroup(rightStr, /\((?:[1-4]|[IVX]+)\)/gi);
+          if (lefts.length >= 2 && rights.length >= 2) {
+            const n = Math.max(lefts.length, rights.length);
+            const rows = Array.from({ length: n }, (_, i) => {
+              const l = lefts[i] || { tag: '', val: '' };
+              const r = rights[i] || { tag: '', val: '' };
+              return `
+                <tr class="divide-x divide-slate-200">
+                  <td class="px-3 py-2 align-top w-1/2 text-slate-800">${l.tag ? `<span class="font-extrabold text-indigo-700 mr-1">${esc(l.tag)}</span>` : ''}${esc(l.val)}</td>
+                  <td class="px-3 py-2 align-top w-1/2 text-slate-800">${r.tag ? `<span class="font-extrabold text-teal-700 mr-1">${esc(r.tag)}</span>` : ''}${esc(r.val)}</td>
+                </tr>`;
+            }).join('');
+            return `
+              <div class="space-y-2.5 text-left">
+                ${intro ? `<div class="leading-relaxed">${esc(intro)}</div>` : ''}
+                <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50/70">
+                  <table class="w-full text-xs sm:text-sm border-collapse"><tbody class="divide-y divide-slate-200">${rows}</tbody></table>
+                </div>
+                ${tail ? `<div class="pt-0.5 leading-relaxed font-semibold text-slate-800">${esc(tail)}</div>` : ''}
+              </div>`;
+          }
+        }
+      }
+
+      // Default: preserve explicit newlines cleanly
+      return esc(text).replace(/\n/g, '<br>');
     }
     function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1408,28 +1607,27 @@
       const idx = state.bookmarks.findIndex(b => b.id === q.id);
       if (idx >= 0) {
         state.bookmarks.splice(idx, 1);
+        setUserStore('pe_v2_bookmarks', JSON.stringify(state.bookmarks));
         showToast('Removed from Saved Revision');
         if (sb && state.user) {
-          try { await sb.from('weak_bookmarks').delete().eq('user_id', state.user.id).eq('q_id', q.id); } catch (e) {}
+          Promise.resolve(sb.from('weak_bookmarks').delete().eq('user_id', state.user.id).eq('q_id', q.id)).catch(() => {});
         }
       } else {
         state.bookmarks.unshift({ id:q.id, exam:q.exam, subject:q.subject, chapter:q.chapter, q:q.q, opts:q.opts, ans:q.ans, exp:q.exp, qType:q.qType });
+        setUserStore('pe_v2_bookmarks', JSON.stringify(state.bookmarks));
         showToast('Saved to Revision Bank!');
         if (sb && state.user) {
-          try {
-            await sb.from('weak_bookmarks').upsert({
-              user_id: state.user.id, q_id: q.id, exam: q.exam, subject: q.subject,
-              chapter: q.chapter, question_text: q.q, correct_answer: q.ans, explanation: q.exp
-            }, { onConflict: 'user_id,q_id' });
-          } catch (e) {}
+          Promise.resolve(sb.from('weak_bookmarks').upsert({
+            user_id: state.user.id, q_id: q.id, exam: q.exam, subject: q.subject,
+            chapter: q.chapter, question_text: q.q, correct_answer: q.ans, explanation: q.exp
+          }, { onConflict: 'user_id,q_id' })).catch(() => {});
         }
       }
-      try { localStorage.setItem('pe_v2_bookmarks', JSON.stringify(state.bookmarks)); } catch (e) {}
     }
     function recordWrongLocal(q) {
       if (!state.wrongLog.some(w => w.id === q.id)) {
         state.wrongLog.unshift({ id:q.id, exam:q.exam, subject:q.subject, chapter:q.chapter, q:q.q, opts:q.opts, ans:q.ans, exp:q.exp, qType:q.qType });
-        try { localStorage.setItem('pe_v2_wrong', JSON.stringify(state.wrongLog.slice(0, 300))); } catch (e) {}
+        setUserStore('pe_v2_wrong', JSON.stringify(state.wrongLog.slice(0, 300)));
       }
     }
 
@@ -1516,6 +1714,7 @@
             if (!prof.full_name && oauthName) patch.full_name = oauthName;
             if (!prof.avatar_url && oauthAvatar) patch.avatar_url = oauthAvatar;
             if (!prof.email && state.user.email) patch.email = state.user.email;
+            if (!prof.mobile && meta.mobile) patch.mobile = meta.mobile;
             if (Object.keys(patch).length) {
               Object.assign(prof, patch);
               try { await sb.from('profiles').update(patch).eq('id', state.user.id); } catch (e) {}
@@ -1534,34 +1733,49 @@
             state.profile.referral_code = rc;
             try { await sb.from('profiles').update({ referral_code: rc }).eq('id', state.user.id); } catch (e) {}
           }
-          // Load bookmarks, wrong questions, attempts
+          // Reset per-user in-memory caches before hydrating this user's own data
+          state.bookmarks = [];
+          state.wrongLog = [];
+          state.attemptsHistory = [];
+          state.myMessages = [];
+          state.localAvatar = '';
+          try {
+            const uBm = getUserStore('pe_v2_bookmarks');
+            if (uBm) state.bookmarks = JSON.parse(uBm);
+            const uWrong = getUserStore('pe_v2_wrong');
+            if (uWrong) state.wrongLog = JSON.parse(uWrong);
+          } catch (e) {}
+          // Load bookmarks, wrong questions, attempts from Supabase for THIS user
           const [bmRes, qaRes, attRes] = await Promise.all([
             sb.from('weak_bookmarks').select('*').eq('user_id', state.user.id),
             sb.from('question_attempts').select('q_id').eq('user_id', state.user.id).eq('is_correct', false).order('created_at', { ascending: false }).limit(200),
             sb.from('test_attempts').select('*').eq('user_id', state.user.id).order('submitted_at', { ascending: false }).limit(30)
           ]);
-          if (bmRes.data && bmRes.data.length) {
+          if (bmRes.data) {
             state.bookmarks = bmRes.data.map(b => {
               const full = state.allQuestions.find(x => x.id === b.q_id);
               return full || { id:b.q_id, exam:b.exam, subject:b.subject, chapter:b.chapter, q:b.question_text, opts:{}, ans:b.correct_answer, exp:b.explanation, qType:'MCQ' };
             });
+            setUserStore('pe_v2_bookmarks', JSON.stringify(state.bookmarks));
           }
-          if (qaRes.data && qaRes.data.length) {
+          if (qaRes.data) {
             const wrongIds = [...new Set(qaRes.data.map(r => r.q_id))];
-            const mapped = wrongIds.map(id => state.allQuestions.find(q => q.id === id)).filter(Boolean);
-            if (mapped.length) state.wrongLog = mapped;
+            state.wrongLog = wrongIds.map(id => state.allQuestions.find(q => q.id === id)).filter(Boolean);
+            setUserStore('pe_v2_wrong', JSON.stringify(state.wrongLog.slice(0, 300)));
           }
           if (attRes.data) state.attemptsHistory = attRes.data;
           if (state.profile && state.profile.avatar_url) {
             state.localAvatar = state.profile.avatar_url;
-            try { localStorage.setItem('pe_v2_avatar', state.localAvatar); } catch (e) {}
+            setUserStore('pe_v2_avatar', state.localAvatar);
+          } else {
+            state.localAvatar = getUserStore('pe_v2_avatar') || '';
           }
           try {
             const { data: myM } = await sb.from('user_messages').select('*').eq('user_id', state.user.id).order('created_at', { ascending: false }).limit(15);
             if (myM) state.myMessages = myM;
           } catch (e) {}
         } else {
-          state.profile = null;
+          clearUserSessionState();
         }
       } catch (e) {}
       _isLoadingSession = false;
@@ -2370,21 +2584,48 @@
       } else {
         const subQs = state.quizState.subject === '__ALL_SUBS__' ? exQs : exQs.filter(q => q.subject === state.quizState.subject);
         const topics = [...new Set(subQs.map(q => q.chapter))];
-        const feedQs = state.quizState.topic === 'ALL' ? subQs : subQs.filter(q => q.chapter === state.quizState.topic);
+        const baseFeed = state.quizState.topic === 'ALL' ? subQs : subQs.filter(q => q.chapter === state.quizState.topic);
+        const wrongIdSet = new Set((state.wrongLog || []).map(w => w.id));
+        const wrongInFeed = baseFeed.filter(q => wrongIdSet.has(q.id)).length;
+        let feedQs;
+        if (state.quizState.wrongFirst) {
+          let wPart = baseFeed.filter(q => wrongIdSet.has(q.id));
+          let oPart = baseFeed.filter(q => !wrongIdSet.has(q.id));
+          if (state.quizState.shuffleQs) {
+            wPart = shuffleListSeeded(wPart, state.quizState.qOrderSeed);
+            oPart = shuffleListSeeded(oPart, (state.quizState.qOrderSeed ^ 0x5bd1e995) >>> 0);
+          }
+          feedQs = [...wPart, ...oPart];
+        } else {
+          feedQs = state.quizState.shuffleQs ? shuffleListSeeded(baseFeed, state.quizState.qOrderSeed) : baseFeed;
+        }
         contentHtml = `
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <button id="quizBackSubBtn" class="text-xs font-bold text-indigo-600 flex items-center gap-1">
-              <i data-lucide="arrow-left" class="w-4 h-4"></i> All Subjects
-            </button>
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-extrabold">${state.quizState.subject === '__ALL_SUBS__' ? (state.quizState.exam === 'ALL_EXAMS' ? 'All Exams Mix' : 'All Subjects Mix') : esc(state.quizState.subject)}</span>
-              <select id="quizTopicSel" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-900">
-                <option value="ALL">All Topics (${subQs.length})</option>
-                ${topics.map(t => `<option value="${esc(t)}" ${state.quizState.topic===t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
-              </select>
+          <div class="space-y-2 mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button id="quizBackSubBtn" class="text-xs font-bold text-indigo-600 flex items-center gap-1">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> All Subjects
+              </button>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold">${state.quizState.subject === '__ALL_SUBS__' ? (state.quizState.exam === 'ALL_EXAMS' ? 'All Exams Mix' : 'All Subjects Mix') : esc(state.quizState.subject)}</span>
+                <select id="quizTopicSel" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-900">
+                  <option value="ALL">All Topics (${subQs.length})</option>
+                  ${topics.map(t => `<option value="${esc(t)}" ${state.quizState.topic===t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <span class="text-[11px] font-semibold text-slate-500">${feedQs.length} Qs${state.quizState.wrongFirst && wrongInFeed ? ` • ${wrongInFeed} past mistakes first` : ''}</span>
+              <div class="flex items-center gap-1.5">
+                <button id="quizShuffleQsBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${state.quizState.shuffleQs ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'pe-card text-slate-600 hover:border-indigo-300'}">
+                  <i data-lucide="shuffle" class="w-3 h-3"></i> Shuffle Qs
+                </button>
+                <button id="quizWrongFirstBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${state.quizState.wrongFirst ? 'bg-rose-600 text-white border-rose-600 shadow-sm' : 'pe-card text-slate-600 hover:border-rose-300'}">
+                  <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Wrong First${wrongInFeed ? ` (${wrongInFeed})` : ''}
+                </button>
+              </div>
             </div>
           </div>
-          <div class="space-y-4">
+          <div id="quizFeedList" class="space-y-4">
             ${feedQs.map((q, idx) => renderQuizCard(q, idx)).join('')}
           </div>`;
       }
@@ -2422,61 +2663,106 @@
       box.querySelectorAll('.qsub-card').forEach(b => b.addEventListener('click', () => {
         state.quizState.subject = b.dataset.qsub;
         state.quizState.topic = 'ALL';
+        state.quizState.answered = {};
+        state.quizState.shuffleSeed = newShuffleSeed();
+        state.quizState.qOrderSeed = newShuffleSeed();
         renderQuiz(); refreshIcons();
       }));
       const backBtn = document.getElementById('quizBackSubBtn');
-      if (backBtn) backBtn.addEventListener('click', () => { state.quizState.subject = null; renderQuiz(); refreshIcons(); });
+      if (backBtn) backBtn.addEventListener('click', () => { state.quizState.subject = null; state.quizState.answered = {}; state.quizState.shuffleSeed = newShuffleSeed(); state.quizState.qOrderSeed = newShuffleSeed(); renderQuiz(); refreshIcons(); });
       const topSel = document.getElementById('quizTopicSel');
       if (topSel) topSel.addEventListener('change', (e) => { state.quizState.topic = e.target.value; renderQuiz(); refreshIcons(); });
-
-      // Wire quiz option clicks & bookmarks
-      box.querySelectorAll('.quiz-opt-btn').forEach(btn => btn.addEventListener('click', async () => {
-        const qId = btn.dataset.qid, optKey = btn.dataset.opt;
-        if (state.quizState.answered[qId]) return;
-        const q = state.allQuestions.find(x => x.id === qId);
-        if (!q) return;
-        const isCorrect = optKey === q.ans;
-        state.quizState.answered[qId] = { chosen: optKey, isCorrect };
-        if (!isCorrect) recordWrongLocal(q);
-        if (sb && state.user) {
-          try {
-            await sb.from('question_attempts').insert({ user_id: state.user.id, q_id: q.id, test_key: 'QUIZ', is_correct: isCorrect, time_sec: 15 });
-          } catch (e) {}
-        }
+      const shufBtn = document.getElementById('quizShuffleQsBtn');
+      if (shufBtn) shufBtn.addEventListener('click', () => {
+        state.quizState.shuffleQs = !state.quizState.shuffleQs;
+        if (state.quizState.shuffleQs) state.quizState.qOrderSeed = newShuffleSeed();
         renderQuiz(); refreshIcons();
-      }));
-      box.querySelectorAll('.quiz-bm-btn').forEach(btn => btn.addEventListener('click', async () => {
-        const q = state.allQuestions.find(x => x.id === btn.dataset.qid);
-        if (q) { await toggleBookmark(q); renderQuiz(); refreshIcons(); }
-      }));
+      });
+      const wrongBtn = document.getElementById('quizWrongFirstBtn');
+      if (wrongBtn) wrongBtn.addEventListener('click', () => {
+        const nextVal = !state.quizState.wrongFirst;
+        state.quizState.wrongFirst = nextVal;
+        if (nextVal && !(state.wrongLog || []).length) showToast('No past wrong questions recorded yet — mistakes will appear on top automatically!');
+        renderQuiz(); refreshIcons();
+      });
+
+      // Wire quiz option clicks & bookmarks via event delegation (0ms instant UI + background cloud sync)
+      const feedList = document.getElementById('quizFeedList');
+      if (feedList) {
+        const refreshSingleCard = (cardEl, q, idx) => {
+          const tpl = document.createElement('template');
+          tpl.innerHTML = renderQuizCard(q, idx).trim();
+          const nextCard = tpl.content.firstElementChild;
+          if (cardEl && nextCard) {
+            cardEl.replaceWith(nextCard);
+            if (window.lucide && typeof lucide.createIcons === 'function') {
+              try { lucide.createIcons({ nodes: [nextCard] }); } catch (e) { refreshIcons(); }
+            }
+          }
+        };
+        feedList.addEventListener('click', (e) => {
+          const optBtn = e.target.closest('.quiz-opt-btn');
+          if (optBtn) {
+            const qId = optBtn.dataset.qid, optKey = optBtn.dataset.opt;
+            if (state.quizState.answered[qId]) return;
+            const q = state.allQuestions.find(x => x.id === qId);
+            if (!q) return;
+            const isCorrect = optKey === q.ans;
+            state.quizState.answered[qId] = { chosen: optKey, isCorrect };
+            if (!isCorrect) recordWrongLocal(q);
+            const cardEl = optBtn.closest('[data-quiz-card]');
+            const idx = cardEl ? Number(cardEl.dataset.quizIdx || 0) : 0;
+            refreshSingleCard(cardEl, q, idx);
+            if (sb && state.user) {
+              Promise.resolve(sb.from('question_attempts').insert({
+                user_id: state.user.id, q_id: q.id, test_key: 'QUIZ', is_correct: isCorrect, time_sec: 15
+              })).catch(() => {});
+            }
+            return;
+          }
+          const bmBtn = e.target.closest('.quiz-bm-btn');
+          if (bmBtn) {
+            const q = state.allQuestions.find(x => x.id === bmBtn.dataset.qid);
+            if (!q) return;
+            toggleBookmark(q);
+            const cardEl = bmBtn.closest('[data-quiz-card]');
+            const idx = cardEl ? Number(cardEl.dataset.quizIdx || 0) : 0;
+            refreshSingleCard(cardEl, q, idx);
+          }
+        });
+      }
     }
 
     function renderQuizCard(q, idx) {
       const ansObj = state.quizState.answered[q.id];
       const bm = isBookmarked(q.id);
-      const optKeys = Object.keys(q.opts || {}).filter(k => q.opts[k]);
+      const dispOpts = getShuffledOptions(q, state.quizState.shuffleSeed);
       return `
-        <div class="pe-card rounded-2xl p-4 sm:p-5">
+        <div data-quiz-card="${esc(q.id)}" data-quiz-idx="${idx}" class="pe-card rounded-2xl p-4 sm:p-5">
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <span class="text-xs font-extrabold text-indigo-600">Q${idx + 1} • ${esc(q.chapter)}</span>
             <button data-qid="${esc(q.id)}" class="quiz-bm-btn p-1.5 rounded-lg ${bm ? 'bg-amber-50 text-amber-600' : 'text-slate-400 hover:bg-slate-100'}" title="Save to Revision">
               <i data-lucide="bookmark" class="w-4 h-4"></i>
             </button>
           </div>
-          <div class="text-sm font-semibold leading-relaxed mb-3.5 flex flex-wrap items-baseline justify-between gap-x-2"><span>${esc(q.q)}</span>${ansObj && formatSourceSuffix(q, 'quiz', '') ? `<span class="text-[11px] font-medium text-slate-400 ml-auto shrink-0">${esc(formatSourceSuffix(q, 'quiz', ''))}</span>` : ''}</div>
-          ${optKeys.length ? `
+          <div class="text-sm font-semibold leading-relaxed mb-3.5 space-y-1.5">
+            <div>${formatQuestionHtml(q.q)}</div>
+            ${ansObj && formatSourceSuffix(q, 'quiz', '') ? `<div class="text-[11px] font-medium text-slate-400 text-right">${esc(formatSourceSuffix(q, 'quiz', ''))}</div>` : ''}
+          </div>
+          ${dispOpts.length ? `
             <div class="space-y-2">
-              ${optKeys.map(k => {
+              ${dispOpts.map(item => {
+                const k = item.origKey;
                 let cls = 'border-slate-200 hover:border-indigo-400 bg-white text-slate-800';
                 let badge = '';
                 if (ansObj) {
-                  if (k === q.ans) { cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold'; badge = '<span class="text-[11px] font-extrabold text-emerald-700">✓ Correct</span>'; }
-                  else if (k === ansObj.chosen) { cls = 'border-red-400 bg-red-50 text-red-900 font-bold'; badge = '<span class="text-[11px] font-extrabold text-red-600">✗ Your answer</span>'; }
+                  if (k === q.ans) { cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold'; badge = '<span class="text-[11px] font-extrabold text-emerald-700 shrink-0">✓ Correct</span>'; }
+                  else if (k === ansObj.chosen) { cls = 'border-red-400 bg-red-50 text-red-900 font-bold'; badge = '<span class="text-[11px] font-extrabold text-red-600 shrink-0">✗ Your answer</span>'; }
                   else { cls = 'border-slate-200 bg-slate-50/70 text-slate-500'; }
                 }
                 return `
                   <button data-qid="${esc(q.id)}" data-opt="${k}" class="quiz-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 transition ${cls}">
-                    <span><strong class="mr-1.5">${k}.</strong> ${esc(q.opts[k])}</span>
+                    <span><strong class="mr-1.5">${item.label}.</strong> ${esc(item.text)}</span>
                     ${badge}
                   </button>`;
               }).join('')}
@@ -2573,7 +2859,7 @@
                     <i data-lucide="${isBm ? 'bookmark-check' : 'bookmark'}" class="w-3.5 h-3.5"></i> ${isBm ? 'Saved' : 'Save'}
                   </button>
                 </div>
-                <div class="text-sm font-semibold">${esc(q.q)}</div>
+                <div class="text-sm font-semibold">${formatQuestionHtml(q.q)}</div>
                 ${q.opts && q.opts.A ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">${Object.entries(q.opts).filter(([,v])=>v).map(([k,v]) => `<div class="px-2.5 py-1.5 rounded-lg border ${k===q.ans ? 'bg-emerald-50 border-emerald-400 font-bold text-emerald-900' : 'border-slate-200'}">${k}. ${esc(v)}</div>`).join('')}</div>` : ''}
                 <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700"><strong>Answer (${esc(q.ans)}):</strong> ${esc(q.exp || 'Verified official key.')}</div>
               </div>`;
@@ -2673,8 +2959,8 @@
       const isDark = document.documentElement.classList.contains('dark');
       const refCode = (p && p.referral_code) || 'SIGN-IN-FIRST';
       const savedAddr = (p && p.postal_address) || getLocalAddress() || {};
-      const savedMob = (p && p.mobile) || localStorage.getItem('cal_v23_mobile') || '';
-      const savedDob = (p && p.dob) || localStorage.getItem('cal_v24_dob') || '';
+      const savedMob = (p && p.mobile) || getUserStore('cal_v23_mobile') || '';
+      const savedDob = (p && p.dob) || getUserStore('cal_v24_dob') || '';
       const comp = getProfileCompletion();
       const dashOff = (169.6 * (1 - comp.pct / 100)).toFixed(1);
       const ringColor = comp.pct >= 100 ? '#10B981' : '#F59E0B';
@@ -2873,7 +3159,7 @@
       if (soBtn) soBtn.addEventListener('click', async () => {
         stopSingleDeviceWatcher();
         if (sb) await sb.auth.signOut();
-        state.user = null; state.profile = null;
+        clearUserSessionState();
         try { localStorage.removeItem('cal_active_sid'); } catch (e) {}
         updateHeaderUI(); renderProfile(); showToast('Signed out');
       });
@@ -3208,7 +3494,7 @@
       const marksHtml = `Marks: <span class="text-emerald-600">+${q.marks}</span> | Neg: <span class="text-red-600">-${q.neg}</span>`;
       document.getElementById('cbtMarksMeta').innerHTML = marksHtml;
       document.getElementById('cbtMarksMobile').innerHTML = marksHtml;
-      document.getElementById('cbtQText').textContent = q.q;
+      document.getElementById('cbtQText').innerHTML = formatQuestionHtml(q.q);
       const bmBtn = document.getElementById('cbtBookmarkBtn');
       bmBtn.classList.toggle('text-amber-500', isBookmarked(q.id));
 
@@ -3240,7 +3526,7 @@
         }));
       } else if (q.qType === 'MSQ') {
         const chosenSet = new Set(Array.isArray(curAns) ? curAns : []);
-        optBox.innerHTML = lockBanner + Object.entries(q.opts || {}).filter(([,v]) => v).map(([k, v]) => `
+        optBox.innerHTML = lockBanner + Object.entries(q.opts).filter(([, v]) => v).map(([k, v]) => `
           <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${chosenSet.has(k) ? 'border-indigo-500 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
             <input type="checkbox" value="${k}" class="msq-chk mt-0.5 accent-indigo-600" ${chosenSet.has(k) ? 'checked' : ''} />
             <span class="text-sm text-slate-800"><strong>${k}.</strong> ${esc(v)}</span>
@@ -3251,7 +3537,7 @@
           renderCbtScreen();
         }));
       } else {
-        optBox.innerHTML = lockBanner + Object.entries(q.opts || {}).filter(([,v]) => v).map(([k, v]) => `
+        optBox.innerHTML = lockBanner + Object.entries(q.opts).filter(([, v]) => v).map(([k, v]) => `
           <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${curAns === k ? 'border-indigo-500 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
             <input type="radio" name="cbtMcq" value="${k}" class="mcq-rad mt-0.5 accent-indigo-600" ${curAns === k ? 'checked' : ''} />
             <span class="text-sm text-slate-800"><strong>${k}.</strong> ${esc(v)}</span>
@@ -3752,7 +4038,7 @@
                     <button data-solbm="${esc(q.id)}" class="sol-bm-btn p-1 rounded ${bm ? 'text-amber-500' : 'text-slate-400'}"><i data-lucide="bookmark" class="w-4 h-4"></i></button>
                   </div>
                 </div>
-                <div class="text-sm font-medium leading-relaxed flex flex-wrap items-baseline justify-between gap-x-2"><span>${esc(q.q)}</span>${formatSourceSuffix(q, 'solution', r.label) ? `<span class="text-[11px] font-normal text-slate-400 ml-auto shrink-0">${esc(formatSourceSuffix(q, 'solution', r.label))}</span>` : ''}</div>
+                <div class="text-sm font-medium leading-relaxed flex flex-wrap items-baseline justify-between gap-x-2"><div class="w-full">${formatQuestionHtml(q.q)}</div>${formatSourceSuffix(q, 'solution', r.label) ? `<span class="text-[11px] font-normal text-slate-400 ml-auto shrink-0">${esc(formatSourceSuffix(q, 'solution', r.label))}</span>` : ''}</div>
                 ${opts.length ? `
                   <div class="space-y-2">
                     ${opts.map(([k, v]) => {
@@ -4445,7 +4731,6 @@
 
           const pickedStreams = [...document.querySelectorAll('#authStreamChecks input:checked')].map(x => x.value);
           if (pickedStreams.length) { state.streams = pickedStreams; try { localStorage.setItem('pe_v2_streams', JSON.stringify(state.streams)); } catch (e) {} }
-          try { localStorage.setItem('cal_v23_mobile', mobile); } catch (e) {}
 
           const btn = document.getElementById('authSubmitBtn');
           btn.disabled = true;
@@ -4466,6 +4751,7 @@
           }
           if (signUpData && signUpData.user) {
             try { localStorage.setItem('cal_last_pw_hash_' + signUpData.user.id, pwHash); } catch (e) {}
+            if (mobile) try { localStorage.setItem('cal_v23_mobile_' + signUpData.user.id, mobile); } catch (e) {}
             try { await sb.from('profiles').update({ mobile, full_name, username, streams: state.streams, last_password_hash: pwHash }).eq('id', signUpData.user.id); } catch (e) {}
           }
           okBox.textContent = '✓ Account created! Please verify your email and Sign In.';
@@ -5186,7 +5472,7 @@
       stopSingleDeviceWatcher();
       try { localStorage.removeItem('cal_active_sid'); } catch (e) {}
       if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
-      state.user = null; state.profile = null;
+      clearUserSessionState();
       updateHeaderUI(); renderCurrentTab();
       showToast('Logged out: your account was signed in on another device.');
     }
@@ -5221,8 +5507,8 @@
       const addr = p.postal_address || getLocalAddress() || {};
       pendingCroppedAvatar = null;
       document.getElementById('epFullNameInp').value = p.full_name || '';
-      document.getElementById('epDobInp').value = p.dob || localStorage.getItem('cal_v24_dob') || '';
-      document.getElementById('epMobileInp').value = p.mobile || localStorage.getItem('cal_v23_mobile') || '';
+      document.getElementById('epDobInp').value = p.dob || getUserStore('cal_v24_dob') || '';
+      document.getElementById('epMobileInp').value = p.mobile || getUserStore('cal_v23_mobile') || '';
       document.getElementById('epPinInp').value = addr.pincode || '';
       document.getElementById('epLine1Inp').value = addr.line1 || '';
       document.getElementById('epLine2Inp').value = addr.line2 || '';
@@ -5307,11 +5593,9 @@
       btn.innerHTML = '<span class="cal-spinner"></span> Saving...';
       try {
         if (addrObj) saveLocalAddress(addrObj);
-        try {
-          if (mobile) localStorage.setItem('cal_v23_mobile', mobile);
-          if (dob) localStorage.setItem('cal_v24_dob', dob);
-          if (pendingCroppedAvatar) { state.localAvatar = pendingCroppedAvatar; localStorage.setItem('pe_v2_avatar', pendingCroppedAvatar); }
-        } catch (e) {}
+        if (mobile) setUserStore('cal_v23_mobile', mobile);
+        if (dob) setUserStore('cal_v24_dob', dob);
+        if (pendingCroppedAvatar) { state.localAvatar = pendingCroppedAvatar; setUserStore('pe_v2_avatar', pendingCroppedAvatar); }
         if (state.profile) Object.assign(state.profile, updateObj);
         if (sb && state.user) {
           try { await sb.from('profiles').update(updateObj).eq('id', state.user.id); } catch (e) {}

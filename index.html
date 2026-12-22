@@ -13,6 +13,9 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <style>
     :root {
       --bg: #F5F7FB;
@@ -270,6 +273,23 @@
     html.dark #oauthGoogleBtn.cal-tap-active,
     html.dark #expiredGoLoginBtn.cal-tap-active {
       background-color: #334155 !important;
+    }
+
+    /* === ANTI-COPY & LONG-PRESS PROTECTION (v2.5.8) === */
+    body {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    input, textarea, select, [contenteditable="true"], .cal-selectable, .select-text {
+      user-select: text;
+      -webkit-user-select: text;
+      -webkit-touch-callout: default;
+    }
+    img.cal-q-img {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
     }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -1799,9 +1819,37 @@
       return arr;
     }
 
-    function formatQuestionHtml(raw) {
-      const text = String(raw || '').trim();
-      if (!text) return '';
+    function normalizeImgUrl(raw) {
+      let u = String(raw || '').trim();
+      if (!u) return '';
+      const gd1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (gd1) return `https://lh3.googleusercontent.com/d/${gd1[1]}`;
+      const gd2 = u.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
+      if (gd2) return `https://lh3.googleusercontent.com/d/${gd2[1]}`;
+      if (/^https?:\/\//i.test(u)) return u;
+      return '';
+    }
+    function buildQuestionImageHtml(url) {
+      const clean = normalizeImgUrl(url);
+      if (!clean) return '';
+      return `
+        <div class="mt-3 mb-1 rounded-xl border border-slate-200 bg-white p-3 sm:p-4 w-full max-w-xl shadow-xs flex items-center justify-center">
+          <img src="${esc(clean)}" alt="Question Figure" title="Click to zoom" loading="lazy" onclick="window.openImgZoom && window.openImgZoom(this.src)" onerror="this.parentElement.innerHTML='<span class=\'text-xs text-slate-400\'>Diagram unavailable</span>';" class="cal-q-img w-auto max-w-full max-h-[340px] sm:max-h-[400px] object-contain rounded-lg cursor-zoom-in mx-auto" />
+        </div>`;
+    }
+    function formatQuestionHtml(raw, explicitImgUrl) {
+      let rawStr = String(raw || '').trim();
+      let inlineImg = '';
+      const imgTagRe = /\[IMG:([^\]]+)\]/i;
+      const im = rawStr.match(imgTagRe);
+      if (im) {
+        inlineImg = im[1].trim();
+        rawStr = rawStr.replace(/\[IMG:[^\]]+\]/gi, '').trim();
+      }
+      const text = rawStr;
+      const imgHtml = buildQuestionImageHtml(explicitImgUrl || inlineImg);
+      if (!text && !imgHtml) return '';
+      const wrapImg = (h) => imgHtml ? `${h}${imgHtml}` : h;
 
       // 1. Assertion (A) & Reason (R) formatting
       const arRe = /([\s\S]*?)\b(Assertion\s*(?:\(A\)|\[A\])?\s*:)\s*([\s\S]+?)\s*\b(Reason\s*(?:\(R\)|\[R\])?\s*:)\s*([\s\S]+)/i;
@@ -1816,13 +1864,13 @@
         const tailRe = /([\s\S]+?[.?!])\s+((?:In light of|Choose|Select|Which of the following|Based on|Identify|Mark|Pick)[\s\S]+)$/i;
         const tM = rBody.match(tailRe);
         if (tM) { rBody = tM[1].trim(); tail = tM[2].trim(); }
-        return `
+        return wrapImg(`
           <div class="space-y-2.5 text-left">
             ${intro ? `<div class="leading-relaxed">${esc(intro)}</div>` : ''}
             <div class="pl-3 py-1.5 rounded-r-lg border-l-[3px] border-indigo-500 bg-indigo-50/40 leading-relaxed"><span class="font-extrabold text-indigo-700">${esc(aLabel)}</span> ${esc(aBody)}</div>
             <div class="pl-3 py-1.5 rounded-r-lg border-l-[3px] border-teal-500 bg-teal-50/40 leading-relaxed"><span class="font-extrabold text-teal-700">${esc(rLabel)}</span> ${esc(rBody)}</div>
             ${tail ? `<div class="pt-0.5 leading-relaxed font-semibold text-slate-800">${esc(tail)}</div>` : ''}
-          </div>`;
+          </div>`);
       }
 
       // 2. Statement I & Statement II formatting
@@ -1836,13 +1884,13 @@
         const tailRe = /([\s\S]+?[.?!])\s+((?:In light of|Choose|Select|Which of the following|Based on)[\s\S]+)$/i;
         const tM = s2Body.match(tailRe);
         if (tM) { s2Body = tM[1].trim(); tail = tM[2].trim(); }
-        return `
+        return wrapImg(`
           <div class="space-y-2.5 text-left">
             ${intro ? `<div class="leading-relaxed">${esc(intro)}</div>` : ''}
             <div class="pl-3 py-1.5 rounded-r-lg border-l-[3px] border-indigo-500 bg-indigo-50/40 leading-relaxed"><span class="font-extrabold text-indigo-700">${esc(s1Label)}</span> ${esc(s1Body)}</div>
             <div class="pl-3 py-1.5 rounded-r-lg border-l-[3px] border-teal-500 bg-teal-50/40 leading-relaxed"><span class="font-extrabold text-teal-700">${esc(s2Label)}</span> ${esc(s2Body)}</div>
             ${tail ? `<div class="pt-0.5 leading-relaxed font-semibold text-slate-800">${esc(tail)}</div>` : ''}
-          </div>`;
+          </div>`);
       }
 
       // 3. Match the Following formatting (2-column clean layout without noisy headers)
@@ -1864,14 +1912,14 @@
               <td class="px-3 py-2 align-top w-1/2 text-slate-800"><span class="font-extrabold text-indigo-700 mr-1">${esc(p.lTag)}</span>${esc(p.lVal)}</td>
               <td class="px-3 py-2 align-top w-1/2 text-slate-800"><span class="font-extrabold text-teal-700 mr-1">${esc(p.rTag)}</span>${esc(p.rVal)}</td>
             </tr>`).join('');
-          return `
+          return wrapImg(`
             <div class="space-y-2.5 text-left">
               ${intro ? `<div class="leading-relaxed">${esc(intro)}</div>` : ''}
               <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50/70">
                 <table class="w-full text-xs sm:text-sm border-collapse"><tbody class="divide-y divide-slate-200">${rows}</tbody></table>
               </div>
               ${tail ? `<div class="pt-0.5 leading-relaxed font-semibold text-slate-800">${esc(tail)}</div>` : ''}
-            </div>`;
+            </div>`);
         }
 
         // Format B: Two groups separated by "with" e.g. "Intro: (A) ..., (B) ... with (1) ..., (2) ..."
@@ -1904,20 +1952,20 @@
                   <td class="px-3 py-2 align-top w-1/2 text-slate-800">${r.tag ? `<span class="font-extrabold text-teal-700 mr-1">${esc(r.tag)}</span>` : ''}${esc(r.val)}</td>
                 </tr>`;
             }).join('');
-            return `
+            return wrapImg(`
               <div class="space-y-2.5 text-left">
                 ${intro ? `<div class="leading-relaxed">${esc(intro)}</div>` : ''}
                 <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50/70">
                   <table class="w-full text-xs sm:text-sm border-collapse"><tbody class="divide-y divide-slate-200">${rows}</tbody></table>
                 </div>
                 ${tail ? `<div class="pt-0.5 leading-relaxed font-semibold text-slate-800">${esc(tail)}</div>` : ''}
-              </div>`;
+              </div>`);
           }
         }
       }
 
       // Default: preserve explicit newlines cleanly
-      return esc(text).replace(/\n/g, '<br>');
+      return wrapImg(esc(text).replace(/\n/g, '<br>'));
     }
     function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2013,7 +2061,7 @@
     async function loadCloudData() {
       // Instant warm paint from sessionStorage cache (<20ms) while refreshing in background
       try {
-        const cachedQs = sessionStorage.getItem('cal_v248_qs_cache');
+        const cachedQs = sessionStorage.getItem('cal_v258_qs_cache');
         if (cachedQs && (!state.allQuestions || state.allQuestions.length <= 20)) {
           const parsed = JSON.parse(cachedQs);
           if (Array.isArray(parsed) && parsed.length) state.allQuestions = parsed;
@@ -2033,6 +2081,8 @@
             exam: (r.exam || 'GPAT').toUpperCase(),
             subExam: r.sub_exam || (r.exam || 'GPAT').toUpperCase(),
             year: Number(r.year) || 2025,
+            testNumber: Number(r.test_number) || 1,
+            imageUrl: r.image_url || '',
             section: r.section || r.subject || 'General',
             subject: r.subject || 'General',
             chapter: r.chapter || 'Core',
@@ -2051,7 +2101,7 @@
             natMax: r.nat_max !== null && r.nat_max !== undefined ? Number(r.nat_max) : undefined,
             exp: r.detailed_explanation || ''
           }));
-          try { sessionStorage.setItem('cal_v248_qs_cache', JSON.stringify(state.allQuestions)); } catch (e) {}
+          try { sessionStorage.setItem('cal_v258_qs_cache', JSON.stringify(state.allQuestions)); } catch (e) {}
         }
       } catch (e) {}
       try {
@@ -2635,13 +2685,27 @@
               </div>
               ${years.map(yr => {
                 const yqs = qs.filter(q => q.year === yr);
+                const shifts = [...new Set(yqs.map(q => Number(q.testNumber) || 1))].sort((a, b) => a - b);
+                if (shifts.length > 1) {
+                  return shifts.map(sn => {
+                    const sqs = yqs.filter(q => (Number(q.testNumber) || 1) === sn);
+                    return `
+                  <div class="pe-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="font-extrabold text-sm">${esc(title)} ${yr} Official Paper — Shift ${sn}</div>
+                      <div class="text-[11px] text-slate-500 mt-0.5">${sqs.length} verified questions • Final Official Key</div>
+                    </div>
+                    <button data-yr="${yr}" data-shift="${sn}" class="start-pyq-btn px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold shadow-xs hover:bg-indigo-600 shrink-0">Start</button>
+                  </div>`;
+                  }).join('');
+                }
                 return `
                   <div class="pe-card rounded-2xl p-4 flex items-center justify-between gap-3">
                     <div>
                       <div class="font-extrabold text-sm">${esc(title)} ${yr} Official Paper</div>
                       <div class="text-[11px] text-slate-500 mt-0.5">${yqs.length} verified questions • Final Official Key</div>
                     </div>
-                    <button data-yr="${yr}" class="start-pyq-btn px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold shadow-xs hover:bg-indigo-600 shrink-0">Start</button>
+                    <button data-yr="${yr}" data-shift="" class="start-pyq-btn px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold shadow-xs hover:bg-indigo-600 shrink-0">Start</button>
                   </div>`;
               }).join('')}
             </div>` : `
@@ -2660,9 +2724,22 @@
         });
         el.querySelectorAll('.start-pyq-btn').forEach(btn => btn.addEventListener('click', () => {
           const yr = btn.dataset.yr;
-          const subset = yr === 'ALL' ? qs : qs.filter(q => String(q.year) === yr);
-          const label = yr === 'ALL' ? `${title} Combined PYQ` : `${title} ${yr} Official PYQ`;
-          const testKey = `PYQ::${d.exam}::${d.subExam || 'ALL'}::${yr}`;
+          const sh = btn.dataset.shift || '';
+          const subset = yr === 'ALL'
+            ? qs
+            : sh
+              ? qs.filter(q => String(q.year) === yr && String(Number(q.testNumber) || 1) === sh)
+              : qs.filter(q => String(q.year) === yr);
+          const label = yr === 'ALL'
+            ? `${title} Combined PYQ`
+            : sh
+              ? `${title} ${yr} Official Paper — Shift ${sh}`
+              : `${title} ${yr} Official PYQ`;
+          const testKey = yr === 'ALL'
+            ? `PYQ::${d.exam}::${d.subExam || 'ALL'}::ALL`
+            : sh
+              ? `PYQ::${d.exam}::${d.subExam || 'ALL'}::${yr}::S${sh}`
+              : `PYQ::${d.exam}::${d.subExam || 'ALL'}::${yr}`;
           prepareCbtLaunch(d.exam, label, testKey, subset, null);
         }));
       }
@@ -3197,7 +3274,7 @@
             </button>
           </div>
           <div class="text-sm font-semibold leading-relaxed mb-3.5 space-y-1.5">
-            <div>${formatQuestionHtml(q.q)}</div>
+            <div>${formatQuestionHtml(q.q, q.imageUrl)}</div>
             ${ansObj && formatSourceSuffix(q, 'quiz', '') ? `<div class="text-[11px] font-medium text-slate-400 text-right">${esc(formatSourceSuffix(q, 'quiz', ''))}</div>` : ''}
           </div>
           ${dispOpts.length ? `
@@ -3310,7 +3387,7 @@
                     <i data-lucide="${isBm ? 'bookmark-check' : 'bookmark'}" class="w-3.5 h-3.5"></i> ${isBm ? 'Saved' : 'Save'}
                   </button>
                 </div>
-                <div class="text-sm font-semibold">${formatQuestionHtml(q.q)}</div>
+                <div class="text-sm font-semibold">${formatQuestionHtml(q.q, q.imageUrl)}</div>
                 ${q.opts && q.opts.A ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">${Object.entries(q.opts).filter(([,v])=>v).map(([k,v]) => `<div class="px-2.5 py-1.5 rounded-lg border ${k===q.ans ? 'bg-emerald-50 border-emerald-400 font-bold text-emerald-900' : 'border-slate-200'}">${k}. ${esc(v)}</div>`).join('')}</div>` : ''}
                 <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700"><strong>Answer (${esc(q.ans)}):</strong> ${esc(q.exp || 'Verified official key.')}</div>
               </div>`;
@@ -3351,15 +3428,29 @@
     async function openPastAttempt(att) {
       if (!att) return;
       const resps = Array.isArray(att.question_responses) ? att.question_responses : [];
-      const items = resps.map((r, idx) => {
-        const q = state.allQuestions.find(x => x.id === r.q_id);
-        if (!q) return null;
-        return { idx: idx + 1, q, chosen: r.chosen || '', state: r.state || 'skipped', marks: Number(r.marks) || 0, timeSec: Number(r.timeSec) || 0 };
+      const rawPairs = resps.map((r, idx) => {
+        const found = state.allQuestions.find(x => x.id === r.q_id);
+        if (!found) return null;
+        return { idx: idx + 1, r, q: Object.assign({}, found) };
       }).filter(Boolean);
+      const normPastQs = (typeof normalizeOfficialCbtSections === 'function')
+        ? normalizeOfficialCbtSections(att.exam_code, rawPairs.map(p => p.q), att.test_label, att.test_key)
+        : rawPairs.map(p => p.q);
       const secStats = att.section_summary || {};
+      const secStatKeys = Object.keys(secStats);
+      const items = rawPairs.map((p, i) => {
+        const qObj = Object.assign({}, normPastQs[i] || p.q);
+        if (p.r.sec && (!secStatKeys.length || secStatKeys.includes(p.r.sec))) {
+          qObj.section = p.r.sec;
+        } else if (secStatKeys.length && !secStatKeys.includes(qObj.section)) {
+          const origSec = p.q.section || 'General';
+          if (secStatKeys.includes(origSec)) qObj.section = origSec;
+        }
+        return { idx: p.idx, q: qObj, chosen: p.r.chosen || '', state: p.r.state || 'skipped', marks: Number(p.r.marks) || 0, timeSec: Number(p.r.timeSec) || 0 };
+      });
       const posMarks = items.filter(x => x.marks > 0).reduce((sum, x) => sum + x.marks, 0);
       const negMarks = items.filter(x => x.marks < 0).reduce((sum, x) => sum + Math.abs(x.marks), 0);
-      const skippedMarks = Math.max(0, Number(att.max_marks || 0) - posMarks);
+      const skippedMarks = items.filter(x => x.state === 'skipped').reduce((sum, x) => sum + (Number(x.q.marks) || 0), 0);
 
       let leaderboard = [];
       let qStats = {};
@@ -3945,7 +4036,8 @@
       const marksHtml = `Marks: <span class="text-emerald-600">+${q.marks}</span> | Neg: <span class="text-red-600">-${q.neg}</span>`;
       document.getElementById('cbtMarksMeta').innerHTML = marksHtml;
       document.getElementById('cbtMarksMobile').innerHTML = marksHtml;
-      document.getElementById('cbtQText').innerHTML = formatQuestionHtml(q.q);
+      document.getElementById('cbtQText').innerHTML = formatQuestionHtml(q.q, q.imageUrl);
+      if (window.calRenderMath) window.calRenderMath(document.getElementById('cbtQText'));
       const bmBtn = document.getElementById('cbtBookmarkBtn');
       bmBtn.classList.toggle('text-amber-500', isBookmarked(q.id));
 
@@ -4190,7 +4282,7 @@
             accuracy,
             time_taken_sec: timeTakenSec,
             section_summary: secStats,
-            question_responses: items.map(it => ({ q_id:it.q.id, chosen:it.chosen, state:it.state, marks:it.marks, timeSec:it.timeSec }))
+            question_responses: items.map(it => ({ q_id:it.q.id, sec:it.q.section || 'General', chosen:it.chosen, state:it.state, marks:it.marks, timeSec:it.timeSec }))
           });
           if (qaInserts.length) await sb.from('question_attempts').insert(qaInserts);
         } catch (e) {}
@@ -4459,7 +4551,10 @@
     }
 
     function renderContinuousSolutions(box, r, a) {
-      const secs = ['ALL', ...Object.keys(r.secStats)];
+      const itemSecs = [...new Set((r.items || []).map(it => it.q.section || 'General'))];
+      const statSecs = Object.keys(r.secStats || {}).filter(s => itemSecs.includes(s));
+      const secs = ['ALL', ...(statSecs.length ? statSecs : itemSecs)];
+      if (a.solSection !== 'ALL' && !secs.includes(a.solSection)) a.solSection = 'ALL';
       const filtered = a.solSection === 'ALL' ? r.items : r.items.filter(it => (it.q.section || 'General') === a.solSection);
       const totalPlayers = Math.max(1, a.leaderboard.length);
 
@@ -4471,7 +4566,7 @@
           </select>
         </div>
         <div class="space-y-4">
-          ${filtered.map(it => {
+          ${!filtered.length ? '<div class="pe-card rounded-2xl p-6 text-center text-xs text-slate-500">No questions found in this section.</div>' : filtered.map(it => {
             const q = it.q;
             const st = a.qStats[q.id];
             const attPct = st ? Math.min(100, Math.round((Number(st.total_attempts) / totalPlayers) * 100)) : (it.state === 'skipped' ? 0 : 100);
@@ -4489,7 +4584,7 @@
                     <button data-solbm="${esc(q.id)}" class="sol-bm-btn p-1 rounded ${bm ? 'text-amber-500' : 'text-slate-400'}"><i data-lucide="bookmark" class="w-4 h-4"></i></button>
                   </div>
                 </div>
-                <div class="text-sm font-medium leading-relaxed flex flex-wrap items-baseline justify-between gap-x-2"><div class="w-full">${formatQuestionHtml(q.q)}</div>${formatSourceSuffix(q, 'solution', r.label) ? `<span class="text-[11px] font-normal text-slate-400 ml-auto shrink-0">${esc(formatSourceSuffix(q, 'solution', r.label))}</span>` : ''}</div>
+                <div class="text-sm font-medium leading-relaxed flex flex-wrap items-baseline justify-between gap-x-2"><div class="w-full">${formatQuestionHtml(q.q, q.imageUrl)}</div>${formatSourceSuffix(q, 'solution', r.label) ? `<span class="text-[11px] font-normal text-slate-400 ml-auto shrink-0">${esc(formatSourceSuffix(q, 'solution', r.label))}</span>` : ''}</div>
                 ${opts.length ? `
                   <div class="space-y-2">
                     ${opts.map(([k, v]) => {
@@ -4520,6 +4615,7 @@
         </div>`;
 
       document.getElementById('solSecDropdown').addEventListener('change', (e) => { a.solSection = e.target.value; renderAnalysisView(); });
+      if (window.calRenderMath) window.calRenderMath(box);
       box.querySelectorAll('.sol-bm-btn').forEach(b => b.addEventListener('click', async () => {
         const q = state.allQuestions.find(x => x.id === b.dataset.solbm);
         if (q) { await toggleBookmark(q); renderAnalysisView(); }
@@ -4604,7 +4700,10 @@
                     <div class="text-[11px] font-mono text-slate-500 truncate">${esc(s.sheet_id)}</div>
                     <div class="text-[11px] text-slate-600 mt-0.5">Tabs: ${(s.tabs || []).join(', ')}</div>
                   </div>
-                  <button data-syncid="${s.id}" class="adm-sync-one px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold shrink-0">Sync This Sheet</button>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button data-editid="${s.id}" class="adm-edit-tabs px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold hover:bg-slate-50">Edit Tabs</button>
+                    <button data-syncid="${s.id}" class="adm-sync-one px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold">Sync This Sheet</button>
+                  </div>
                 </div>`).join('')}
             </div>
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
@@ -4630,6 +4729,17 @@
           else { showToast('Sheet source added!'); renderAdminTab(); }
         });
         document.getElementById('admSyncAllBtn').addEventListener('click', () => syncSheetSources(sources));
+        box.querySelectorAll('.adm-edit-tabs').forEach(b => b.addEventListener('click', async () => {
+          const one = sources.find(x => x.id === b.dataset.editid);
+          if (!one) return;
+          const next = prompt(`Update comma-separated tab names for "${one.label}":`, (one.tabs || []).join(', '));
+          if (next === null) return;
+          const tabs = next.split(',').map(x => x.trim()).filter(Boolean);
+          if (!tabs.length) { showToast('Tab list cannot be empty.'); return; }
+          const { error } = await sb.from('sheet_sources').update({ tabs }).eq('id', one.id);
+          if (error) showToast(error.message);
+          else { showToast('Tabs updated!'); renderAdminTab(); }
+        }));
         box.querySelectorAll('.adm-sync-one').forEach(b => b.addEventListener('click', () => {
           const one = sources.find(x => x.id === b.dataset.syncid);
           if (one) syncSheetSources([one]);
@@ -4916,7 +5026,8 @@
                 correct_answer: c(16), nat_min: c(17) ? Number(c(17)) : null, nat_max: c(18) ? Number(c(18)) : null,
                 detailed_explanation: c(19) || '', source_type: c(20) || 'Official Verified PYQ',
                 official_key_status: c(21) || 'Final Key Verified',
-                sub_exam: c(22) || c(1).toUpperCase(), difficulty: c(23) || 'Medium', source_sheet_id: src.sheet_id
+                sub_exam: c(22) || c(1).toUpperCase(), difficulty: c(23) || 'Medium', source_sheet_id: src.sheet_id,
+                ...(c(25) ? { image_url: c(25) } : {})
               });
             });
           } catch (e) {}
@@ -4930,7 +5041,11 @@
       const dedupMap = new Map();
       batch.forEach(row => dedupMap.set(row.q_id, row));
       const cleanBatch = Array.from(dedupMap.values());
-      const { error } = await sb.from('questions').upsert(cleanBatch, { onConflict: 'q_id' });
+      let { error } = await sb.from('questions').upsert(cleanBatch, { onConflict: 'q_id' });
+      if (error && /image_url/i.test(error.message || '')) {
+        const stripped = cleanBatch.map(({ image_url, ...rest }) => rest);
+        ({ error } = await sb.from('questions').upsert(stripped, { onConflict: 'q_id' }));
+      }
       if (error) log.textContent = 'Sync Error: ' + error.message;
       else {
         log.textContent = `SUCCESS! Synced ${cleanBatch.length} unique verified questions into Calibra Live DB!`;
@@ -6917,6 +7032,50 @@
           else checkResumeOngoingExam();
         }
       }
+    })();
+  </script>
+
+  <!-- Question Diagram Lightbox Modal (v2.5.8) -->
+  <div id="imgZoomModal" class="hidden fixed inset-0 z-[9999] bg-black/85 backdrop-blur-xs flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
+    <button type="button" aria-label="Close zoom" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl font-bold flex items-center justify-center">&times;</button>
+    <img id="imgZoomTarget" src="" alt="Zoomed diagram" class="max-h-[90vh] max-w-[95vw] object-contain rounded-xl bg-white p-2 shadow-2xl" onclick="event.stopPropagation()" />
+  </div>
+  <script>
+    window.calRenderMath = function(el) {
+      if (!el || typeof window.renderMathInElement !== 'function') return;
+      try {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      } catch (e) {}
+    };
+    window.openImgZoom = function(src) {
+      const m = document.getElementById('imgZoomModal');
+      const img = document.getElementById('imgZoomTarget');
+      if (!m || !img || !src) return;
+      img.src = src;
+      m.classList.remove('hidden');
+    };
+    (function() {
+      const isAllowed = (el) => {
+        if (!el || !el.closest) return false;
+        return !!el.closest('input, textarea, select, [contenteditable="true"], .cal-selectable, .select-text');
+      };
+      document.addEventListener('contextmenu', (e) => {
+        if (!isAllowed(e.target)) e.preventDefault();
+      });
+      document.addEventListener('copy', (e) => {
+        if (!isAllowed(e.target)) {
+          const sel = window.getSelection ? String(window.getSelection()) : '';
+          if (sel && sel.trim().length > 0) e.preventDefault();
+        }
+      });
     })();
   </script>
 </body>

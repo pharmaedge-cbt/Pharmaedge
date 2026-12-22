@@ -8,6 +8,8 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin />
+  <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -290,6 +292,22 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-user-drag: none;
+    }
+    .cal-q-img-wrap {
+      position: relative;
+      min-height: 110px;
+      background: linear-gradient(90deg, #F8FAFC 25%, #EEF2FF 50%, #F8FAFC 75%);
+      background-size: 200% 100%;
+      animation: calImgShimmer 1.1s ease-in-out infinite;
+    }
+    .cal-q-img-wrap.cal-img-loaded {
+      min-height: 0;
+      background: #FFFFFF;
+      animation: none;
+    }
+    @keyframes calImgShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -1823,18 +1841,42 @@
       let u = String(raw || '').trim();
       if (!u) return '';
       const gd1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (gd1) return `https://lh3.googleusercontent.com/d/${gd1[1]}`;
+      if (gd1) u = `https://lh3.googleusercontent.com/d/${gd1[1]}`;
       const gd2 = u.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
-      if (gd2) return `https://lh3.googleusercontent.com/d/${gd2[1]}`;
-      if (/^https?:\/\//i.test(u)) return u;
-      return '';
+      if (gd2) u = `https://lh3.googleusercontent.com/d/${gd2[1]}`;
+      if (!/^https?:\/\//i.test(u)) return '';
+      if (/^https:\/\/lh3\.googleusercontent\.com\/d\/[a-zA-Z0-9_-]+$/.test(u)) {
+        return u + '=w1000';
+      }
+      return u;
+    }
+    window._calPreloadedImgs = window._calPreloadedImgs || new Map();
+    function preloadQuestionImages(qList) {
+      if (!Array.isArray(qList) || !qList.length) return;
+      qList.forEach(q => {
+        if (!q) return;
+        let raw = q.imageUrl || q.image_url || '';
+        if (!raw && q.q) {
+          const im = String(q.q).match(/\[IMG:([^\]]+)\]/i);
+          if (im) raw = im[1].trim();
+        }
+        const url = normalizeImgUrl(raw);
+        if (!url || window._calPreloadedImgs.has(url)) return;
+        const img = new Image();
+        img.decoding = 'async';
+        try { img.fetchPriority = 'high'; } catch (e) {}
+        img.src = url;
+        window._calPreloadedImgs.set(url, img);
+      });
     }
     function buildQuestionImageHtml(url) {
       const clean = normalizeImgUrl(url);
       if (!clean) return '';
+      const pre = window._calPreloadedImgs && window._calPreloadedImgs.get(clean);
+      const isReady = !!(pre && pre.complete && pre.naturalWidth > 0);
       return `
-        <div class="mt-3 mb-1 rounded-xl border border-slate-200 bg-white p-3 sm:p-4 w-full max-w-xl shadow-xs flex items-center justify-center">
-          <img src="${esc(clean)}" alt="Question Figure" title="Click to zoom" loading="lazy" onclick="window.openImgZoom && window.openImgZoom(this.src)" onerror="this.parentElement.innerHTML='<span class=\'text-xs text-slate-400\'>Diagram unavailable</span>';" class="cal-q-img w-auto max-w-full max-h-[340px] sm:max-h-[400px] object-contain rounded-lg cursor-zoom-in mx-auto" />
+        <div class="cal-q-img-wrap${isReady ? ' cal-img-loaded' : ''} mt-3 mb-1 rounded-xl border border-slate-200 p-3 sm:p-4 w-full max-w-xl shadow-xs flex items-center justify-center">
+          <img src="${esc(clean)}" alt="Question Figure" title="Click to zoom" loading="eager" decoding="async" fetchpriority="high" onload="this.parentElement && this.parentElement.classList.add('cal-img-loaded')" onclick="window.openImgZoom && window.openImgZoom(this.src)" onerror="this.parentElement.classList.add('cal-img-loaded');this.parentElement.innerHTML='<span class=\'text-xs text-slate-400\'>Diagram unavailable</span>';" class="cal-q-img w-auto max-w-full max-h-[340px] sm:max-h-[400px] object-contain rounded-lg cursor-zoom-in mx-auto" />
         </div>`;
     }
     function formatQuestionHtml(raw, explicitImgUrl) {
@@ -3448,6 +3490,7 @@
         }
         return { idx: p.idx, q: qObj, chosen: p.r.chosen || '', state: p.r.state || 'skipped', marks: Number(p.r.marks) || 0, timeSec: Number(p.r.timeSec) || 0 };
       });
+      preloadQuestionImages(items.map(x => x.q));
       const posMarks = items.filter(x => x.marks > 0).reduce((sum, x) => sum + x.marks, 0);
       const negMarks = items.filter(x => x.marks < 0).reduce((sum, x) => sum + Math.abs(x.marks), 0);
       const skippedMarks = items.filter(x => x.state === 'skipped').reduce((sum, x) => sum + (Number(x.q.marks) || 0), 0);
@@ -3840,6 +3883,7 @@
 
     function showInstructionsScreen(cfg) {
       state.pendingLaunch = cfg;
+      if (cfg && cfg.questions) preloadQuestionImages(cfg.questions);
       const meta = EXAM_META[cfg.examCode] || { mins:180, pos:1, neg:0.33, hasCalc:cfg.examCode.startsWith('GATE') };
       const mins = cfg.customMins || Math.min(meta.mins, Math.max(15, Math.ceil(cfg.questions.length * 1.5)));
       state.pendingLaunch.mins = mins;
@@ -3883,6 +3927,7 @@
 
       // Official Exam-Aware CBT Section Naming (GPAT: Section A-E; NIPER: Sec A/B; DI/Pharm: Part I/II; GATE: Official Branch Tabs)
       const normQuestions = normalizeOfficialCbtSections(cfg.examCode, cfg.questions, cfg.label, cfg.testKey);
+      preloadQuestionImages(normQuestions);
       const secs = [...new Set(normQuestions.map(q => q.section || 'Section A'))];
       const gateRule = getGateBranchRule(cfg.examCode);
       const optSecs = (gateRule && gateRule.maxOptional > 0) ? secs.filter(s => !isCompulsoryGateSection(cfg.examCode, s)) : [];

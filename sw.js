@@ -1,4 +1,5 @@
-const CACHE = 'calibra-v2.5.11';
+const CACHE = 'calibra-v2.5.12';
+const IMG_CACHE = 'calibra-q-imgs-v1';
 const SHELL = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -6,12 +7,35 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(
+    caches.keys()
+      .then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== IMG_CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
+
+  // Cache-First for question diagram PNGs (instant 0ms repeat/solution loads, handles opaque CORS responses)
+  if (url.hostname === 'lh3.googleusercontent.com' && url.pathname.startsWith('/d/')) {
+    e.respondWith(
+      caches.open(IMG_CACHE).then(cache =>
+        cache.match(e.request).then(hit => {
+          if (hit) return hit;
+          return fetch(e.request).then(res => {
+            if (res && (res.ok || res.type === 'opaque')) {
+              cache.put(e.request, res.clone());
+            }
+            return res;
+          });
+        })
+      )
+    );
+    return;
+  }
+
   // Network-First for HTML shell so updates go live immediately on 1st reload (with offline cache fallback)
   if (url.origin === self.location.origin && (url.pathname === '/' || url.pathname === '/index.html')) {
     e.respondWith(
@@ -25,5 +49,6 @@ self.addEventListener('fetch', e => {
     );
     return;
   }
+
   e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
 });

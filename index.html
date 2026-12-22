@@ -468,19 +468,16 @@
             </p>
           </div>
           <button id="sendEmailOtpBtn" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-2">
-            <i data-lucide="mail-check" class="w-4 h-4"></i> Send Email OTP to Login
+            <i data-lucide="mail-check" class="w-4 h-4"></i> Send 6-Digit Email OTP &amp; Login Link
           </button>
           <div id="otpVerifyWrap" class="hidden space-y-2 p-3 rounded-xl bg-indigo-50/70 border border-indigo-200">
-            <label class="block text-[11px] font-bold text-indigo-900">Enter 6-Digit Email OTP</label>
+            <label class="block text-[11px] font-bold text-indigo-900">Enter 6-Digit OTP from Email (or tap the Sign-In button in your email)</label>
             <div class="flex gap-2">
               <input id="authOtpInput" type="text" inputmode="numeric" maxlength="6" placeholder="123456" class="cal-input !py-2 !text-center font-mono font-extrabold tracking-widest" />
               <button id="verifyEmailOtpBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shrink-0">Verify</button>
             </div>
             <div id="authOtpErr" class="cal-err-msg"></div>
           </div>
-          <button id="continueWithMagicBtn" type="button" class="w-full py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-extrabold flex items-center justify-center gap-2">
-            <i data-lucide="send" class="w-4 h-4 text-indigo-600"></i> Continue with Email Link
-          </button>
           <div id="wrongPwdStatusBox" class="hidden text-xs font-semibold rounded-xl p-2.5"></div>
           <button id="backToPwdLoginBtn" type="button" class="w-full py-2 text-xs font-bold text-slate-600 hover:text-indigo-700 flex items-center justify-center gap-1">
             <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Password Login
@@ -513,20 +510,20 @@
             </div>
 
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Username (Unique ID)</label>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Username <span class="text-slate-400 font-medium">(Optional — auto-created from Email if blank)</span></label>
               <div class="cal-field-wrap">
-                <input id="authUsername" type="text" autocomplete="username" placeholder="e.g., anoop_pg27" class="cal-input" />
+                <input id="authUsername" type="text" autocomplete="username" placeholder="Leave blank to use email ID (e.g., rajshukla1151)" class="cal-input" />
                 <button type="button" class="cal-clear-btn" data-clear="authUsername" aria-label="Clear">×</button>
               </div>
               <div id="authUsernameErr" class="cal-err-msg"></div>
             </div>
 
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Mobile Number <span class="text-slate-400 font-medium">(10-digit Indian)</span></label>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Mobile Number <span class="text-slate-400 font-medium">(Optional — 10-digit Indian)</span></label>
               <div class="cal-field-wrap flex items-center">
                 <span class="px-2.5 py-2.5 text-xs font-extrabold text-slate-600 bg-slate-100 border border-r-0 border-slate-300 rounded-l-[0.85rem]">+91</span>
                 <div class="cal-field-wrap flex-1">
-                  <input id="authMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" class="cal-input !rounded-l-none" />
+                  <input id="authMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile (optional)" class="cal-input !rounded-l-none" />
                   <button type="button" class="cal-clear-btn" data-clear="authMobile" aria-label="Clear">×</button>
                 </div>
               </div>
@@ -1635,9 +1632,22 @@
     // 4. SUPABASE BOOTSTRAP
     // =========================================================================
     async function loadCloudData() {
-      if (!sb) return;
+      // Instant warm paint from sessionStorage cache (<20ms) while refreshing in background
       try {
-        const { data: qData } = await sb.from('questions').select('*').order('q_id', { ascending: true });
+        const cachedQs = sessionStorage.getItem('cal_v248_qs_cache');
+        if (cachedQs && (!state.allQuestions || state.allQuestions.length <= 20)) {
+          const parsed = JSON.parse(cachedQs);
+          if (Array.isArray(parsed) && parsed.length) state.allQuestions = parsed;
+        }
+      } catch (e) {}
+      if (!sb) return;
+      const [qRes, ltRes, setRes] = await Promise.allSettled([
+        sb.from('questions').select('*').order('q_id', { ascending: true }),
+        sb.from('live_tests').select('*').eq('is_active', true).order('starts_at', { ascending: false }).limit(10),
+        sb.from('app_settings').select('*').eq('id', 'main').single()
+      ]);
+      try {
+        const qData = qRes.status === 'fulfilled' && qRes.value ? qRes.value.data : null;
         if (qData && qData.length) {
           state.allQuestions = qData.map(r => ({
             id: r.q_id,
@@ -1662,14 +1672,15 @@
             natMax: r.nat_max !== null && r.nat_max !== undefined ? Number(r.nat_max) : undefined,
             exp: r.detailed_explanation || ''
           }));
+          try { sessionStorage.setItem('cal_v248_qs_cache', JSON.stringify(state.allQuestions)); } catch (e) {}
         }
       } catch (e) {}
       try {
-        const { data: ltData } = await sb.from('live_tests').select('*').eq('is_active', true).order('starts_at', { ascending: false }).limit(10);
+        const ltData = ltRes.status === 'fulfilled' && ltRes.value ? ltRes.value.data : null;
         if (ltData) state.liveTests = ltData;
       } catch (e) {}
       try {
-        const { data: setData } = await sb.from('app_settings').select('*').eq('id', 'main').single();
+        const setData = setRes.status === 'fulfilled' && setRes.value ? setRes.value.data : null;
         if (setData && setData.config) {
           state.appSettings = { ...state.appSettings, ...setData.config };
           try { localStorage.setItem('pe_v2_settings', JSON.stringify(state.appSettings)); } catch (e) {}
@@ -1681,12 +1692,24 @@
     async function loadUserSession(forceClaim) {
       if (_isLoadingSession && !forceClaim) return;
       _isLoadingSession = true;
-      if (!sb) { updateHeaderUI(); return; }
+      if (!sb) { _isLoadingSession = false; updateHeaderUI(); return; }
       try {
         const { data } = await sb.auth.getSession();
         state.user = data && data.session ? data.session.user : null;
         if (state.user) {
+          // Verify live against auth.users so Admin-deleted accounts are IMMEDIATELY logged out & never recreated
+          const { data: liveU, error: liveUErr } = await sb.auth.getUser();
+          if (liveUErr || !liveU || !liveU.user) {
+            _isLoadingSession = false;
+            await triggerForceLogoutDeletedAccount();
+            return;
+          }
           let { data: prof } = await sb.from('profiles').select('*').eq('id', state.user.id).single();
+          if (prof && prof.active_session_id === 'ACCOUNT_DELETED') {
+            _isLoadingSession = false;
+            await triggerForceLogoutDeletedAccount();
+            return;
+          }
           const meta = state.user.user_metadata || {};
           const oauthName = meta.full_name || meta.name || (state.user.email ? state.user.email.split('@')[0] : 'Student');
           const oauthAvatar = meta.avatar_url || meta.picture || '';
@@ -3138,14 +3161,30 @@
             </div>
           </div>` : ''}
 
-        ${p ? `
-          <div class="pe-card rounded-2xl p-4 border-red-200 bg-red-50/40 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="text-xs font-extrabold text-red-700 flex items-center gap-1.5"><i data-lucide="trash-2" class="w-4 h-4"></i> Delete My Account</div>
-              <div class="text-[11px] text-slate-600 mt-0.5">Password-verified deletion request sent directly to Admin for approval.</div>
-            </div>
-            <button id="openDelAccModalBtn" class="px-3.5 py-2 rounded-xl bg-white border border-red-300 text-red-600 text-xs font-extrabold hover:bg-red-50">Request Deletion</button>
-          </div>` : ''}
+        ${p ? (() => {
+          const pendingDel = (state.myMessages || []).find(m => m.msg_type === 'delete_request' && (m.status === 'open' || !m.status));
+          const rejectedDel = !pendingDel && (state.myMessages || []).find(m => m.msg_type === 'delete_request' && m.status === 'rejected');
+          if (pendingDel) {
+            return `
+              <div class="pe-card rounded-2xl p-4 border-amber-300 bg-amber-50/80 flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="text-xs font-extrabold text-amber-800 flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4"></i> Account Deletion Request Pending</div>
+                  <div class="text-[11.5px] font-semibold text-amber-900">Your account deletion request has been sent. Please wait for Admin approval.</div>
+                  <div class="text-[10.5px] text-amber-700">Changed your mind? You can cancel this request anytime before Admin approves it.</div>
+                </div>
+                <button id="cancelPendingDelBtn" data-delmid="${esc(pendingDel.id)}" class="px-3.5 py-2 rounded-xl bg-white border border-amber-400 text-amber-800 text-xs font-extrabold hover:bg-amber-100">Cancel Deletion Request</button>
+              </div>`;
+          }
+          return `
+            <div class="pe-card rounded-2xl p-4 border-red-200 bg-red-50/40 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-extrabold text-red-700 flex items-center gap-1.5"><i data-lucide="trash-2" class="w-4 h-4"></i> Delete My Account</div>
+                <div class="text-[11px] text-slate-600 mt-0.5">Password-verified deletion request sent directly to Admin for approval.</div>
+                ${rejectedDel ? `<div class="text-[10.5px] font-bold text-amber-700 mt-1">Note: Your previous deletion request was declined by Admin.</div>` : ''}
+              </div>
+              <button id="openDelAccModalBtn" class="px-3.5 py-2 rounded-xl bg-white border border-red-300 text-red-600 text-xs font-extrabold hover:bg-red-50">Request Deletion</button>
+            </div>`;
+        })() : ''}
       `;
 
       bindInlineFields(box);
@@ -3265,6 +3304,24 @@
         document.getElementById('deleteAccModal').classList.remove('hidden');
         pushNavState('modal:deleteAccModal');
         refreshIcons();
+      });
+      const cancelPendBtn = document.getElementById('cancelPendingDelBtn');
+      if (cancelPendBtn) cancelPendBtn.addEventListener('click', async () => {
+        const mid = cancelPendBtn.dataset.delmid;
+        if (!sb || !mid) return;
+        cancelPendBtn.disabled = true;
+        cancelPendBtn.textContent = 'Cancelling...';
+        const { error } = await sb.from('user_messages').update({ status: 'cancelled' }).eq('id', mid).eq('user_id', state.user.id);
+        if (error) {
+          cancelPendBtn.disabled = false;
+          cancelPendBtn.textContent = 'Cancel Deletion Request';
+          showToast('Could not cancel: ' + error.message);
+          return;
+        }
+        const localRow = (state.myMessages || []).find(m => String(m.id) === String(mid));
+        if (localRow) localRow.status = 'cancelled';
+        showToast('Account deletion request cancelled.');
+        renderProfile();
       });
     }
 
@@ -4357,9 +4414,18 @@
         }));
         box.querySelectorAll('.adm-approve-del').forEach(b => b.addEventListener('click', async () => {
           const uid = b.dataset.deluid, mid = b.dataset.delmid;
+          if (!confirm('Permanently delete this student account, auth login, and all test data? The student will be logged out immediately.')) return;
+          b.disabled = true;
+          b.textContent = 'Deleting...';
           const { error } = await sb.rpc('admin_delete_student_data', { p_user_id: uid });
+          if (error) {
+            b.disabled = false;
+            b.textContent = 'Approve & Delete Data';
+            showToast('Delete RPC failed: ' + error.message + ' — Run v2.4.8 SQL in Supabase!');
+            return;
+          }
           await sb.from('user_messages').update({ status: 'approved_deleted' }).eq('id', mid);
-          showToast(error ? 'Marked approved (check SQL RPC): ' + error.message : 'Student profile & data deleted!');
+          showToast('Student account permanently deleted & logged out!');
           renderAdminTab();
         }));
         box.querySelectorAll('.adm-reject-del').forEach(b => b.addEventListener('click', async () => {
@@ -4579,10 +4645,10 @@
         if (!sb || !email) return;
         const btn = document.getElementById('sendEmailOtpBtn');
         btn.disabled = true;
-        btn.innerHTML = '<span class="cal-spinner"></span> Sending OTP...';
-        const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+        btn.innerHTML = '<span class="cal-spinner"></span> Sending OTP &amp; Link...';
+        const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: window.location.origin + '/' } });
         btn.disabled = false;
-        btn.innerHTML = '<i data-lucide="mail-check" class="w-4 h-4"></i> Resend Email OTP';
+        btn.innerHTML = '<i data-lucide="mail-check" class="w-4 h-4"></i> Resend OTP &amp; Login Link';
         refreshIcons();
         if (error) {
           stBox.className = 'text-xs font-semibold rounded-xl p-2.5 bg-red-50 border border-red-200 text-red-700';
@@ -4590,26 +4656,11 @@
           stBox.classList.remove('hidden');
         } else {
           stBox.className = 'text-xs font-semibold rounded-xl p-2.5 bg-emerald-50 border border-emerald-200 text-emerald-700';
-          stBox.textContent = '✓ Login OTP / Magic Link sent to ' + email + '. Check Inbox or Spam.';
+          stBox.textContent = '✓ 6-digit OTP & Sign-In Link sent to ' + email + '. Enter the OTP below or tap the email button.';
           stBox.classList.remove('hidden');
           document.getElementById('otpVerifyWrap').classList.remove('hidden');
           document.getElementById('authOtpInput').focus();
         }
-      });
-
-      document.getElementById('continueWithMagicBtn').addEventListener('click', async () => {
-        const email = state.wrongPwdEmail || document.getElementById('authEmail').value.trim();
-        const stBox = document.getElementById('wrongPwdStatusBox');
-        if (!sb || !email) return;
-        const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: window.location.origin + '/' } });
-        if (error) {
-          stBox.className = 'text-xs font-semibold rounded-xl p-2.5 bg-red-50 border border-red-200 text-red-700';
-          stBox.textContent = error.message;
-        } else {
-          stBox.className = 'text-xs font-semibold rounded-xl p-2.5 bg-emerald-50 border border-emerald-200 text-emerald-700';
-          stBox.textContent = '✓ One-tap login link sent to ' + email + '. Open it from your email to sign in.';
-        }
-        stBox.classList.remove('hidden');
       });
 
       document.getElementById('verifyEmailOtpBtn').addEventListener('click', async () => {
@@ -4703,30 +4754,75 @@
 
         if (state.authMode === 'signup') {
           const full_name = document.getElementById('authFullName').value.trim();
-          const username = document.getElementById('authUsername').value.trim();
+          let username = document.getElementById('authUsername').value.trim();
+          const userTypedUsername = username.length > 0;
           const mobile = document.getElementById('authMobile').value.replace(/\D/g, '');
           const confirmPw = document.getElementById('authPassConfirm').value;
-          let valid = true;
-          if (full_name.length < 2) { setFieldError('authFullName', 'Please enter your full name.'); valid = false; }
-          if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) { setFieldError('authUsername', 'Use 3–24 letters, numbers, or underscore (no spaces).'); valid = false; }
-          if (!/^[6-9]\d{9}$/.test(mobile)) { setFieldError('authMobile', 'Enter a valid 10-digit Indian mobile number.'); valid = false; }
+          let firstBadId = null;
+          let firstBadMsg = '';
+          const markBad = (id, msg) => {
+            setFieldError(id, msg);
+            if (!firstBadId) { firstBadId = id; firstBadMsg = msg; }
+          };
+          if (full_name.length < 2) markBad('authFullName', 'Please enter your full name.');
+          if (userTypedUsername && !/^[a-zA-Z0-9_]{3,24}$/.test(username)) {
+            markBad('authUsername', 'Username: use 3–24 letters, numbers, or underscore (no spaces).');
+          }
+          if (mobile && !/^[6-9]\d{9}$/.test(mobile)) markBad('authMobile', 'Mobile number is optional, or enter a valid 10-digit Indian number.');
           if (!evalStrongPassword(password).valid) {
             updatePwPolicyUI();
-            setFieldError('authPass', 'Create a strong password meeting all 5 bank-grade rules below.');
-            valid = false;
+            markBad('authPass', 'Create a strong password meeting all 5 rules (8+ chars, A-Z, a-z, 0-9, symbol).');
           }
-          if (password !== confirmPw) {
-            setFieldError('authPassConfirm', 'Passwords do not match.');
-            valid = false;
+          if (password !== confirmPw) markBad('authPassConfirm', 'Passwords do not match.');
+          if (firstBadId) {
+            errBox.textContent = '⚠ ' + firstBadMsg;
+            errBox.classList.remove('hidden');
+            const badEl = document.getElementById(firstBadId);
+            if (badEl) { try { badEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); badEl.focus(); } catch (e) {} }
+            return;
           }
-          if (!valid) return;
           if (!sb) { errBox.textContent = 'Cloud auth unavailable offline.'; errBox.classList.remove('hidden'); return; }
 
           // Check if email is already registered
           const exists = await checkEmailRegistered(email);
           if (exists === true) {
             setFieldError('authEmail', 'This email ID is already registered. Please try to login.');
+            errBox.textContent = '⚠ This email ID is already registered. Please try to login.';
+            errBox.classList.remove('hidden');
             return;
+          }
+
+          // Helper: check global case-insensitive username availability via Supabase RPC
+          const isUsernameFree = async (cand) => {
+            try {
+              const { data, error } = await sb.rpc('check_username_available', { p_username: cand });
+              if (!error && typeof data === 'boolean') return data;
+            } catch (e) {}
+            return true;
+          };
+
+          if (!userTypedUsername) {
+            // Auto-create username from email prefix before '@' (e.g., rajshukla1151@gmail.com -> rajshukla1151)
+            let base = (email.split('@')[0] || 'student').replace(/[^a-zA-Z0-9_]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '').slice(0, 20);
+            if (base.length < 3) base = (base || 'user') + '_' + String(Math.floor(100 + Math.random() * 899));
+            username = base;
+            let tries = 0;
+            while (!(await isUsernameFree(username)) && tries < 6) {
+              username = base.slice(0, 18) + '_' + String(Math.floor(10 + Math.random() * 899));
+              tries++;
+            }
+          } else {
+            // User explicitly chose a username -> enforce strict uniqueness!
+            const free = await isUsernameFree(username);
+            if (!free) {
+              const msg = 'Username "' + username + '" is already taken. Please choose a different unique username.';
+              setFieldError('authUsername', msg);
+              errBox.textContent = '⚠ ' + msg;
+              errBox.classList.remove('hidden');
+              const uEl = document.getElementById('authUsername');
+              if (uEl) { try { uEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); uEl.focus(); } catch (e) {} }
+              return;
+            }
           }
 
           const pickedStreams = [...document.querySelectorAll('#authStreamChecks input:checked')].map(x => x.value);
@@ -4800,6 +4896,15 @@
         }
       };
       document.getElementById('authSubmitBtn').addEventListener('click', handleAuthSubmit);
+      document.querySelectorAll('#authMainForm input').forEach(inp => {
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); handleAuthSubmit(); }
+        });
+      });
+      const otpInpEl = document.getElementById('authOtpInput');
+      if (otpInpEl) otpInpEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('verifyEmailOtpBtn').click(); }
+      });
       ['authEmail','authPass','authPassConfirm','authFullName','authUsername','authMobile'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleAuthSubmit(); } });
@@ -5082,25 +5187,45 @@
     document.getElementById('cancelDelAccBtn').addEventListener('click', () => document.getElementById('deleteAccModal').classList.add('hidden'));
     document.getElementById('confirmDelAccBtn').addEventListener('click', async () => {
       const errBox = document.getElementById('delAccErr');
+      const btn = document.getElementById('confirmDelAccBtn');
       errBox.classList.add('hidden');
       const email = document.getElementById('delAccEmail').value.trim();
       const pass = document.getElementById('delAccPass').value;
       const reason = document.getElementById('delAccReason').value.trim() || 'No reason specified';
       if (!email || !pass) { errBox.textContent = 'Enter both Email and Current Password.'; errBox.classList.remove('hidden'); return; }
       if (!sb || !state.user) return;
+      if ((state.myMessages || []).some(m => m.msg_type === 'delete_request' && (m.status === 'open' || !m.status))) {
+        document.getElementById('deleteAccModal').classList.add('hidden');
+        renderProfile();
+        showToast('Your deletion request is already pending Admin approval.');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Verifying...';
       // Re-verify password live with Supabase Auth
       const { error: authErr } = await sb.auth.signInWithPassword({ email, password: pass });
-      if (authErr) { errBox.textContent = 'Incorrect password! Verification failed.'; errBox.classList.remove('hidden'); return; }
-      const { error } = await sb.from('user_messages').insert({
+      if (authErr) {
+        btn.disabled = false;
+        btn.textContent = 'Verify & Submit Request';
+        errBox.textContent = 'Incorrect password! Verification failed.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      const { data: inserted, error } = await sb.from('user_messages').insert({
         user_id: state.user.id,
         user_email: email,
         user_name: (state.profile && state.profile.full_name) || email,
         msg_type: 'delete_request',
+        status: 'open',
         message: 'Password-Verified Deletion Request — Reason: ' + reason
-      });
+      }).select('*').single();
+      btn.disabled = false;
+      btn.textContent = 'Verify & Submit Request';
       if (error) { errBox.textContent = error.message; errBox.classList.remove('hidden'); return; }
+      state.myMessages = [inserted || { id: 'tmp_' + Date.now(), msg_type: 'delete_request', status: 'open', message: reason }, ...(state.myMessages || [])];
       document.getElementById('deleteAccModal').classList.add('hidden');
-      showToast('Verified deletion request sent to Admin!');
+      renderProfile();
+      showToast('Your account deletion request has been sent. Please wait for Admin approval.');
     });
 
     // Password Recovery Modal Controls
@@ -5458,15 +5583,30 @@
       try {
         sessionSubChannel = sb.channel('cal-session-' + state.user.id)
           .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles', filter: 'id=eq.' + state.user.id }, async (payload) => {
-            if (Date.now() - lastClaimTs < 4000) return; // Ignore our own claim echo
             const remoteSid = payload && payload.new ? payload.new.active_session_id : null;
+            if (remoteSid === 'ACCOUNT_DELETED') {
+              await triggerForceLogoutDeletedAccount();
+              return;
+            }
+            if (Date.now() - lastClaimTs < 4000) return; // Ignore our own claim echo
             const localSid = localStorage.getItem('cal_active_sid');
             if (remoteSid && localSid && remoteSid !== localSid) {
               await triggerForceLogoutOtherDevice();
             }
           })
+          .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'profiles', filter: 'id=eq.' + state.user.id }, async () => {
+            await triggerForceLogoutDeletedAccount();
+          })
           .subscribe();
       } catch (e) {}
+    }
+    async function triggerForceLogoutDeletedAccount() {
+      stopSingleDeviceWatcher();
+      try { localStorage.removeItem('cal_active_sid'); } catch (e) {}
+      if (sb) { try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} }
+      clearUserSessionState();
+      updateHeaderUI(); switchTab('home', true);
+      showToast('Your account has been permanently deleted by Admin.');
     }
     async function triggerForceLogoutOtherDevice() {
       stopSingleDeviceWatcher();
@@ -5481,8 +5621,10 @@
         const localSid = localStorage.getItem('cal_active_sid');
         if (!localSid) return;
         try {
-          const { data } = await sb.from('profiles').select('active_session_id').eq('id', state.user.id).single();
-          if (data && data.active_session_id && data.active_session_id !== localSid) {
+          const { data, error } = await sb.from('profiles').select('active_session_id').eq('id', state.user.id).maybeSingle();
+          if (!error && (!data || data.active_session_id === 'ACCOUNT_DELETED')) {
+            await triggerForceLogoutDeletedAccount();
+          } else if (data && data.active_session_id && data.active_session_id !== localSid) {
             await triggerForceLogoutOtherDevice();
           }
         } catch (e) {}
@@ -5678,7 +5820,8 @@
     };
     setTimeout(hideCalSplash, 1150);
 
-    // Boot (First-Visit Preview: NO instant login wall!)
+    // Boot (First-Visit Preview: NO instant login wall! Parallel load, zero double-render flicker)
+    let _bootInProgress = true;
     (async function boot() {
       initEvents();
       switchTab('home', true);
@@ -5686,12 +5829,19 @@
       if (sb && sb.auth && sb.auth.onAuthStateChange) {
         sb.auth.onAuthStateChange((event) => {
           if (event === 'PASSWORD_RECOVERY') openResetPasswordModal();
-          if (event === 'SIGNED_IN' && !state.user) { loadUserSession(true); if (window.location.hash && window.location.hash.includes('access_token')) history.replaceState(null, '', window.location.pathname); }
+          if (event === 'SIGNED_IN' && !_bootInProgress && !_isLoadingSession && !state.user) {
+            loadUserSession(true);
+            if (window.location.hash && window.location.hash.includes('access_token')) history.replaceState(null, '', window.location.pathname);
+          }
         });
       }
       if (isRecoveryMode) openResetPasswordModal();
-      await loadCloudData();
-      await loadUserSession();
+      await Promise.all([loadCloudData(), loadUserSession()]);
+      _bootInProgress = false;
+      if (window.location.hash && window.location.hash.includes('access_token')) {
+        try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+      }
+      renderCurrentTab();
       if (!isRecoveryMode) checkResumeOngoingExam();
     })();
   </script>

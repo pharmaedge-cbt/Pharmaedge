@@ -225,6 +225,52 @@
       animation: calThemeFlash 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+
+    /* === GLOBAL TACTILE BUTTON FEEDBACK (v2.5.7 — Native App Feel on Mobile & Desktop) === */
+    button, [role="button"], .cal-pill-btn, .cal-settings-row, .nav-item, .desk-nav {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.12s ease, filter 0.12s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+    button:not(:disabled):active,
+    [role="button"]:active,
+    .cal-pill-btn:not(:disabled):active,
+    .cal-settings-row:active,
+    button.cal-tap-active:not(:disabled),
+    [role="button"].cal-tap-active,
+    .cal-pill-btn.cal-tap-active:not(:disabled),
+    .cal-settings-row.cal-tap-active {
+      transform: scale(0.965) !important;
+      opacity: 0.78 !important;
+      filter: brightness(0.90) !important;
+    }
+    button:disabled,
+    .cal-pill-btn:disabled {
+      opacity: 0.62 !important;
+      filter: saturate(0.75) brightness(0.96) !important;
+      cursor: not-allowed !important;
+      transform: none !important;
+    }
+    /* Subtle dull + press for text links like Sign Up / Forgot Password / Resend */
+    #authSwitchModeBtn.cal-tap-active,
+    #authForgotBtn.cal-tap-active,
+    #wrongPwdResetBtn.cal-tap-active,
+    #backToPwdLoginBtn.cal-tap-active,
+    #backFromForgotBtn.cal-tap-active {
+      opacity: 0.52 !important;
+      transform: scale(0.95) !important;
+    }
+    /* Soft ripple/press polish for pill outline buttons (Google, Back to Sign In) */
+    #oauthGoogleBtn.cal-tap-active,
+    #expiredGoLoginBtn.cal-tap-active {
+      background-color: #E2E8F0 !important;
+      opacity: 0.85 !important;
+      transform: scale(0.97) !important;
+    }
+    html.dark #oauthGoogleBtn.cal-tap-active,
+    html.dark #expiredGoLoginBtn.cal-tap-active {
+      background-color: #334155 !important;
+    }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
 </head>
@@ -723,6 +769,7 @@
             <span id="authSwitchPrompt">Don't have an account?</span>
             <button id="authSwitchModeBtn" type="button" class="font-extrabold text-blue-600 hover:underline ml-1">Sign Up</button>
           </div>
+        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.5.7</div>
         </div>
       </div>
     </div>
@@ -1052,6 +1099,32 @@
     </div>
   </div>
 
+  <!-- DEDICATED EXPIRED / ALREADY-USED LINK MODAL (v2.5.6) -->
+  <div id="linkExpiredModal" class="hidden fixed inset-0 z-[96] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cal-auth-card w-full max-w-[400px] p-6 space-y-4 relative text-center">
+      <button id="closeLinkExpiredBtn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-slate-200 text-slate-500 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 text-white flex items-center justify-center shadow-lg shadow-rose-500/25">
+        <i data-lucide="link-2-off" class="w-8 h-8"></i>
+      </div>
+      <div class="space-y-1.5">
+        <h3 id="linkExpiredTitle" class="cal-tagline-font text-xl font-extrabold text-slate-900">Link Expired or Already Used</h3>
+        <p id="linkExpiredMsg" class="text-xs text-slate-500 leading-relaxed">
+          This password reset or verification link is no longer valid — it may have already been used once or its time limit expired.
+        </p>
+      </div>
+      <div id="linkExpiredDetail" class="hidden text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-2xl px-3 py-2"></div>
+      <div class="space-y-2.5 pt-1">
+        <button id="expiredRequestNewBtn" type="button" class="cal-pill-btn">
+          <i data-lucide="mail" class="w-4 h-4"></i> Request New Reset Link
+        </button>
+        <button id="expiredGoLoginBtn" type="button" class="w-full py-2.5 px-4 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+          Back to Sign In
+        </button>
+      </div>
+      <div class="text-[10.5px] text-slate-400">For security, every Calibra reset link works only once.</div>
+    </div>
+  </div>
+
   <!-- MODAL: CHANGE PASSWORD POP-UP (Old -> New -> Confirm + Google-User Smart Mode) -->
   <div id="changePwdModal" class="hidden fixed inset-0 z-[75] bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="cal-auth-card w-full max-w-[400px] p-6 space-y-4 relative">
@@ -1160,9 +1233,23 @@
     let sb = null;
     try {
       if (window.supabase && SUPABASE_URL.startsWith('https://')) {
-        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true,
+            lock: async (_name, _acquireTimeout, fn) => await fn()
+          }
+        });
       }
     } catch (e) {}
+
+    function calWithTimeout(promise, ms, label) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error((label || 'Request') + ' timed out. Please check your internet and try again.')), ms || 12000))
+      ]);
+    }
 
     // All 30 Official GATE 2026/2027 Test Papers (Verified IIT Guwahati)
     const GATE_BRANCHES = [
@@ -1915,7 +2002,7 @@
       try {
         let authUser = directUser || null;
         if (!authUser) {
-          const { data } = await sb.auth.getSession();
+          const { data } = await calWithTimeout(sb.auth.getSession(), 8000, 'Session check');
           authUser = data && data.session ? data.session.user : null;
         }
         if (mySeq !== _sessionLoadSeq) return;
@@ -1946,7 +2033,7 @@
           // 2. Verify live against auth.users ONLY on reload (skip redundant roundtrip on fresh login to avoid lock races)
           if (!directUser) {
             try {
-              const { data: liveU, error: liveUErr } = await sb.auth.getUser();
+              const { data: liveU, error: liveUErr } = await calWithTimeout(sb.auth.getUser(), 8000, 'User verification');
               const errMsg = liveUErr ? String(liveUErr.message || '') : '';
               const isDeletedAuth = (liveUErr && (liveUErr.status === 401 || liveUErr.status === 403 || /user_not_found|does not exist|invalid jwt|session_not_found/i.test(errMsg))) || (!liveUErr && (!liveU || !liveU.user));
               if (isDeletedAuth) {
@@ -4961,12 +5048,16 @@
         btn.disabled = true;
         btn.innerHTML = '<span class="cal-spinner"></span> Sending OTP...';
         let error = null;
-        if (state.otpFlowMode === 'signup') {
-          const res = await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: window.location.origin + '/' } });
-          error = res.error;
-        } else {
-          const res = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: window.location.origin + '/' } });
-          error = res.error;
+        try {
+          if (state.otpFlowMode === 'signup') {
+            const res = await calWithTimeout(sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: window.location.origin + '/' } }), 12000, 'Sending OTP');
+            error = res.error;
+          } else {
+            const res = await calWithTimeout(sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: window.location.origin + '/' } }), 12000, 'Sending OTP');
+            error = res.error;
+          }
+        } catch (e) {
+          error = e;
         }
         if (error) {
           btn.disabled = false;
@@ -5001,7 +5092,7 @@
           const typesToTry = state.otpFlowMode === 'signup' ? ['signup', 'email', 'magiclink'] : ['email', 'magiclink', 'signup'];
           let otpData = null, lastErr = null;
           for (const t of typesToTry) {
-            const res = await sb.auth.verifyOtp({ email, token, type: t });
+            const res = await calWithTimeout(sb.auth.verifyOtp({ email, token, type: t }), 12000, 'OTP verification');
             if (!res.error) { otpData = res.data; lastErr = null; break; }
             lastErr = res.error;
           }
@@ -5086,7 +5177,7 @@
         const errBox = document.getElementById('authErrBox');
         const okBox = document.getElementById('authOkBox');
         errBox.classList.add('hidden'); okBox.classList.add('hidden');
-        const rawIdent = document.getElementById('authEmail').value.trim().toLowerCase();
+        const rawIdent = document.getElementById('authEmail').value.trim().toLowerCase().replace(/^@+/, '');
         const password = document.getElementById('authPass').value;
         let email = rawIdent;
 
@@ -5104,11 +5195,15 @@
             const btnTmp = document.getElementById('authSubmitBtn');
             btnTmp.disabled = true;
             document.getElementById('authSubmitTxt').innerHTML = '<span class="cal-spinner"></span> Checking...';
-            const resolved = await resolveLoginEmail(rawIdent);
-            btnTmp.disabled = false;
-            document.getElementById('authSubmitTxt').textContent = 'Sign In';
+            let resolved = null;
+            try {
+              resolved = await resolveLoginEmail(rawIdent);
+            } finally {
+              btnTmp.disabled = false;
+              document.getElementById('authSubmitTxt').textContent = 'Sign In';
+            }
             if (!resolved) {
-              setFieldError('authEmail', 'No account found with this username. Check spelling or use your email.');
+              setFieldError('authEmail', 'No account found with this username. Try signing in with your Email ID.');
               return;
             }
             email = resolved;
@@ -5165,7 +5260,7 @@
           // Helper: check global case-insensitive username availability via Supabase RPC
           const isUsernameFree = async (cand) => {
             try {
-              const { data, error } = await sb.rpc('check_username_available', { p_username: cand });
+              const { data, error } = await calWithTimeout(sb.rpc('check_username_available', { p_username: cand }), 5000, 'Username check');
               if (!error && typeof data === 'boolean') return data;
             } catch (e) {}
             return true;
@@ -5202,9 +5297,14 @@
           btn.disabled = true;
           document.getElementById('authSubmitTxt').innerHTML = '<span class="cal-spinner"></span> Creating...';
           const pwHash = await sha256Hex(password);
-          const { data: signUpData, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, username, mobile } } });
-          btn.disabled = false;
-          document.getElementById('authSubmitTxt').textContent = 'Create Account';
+          let signUpData = null, error = null;
+          try {
+            const res = await calWithTimeout(sb.auth.signUp({ email, password, options: { data: { full_name, username, mobile } } }), 15000, 'Create Account');
+            signUpData = res.data; error = res.error;
+          } finally {
+            btn.disabled = false;
+            document.getElementById('authSubmitTxt').textContent = 'Create Account';
+          }
           if (error) {
             if (/already|registered|exists/i.test(error.message)) setFieldError('authEmail', 'This email ID is already registered. Please try to login.');
             else { errBox.textContent = error.message; errBox.classList.remove('hidden'); }
@@ -5233,9 +5333,14 @@
           const btn = document.getElementById('authSubmitBtn');
           btn.disabled = true;
           document.getElementById('authSubmitTxt').innerHTML = '<span class="cal-spinner"></span> Signing in...';
-          const { data: signInData, error } = await sb.auth.signInWithPassword({ email, password });
-          btn.disabled = false;
-          document.getElementById('authSubmitTxt').textContent = 'Sign In';
+          let signInData = null, error = null;
+          try {
+            const res = await calWithTimeout(sb.auth.signInWithPassword({ email, password }), 15000, 'Sign In');
+            signInData = res.data; error = res.error;
+          } finally {
+            btn.disabled = false;
+            document.getElementById('authSubmitTxt').textContent = 'Sign In';
+          }
           if (error) {
             if (/not confirmed|confirm your email/i.test(error.message || '')) {
               window.showSignupOtpScreen(email);
@@ -5728,11 +5833,95 @@
       showToast('Your account deletion request has been sent. Please wait for Admin approval.');
     });
 
+    // Expired / Already-Used Link Detector (handles Supabase hash & query errors cleanly)
+    function parseUrlAuthParams() {
+      const h = (window.location.hash || '').replace(/^#/, '');
+      const s = (window.location.search || '').replace(/^\?/, '');
+      const hp = new URLSearchParams(h);
+      const sp = new URLSearchParams(s);
+      const get = (k) => hp.get(k) || sp.get(k) || '';
+      return {
+        error: get('error'),
+        errorCode: get('error_code'),
+        errorDesc: get('error_description'),
+        type: get('type'),
+        accessToken: get('access_token'),
+        code: get('code')
+      };
+    }
+    const _initAuthParams = parseUrlAuthParams();
+    const _urlRecoverySig = (_initAuthParams.type === 'recovery')
+      ? (_initAuthParams.accessToken || _initAuthParams.code || '').slice(0, 32)
+      : '';
+    function isTokenAlreadyUsed(sig) {
+      if (!sig) return false;
+      try {
+        const used = JSON.parse(localStorage.getItem('cal_used_recovery_sigs') || '[]');
+        return used.includes(sig);
+      } catch (e) { return false; }
+    }
+    function markTokenUsed(sig) {
+      if (!sig) return;
+      try {
+        const used = JSON.parse(localStorage.getItem('cal_used_recovery_sigs') || '[]');
+        if (!used.includes(sig)) {
+          used.unshift(sig);
+          localStorage.setItem('cal_used_recovery_sigs', JSON.stringify(used.slice(0, 10)));
+        }
+      } catch (e) {}
+    }
+    function openLinkExpiredModal(customTitle, customMsg, detail) {
+      isRecoveryMode = false;
+      const am = document.getElementById('authModal'); if (am) am.classList.add('hidden');
+      const rm = document.getElementById('resetPasswordModal'); if (rm) rm.classList.add('hidden');
+      const t = document.getElementById('linkExpiredTitle');
+      const m = document.getElementById('linkExpiredMsg');
+      const d = document.getElementById('linkExpiredDetail');
+      if (t && customTitle) t.textContent = customTitle;
+      if (m && customMsg) m.textContent = customMsg;
+      if (d) {
+        if (detail) { d.textContent = detail; d.classList.remove('hidden'); }
+        else d.classList.add('hidden');
+      }
+      document.getElementById('linkExpiredModal').classList.remove('hidden');
+      try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+      refreshIcons();
+    }
+    document.getElementById('closeLinkExpiredBtn').addEventListener('click', () => {
+      document.getElementById('linkExpiredModal').classList.add('hidden');
+      try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+    });
+    document.getElementById('expiredRequestNewBtn').addEventListener('click', () => {
+      document.getElementById('linkExpiredModal').classList.add('hidden');
+      openAuthModal('signin');
+      if (window.showForgotPwdScreen) window.showForgotPwdScreen();
+    });
+    document.getElementById('expiredGoLoginBtn').addEventListener('click', () => {
+      document.getElementById('linkExpiredModal').classList.add('hidden');
+      openAuthModal('signin');
+    });
+
+    const _hasExpiredUrlError = !!(
+      _initAuthParams.error ||
+      _initAuthParams.errorCode ||
+      /expired|invalid|already.*used/i.test(_initAuthParams.errorDesc || '')
+    );
+    const _isReusedRecovery = !!(_urlRecoverySig && isTokenAlreadyUsed(_urlRecoverySig));
+
     // Password Recovery Modal Controls
-    let isRecoveryMode = /type=recovery/.test(window.location.hash || '') || /type=recovery/.test(window.location.search || '');
+    let isRecoveryMode = !_hasExpiredUrlError && !_isReusedRecovery && (_initAuthParams.type === 'recovery');
     function openResetPasswordModal() {
+      if (_hasExpiredUrlError || _isReusedRecovery) {
+        openLinkExpiredModal(
+          'Link Expired or Already Used',
+          'This password reset link is no longer valid — it has already been used or expired. Request a fresh link to reset your password.',
+          _initAuthParams.errorDesc ? _initAuthParams.errorDesc.replace(/\+/g, ' ') : ''
+        );
+        return;
+      }
       isRecoveryMode = true;
       document.getElementById('authModal').classList.add('hidden');
+      document.getElementById('linkExpiredModal').classList.add('hidden');
       document.getElementById('resetPasswordModal').classList.remove('hidden');
       refreshIcons();
     }
@@ -5776,21 +5965,43 @@
       if (p1 !== p2) { errBox.textContent = 'Passwords do not match.'; errBox.classList.remove('hidden'); return; }
       if (!sb) { errBox.textContent = 'Auth unavailable offline.'; errBox.classList.remove('hidden'); return; }
       const newHash = await sha256Hex(p1);
-      const { data: uData } = await sb.auth.getUser();
+      const saveBtn = document.getElementById('saveNewPwdBtn');
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.innerHTML = '<span class="cal-spinner"></span> Updating...'; }
+      let uData = null, uErr = null;
+      try {
+        const res = await calWithTimeout(sb.auth.getUser(), 8000, 'Session check');
+        uData = res.data; uErr = res.error;
+      } catch (e) { uErr = e; }
       const uid = uData && uData.user ? uData.user.id : null;
+      if (!uid || (uErr && /missing|expired|invalid|not found|401|403/i.test(String(uErr.message || uErr.status || '')))) {
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Update Password & Unlock'; }
+        openLinkExpiredModal('Link Expired or Already Used', 'Your reset session is no longer active. Please request a fresh password reset link.', '');
+        return;
+      }
       const uEmail = (uData && uData.user && uData.user.email) || localStorage.getItem('cal_last_reset_email') || '';
       const prevHash = uid ? localStorage.getItem('cal_last_pw_hash_' + uid) : '';
       if (prevHash && newHash === prevHash) {
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Update Password & Unlock'; }
         errBox.textContent = 'New password cannot be the same as your previous password.';
         errBox.classList.remove('hidden');
         return;
       }
-      const { error } = await sb.auth.updateUser({ password: p1 });
+      let error = null;
+      try {
+        const upd = await calWithTimeout(sb.auth.updateUser({ password: p1 }), 12000, 'Password update');
+        error = upd.error;
+      } catch (e) { error = e; }
+      if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Update Password & Unlock'; }
       if (error) {
+        if (/session missing|expired|invalid token|not authorized/i.test(error.message || '')) {
+          openLinkExpiredModal('Link Expired or Already Used', 'This reset link is no longer valid. Please request a new password reset link.', error.message);
+          return;
+        }
         errBox.textContent = /same|different/i.test(error.message) ? 'New password cannot be the same as your previous password.' : error.message;
         errBox.classList.remove('hidden');
         return;
       }
+      if (_urlRecoverySig) markTokenUsed(_urlRecoverySig);
       // Reset Password + Lockout Polish: immediately clear 30-min lockout for this email!
       if (uEmail) clearFailedLogin(uEmail);
       if (uid) {
@@ -5801,7 +6012,7 @@
       isRecoveryMode = false;
       history.replaceState(null, '', window.location.pathname);
       showToast('Password updated & account unlocked! You are signed in.');
-      await loadUserSession(true);
+      await loadUserSession(true, uData.user);
     });
 
     // =========================================================================
@@ -5818,16 +6029,16 @@
     }
 
     async function resolveLoginEmail(identifier) {
-      const raw = String(identifier || '').trim().toLowerCase();
+      const raw = String(identifier || '').trim().toLowerCase().replace(/^@+/, '');
       if (!raw) return null;
       if (raw.includes('@')) return raw;
       if (!sb) return null;
       try {
-        const { data, error } = await sb.rpc('get_email_by_username', { target_username: raw });
+        const { data, error } = await calWithTimeout(sb.rpc('get_email_by_username', { target_username: raw }), 6000, 'Username lookup');
         if (!error && data) return String(data).trim().toLowerCase();
       } catch (e) {}
       try {
-        const { data } = await sb.from('profiles').select('email').ilike('username', raw).limit(1).maybeSingle();
+        const { data } = await calWithTimeout(sb.from('profiles').select('email').ilike('username', raw).limit(1).maybeSingle(), 6000, 'Profile lookup');
         if (data && data.email) return String(data.email).trim().toLowerCase();
       } catch (e) {}
       return null;
@@ -5836,7 +6047,7 @@
     async function checkEmailRegistered(email) {
       if (!sb || !email) return null;
       try {
-        const { data, error } = await sb.rpc('check_email_exists', { target_email: email.trim().toLowerCase() });
+        const { data, error } = await calWithTimeout(sb.rpc('check_email_exists', { target_email: email.trim().toLowerCase() }), 5000, 'Email check');
         if (error) return null; // Graceful fallback if SQL RPC not yet run
         return !!data;
       } catch (e) { return null; }
@@ -6384,6 +6595,26 @@
     if (topThemeBtn) topThemeBtn.addEventListener('click', (ev) => window.toggleCalibraThemeWithRipple(ev));
     syncTopThemeIcon();
 
+    // Global Tactile Press Feedback (guarantees visible dull+scale tap response even on quick mobile taps)
+    (function initGlobalTactileFeedback() {
+      const sel = 'button, [role="button"], .cal-pill-btn, .cal-settings-row, .nav-item, .desk-nav';
+      document.addEventListener('pointerdown', (e) => {
+        const el = e.target && e.target.closest ? e.target.closest(sel) : null;
+        if (!el || el.disabled) return;
+        el.classList.add('cal-tap-active');
+        clearTimeout(el._calTapTimer);
+        el._calTapTimer = setTimeout(() => el.classList.remove('cal-tap-active'), 190);
+      }, { passive: true });
+      const clearTap = (e) => {
+        const el = e.target && e.target.closest ? e.target.closest(sel) : null;
+        if (!el) return;
+        clearTimeout(el._calTapTimer);
+        el._calTapTimer = setTimeout(() => el.classList.remove('cal-tap-active'), 95);
+      };
+      document.addEventListener('pointerup', clearTap, { passive: true });
+      document.addEventListener('pointercancel', clearTap, { passive: true });
+    })();
+
     // Boot (First-Visit Preview: NO instant login wall! Parallel load, zero double-render flicker)
     let _bootInProgress = true;
     (async function boot() {
@@ -6412,7 +6643,15 @@
           }
         });
       }
-      if (isRecoveryMode) openResetPasswordModal();
+      if (_hasExpiredUrlError || _isReusedRecovery) {
+        openLinkExpiredModal(
+          'Link Expired or Already Used',
+          'This password reset or verification link is no longer valid — it may have already been used once or its time limit expired.',
+          _initAuthParams.errorDesc ? _initAuthParams.errorDesc.replace(/\+/g, ' ') : ''
+        );
+      } else if (isRecoveryMode) {
+        openResetPasswordModal();
+      }
       const isOAuthReturn = !!(window.location.hash && window.location.hash.includes('access_token')) || !!(window.location.search && window.location.search.includes('code='));
       await Promise.all([loadCloudData(), loadUserSession(isOAuthReturn)]);
       _bootInProgress = false;

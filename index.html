@@ -575,6 +575,7 @@
           <span class="cal-tagline-font text-lg font-extrabold tracking-tight text-slate-900">Calibra</span>
         </div>
 
+        <div id="authInviteBanner" class="hidden mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold"></div>
         <div id="authHeroHead" class="mt-4">
           <h2 id="authHeroTitle" class="cal-tagline-font text-2xl font-extrabold text-slate-900 tracking-tight">Welcome Back!</h2>
           <p id="authHeroSub" class="text-xs text-slate-500 mt-1">Ready to crack your next exam? Sign in now.</p>
@@ -769,7 +770,7 @@
             <span id="authSwitchPrompt">Don't have an account?</span>
             <button id="authSwitchModeBtn" type="button" class="font-extrabold text-blue-600 hover:underline ml-1">Sign Up</button>
           </div>
-        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.5.8</div>
+        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.5.10</div>
         </div>
       </div>
     </div>
@@ -1169,6 +1170,33 @@
         Aptitude &amp; GK (Reasoning, Quant, English, GK/GS) is included for every stream!
       </div>
       <button id="saveStreamPickerBtn" type="button" class="cal-pill-btn">Save &amp; Continue</button>
+    </div>
+  </div>
+
+  <!-- WELCOME INVITE POP-UP (v2.5.10 — Shows ONLY Candidate Full Name, No Referral Code) -->
+  <div id="inviteWelcomeModal" class="hidden fixed inset-0 z-[97] bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cal-auth-card w-full max-w-[400px] p-6 space-y-4 relative text-center overflow-hidden">
+      <div class="relative z-10 flex flex-col items-center space-y-2.5">
+        <div class="p-1.5 rounded-3xl bg-white shadow-lg ring-1 ring-indigo-100">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2306B6D4%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%238B5CF6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%230F172A%22/%3E%3Cpath%20d%3D%22M92%2038%20A38%2038%200%201%200%2092%2090%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M80%2048%20A24%2024%200%201%200%2080%2080%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.7%22/%3E%3Cpolygon%20points%3D%2264%2C26%2060%2C46%2068%2C46%22%20fill%3D%22%2338BDF8%22/%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%22102%22%20r%3D%224%22%20fill%3D%22%238B5CF6%22%20opacity%3D%220.7%22/%3E%3C/svg%3E" alt="Calibra" class="w-16 h-16 rounded-2xl object-cover" />
+        </div>
+        <div>
+          <h3 class="cal-tagline-font text-2xl font-extrabold text-slate-900 tracking-tight">Welcome to Calibra!</h3>
+          <p class="text-xs font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mt-0.5">
+            Calibrate Your Prep. Crack the Exam. 🎯
+          </p>
+        </div>
+        <div id="inviteWelcomeByPill" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold shadow-xs">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span id="inviteWelcomeByName">Invited by a friend</span>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed pt-0.5">
+          Practice Official CBT Mocks, Verified PYQs, and Aptitude &amp; GK across Pharmacy, Life Sciences &amp; Engineering.
+        </p>
+        <button id="inviteWelcomeStartBtn" type="button" class="cal-pill-btn mt-1">
+          Get Started <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -3494,11 +3522,23 @@
               <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
                 <i data-lucide="gift" class="w-4 h-4 text-indigo-600"></i> Refer &amp; Share Calibra
               </div>
-              <p class="text-xs text-slate-600">Invite friends preparing for competitive exams using your referral code:</p>
+              <p class="text-xs text-slate-600">Share your personal invite link with friends preparing for competitive exams:</p>
             </div>
-            <div class="flex items-center justify-between p-2.5 rounded-full bg-indigo-50/90 border border-indigo-200 pl-4">
-              <span class="font-mono font-extrabold text-indigo-800 text-xs">${esc(refCode)}</span>
-              <button id="copyRefBtn" class="px-3.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">Copy Code</button>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 p-2 rounded-2xl bg-indigo-50/90 border border-indigo-200 pl-3.5">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-500">Personal Invite Link</div>
+                  <div id="refLinkPreview" class="font-mono font-semibold text-indigo-900 text-[11px] truncate"></div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button id="copyRefBtn" type="button" class="px-3 py-2 rounded-xl bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-[11px] font-bold inline-flex items-center gap-1" title="Copy Invite Link">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+                  </button>
+                  <button id="shareRefBtn" type="button" class="px-3 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-105 text-white text-[11px] font-bold inline-flex items-center gap-1 shadow-sm" title="Share via WhatsApp, Telegram, etc.">
+                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Share
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -3609,8 +3649,25 @@
         updateHeaderUI(); renderProfile();
       }));
 
+      const senderFull = (p && p.full_name) ? p.full_name.trim() : '';
+      const refShareUrl = 'https://pharmaedge.pharmaedge.workers.dev/' + (senderFull ? '?by=' + encodeURIComponent(senderFull) : '');
+      const refPreviewEl = document.getElementById('refLinkPreview');
+      if (refPreviewEl) refPreviewEl.textContent = refShareUrl.replace(/^https?:\/\//, '');
+      const refShareMsg = `${senderFull ? senderFull + ' invited you to' : 'Join'} Calibra — Calibrate Your Prep. Crack the Exam! Official CBT Mocks, Verified PYQs & Aptitude Practice:`;
       const copyRef = document.getElementById('copyRefBtn');
-      if (copyRef) copyRef.addEventListener('click', () => copyText(`Join Calibra CBT & Official PYQ Practice using my referral code ${refCode}: https://pharmaedge.pharmaedge.workers.dev`));
+      if (copyRef) copyRef.addEventListener('click', () => copyText(`${refShareMsg} ${refShareUrl}`));
+      const shareRef = document.getElementById('shareRefBtn');
+      if (shareRef) shareRef.addEventListener('click', async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'Calibra — Exam Prep CBT & PYQs', text: refShareMsg, url: refShareUrl });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        copyText(`${refShareMsg} ${refShareUrl}`);
+      });
 
       // Open Clean Profile Pop-up Modals (v2.5)
       const openChgBtn = document.getElementById('openChgPwdModalBtn');
@@ -3678,6 +3735,7 @@
       });
       if (error) showToast('Error: ' + error.message);
       else { inp.value = ''; showToast(type === 'contact' ? 'Message sent to Admin Inbox!' : 'Suggestion submitted! Thank you.'); }
+      refreshIcons();
     }
 
     // =========================================================================
@@ -6667,6 +6725,43 @@
     if (topThemeBtn) topThemeBtn.addEventListener('click', (ev) => window.toggleCalibraThemeWithRipple(ev));
     syncTopThemeIcon();
 
+    // Capture personal invite link (?by=Full+Name) -> Show Welcome Pop-up (NO code shown!)
+    let _pendingInviteWelcomeName = '';
+    (function captureReferralInvite() {
+      try {
+        const sp = new URLSearchParams(window.location.search || '');
+        const rBy = (sp.get('by') || '').replace(/\+/g, ' ').trim().slice(0, 60);
+        if (rBy) {
+          localStorage.setItem('cal_invited_by_name', rBy);
+          _pendingInviteWelcomeName = rBy;
+          // Clean ?by= from URL bar neatly without reloading
+          const cleanUrl = window.location.pathname + window.location.hash;
+          try { history.replaceState(null, '', cleanUrl); } catch (e) {}
+        }
+        const savedBy = rBy || localStorage.getItem('cal_invited_by_name') || '';
+        if (savedBy) {
+          const b = document.getElementById('authInviteBanner');
+          if (b) {
+            b.textContent = 'Invited by ' + savedBy;
+            b.classList.remove('hidden');
+          }
+        }
+      } catch (e) {}
+    })();
+    window.openInviteWelcomeModal = (fullName) => {
+      const nEl = document.getElementById('inviteWelcomeByName');
+      if (nEl) nEl.textContent = 'Invited by ' + (fullName || 'a friend');
+      document.getElementById('inviteWelcomeModal').classList.remove('hidden');
+      refreshIcons();
+    };
+    document.getElementById('inviteWelcomeStartBtn').addEventListener('click', () => {
+      document.getElementById('inviteWelcomeModal').classList.add('hidden');
+      let alreadyChosen = false;
+      try { alreadyChosen = localStorage.getItem('pe_v2_stream_chosen') === '1'; } catch (e) {}
+      if (!alreadyChosen && window.openStreamPickerModal) window.openStreamPickerModal();
+      else if (typeof checkResumeOngoingExam === 'function') checkResumeOngoingExam();
+    });
+
     // First-Visit Stream Picker Logic (v2.5.8)
     let _spSelection = new Set(Array.isArray(state.streams) && state.streams.length ? state.streams : ['Pharmacy']);
     function syncStreamPickerUI() {
@@ -6717,6 +6812,36 @@
       renderCurrentTab();
       showToast('Stream saved: ' + state.streams.join(', '));
     });
+
+    // Site-Wide Auto Lucide Icon Refresher (prevents blank icons after ANY dynamic re-render!)
+    (function initAutoLucideObserver() {
+      let rafPending = false;
+      const schedule = () => {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          rafPending = false;
+          if (document.querySelector('i[data-lucide]')) {
+            try { if (window.lucide && window.lucide.createIcons) window.lucide.createIcons(); } catch (e) {}
+          }
+        });
+      };
+      try {
+        const obs = new MutationObserver((muts) => {
+          for (const m of muts) {
+            if (m.addedNodes && m.addedNodes.length) {
+              for (const n of m.addedNodes) {
+                if (n.nodeType === 1 && ((n.matches && n.matches('i[data-lucide]')) || (n.querySelector && n.querySelector('i[data-lucide]')))) {
+                  schedule();
+                  return;
+                }
+              }
+            }
+          }
+        });
+        obs.observe(document.body, { childList: true, subtree: true });
+      } catch (e) {}
+    })();
 
     // Global Tactile Press Feedback (guarantees visible dull+scale tap response even on quick mobile taps)
     (function initGlobalTactileFeedback() {
@@ -6783,10 +6908,14 @@
       }
       renderCurrentTab();
       if (!isRecoveryMode && !_hasExpiredUrlError && !_isReusedRecovery) {
-        let alreadyChosen = false;
-        try { alreadyChosen = localStorage.getItem('pe_v2_stream_chosen') === '1'; } catch (e) {}
-        if (!alreadyChosen) window.openStreamPickerModal();
-        else checkResumeOngoingExam();
+        if (_pendingInviteWelcomeName) {
+          window.openInviteWelcomeModal(_pendingInviteWelcomeName);
+        } else {
+          let alreadyChosen = false;
+          try { alreadyChosen = localStorage.getItem('pe_v2_stream_chosen') === '1'; } catch (e) {}
+          if (!alreadyChosen) window.openStreamPickerModal();
+          else checkResumeOngoingExam();
+        }
       }
     })();
   </script>

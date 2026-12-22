@@ -1,4 +1,4 @@
-const CACHE = 'calibra-v2.5.3';
+const CACHE = 'calibra-v2.5.4';
 const SHELL = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', e => {

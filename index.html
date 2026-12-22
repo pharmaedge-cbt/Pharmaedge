@@ -4986,7 +4986,7 @@
         }
       });
 
-      state.state._otpVerifying = false;
+      state._otpVerifying = false;
       document.getElementById('verifyEmailOtpBtn').addEventListener('click', async () => {
         if (state._otpVerifying) return;
         const email = (state.wrongPwdEmail || document.getElementById('authEmail').value.trim()).toLowerCase();
@@ -5069,7 +5069,7 @@
       document.getElementById('authTabIn').addEventListener('click', () => window.setAuthTab('signin'));
       document.getElementById('authTabUp').addEventListener('click', () => window.setAuthTab('signup'));
 
-      state.state._authSubmitting = false;
+      state._authSubmitting = false;
       const handleAuthSubmit = async () => {
         if (state._authSubmitting) return;
         state._authSubmitting = true;

@@ -1906,31 +1906,71 @@
     }
 
     let _isLoadingSession = false;
-    async function loadUserSession(forceClaim) {
+    let _sessionLoadSeq = 0;
+    async function loadUserSession(forceClaim, directUser) {
       if (_isLoadingSession && !forceClaim) return;
+      const mySeq = ++_sessionLoadSeq;
       _isLoadingSession = true;
       if (!sb) { _isLoadingSession = false; updateHeaderUI(); return; }
       try {
-        const { data } = await sb.auth.getSession();
-        state.user = data && data.session ? data.session.user : null;
+        let authUser = directUser || null;
+        if (!authUser) {
+          const { data } = await sb.auth.getSession();
+          authUser = data && data.session ? data.session.user : null;
+        }
+        if (mySeq !== _sessionLoadSeq) return;
+        state.user = authUser;
         if (state.user) {
-          // Verify live against auth.users so Admin-deleted accounts are IMMEDIATELY logged out & never recreated
-          const { data: liveU, error: liveUErr } = await sb.auth.getUser();
-          if (liveUErr || !liveU || !liveU.user) {
-            _isLoadingSession = false;
-            await triggerForceLogoutDeletedAccount();
-            return;
+          // 1. INSTANT Optimistic Profile Hydration -> Top-right avatar/name appears in 0ms (NEVER stuck on 'Sign In'!)
+          const meta = state.user.user_metadata || {};
+          const oauthName = meta.full_name || meta.name || (state.user.email ? state.user.email.split('@')[0] : 'Student');
+          const oauthAvatar = meta.avatar_url || meta.picture || '';
+          const defaultUsername = (meta.username || (state.user.email ? state.user.email.split('@')[0] : 'user')).replace(/[^a-zA-Z0-9_]/g, '').slice(0, 18) || ('cal_' + String(state.user.id).slice(0, 6));
+          if (!state.profile || state.profile.id !== state.user.id) {
+            state.profile = {
+              id: state.user.id,
+              full_name: oauthName,
+              username: defaultUsername,
+              email: state.user.email || '',
+              avatar_url: oauthAvatar || null,
+              mobile: meta.mobile || null,
+              role: 'student',
+              is_pro: false,
+              streams: state.streams
+            };
           }
-          let { data: prof } = await sb.from('profiles').select('*').eq('id', state.user.id).single();
+          if (oauthAvatar && !state.localAvatar) state.localAvatar = oauthAvatar;
+          updateHeaderUI();
+          renderCurrentTab();
+
+          // 2. Verify live against auth.users ONLY on reload (skip redundant roundtrip on fresh login to avoid lock races)
+          if (!directUser) {
+            try {
+              const { data: liveU, error: liveUErr } = await sb.auth.getUser();
+              const errMsg = liveUErr ? String(liveUErr.message || '') : '';
+              const isDeletedAuth = (liveUErr && (liveUErr.status === 401 || liveUErr.status === 403 || /user_not_found|does not exist|invalid jwt|session_not_found/i.test(errMsg))) || (!liveUErr && (!liveU || !liveU.user));
+              if (isDeletedAuth) {
+                if (mySeq === _sessionLoadSeq) _isLoadingSession = false;
+                await triggerForceLogoutDeletedAccount();
+                return;
+              }
+            } catch (e) { /* transient network issue: do NOT log user out */ }
+          }
+
+          // 3. Fetch real profile from DB (.maybeSingle() avoids 406 on brand-new users)
+          let prof = null;
+          try {
+            const { data: pRow } = await sb.from('profiles').select('*').eq('id', state.user.id).maybeSingle();
+            prof = pRow || null;
+          } catch (e) {}
+
+          if (mySeq !== _sessionLoadSeq) return;
           if (prof && prof.active_session_id === 'ACCOUNT_DELETED') {
             _isLoadingSession = false;
             await triggerForceLogoutDeletedAccount();
             return;
           }
-          const meta = state.user.user_metadata || {};
-          const oauthName = meta.full_name || meta.name || (state.user.email ? state.user.email.split('@')[0] : 'Student');
-          const oauthAvatar = meta.avatar_url || meta.picture || '';
-          const defaultUsername = (meta.username || (state.user.email ? state.user.email.split('@')[0] : 'user')).replace(/[^a-zA-Z0-9_]/g, '').slice(0, 18) || ('cal_' + String(state.user.id).slice(0, 6));
+
           if (!prof) {
             const newProf = {
               id: state.user.id,
@@ -1945,11 +1985,10 @@
               streams: state.streams
             };
             try {
-              const { data: upserted } = await sb.from('profiles').upsert(newProf, { onConflict: 'id' }).select('*').single();
+              const { data: upserted } = await sb.from('profiles').upsert(newProf, { onConflict: 'id' }).select('*').maybeSingle();
               prof = upserted || newProf;
             } catch (e) { prof = newProf; }
           } else {
-            // Auto-sync missing OAuth details (Google/Facebook name, avatar, email) to profiles -> visible in Admin Panel
             const patch = {};
             if (!prof.full_name && oauthName) patch.full_name = oauthName;
             if (!prof.avatar_url && oauthAvatar) patch.avatar_url = oauthAvatar;
@@ -1961,66 +2000,75 @@
             }
           }
           state.profile = prof;
-          // Single-Device Session Enforcement: claim on fresh login, verify on reload
-          await enforceSingleDeviceSession(!!forceClaim);
           if (state.profile.streams && state.profile.streams.length) {
             state.streams = state.profile.streams;
             try { localStorage.setItem('pe_v2_streams', JSON.stringify(state.streams)); } catch (e) {}
           }
-          // Generate referral code if missing
           if (!state.profile.referral_code) {
             const rc = 'CAL-' + (state.profile.username || 'USER').replace(/[^a-zA-Z0-9]/g, '').slice(0, 5).toUpperCase() + String(Math.floor(10 + Math.random() * 89));
             state.profile.referral_code = rc;
             try { await sb.from('profiles').update({ referral_code: rc }).eq('id', state.user.id); } catch (e) {}
           }
-          // Reset per-user in-memory caches before hydrating this user's own data
+          if (state.profile && state.profile.avatar_url) {
+            state.localAvatar = state.profile.avatar_url;
+            setUserStore('pe_v2_avatar', state.localAvatar);
+          } else {
+            state.localAvatar = getUserStore('pe_v2_avatar') || oauthAvatar || '';
+          }
+          updateHeaderUI();
+          renderCurrentTab();
+
+          // 4. Single-Device Session Enforcement (isolated try/catch so it never blocks login UI)
+          try { await enforceSingleDeviceSession(!!forceClaim); } catch (e) {}
+          if (mySeq !== _sessionLoadSeq || !state.user) return;
+
+          // 5. Hydrate user bookmarks, wrong log, attempts & messages cleanly
           state.bookmarks = [];
           state.wrongLog = [];
           state.attemptsHistory = [];
           state.myMessages = [];
-          state.localAvatar = '';
           try {
             const uBm = getUserStore('pe_v2_bookmarks');
             if (uBm) state.bookmarks = JSON.parse(uBm);
             const uWrong = getUserStore('pe_v2_wrong');
             if (uWrong) state.wrongLog = JSON.parse(uWrong);
           } catch (e) {}
-          // Load bookmarks, wrong questions, attempts from Supabase for THIS user
-          const [bmRes, qaRes, attRes] = await Promise.all([
-            sb.from('weak_bookmarks').select('*').eq('user_id', state.user.id),
-            sb.from('question_attempts').select('q_id').eq('user_id', state.user.id).eq('is_correct', false).order('created_at', { ascending: false }).limit(200),
-            sb.from('test_attempts').select('*').eq('user_id', state.user.id).order('submitted_at', { ascending: false }).limit(30)
-          ]);
-          if (bmRes.data) {
-            state.bookmarks = bmRes.data.map(b => {
-              const full = state.allQuestions.find(x => x.id === b.q_id);
-              return full || { id:b.q_id, exam:b.exam, subject:b.subject, chapter:b.chapter, q:b.question_text, opts:{}, ans:b.correct_answer, exp:b.explanation, qType:'MCQ' };
-            });
-            setUserStore('pe_v2_bookmarks', JSON.stringify(state.bookmarks));
-          }
-          if (qaRes.data) {
-            const wrongIds = [...new Set(qaRes.data.map(r => r.q_id))];
-            state.wrongLog = wrongIds.map(id => state.allQuestions.find(q => q.id === id)).filter(Boolean);
-            setUserStore('pe_v2_wrong', JSON.stringify(state.wrongLog.slice(0, 300)));
-          }
-          if (attRes.data) state.attemptsHistory = attRes.data;
-          if (state.profile && state.profile.avatar_url) {
-            state.localAvatar = state.profile.avatar_url;
-            setUserStore('pe_v2_avatar', state.localAvatar);
-          } else {
-            state.localAvatar = getUserStore('pe_v2_avatar') || '';
-          }
           try {
-            const { data: myM } = await sb.from('user_messages').select('*').eq('user_id', state.user.id).order('created_at', { ascending: false }).limit(15);
-            if (myM) state.myMessages = myM;
+            const [bmRes, qaRes, attRes, msgRes] = await Promise.allSettled([
+              sb.from('weak_bookmarks').select('*').eq('user_id', state.user.id),
+              sb.from('question_attempts').select('q_id').eq('user_id', state.user.id).eq('is_correct', false).order('created_at', { ascending: false }).limit(200),
+              sb.from('test_attempts').select('*').eq('user_id', state.user.id).order('submitted_at', { ascending: false }).limit(30),
+              sb.from('user_messages').select('*').eq('user_id', state.user.id).order('created_at', { ascending: false }).limit(15)
+            ]);
+            if (bmRes.status === 'fulfilled' && bmRes.value && bmRes.value.data) {
+              state.bookmarks = bmRes.value.data.map(b => {
+                const full = state.allQuestions.find(x => x.id === b.q_id);
+                return full || { id:b.q_id, exam:b.exam, subject:b.subject, chapter:b.chapter, q:b.question_text, opts:{}, ans:b.correct_answer, exp:b.explanation, qType:'MCQ' };
+              });
+              setUserStore('pe_v2_bookmarks', JSON.stringify(state.bookmarks));
+            }
+            if (qaRes.status === 'fulfilled' && qaRes.value && qaRes.value.data) {
+              const wrongIds = [...new Set(qaRes.value.data.map(r => r.q_id))];
+              state.wrongLog = wrongIds.map(id => state.allQuestions.find(q => q.id === id)).filter(Boolean);
+              setUserStore('pe_v2_wrong', JSON.stringify(state.wrongLog.slice(0, 300)));
+            }
+            if (attRes.status === 'fulfilled' && attRes.value && attRes.value.data) {
+              state.attemptsHistory = attRes.value.data;
+            }
+            if (msgRes.status === 'fulfilled' && msgRes.value && msgRes.value.data) {
+              state.myMessages = msgRes.value.data;
+            }
           } catch (e) {}
         } else {
           clearUserSessionState();
         }
-      } catch (e) {}
-      _isLoadingSession = false;
-      updateHeaderUI();
-      renderCurrentTab();
+      } catch (e) {
+        console.warn('loadUserSession error:', e);
+      } finally {
+        if (mySeq === _sessionLoadSeq) _isLoadingSession = false;
+        updateHeaderUI();
+        renderCurrentTab();
+      }
     }
 
     function getAvatarUrl() {
@@ -2036,12 +2084,13 @@
       const avArc = document.getElementById('topAvatarRingArc');
       const avIcon = document.getElementById('topAuthIcon');
       const avUrl = getAvatarUrl();
-      if (state.user && state.profile) {
-        authLabel.textContent = state.profile.full_name ? state.profile.full_name.split(' ')[0] : ('@' + (state.profile.username || 'Account'));
+      if (state.user) {
+        const pName = (state.profile && state.profile.full_name) || (state.user.user_metadata && (state.user.user_metadata.full_name || state.user.user_metadata.name)) || (state.user.email ? state.user.email.split('@')[0] : 'Account');
+        authLabel.textContent = pName.split(' ')[0];
         admBtn.classList.toggle('hidden', !isAdmin());
         avWrap.classList.remove('hidden');
         avIcon.classList.add('hidden');
-        if (avUrl) { avImg.src = avUrl; avImg.classList.remove('hidden'); avInit.classList.add('hidden'); }
+        if (avUrl) { avImg.onerror = () => { avImg.classList.add('hidden'); avInit.classList.remove('hidden'); avInit.textContent = (pName || 'U').slice(0,2).toUpperCase(); }; avImg.src = avUrl; avImg.classList.remove('hidden'); avInit.classList.add('hidden'); }
         else { avImg.classList.add('hidden'); avInit.classList.remove('hidden'); avInit.textContent = (state.profile.full_name || 'U').slice(0,2).toUpperCase(); }
         const comp = getProfileCompletion();
         const dash = 100.5 * (1 - comp.pct / 100);
@@ -3254,7 +3303,7 @@
             `}
           </div>
 
-          <!-- Clean Action / Menu Strip inside Profile Card -->
+          <!-- Clean Action / Menu Strip inside Profile Card (Theme switcher lives exclusively in top-right header) -->
           ${p ? `
           <div class="divide-y divide-slate-100 bg-white text-xs font-bold text-slate-700">
             ${isAdmin() ? `
@@ -3262,21 +3311,11 @@
               <span class="flex items-center gap-3 text-purple-700"><i data-lucide="shield-check" class="w-4 h-4"></i> Admin Panel</span>
               <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
             </button>` : ''}
-            <button id="toggleDarkBtn" class="w-full px-5 py-3.5 flex items-center justify-between hover:bg-slate-50 transition">
-              <span class="flex items-center gap-3"><i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-4 h-4 text-indigo-600"></i> Appearance</span>
-              <span class="text-[11px] font-semibold text-slate-500">${isDark ? 'Dark Mode' : 'Light Mode'}</span>
-            </button>
             <button id="profSignOutBtn" class="w-full px-5 py-3.5 flex items-center justify-between hover:bg-red-50/60 text-red-600 transition">
               <span class="flex items-center gap-3"><i data-lucide="log-out" class="w-4 h-4"></i> Sign Out</span>
               <i data-lucide="chevron-right" class="w-4 h-4 text-red-300"></i>
             </button>
-          </div>` : `
-          <div class="divide-y divide-slate-100 bg-white text-xs font-bold text-slate-700">
-            <button id="toggleDarkBtn" class="w-full px-5 py-3.5 flex items-center justify-between hover:bg-slate-50 transition">
-              <span class="flex items-center gap-3"><i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-4 h-4 text-indigo-600"></i> Appearance</span>
-              <span class="text-[11px] font-semibold text-slate-500">${isDark ? 'Dark Mode' : 'Light Mode'}</span>
-            </button>
-          </div>`}
+          </div>` : ''}
         </div>
 
         <!-- My Exam Streams (Multi-Select) -->
@@ -3420,8 +3459,6 @@
 
       const copyRef = document.getElementById('copyRefBtn');
       if (copyRef) copyRef.addEventListener('click', () => copyText(`Join Calibra CBT & Official PYQ Practice using my referral code ${refCode}: https://pharmaedge.pharmaedge.workers.dev`));
-      const tDark = document.getElementById('toggleDarkBtn');
-      if (tDark) tDark.addEventListener('click', (ev) => window.toggleCalibraThemeWithRipple(ev));
 
       // Open Clean Profile Pop-up Modals (v2.5)
       const openChgBtn = document.getElementById('openChgPwdModalBtn');
@@ -4949,28 +4986,39 @@
         }
       });
 
+      state.state._otpVerifying = false;
       document.getElementById('verifyEmailOtpBtn').addEventListener('click', async () => {
-        const email = state.wrongPwdEmail || document.getElementById('authEmail').value.trim();
+        if (state._otpVerifying) return;
+        const email = (state.wrongPwdEmail || document.getElementById('authEmail').value.trim()).toLowerCase();
         const token = syncOtpCircles();
         const errEl = document.getElementById('authOtpErr');
         errEl.textContent = '';
         if (!/^\d{6}$/.test(token)) { errEl.textContent = 'Please enter all 6 digits of your Email OTP.'; return; }
         const vBtn = document.getElementById('verifyEmailOtpBtn');
+        state._otpVerifying = true;
         vBtn.disabled = true; vBtn.innerHTML = '<span class="cal-spinner"></span> Verifying...';
-        const otpType = state.otpFlowMode === 'signup' ? 'signup' : 'email';
-        let { error } = await sb.auth.verifyOtp({ email, token, type: otpType });
-        if (error && otpType === 'signup') {
-          const retry = await sb.auth.verifyOtp({ email, token, type: 'email' });
-          error = retry.error;
+        try {
+          const typesToTry = state.otpFlowMode === 'signup' ? ['signup', 'email', 'magiclink'] : ['email', 'magiclink', 'signup'];
+          let otpData = null, lastErr = null;
+          for (const t of typesToTry) {
+            const res = await sb.auth.verifyOtp({ email, token, type: t });
+            if (!res.error) { otpData = res.data; lastErr = null; break; }
+            lastErr = res.error;
+          }
+          if (lastErr) { errEl.textContent = lastErr.message || 'Invalid or expired OTP. Please check or resend.'; return; }
+          clearFailedLogin(email);
+          if (_otpCooldownTimer) { clearInterval(_otpCooldownTimer); _otpCooldownTimer = null; }
+          window.hideWrongPwdScreen();
+          document.getElementById('authModal').classList.add('hidden');
+          const verifiedUser = (otpData && (otpData.user || (otpData.session && otpData.session.user))) || null;
+          showToast(state.otpFlowMode === 'signup' ? 'Email verified! Welcome to Calibra!' : 'Signed in via Email OTP!');
+          await loadUserSession(true, verifiedUser);
+        } catch (e) {
+          errEl.textContent = (e && e.message) ? e.message : 'Verification failed. Please try again.';
+        } finally {
+          state._otpVerifying = false;
+          vBtn.disabled = false; vBtn.textContent = 'Verify & Sign In';
         }
-        vBtn.disabled = false; vBtn.textContent = 'Verify & Sign In';
-        if (error) { errEl.textContent = error.message || 'Invalid or expired OTP.'; return; }
-        clearFailedLogin(email);
-        if (_otpCooldownTimer) { clearInterval(_otpCooldownTimer); _otpCooldownTimer = null; }
-        window.hideWrongPwdScreen();
-        document.getElementById('authModal').classList.add('hidden');
-        showToast(state.otpFlowMode === 'signup' ? 'Email verified! Welcome to Calibra!' : 'Signed in via Email OTP!');
-        await loadUserSession(true);
       });
 
       window.setAuthTab = (mode) => {
@@ -5021,7 +5069,20 @@
       document.getElementById('authTabIn').addEventListener('click', () => window.setAuthTab('signin'));
       document.getElementById('authTabUp').addEventListener('click', () => window.setAuthTab('signup'));
 
+      state.state._authSubmitting = false;
       const handleAuthSubmit = async () => {
+        if (state._authSubmitting) return;
+        state._authSubmitting = true;
+        try { await _runAuthSubmit(); } catch (e) {
+          const eb = document.getElementById('authErrBox');
+          if (eb) { eb.textContent = (e && e.message) ? e.message : 'Something went wrong. Please try again.'; eb.classList.remove('hidden'); }
+          const sbBtn = document.getElementById('authSubmitBtn');
+          if (sbBtn) sbBtn.disabled = false;
+          const stxt = document.getElementById('authSubmitTxt');
+          if (stxt) stxt.textContent = state.authMode === 'signup' ? 'Create Account' : 'Sign In';
+        } finally { state._authSubmitting = false; }
+      };
+      const _runAuthSubmit = async () => {
         const errBox = document.getElementById('authErrBox');
         const okBox = document.getElementById('authOkBox');
         errBox.classList.add('hidden'); okBox.classList.add('hidden');
@@ -5143,7 +5204,7 @@
           const pwHash = await sha256Hex(password);
           const { data: signUpData, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, username, mobile } } });
           btn.disabled = false;
-          document.getElementById('authSubmitTxt').textContent = 'Create Calibra Account';
+          document.getElementById('authSubmitTxt').textContent = 'Create Account';
           if (error) {
             if (/already|registered|exists/i.test(error.message)) setFieldError('authEmail', 'This email ID is already registered. Please try to login.');
             else { errBox.textContent = error.message; errBox.classList.remove('hidden'); }
@@ -5162,7 +5223,7 @@
           if (signUpData && signUpData.session) {
             document.getElementById('authModal').classList.add('hidden');
             showToast('Welcome to Calibra!');
-            await loadUserSession(true);
+            await loadUserSession(true, signUpData.user || signUpData.session.user);
           } else {
             window.showSignupOtpScreen(email);
           }
@@ -5205,7 +5266,8 @@
           document.getElementById('authModal').classList.add('hidden');
           document.getElementById('authPass').value = '';
           showToast('Welcome back to Calibra!');
-          await loadUserSession(true);
+          const signedInUser = (signInData && (signInData.user || (signInData.session && signInData.session.user))) || null;
+          await loadUserSession(true, signedInUser);
         }
       };
       document.getElementById('authSubmitBtn').addEventListener('click', handleAuthSubmit);
@@ -5217,10 +5279,6 @@
       const otpInpEl = document.getElementById('authOtpInput');
       if (otpInpEl) otpInpEl.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') { e.preventDefault(); document.getElementById('verifyEmailOtpBtn').click(); }
-      });
-      ['authEmail','authPass','authPassConfirm','authFullName','authUsername','authMobile'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleAuthSubmit(); } });
       });
 
       document.getElementById('authForgotBtn').addEventListener('click', () => window.showForgotPwdScreen());
@@ -6333,16 +6391,30 @@
       switchTab('home', true);
       try { history.replaceState({ calNav: 'tab:home' }, ''); } catch (e) {}
       if (sb && sb.auth && sb.auth.onAuthStateChange) {
-        sb.auth.onAuthStateChange((event) => {
-          if (event === 'PASSWORD_RECOVERY') openResetPasswordModal();
-          if (event === 'SIGNED_IN' && !_bootInProgress && !_isLoadingSession && !state.user) {
-            loadUserSession(true);
-            if (window.location.hash && window.location.hash.includes('access_token')) history.replaceState(null, '', window.location.pathname);
+        sb.auth.onAuthStateChange((event, session) => {
+          if (event === 'PASSWORD_RECOVERY') { setTimeout(() => openResetPasswordModal(), 0); return; }
+          if (event === 'SIGNED_OUT') {
+            setTimeout(() => {
+              if (state.user) { clearUserSessionState(); updateHeaderUI(); renderCurrentTab(); }
+            }, 0);
+            return;
+          }
+          if (event === 'SIGNED_IN' && session && session.user) {
+            // Defer outside Supabase auth lock callback (prevents JS v2 navigator.locks deadlock!)
+            setTimeout(() => {
+              if (window.location.hash && window.location.hash.includes('access_token')) {
+                try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+              }
+              if (!_bootInProgress && !state._authSubmitting && !state._otpVerifying && (!state.user || state.user.id !== session.user.id)) {
+                loadUserSession(true, session.user);
+              }
+            }, 0);
           }
         });
       }
       if (isRecoveryMode) openResetPasswordModal();
-      await Promise.all([loadCloudData(), loadUserSession()]);
+      const isOAuthReturn = !!(window.location.hash && window.location.hash.includes('access_token')) || !!(window.location.search && window.location.search.includes('code='));
+      await Promise.all([loadCloudData(), loadUserSession(isOAuthReturn)]);
       _bootInProgress = false;
       if (window.location.hash && window.location.hash.includes('access_token')) {
         try { history.replaceState(null, '', window.location.pathname); } catch (e) {}

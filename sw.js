@@ -1,4 +1,4 @@
-const CACHE = 'calibra-v2.5.2';
+const CACHE = 'calibra-v2.5.3';
 const SHELL = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -12,18 +12,16 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  // Instant Stale-While-Revalidate for app shell (opens in <0.3s, updates in background!)
-  if (url.origin === self.location.origin && (url.pathname === '/' || url.pathname === '/index.html' || SHELL.includes(url.pathname))) {
+  // Network-First for HTML shell so updates go live immediately on 1st reload (with offline cache fallback)
+  if (url.origin === self.location.origin && (url.pathname === '/' || url.pathname === '/index.html')) {
     e.respondWith(
-      caches.open(CACHE).then(cache =>
-        cache.match(e.request).then(cached => {
-          const netFetch = fetch(e.request).then(res => {
-            if (res && res.ok) cache.put(e.request, res.clone());
-            return res;
-          }).catch(() => cached);
-          return cached || netFetch;
-        })
-      )
+      fetch(e.request, { cache: 'no-cache' }).then(res => {
+        if (res && res.ok) {
+          const clone = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, clone));
+        }
+        return res;
+      }).catch(() => caches.match(e.request))
     );
     return;
   }

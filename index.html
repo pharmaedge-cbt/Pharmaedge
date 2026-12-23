@@ -12,6 +12,7 @@
   <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>tailwind.config = { darkMode: "class" };</script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
@@ -385,6 +386,289 @@
     }
     #imgZoomTarget.is-pinching { transition: none !important; }
 
+
+    /* === CALIBRA v2.6.1 UNIFIED LIGHT/DARK THEME & RESPONSIVE LANDSCAPE POLISH === */
+    :root {
+      --bg: #F4F6FB;
+      --card: #FFFFFF;
+      --card-elev: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #64748B;
+      --primary: #4F46E5;
+      --primary-soft: #EEF2FF;
+    }
+    html.dark {
+      --bg: #090F1D;
+      --card: #111A2E;
+      --card-elev: #18243E;
+      --border: #233252;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --primary: #818CF8;
+      --primary-soft: rgba(99, 102, 241, 0.18);
+    }
+
+    /* Refined Light Mode card depth & crispness */
+    .pe-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+    }
+    html.dark .pe-card {
+      box-shadow: 0 4px 18px rgba(2, 6, 23, 0.45);
+    }
+
+    /* Unified Header & Search Bar (Light + Dark) */
+    #mainHeader {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--border);
+    }
+    html.dark #mainHeader {
+      background: rgba(17, 26, 46, 0.92);
+      border-bottom-color: var(--border);
+    }
+    #calSearchDeskInp, #calSearchMobInp {
+      background: var(--primary-soft) !important;
+      border: 1.5px solid rgba(79, 70, 229, 0.18) !important;
+      color: var(--text) !important;
+      transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    #calSearchDeskInp::placeholder, #calSearchMobInp::placeholder {
+      color: var(--muted) !important;
+    }
+    #calSearchDeskInp:focus, #calSearchMobInp:focus {
+      background: var(--card) !important;
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16) !important;
+    }
+    html.dark #calSearchDeskInp, html.dark #calSearchMobInp {
+      background: var(--card-elev) !important;
+      border-color: var(--border) !important;
+      color: var(--text) !important;
+    }
+    html.dark #calSearchDeskInp:focus, html.dark #calSearchMobInp:focus {
+      background: #0F172A !important;
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.22) !important;
+    }
+    #calSearchMobBtn {
+      background: var(--primary-soft) !important;
+      border: 1px solid rgba(79, 70, 229, 0.2) !important;
+      color: var(--primary) !important;
+    }
+    #calSearchMobBtn:hover {
+      filter: brightness(0.96);
+    }
+    html.dark #calSearchMobBtn, html.dark #topThemeToggleBtn {
+      background: var(--card-elev) !important;
+      border-color: var(--border) !important;
+      color: #A5B4FC !important;
+    }
+    #calMobSearchBar {
+      background: var(--card) !important;
+      border-top-color: var(--border) !important;
+    }
+    #calSearchResultsPanel > div {
+      background: var(--card) !important;
+      border-color: var(--border) !important;
+    }
+    .cal-sr-item {
+      background: transparent;
+      color: var(--text);
+    }
+    .cal-sr-item:hover {
+      background: var(--primary-soft) !important;
+    }
+    .cal-sr-icon {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .cal-sr-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(79, 70, 229, 0.16);
+    }
+    html.dark .cal-sr-badge {
+      border-color: rgba(129, 140, 248, 0.25);
+    }
+
+    /* Unified Dark Mode Polish across Quiz, CBT, Library, Modals & Text */
+    html.dark .text-slate-900, html.dark .text-slate-800 { color: #F1F5F9 !important; }
+    html.dark .text-slate-700 { color: #CBD5E1 !important; }
+    html.dark .text-slate-600 { color: #94A3B8 !important; }
+    html.dark .text-slate-500 { color: #94A3B8 !important; }
+    html.dark .border-slate-200, html.dark .border-slate-200\/80, html.dark .border-slate-100 { border-color: var(--border) !important; }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+    html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--border) !important; }
+    html.dark .bg-white { background-color: var(--card) !important; }
+    html.dark .bg-slate-50, html.dark .bg-slate-50\/70, html.dark .bg-slate-100, html.dark .bg-slate-100\/90 {
+      background-color: var(--card-elev) !important;
+    }
+    html.dark .desk-nav { color: #CBD5E1 !important; }
+    html.dark .desk-nav:hover { background-color: var(--card-elev) !important; color: #FFFFFF !important; }
+    html.dark .nav-item.active { color: #818CF8 !important; }
+    html.dark .text-indigo-600 { color: #818CF8 !important; }
+    html.dark .bg-indigo-50, html.dark .bg-indigo-50\/70 { background-color: rgba(99, 102, 241, 0.16) !important; }
+    html.dark .border-indigo-100, html.dark .border-indigo-200, html.dark .border-indigo-200\/70 { border-color: rgba(129, 140, 248, 0.28) !important; }
+
+    /* Quiz & CBT Option Buttons — Crisp Light Mode & Sleek Dark Mode (No Stark White Pills!) */
+    .quiz-opt-btn {
+      background: #FFFFFF;
+      border-color: #E2E8F0;
+      color: #1E293B;
+    }
+    .quiz-opt-btn:hover {
+      border-color: #6366F1;
+      background: #F8FAFF;
+    }
+    html.dark .quiz-opt-btn {
+      background: #16223A !important;
+      border-color: #273759 !important;
+      color: #E2E8F0 !important;
+    }
+    html.dark .quiz-opt-btn:hover {
+      background: #1D2D4C !important;
+      border-color: #818CF8 !important;
+    }
+    html.dark .quiz-opt-btn.border-emerald-500 {
+      background: rgba(16, 185, 129, 0.16) !important;
+      border-color: #34D399 !important;
+      color: #A7F3D0 !important;
+    }
+    html.dark .quiz-opt-btn.border-red-400 {
+      background: rgba(239, 68, 68, 0.16) !important;
+      border-color: #F87171 !important;
+      color: #FECACA !important;
+    }
+    html.dark .quiz-opt-btn.text-slate-500 {
+      background: rgba(15, 23, 42, 0.55) !important;
+      border-color: #1E293B !important;
+      color: #64748B !important;
+    }
+
+    /* CBT Options & NAT Keypad in Dark Mode */
+    html.dark #cbtOptionsArea label {
+      background: #16223A !important;
+      border-color: #273759 !important;
+      color: #E2E8F0 !important;
+    }
+    html.dark #cbtOptionsArea label:hover {
+      background: #1D2D4C !important;
+      border-color: #818CF8 !important;
+    }
+    html.dark #cbtOptionsArea label.border-indigo-500 {
+      background: rgba(99, 102, 241, 0.22) !important;
+      border-color: #818CF8 !important;
+    }
+    html.dark #cbtOptionsArea .nat-key,
+    html.dark #cbtOptionsArea #natInput {
+      background: #0F172A !important;
+      border-color: #334155 !important;
+      color: #F8FAFC !important;
+    }
+    html.dark .cbt-sec-pill {
+      background: #16223A;
+      border-color: #273759;
+      color: #CBD5E1;
+    }
+    html.dark .cbt-sec-pill.active {
+      background: #4F46E5;
+      border-color: #6366F1;
+      color: #FFFFFF;
+    }
+    html.dark .pal-not-visited {
+      background: #1E293B;
+      color: #CBD5E1;
+      border-color: #334155;
+    }
+    html.dark .cal-q-img-wrap.cal-img-loaded {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 4px;
+    }
+
+    /* Stream Picker Cards in Dark Mode */
+    html.dark .sp-stream-card {
+      background: #16223A !important;
+      border-color: #273759 !important;
+    }
+    html.dark .sp-stream-card:hover {
+      border-color: #818CF8 !important;
+      background: #1B2A47 !important;
+    }
+    html.dark .sp-stream-card.border-indigo-600,
+    html.dark .sp-stream-card.bg-indigo-50\/70 {
+      background: rgba(99, 102, 241, 0.22) !important;
+      border-color: #818CF8 !important;
+    }
+
+    /* Mixed PYQ Sets Cards Unified Styling */
+    .cal-mset-row {
+      background: var(--card-elev);
+      border: 1px solid var(--border);
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .cal-mset-row:hover {
+      border-color: var(--primary);
+    }
+
+    /* Inputs, Selects & Textareas in Dark Mode */
+    html.dark input:not(.cal-pill-input):not(.cal-otp-circle):not(#calSearchDeskInp):not(#calSearchMobInp),
+    html.dark select,
+    html.dark textarea {
+      background-color: #16223A !important;
+      border-color: #273759 !important;
+      color: #F1F5F9 !important;
+    }
+    html.dark .cal-input {
+      background: #16223A;
+      border-color: #273759;
+      color: #F1F5F9;
+    }
+    html.dark .cal-eye-btn { color: #94A3B8; }
+    html.dark .cal-eye-btn:hover { color: #F8FAFC; background: rgba(148, 163, 184, 0.14); }
+
+    /* === UNIVERSAL RESPONSIVE MODAL SIZING (Mobile Portrait, Landscape, Tablet, Laptop) === */
+    #streamPickerModal, #authModal, #genericModal, #submitModal,
+    #editProfileModal, #deleteAccModal, #cbtExitModal, #resumeExamModal, #inviteWelcomeModal {
+      overscroll-behavior: contain;
+    }
+    #streamPickerModal > div,
+    #deleteAccModal > div,
+    #cbtExitModal > div,
+    #resumeExamModal > div,
+    #inviteWelcomeModal > div {
+      max-height: 92dvh;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #deleteAccModal > div,
+    #cbtExitModal > div,
+    #resumeExamModal > div,
+    #inviteWelcomeModal > div {
+      overflow-y: auto;
+    }
+    #authModal > div, #submitModal > div, #genericModal > div, #editProfileModal > div {
+      max-height: 92dvh;
+    }
+    #calSearchResultsBody {
+      max-height: 60dvh;
+    }
+    /* Compact modal header in short mobile landscape viewports (height <= 540px) */
+    @media (max-height: 540px) {
+      #streamPickerModal .cal-badge-3d { display: none !important; }
+      #streamPickerModal .sp-head-pad { padding-top: 0.75rem !important; padding-bottom: 0.5rem !important; }
+      #streamPickerModal .sp-stream-card { padding: 0.6rem 0.85rem !important; }
+      #streamPickerModal .sp-foot-pad { padding-top: 0.55rem !important; padding-bottom: 0.75rem !important; }
+      #authModal .cal-badge-3d { width: 42px !important; height: 42px !important; border-radius: 14px !important; }
+    }
+
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
 </head>
@@ -459,7 +743,7 @@
         <!-- Landscape/Desktop Always-Visible Slim Search Pill -->
         <div class="hidden sm:flex items-center relative" id="calDeskSearchWrap">
           <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="calSearchDeskInp" type="search" autocomplete="off" placeholder="Search PYQs, subjects, tools..." class="w-44 lg:w-56 pl-9 pr-3 py-1.5 rounded-full text-xs font-medium bg-slate-100/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:bg-white dark:focus:bg-slate-900 transition" />
+          <input id="calSearchDeskInp" type="search" autocomplete="off" placeholder="Search PYQs, subjects, tools..." class="w-44 lg:w-56 pl-9 pr-3 py-1.5 rounded-full text-xs font-medium focus:outline-none transition" />
         </div>
         <!-- Portrait Mobile Compact Search Icon -->
         <button id="calSearchMobBtn" type="button" class="sm:hidden w-9 h-9 rounded-full bg-slate-100 hover:bg-indigo-50 border border-slate-200/80 text-slate-700 flex items-center justify-center transition" title="Search" aria-label="Search">
@@ -489,11 +773,11 @@
       </div>
     </div>
     <!-- Portrait Slide-Down Slim Search Bar -->
-    <div id="calMobSearchBar" class="hidden sm:hidden border-t border-slate-200/80 bg-white/95 dark:bg-slate-900/95 px-3 py-2 cal-slide-down">
+    <div id="calMobSearchBar" class="hidden sm:hidden border-t px-3 py-2 cal-slide-down">
       <div class="relative flex items-center gap-2 max-w-6xl mx-auto">
         <svg class="w-4 h-4 text-indigo-500 absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="calSearchMobInp" type="search" autocomplete="off" placeholder="Search PYQ years, subjects, Revision, Quiz..." class="flex-1 pl-9 pr-8 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
-        <button id="calSearchMobClose" type="button" class="px-2.5 py-1 text-xs font-bold text-slate-500 hover:text-slate-900">Close</button>
+        <input id="calSearchMobInp" type="search" autocomplete="off" placeholder="Search PYQ years, subjects, Revision, Quiz..." class="flex-1 pl-9 pr-8 py-1.5 rounded-full text-sm font-medium focus:outline-none" />
+        <button id="calSearchMobClose" type="button" class="px-2.5 py-1 text-xs font-bold text-slate-500 hover:text-indigo-600 transition">Close</button>
       </div>
     </div>
     <!-- Smart Search Results Panel (Features, PYQ Years, Subjects/Chapters) -->
@@ -910,7 +1194,7 @@
             <span id="authSwitchPrompt">Don't have an account?</span>
             <button id="authSwitchModeBtn" type="button" class="font-extrabold text-blue-600 hover:underline ml-1">Sign Up</button>
           </div>
-        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.6.0</div>
+        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.6.1</div>
         </div>
       </div>
     </div>
@@ -1269,50 +1553,54 @@
     </div>
   </div>
 
-  <!-- FIRST-VISIT STREAM PICKER MODAL (v2.5.8 — Clear Stream Selection on Entry) -->
-  <div id="streamPickerModal" class="hidden fixed inset-0 z-[94] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="cal-auth-card w-full max-w-[430px] p-5 sm:p-6 space-y-4 relative">
-      <div class="text-center space-y-1.5">
+  <!-- FIRST-VISIT STREAM PICKER MODAL (v2.6.1 — Landscape/Tablet/Laptop/Mobile Responsive Scroll + Pinned Save) -->
+  <div id="streamPickerModal" class="hidden fixed inset-0 z-[94] bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="cal-auth-card w-full max-w-[440px] sm:max-w-[460px] max-h-[92dvh] flex flex-col overflow-hidden relative cal-modal-pop">
+      <div class="sp-head-pad text-center space-y-1 px-5 pt-5 pb-2.5 shrink-0">
         <div class="cal-badge-3d"><i data-lucide="compass" class="w-7 h-7"></i></div>
-        <h3 class="cal-tagline-font text-xl font-extrabold text-slate-900 pt-1">Choose Your Exam Stream</h3>
-        <p class="text-xs text-slate-500 leading-relaxed">Select one or more streams so Calibra shows the exact subjects, mocks &amp; PYQs made for you. You can change this anytime in Profile.</p>
+        <h3 class="cal-tagline-font text-lg sm:text-xl font-extrabold text-slate-900 pt-0.5">Choose Your Exam Stream</h3>
+        <p class="text-xs text-slate-500 leading-relaxed">Select one or more streams so Calibra shows the exact subjects, mocks &amp; PYQs made for you. Change anytime in Profile.</p>
       </div>
-      <div id="spCardsWrap" class="space-y-2.5">
-        <button type="button" data-sp-stream="Pharmacy" class="sp-stream-card w-full p-3.5 rounded-2xl border-2 text-left transition flex items-center justify-between gap-3 bg-white border-slate-200 hover:border-indigo-300">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><i data-lucide="pill" class="w-5 h-5"></i></span>
-            <div class="min-w-0">
-              <div class="text-sm font-extrabold text-slate-900">Pharmacy</div>
-              <div class="text-[11px] text-slate-500">GPAT, NIPER, Drug Inspector, Pharmacist, IIT-BHU</div>
+      <div class="px-5 py-2 overflow-y-auto flex-1 min-h-0 space-y-2.5">
+        <div id="spCardsWrap" class="space-y-2">
+          <button type="button" data-sp-stream="Pharmacy" class="sp-stream-card w-full p-3 sm:p-3.5 rounded-2xl border-2 text-left transition flex items-center justify-between gap-3 bg-white border-slate-200 hover:border-indigo-300">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0"><i data-lucide="pill" class="w-5 h-5"></i></span>
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold text-slate-900">Pharmacy</div>
+                <div class="text-[11px] text-slate-500">GPAT, NIPER, Drug Inspector, Pharmacist, IIT-BHU</div>
+              </div>
             </div>
-          </div>
-          <span class="sp-check w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 text-white"></span>
-        </button>
-        <button type="button" data-sp-stream="Life Sciences" class="sp-stream-card w-full p-3.5 rounded-2xl border-2 text-left transition flex items-center justify-between gap-3 bg-white border-slate-200 hover:border-indigo-300">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="w-11 h-11 rounded-2xl bg-fuchsia-50 text-fuchsia-600 flex items-center justify-center shrink-0"><i data-lucide="microscope" class="w-5 h-5"></i></span>
-            <div class="min-w-0">
-              <div class="text-sm font-extrabold text-slate-900">Life Sciences</div>
-              <div class="text-[11px] text-slate-500">GATE XL, GATE BT, Ecology &amp; Chemistry</div>
+            <span class="sp-check w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 text-white"></span>
+          </button>
+          <button type="button" data-sp-stream="Life Sciences" class="sp-stream-card w-full p-3 sm:p-3.5 rounded-2xl border-2 text-left transition flex items-center justify-between gap-3 bg-white border-slate-200 hover:border-indigo-300">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0"><i data-lucide="microscope" class="w-5 h-5"></i></span>
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold text-slate-900">Life Sciences</div>
+                <div class="text-[11px] text-slate-500">GATE XL, GATE BT, Ecology &amp; Chemistry</div>
+              </div>
             </div>
-          </div>
-          <span class="sp-check w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 text-white"></span>
-        </button>
-        <button type="button" data-sp-stream="Engineering" class="sp-stream-card w-full p-3.5 rounded-2xl border-2 text-left transition flex items-center justify-between gap-3 bg-white border-slate-200 hover:border-indigo-300">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0"><i data-lucide="cpu" class="w-5 h-5"></i></span>
-            <div class="min-w-0">
-              <div class="text-sm font-extrabold text-slate-900">Engineering</div>
-              <div class="text-[11px] text-slate-500">GATE CS, DA, ME, EE, EC, CE &amp; 25+ papers</div>
+            <span class="sp-check w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 text-white"></span>
+          </button>
+          <button type="button" data-sp-stream="Engineering" class="sp-stream-card w-full p-3 sm:p-3.5 rounded-2xl border-2 text-left transition flex items-center justify-between gap-3 bg-white border-slate-200 hover:border-indigo-300">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><i data-lucide="cpu" class="w-5 h-5"></i></span>
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold text-slate-900">Engineering</div>
+                <div class="text-[11px] text-slate-500">GATE CS, DA, ME, EE, EC, CE &amp; 25+ papers</div>
+              </div>
             </div>
-          </div>
-          <span class="sp-check w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 text-white"></span>
-        </button>
+            <span class="sp-check w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 text-white"></span>
+          </button>
+        </div>
+        <div class="text-[11px] text-center text-indigo-700 dark:text-indigo-200 font-bold bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/70 rounded-xl px-3 py-1.5">
+          Aptitude &amp; GK (Reasoning, Quant, English, GK/GS) is included for every stream!
+        </div>
       </div>
-      <div class="text-[11px] text-center text-teal-700 font-bold bg-teal-50 border border-teal-200/80 rounded-xl px-3 py-1.5">
-        Aptitude &amp; GK (Reasoning, Quant, English, GK/GS) is included for every stream!
+      <div class="sp-foot-pad px-5 pt-2.5 pb-4 shrink-0 border-t border-slate-200/70 dark:border-slate-800/80">
+        <button id="saveStreamPickerBtn" type="button" class="cal-pill-btn">Save &amp; Continue</button>
       </div>
-      <button id="saveStreamPickerBtn" type="button" class="cal-pill-btn">Save &amp; Continue</button>
     </div>
   </div>
 
@@ -3469,6 +3757,7 @@
         refreshIcons();
       });
       if (feedList) {
+        if (window.calRenderMath) window.calRenderMath(feedList);
         const refreshSingleCard = (cardEl, q, idx) => {
           const tpl = document.createElement('template');
           tpl.innerHTML = renderQuizCard(q, idx).trim();
@@ -3478,6 +3767,7 @@
             if (window.lucide && typeof lucide.createIcons === 'function') {
               try { lucide.createIcons({ nodes: [nextCard] }); } catch (e) { refreshIcons(); }
             }
+            if (window.calRenderMath) window.calRenderMath(nextCard);
           }
         };
         feedList.addEventListener('click', (e) => {
@@ -3681,6 +3971,7 @@
       }));
       const backBtn = document.getElementById('revBackTopicsBtn');
       if (backBtn) backBtn.addEventListener('click', () => { state.revOpenTopic = null; renderRevision(); refreshIcons(); });
+      if (window.calRenderMath) window.calRenderMath(box);
     }
 
     async function openPastAttempt(att) {
@@ -4358,6 +4649,8 @@
           renderCbtScreen();
         }));
       }
+
+      if (window.calRenderMath) window.calRenderMath(optBox);
 
       if (activeLocked) {
         optBox.querySelectorAll('input, .nat-key').forEach(el => { el.disabled = true; });
@@ -7349,20 +7642,55 @@
     <img id="imgZoomTarget" src="" alt="Zoomed diagram" class="max-h-[88vh] max-w-[94vw] object-contain rounded-xl bg-white p-2 shadow-2xl" onclick="event.stopPropagation()" />
   </div>
   <script>
-    window.calRenderMath = function(el) {
-      if (!el || typeof window.renderMathInElement !== 'function') return;
-      try {
-        window.renderMathInElement(el, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false },
-            { left: '\\(', right: '\\)', display: false },
-            { left: '\\[', right: '\\]', display: true }
-          ],
-          throwOnError: false
+    (function() {
+      const pendingMathEls = new Set();
+      let mathPollTimer = null;
+      const mathOpts = {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true }
+        ],
+        throwOnError: false,
+        strict: false
+      };
+      const flushMathQueue = () => {
+        if (typeof window.renderMathInElement !== 'function') return false;
+        pendingMathEls.forEach(node => {
+          if (node && document.contains(node)) {
+            try { window.renderMathInElement(node, mathOpts); } catch (e) {}
+          }
         });
-      } catch (e) {}
-    };
+        pendingMathEls.clear();
+        return true;
+      };
+      window.calRenderMath = function(el) {
+        if (!el) return;
+        if (typeof window.renderMathInElement === 'function') {
+          try { window.renderMathInElement(el, mathOpts); } catch (e) {}
+          return;
+        }
+        pendingMathEls.add(el);
+        if (!mathPollTimer) {
+          let tries = 0;
+          mathPollTimer = setInterval(() => {
+            tries++;
+            if (flushMathQueue() || tries > 60) {
+              clearInterval(mathPollTimer);
+              mathPollTimer = null;
+            }
+          }, 120);
+        }
+      };
+      window.addEventListener('load', () => {
+        flushMathQueue();
+        ['tab-quiz', 'cbtView', 'tab-revision', 'analysisView'].forEach(id => {
+          const n = document.getElementById(id);
+          if (n && !n.classList.contains('hidden')) window.calRenderMath(n);
+        });
+      });
+    })();
 
     // === v2.6.0 LIGHTBOX SCROLL-LOCK + PINCH-TO-ZOOM + DOUBLE-TAP + PAN ===
     (function() {
@@ -7562,12 +7890,12 @@
       let setsHtml = '';
       for (let s = 1; s <= numSets; s++) {
         setsHtml += `
-          <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60">
+          <div class="cal-mset-row flex items-center justify-between gap-2 p-3 rounded-xl">
             <div>
               <div class="font-extrabold text-xs">Mixed PYQ — Set ${s}</div>
               <div class="text-[11px] text-slate-500">${setSize} Qs • Official Subject Weightage</div>
             </div>
-            <button type="button" data-mset="${s}" class="launch-mset-btn px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">Start</button>
+            <button type="button" data-mset="${s}" class="launch-mset-btn px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs">Start</button>
           </div>`;
       }
       const miniCnt = Math.min(30, qs.length);
@@ -7575,9 +7903,9 @@
         <div class="space-y-2.5">
           <div class="text-[11px] text-slate-500 leading-relaxed">Har set official exam subject ratio ke hisaab se balanced hai (saare ${qs.length} Qs ek saath nahi khulenge).</div>
           <div class="space-y-2 max-h-60 overflow-y-auto pr-0.5">${setsHtml}</div>
-          <div class="pt-1 border-t border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button type="button" id="launchMiniMixBtn" class="px-3 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold">Quick Mini-Mock (${miniCnt} Qs)</button>
-            <button type="button" id="launchRandMixBtn" class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">Fresh Random Set (${setSize} Qs)</button>
+          <div class="pt-2 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" id="launchMiniMixBtn" class="px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs">Quick Mini-Mock (${miniCnt} Qs)</button>
+            <button type="button" id="launchRandMixBtn" class="px-3 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-700/60 text-xs font-extrabold">Fresh Random Set (${setSize} Qs)</button>
           </div>
         </div>`;
       modal.classList.remove('hidden');
@@ -7719,17 +8047,17 @@
           return;
         }
         body.innerHTML = hits.map((it, idx) => `
-          <button type="button" data-sidx="${idx}" class="cal-sr-item w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/70 dark:hover:bg-slate-800 transition">
+          <button type="button" data-sidx="${idx}" class="cal-sr-item w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+              <div class="cal-sr-icon w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
                 <i data-lucide="${it.icon}" class="w-4 h-4"></i>
               </div>
               <div class="min-w-0">
-                <div class="text-xs font-extrabold text-slate-900 dark:text-slate-100 truncate">${esc(it.title)}</div>
+                <div class="text-xs font-extrabold truncate">${esc(it.title)}</div>
                 <div class="text-[11px] text-slate-500 truncate">${esc(it.sub)}</div>
               </div>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-extrabold text-indigo-700 dark:text-indigo-300 shrink-0">Open ${esc(it.badge)}</span>
+            <span class="cal-sr-badge px-2.5 py-1 rounded-lg text-[10px] font-extrabold shrink-0">Open ${esc(it.badge)}</span>
           </button>`).join('');
         panel.classList.remove('hidden');
         if (typeof refreshIcons === 'function') refreshIcons();

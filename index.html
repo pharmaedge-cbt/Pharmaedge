@@ -669,6 +669,114 @@
       #authModal .cal-badge-3d { width: 42px !important; height: 42px !important; border-radius: 14px !important; }
     }
 
+
+    /* === CALIBRA v2.6.2 COMPLETE DARK/LIGHT MODE AUDIT & NATIVE SELECT POLISH === */
+    :root { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+
+    /* Native Select & Option Dropdowns (Fixes pitch-black / mismatched topic list) */
+    select {
+      background-color: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    select option, select optgroup {
+      background-color: #FFFFFF;
+      color: #0F172A;
+    }
+    html.dark select, html.dark #quizTopicSel {
+      background-color: #16223A !important;
+      color: #F1F5F9 !important;
+      border-color: #2B3D63 !important;
+    }
+    html.dark select option, html.dark select optgroup {
+      background-color: #111A2E !important;
+      color: #F1F5F9 !important;
+    }
+
+    /* Quiz Top 3-Way Focus Switcher (All | Core Subject | Aptitude & GK) & Pill Containers */
+    html.dark .bg-slate-200, html.dark .bg-slate-200\/70 {
+      background-color: #16223A !important;
+      border: 1px solid #263656;
+    }
+    html.dark .qfocus-pill {
+      color: #CBD5E1 !important;
+    }
+    html.dark .qfocus-pill.bg-white {
+      background-color: #4F46E5 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
+    }
+    html.dark .qfocus-pill.bg-teal-700 {
+      background-color: #0D9488 !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .rtab-btn:not(.text-white),
+    html.dark .tsub-btn:not(.text-white),
+    html.dark .qex-pill:not(.text-white) {
+      color: #CBD5E1 !important;
+    }
+
+    /* Complete Pastel Background -> Rich Translucent Tint Mapping for Dark Mode */
+    html.dark .bg-indigo-50, html.dark .bg-indigo-50\/40, html.dark .bg-indigo-50\/50,
+    html.dark .bg-indigo-50\/60, html.dark .bg-indigo-50\/70, html.dark .bg-indigo-50\/75,
+    html.dark .bg-indigo-50\/80, html.dark .bg-indigo-50\/90, html.dark .bg-indigo-100 {
+      background-color: rgba(99, 102, 241, 0.16) !important;
+    }
+    html.dark .bg-teal-50, html.dark .bg-teal-50\/40, html.dark .bg-teal-100 {
+      background-color: rgba(20, 184, 166, 0.16) !important;
+    }
+    html.dark .bg-emerald-50, html.dark .bg-emerald-50\/50, html.dark .bg-emerald-100 {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+    }
+    html.dark .bg-amber-50, html.dark .bg-amber-50\/40, html.dark .bg-amber-50\/80, html.dark .bg-amber-100 {
+      background-color: rgba(245, 158, 11, 0.16) !important;
+    }
+    html.dark .bg-red-50, html.dark .bg-red-50\/40, html.dark .bg-red-50\/60, html.dark .bg-red-100 {
+      background-color: rgba(239, 68, 68, 0.16) !important;
+    }
+    html.dark .bg-blue-50, html.dark .bg-blue-100 {
+      background-color: rgba(59, 130, 246, 0.16) !important;
+    }
+    html.dark .bg-purple-50, html.dark .bg-purple-50\/40, html.dark .bg-purple-100,
+    html.dark .bg-violet-50, html.dark .bg-fuchsia-50 {
+      background-color: rgba(139, 92, 246, 0.16) !important;
+    }
+    html.dark .bg-cyan-50 {
+      background-color: rgba(6, 182, 212, 0.16) !important;
+    }
+
+    /* Complete Dark-Shade Text -> Luminous High-Contrast Text Mapping for Dark Mode */
+    html.dark .text-indigo-700, html.dark .text-indigo-800, html.dark .text-indigo-900 { color: #A5B4FC !important; }
+    html.dark .text-teal-600, html.dark .text-teal-700, html.dark .text-teal-800, html.dark .text-teal-900 { color: #5EEAD4 !important; }
+    html.dark .text-emerald-600, html.dark .text-emerald-700, html.dark .text-emerald-800, html.dark .text-emerald-900 { color: #6EE7B7 !important; }
+    html.dark .text-amber-600, html.dark .text-amber-700, html.dark .text-amber-800, html.dark .text-amber-900 { color: #FCD34D !important; }
+    html.dark .text-red-600, html.dark .text-red-700, html.dark .text-red-800, html.dark .text-red-900 { color: #FCA5A5 !important; }
+    html.dark .text-blue-600, html.dark .text-blue-700 { color: #93C5FD !important; }
+    html.dark .text-purple-600, html.dark .text-purple-700, html.dark .text-purple-800,
+    html.dark .text-violet-600, html.dark .text-violet-700, html.dark .text-fuchsia-700 { color: #C4B5FD !important; }
+    html.dark .text-cyan-700 { color: #67E8F9 !important; }
+
+    /* Borders for coloured callouts & tables in Dark Mode */
+    html.dark .border-teal-200, html.dark .border-teal-300 { border-color: rgba(45, 212, 191, 0.35) !important; }
+    html.dark .border-amber-200, html.dark .border-amber-300 { border-color: rgba(251, 191, 36, 0.35) !important; }
+    html.dark .border-emerald-200, html.dark .border-emerald-300 { border-color: rgba(52, 211, 153, 0.35) !important; }
+    html.dark .border-red-200, html.dark .border-red-300 { border-color: rgba(248, 113, 113, 0.35) !important; }
+
+    /* Search Results Panel & Match Tables Polished Surface */
+    #calSearchResultsPanel > div {
+      background: var(--card) !important;
+      border: 1.5px solid var(--border) !important;
+      box-shadow: 0 20px 48px -12px rgba(15, 23, 42, 0.22);
+    }
+    html.dark #calSearchResultsPanel > div {
+      background: #111A2E !important;
+      border-color: #2B3D63 !important;
+      box-shadow: 0 24px 56px -12px rgba(2, 6, 23, 0.78);
+    }
+    .cal-sr-kind-topic { background: rgba(13, 148, 136, 0.12); color: #0F766E; }
+    html.dark .cal-sr-kind-topic { background: rgba(45, 212, 191, 0.16); color: #5EEAD4; }
+
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
 </head>
@@ -1194,7 +1302,7 @@
             <span id="authSwitchPrompt">Don't have an account?</span>
             <button id="authSwitchModeBtn" type="button" class="font-extrabold text-blue-600 hover:underline ml-1">Sign Up</button>
           </div>
-        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.6.1</div>
+        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.6.2</div>
         </div>
       </div>
     </div>
@@ -2317,7 +2425,7 @@
       }
 
       // 2.5. Match List I / List II (pipe-separated or newline-separated, e.g. GPAT 2022/2019)
-      const listMatchRe = /([\s\S]*?)\b(List\s*(?:I|1)|Column\s*(?:I|1))\s*:\s*([\s\S]+?)\b(List\s*(?:II|2)|Column\s*(?:II|2))\s*:\s*([\s\S]+)/i;
+      const listMatchRe = /([\s\S]*?)\b((?:List|Column|Group|Set)[\s-]*(?:I|1))\s*:\s*([\s\S]+?)\b((?:List|Column|Group|Set)[\s-]*(?:II|2))\s*:\s*([\s\S]+)/i;
       const lm = text.match(listMatchRe);
       if (lm) {
         const intro = lm[1].trim();
@@ -2363,6 +2471,114 @@
               </div>
               ${tail ? `<div class="pt-0.5 leading-relaxed font-semibold">${esc(tail)}</div>` : ''}
             </div>`);
+        }
+      }
+
+      // 2.75. Parenthesized Match-the-Following: e.g. "Match Aerosol Valve Parts (A. ..., B. ...) with Functions (I. ..., II. ...)"
+      if (/\bmatch\b/i.test(text)) {
+        const extractBalancedParen = (str, openIdx) => {
+          let depth = 0;
+          for (let i = openIdx; i < str.length; i++) {
+            if (str[i] === '(') depth++;
+            else if (str[i] === ')') {
+              depth--;
+              if (depth === 0) return i;
+            }
+          }
+          return -1;
+        };
+        const splitLabeledGroup = (groupStr) => {
+          const s = String(groupStr || '').trim();
+          if (!s) return [];
+          if (s.includes('|')) {
+            return s.split('|').map(x => {
+              const t = x.trim().replace(/[,;]+$/, '');
+              const m = t.match(/^(\(?[A-Ea-eP-Tp-t1-5]\)?\.?|\(?[IVXivx]{1,4}\)?\.?)\s+([\s\S]+)$/);
+              return m ? { tag: m[1], val: m[2].trim() } : { tag: '', val: t };
+            }).filter(x => x.val);
+          }
+          const tagPatterns = [
+            /(?:^|[,;|\s])([A-E]\.)\s+/g,
+            /(?:^|[,;|\s])([P-T]\.)\s+/g,
+            /(?:^|[,;|\s])((?:IV|III|II|I|V)\.)\s+/g,
+            /(?:^|[,;|\s])((?:iv|iii|ii|i|v)\.)\s+/g,
+            /(?:^|[,;|\s])([1-5]\.)\s+/g,
+            /(?:^|[,;|\s])(\([A-E]\))\s+/g,
+            /(?:^|[,;|\s])(\([P-T]\))\s+/g,
+            /(?:^|[,;|\s])(\((?:IV|III|II|I|V)\))\s+/gi,
+            /(?:^|[,;|\s])(\([1-5]\))\s+/g,
+            /(?:^|[,;|\s])(\([a-e]\))\s+/g
+          ];
+          for (const pat of tagPatterns) {
+            const ms = [...s.matchAll(pat)];
+            if (ms.length >= 2) {
+              const out = [];
+              for (let i = 0; i < ms.length; i++) {
+                const tag = ms[i][1];
+                const tagPos = ms[i].index + ms[i][0].indexOf(tag);
+                const valStart = tagPos + tag.length;
+                const nextPos = (i + 1 < ms.length) ? (ms[i + 1].index + ms[i + 1][0].indexOf(ms[i + 1][1])) : s.length;
+                const val = s.slice(valStart, nextPos).trim().replace(/[,;|]+$/, '').trim();
+                if (val) out.push({ tag, val });
+              }
+              if (out.length >= 2) return out;
+            }
+          }
+          return [];
+        };
+
+        const p1Open = text.indexOf('(');
+        if (p1Open > 0) {
+          const p1Close = extractBalancedParen(text, p1Open);
+          if (p1Close > p1Open) {
+            const afterP1 = text.slice(p1Close + 1);
+            const midM = afterP1.match(/^\s*(?:with|to|and)\s+([^(]*?)\(/i);
+            if (midM) {
+              const p2Open = p1Close + 1 + midM[0].length - 1;
+              const p2Close = extractBalancedParen(text, p2Open);
+              if (p2Close > p2Open) {
+                const g1Raw = text.slice(p1Open + 1, p1Close);
+                const g2Raw = text.slice(p2Open + 1, p2Close);
+                const items1 = splitLabeledGroup(g1Raw);
+                const items2 = splitLabeledGroup(g2Raw);
+                if (items1.length >= 2 && items2.length >= 2) {
+                  let rawH1 = text.slice(0, p1Open).trim();
+                  let introPrefix = 'Match the following:';
+                  const leadM = rawH1.match(/^([\s\S]*?\bmatch\b(?:\s+the\s+following)?)\s*(.*)$/i);
+                  let h1 = 'List I';
+                  if (leadM && leadM[2] && leadM[2].trim().length >= 2) {
+                    h1 = leadM[2].trim().replace(/[:\-–—]+$/, '').trim();
+                  }
+                  let h2 = (midM[1] || '').trim().replace(/[:\-–—]+$/, '').trim() || 'List II';
+                  if (h1 && h2) introPrefix = `Match ${h1} with ${h2}:`;
+                  const tail = text.slice(p2Close + 1).replace(/^[:;.\s]+/, '').trim();
+                  const maxLen = Math.max(items1.length, items2.length);
+                  let rowsHtml = '';
+                  for (let i = 0; i < maxLen; i++) {
+                    const c1 = items1[i] ? `<span class="font-extrabold text-indigo-700 dark:text-indigo-400 mr-1">${esc(items1[i].tag)}</span>${esc(items1[i].val)}` : '';
+                    const c2 = items2[i] ? `<span class="font-extrabold text-teal-700 dark:text-teal-400 mr-1">${esc(items2[i].tag)}</span>${esc(items2[i].val)}` : '';
+                    rowsHtml += `<tr class="divide-x divide-slate-200 dark:divide-slate-700"><td class="px-3 py-2 align-top w-1/2">${c1}</td><td class="px-3 py-2 align-top w-1/2">${c2}</td></tr>`;
+                  }
+                  return wrapImg(`
+                    <div class="space-y-2.5 text-left">
+                      <div class="leading-relaxed">${esc(introPrefix)}</div>
+                      <div class="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50/70 dark:bg-slate-800/60">
+                        <table class="w-full text-xs sm:text-sm border-collapse">
+                          <thead class="bg-indigo-50/80 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+                            <tr class="divide-x divide-slate-200 dark:divide-slate-700">
+                              <th class="px-3 py-1.5 text-left font-extrabold text-indigo-800 dark:text-indigo-300">${esc(h1)}</th>
+                              <th class="px-3 py-1.5 text-left font-extrabold text-teal-800 dark:text-teal-300">${esc(h2)}</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-slate-200 dark:divide-slate-700">${rowsHtml}</tbody>
+                        </table>
+                      </div>
+                      ${tail ? `<div class="pt-0.5 leading-relaxed font-semibold">${esc(tail)}</div>` : ''}
+                    </div>`);
+                }
+              }
+            }
+          }
         }
       }
 
@@ -7982,6 +8198,62 @@
         }, 240);
       };
 
+      const TOPIC_SHORT_ALIASES = {
+        adr: ['adverse drug', 'pharmacovigilance', 'side effect', 'toxicity', 'idiosyncrasy', 'teratogen'],
+        pk: ['pharmacokinetic', 'adme', 'absorption', 'distribution', 'metabolism', 'excretion', 'bioavailability', 'bioequivalence', 'clearance', 'half-life'],
+        pd: ['pharmacodynamic', 'receptor', 'agonist', 'antagonist', 'dose response'],
+        cns: ['central nervous', 'sedative', 'hypnotic', 'antiepileptic', 'antipsychotic', 'antidepressant', 'anesthetic', 'opioid', 'parkinson'],
+        ans: ['autonomic nervous', 'cholinergic', 'adrenergic', 'sympathomimetic', 'parasympathomimetic', 'anticholinergic', 'ganglion'],
+        cvs: ['cardiovascular', 'antihypertensive', 'antiarrhythmic', 'angina', 'heart failure', 'diuretic', 'anticoagulant', 'hyperlipidemia'],
+        git: ['gastrointestinal', 'peptic ulcer', 'antacid', 'laxative', 'antiemetic', 'antidiarrheal'],
+        nsaid: ['non-steroidal', 'anti-inflammatory', 'analgesic', 'antipyretic', 'prostaglandin', 'cox'],
+        nsaids: ['non-steroidal', 'anti-inflammatory', 'analgesic', 'antipyretic', 'prostaglandin', 'cox'],
+        hplc: ['high performance liquid', 'chromatography', 'liquid chromatography'],
+        gc: ['gas chromatography', 'chromatography'],
+        tlc: ['thin layer chromatography', 'chromatography'],
+        uv: ['ultraviolet', 'uv-vis', 'spectroscopy', 'spectrophotometry', 'woodward'],
+        ir: ['infrared', 'ftir', 'spectroscopy'],
+        nmr: ['nuclear magnetic resonance', 'spectroscopy'],
+        ms: ['mass spectrometry', 'mass spectroscopy'],
+        sar: ['structure activity', 'medicinal chemistry'],
+        ndds: ['novel drug delivery', 'controlled release', 'sustained release', 'liposome', 'nanoparticle', 'transdermal'],
+        tdts: ['transdermal', 'novel drug delivery'],
+        gmp: ['good manufacturing', 'jurisprudence', 'quality assurance', 'schedule m'],
+        qc: ['quality control', 'evaluation', 'testing', 'dissolution', 'disintegration'],
+        qa: ['quality assurance', 'validation', 'gmp'],
+        nda: ['new drug application', 'regulatory', 'jurisprudence', 'clinical trial'],
+        anda: ['abbreviated new drug', 'generic', 'regulatory', 'jurisprudence'],
+        ind: ['investigational new drug', 'clinical trial', 'regulatory'],
+        hlb: ['surface', 'surfactant', 'emulsion', 'interfacial', 'micelle'],
+        abx: ['antibiotic', 'antimicrobial', 'antibacterial', 'beta-lactam', 'penicillin', 'cephalosporin', 'aminoglycoside', 'macrolide'],
+        tb: ['tuberculosis', 'antitubercular', 'mycobacterium'],
+        hiv: ['antiretroviral', 'antiviral', 'aids'],
+        dm: ['diabetes', 'antidiabetic', 'insulin', 'hypoglycemic'],
+        bp: ['hypertension', 'antihypertensive', 'blood pressure'],
+        otc: ['over the counter', 'dispensing', 'community pharmacy'],
+        ip: ['pharmacopoeia', 'indian pharmacopoeia', 'monograph'],
+        usp: ['pharmacopoeia', 'aerosol', 'dissolution', 'sterility']
+      };
+
+      const makeAcronyms = (str) => {
+        const clean = String(str || '').replace(/[^a-zA-Z0-9\s-]/g, ' ').trim();
+        const words = clean.split(/[\s-]+/).filter(w => w.length > 0);
+        const stop = new Set(['of','and','in','the','to','for','with','on','at','by','from','or','a','an']);
+        const sig = words.filter(w => !stop.has(w.toLowerCase()));
+        const out = new Set();
+        if (sig.length >= 2) out.add(sig.map(w => w[0].toLowerCase()).join(''));
+        if (words.length >= 2) out.add(words.map(w => w[0].toLowerCase()).join(''));
+        // Include any existing uppercase abbreviations inside parentheses or text
+        const caps = String(str || '').match(/\b[A-Z]{2,6}\b/g);
+        if (caps) caps.forEach(c => out.add(c.toLowerCase()));
+        // Match pharmacy/exam short-form aliases
+        const low = clean.toLowerCase();
+        Object.entries(TOPIC_SHORT_ALIASES).forEach(([abbr, terms]) => {
+          if (terms.some(t => low.includes(t))) out.add(abbr);
+        });
+        return [...out].join(' ');
+      };
+
       const buildSearchIndex = () => {
         const items = [
           { kind:'Feature', badge:'Tool', icon:'zap', title:'Practice Quiz (Instant Key)', sub:'Topic-wise MCQ & Mixed Feed', kw:'quiz mcq practice instant key', run: () => switchTab('quiz') },
@@ -7994,9 +8266,9 @@
           { kind:'Feature', badge:'Account', icon:'user-circle', title:'Profile & Stream Settings', sub:'Switch stream, theme & account', kw:'profile account stream settings', run: () => switchTab('profile') }
         ];
         if (typeof state !== 'undefined' && Array.isArray(state.allQuestions) && state.allQuestions.length) {
-          // PYQ Years per Exam
           const yrMap = new Map();
           const subMap = new Map();
+          const topicMap = new Map();
           state.allQuestions.forEach(q => {
             const ex = q.exam || 'GPAT';
             const yr = q.year || 2025;
@@ -8004,11 +8276,19 @@
             const yk = `${ex}::${yr}::${sh}`;
             if (!yrMap.has(yk)) yrMap.set(yk, { ex, yr, sh, qs: [] });
             yrMap.get(yk).qs.push(q);
+
             const sub = q.subject || 'General';
             if (!subMap.has(sub)) subMap.set(sub, { sub, ex, cnt: 0 });
             subMap.get(sub).cnt++;
+
+            const chap = (q.chapter || '').trim();
+            if (chap && chap.toLowerCase() !== 'general') {
+              const tk = `${sub}::${chap}`;
+              if (!topicMap.has(tk)) topicMap.set(tk, { sub, topic: chap, cnt: 0 });
+              topicMap.get(tk).cnt++;
+            }
           });
-          // Add Mixed PYQ Sets shortcut for GPAT
+
           const gpatQs = state.allQuestions.filter(q => q.exam === 'GPAT');
           if (gpatQs.length) {
             items.push({ kind:'PYQ', badge:'Sets', icon:'shuffle', title:'GPAT Mixed PYQ Sets (Official Ratio)', sub:`${Math.max(1, Math.floor(gpatQs.length/125))} Balanced 125-Q Sets + Mini-Mock`, kw:'gpat mixed pyq sets mock', run: () => openWeightedMixedSetsModal('GPAT', 'GPAT', gpatQs) });
@@ -8027,9 +8307,19 @@
           [...subMap.values()].sort((a,b) => b.cnt - a.cnt).forEach(s => {
             items.push({
               kind: 'Subject', badge: `${s.cnt} Qs`, icon: 'layers',
-              title: s.sub, sub: `Open ${s.sub} in Quiz Mode`,
-              kw: `${s.sub} subject quiz mcq`,
-              run: () => { state.quizState.exam = 'ALL_EXAMS'; state.quizState.subject = s.sub; state.quizState.topic = 'ALL'; state.quizState.renderLimit = 25; switchTab('quiz'); }
+              title: s.sub, sub: `Subject • Open ${s.sub} in Quiz Mode`,
+              kw: `${s.sub} ${makeAcronyms(s.sub)} subject quiz mcq`,
+              run: () => { state.quizState.focus = 'ALL'; state.quizState.exam = 'ALL_EXAMS'; state.quizState.subject = s.sub; state.quizState.topic = 'ALL'; state.quizState.renderLimit = 25; switchTab('quiz'); }
+            });
+          });
+          [...topicMap.values()].sort((a,b) => b.cnt - a.cnt).forEach(t => {
+            const abbr = makeAcronyms(t.topic);
+            items.push({
+              kind: 'Topic', badge: `${t.cnt} Qs`, icon: 'tag',
+              title: t.topic, sub: `Topic • ${t.sub}`,
+              kw: `${t.topic} ${t.sub} ${abbr} topic chapter`,
+              abbr,
+              run: () => { state.quizState.focus = 'ALL'; state.quizState.exam = 'ALL_EXAMS'; state.quizState.subject = t.sub; state.quizState.topic = t.topic; state.quizState.renderLimit = 25; switchTab('quiz'); }
             });
           });
         }
@@ -8040,16 +8330,31 @@
         const q = String(query || '').trim().toLowerCase();
         if (!q) { panel.classList.add('hidden'); return; }
         const all = buildSearchIndex();
-        const hits = all.filter(it => (it.title + ' ' + it.sub + ' ' + it.kw).toLowerCase().includes(q)).slice(0, 10);
+        const scored = [];
+        for (const it of all) {
+          const titleL = it.title.toLowerCase();
+          const subL = it.sub.toLowerCase();
+          const kwL = (it.kw || '').toLowerCase();
+          const abbrTokens = (it.abbr || '').toLowerCase().split(/\s+/).filter(Boolean);
+          let score = 0;
+          if (titleL === q || abbrTokens.includes(q)) score = 100;
+          else if (titleL.startsWith(q)) score = 85;
+          else if (titleL.includes(q)) score = 70;
+          else if (abbrTokens.some(a => a.startsWith(q))) score = 60;
+          else if (kwL.includes(q) || subL.includes(q)) score = 40;
+          if (score > 0) scored.push({ it, score });
+        }
+        scored.sort((a, b) => b.score - a.score);
+        const hits = scored.slice(0, 14).map(x => x.it);
         if (!hits.length) {
-          body.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">No matching feature, PYQ year, or subject found for "<strong>${esc(query)}</strong>".</div>`;
+          body.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">No matching topic, subject, PYQ year, or feature found for "<strong>${esc(query)}</strong>".</div>`;
           panel.classList.remove('hidden');
           return;
         }
         body.innerHTML = hits.map((it, idx) => `
           <button type="button" data-sidx="${idx}" class="cal-sr-item w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="cal-sr-icon w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+              <div class="${it.kind === 'Topic' ? 'cal-sr-kind-topic' : 'cal-sr-icon'} w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
                 <i data-lucide="${it.icon}" class="w-4 h-4"></i>
               </div>
               <div class="min-w-0">
@@ -8057,7 +8362,7 @@
                 <div class="text-[11px] text-slate-500 truncate">${esc(it.sub)}</div>
               </div>
             </div>
-            <span class="cal-sr-badge px-2.5 py-1 rounded-lg text-[10px] font-extrabold shrink-0">Open ${esc(it.badge)}</span>
+            <span class="cal-sr-badge px-2.5 py-1 rounded-lg text-[10px] font-extrabold shrink-0">${esc(it.badge)}</span>
           </button>`).join('');
         panel.classList.remove('hidden');
         if (typeof refreshIcons === 'function') refreshIcons();

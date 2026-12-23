@@ -1,4 +1,4 @@
-const CACHE = 'calibra-v2.6.1';
+const CACHE = 'calibra-v2.6.2';
 const IMG_CACHE = 'calibra-q-imgs-v1';
 const SHELL = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 

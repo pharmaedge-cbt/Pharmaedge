@@ -1,6 +1,6 @@
-const CACHE = 'calibra-v2.6.2';
+const CACHE = 'calibra-v2.7.0';
 const IMG_CACHE = 'calibra-q-imgs-v1';
-const SHELL = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
+const SHELL = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/favicon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

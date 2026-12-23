@@ -1,11 +1,13 @@
 {
-  "name": "Calibra",
-  "short_name": "Calibra",
-  "description": "Accuracy First. Rank Next. Official CBT, PYQs & Practice for PG Competitive Exams.",
-  "start_url": "/",
+  "name": "Calibra Exams \u2014 Mock Tests & PYQs",
+  "short_name": "Calibra Exams",
+  "description": "Calibrate Your Prep. Crack the Exam. Mock Tests & Verified PYQs for Engineering, Pharmacy & Life Sciences.",
+  "start_url": "/#home",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#EEF2FF",
-  "theme_color": "#EEF2FF",
+  "orientation": "any",
+  "background_color": "#0B1228",
+  "theme_color": "#0B1228",
   "icons": [
     {
       "src": "icon-192.png",

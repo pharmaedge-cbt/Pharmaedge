@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <meta name="theme-color" content="#EEF2FF" />
   <title>Calibra — Calibrate Your Prep. Crack the Exam.</title>
   <link rel="manifest" href="manifest.json" />
@@ -309,6 +309,82 @@
       0% { background-position: 200% 0; }
       100% { background-position: -200% 0; }
     }
+  
+    /* === CALIBRA v2.6.0 POLISH, ANIMATIONS, SEARCH, PALETTE & LIGHTBOX === */
+    @keyframes calTabIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes calModalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes calSlideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .cal-tab-enter { animation: calTabIn 210ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .cal-modal-pop { animation: calModalPop 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .cal-slide-down { animation: calSlideDown 200ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .pe-card { transition: transform 160ms cubic-bezier(0.22,1,0.36,1), box-shadow 180ms ease, border-color 180ms ease; }
+    button:active:not(:disabled) { transform: scale(0.985); }
+    input, select, textarea { font-size: 16px; }
+    @media (min-width: 640px) { input, select, textarea { font-size: inherit; } }
+
+    /* Larger, balanced password eye toggle */
+    .cal-eye-btn {
+      width: 40px !important;
+      height: 40px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border-radius: 9999px !important;
+      right: 0.35rem !important;
+      cursor: pointer !important;
+      z-index: 15 !important;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .cal-eye-btn svg { width: 20px; height: 20px; pointer-events: none; }
+    .cal-input.with-eye, .cal-pill-input.with-eye { padding-right: 4.75rem !important; }
+    .cal-clear-btn.with-eye { right: 2.85rem !important; }
+
+    /* Live CBT Mobile Palette Drawer Smooth Transition */
+    #cbtPaletteBackdrop {
+      transition: opacity 220ms ease;
+    }
+    #cbtPaletteAside {
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (max-width: 1023px) {
+      #cbtPaletteAside {
+        display: flex !important;
+        transform: translateX(100%);
+        pointer-events: none;
+      }
+      #cbtPaletteAside.cal-pal-open {
+        transform: translateX(0);
+        pointer-events: auto;
+      }
+    }
+
+    /* Search Launch Transition Toast Overlay */
+    #calLaunchOverlay {
+      transition: opacity 220ms ease;
+    }
+    /* Lightbox Pinch-Zoom Container */
+    #imgZoomModal {
+      touch-action: none;
+      overscroll-behavior: contain;
+    }
+    #imgZoomTarget {
+      touch-action: none;
+      transform-origin: center center;
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    #imgZoomTarget.is-pinching { transition: none !important; }
+
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
 </head>
@@ -380,6 +456,15 @@
       </nav>
 
       <div class="flex items-center gap-1.5">
+        <!-- Landscape/Desktop Always-Visible Slim Search Pill -->
+        <div class="hidden sm:flex items-center relative" id="calDeskSearchWrap">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="calSearchDeskInp" type="search" autocomplete="off" placeholder="Search PYQs, subjects, tools..." class="w-44 lg:w-56 pl-9 pr-3 py-1.5 rounded-full text-xs font-medium bg-slate-100/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <!-- Portrait Mobile Compact Search Icon -->
+        <button id="calSearchMobBtn" type="button" class="sm:hidden w-9 h-9 rounded-full bg-slate-100 hover:bg-indigo-50 border border-slate-200/80 text-slate-700 flex items-center justify-center transition" title="Search" aria-label="Search">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
         <button id="installTopBtn" class="hidden px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 text-xs font-bold flex items-center gap-1 hover:bg-teal-100" title="Install App">
           <i data-lucide="download" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Install</span>
         </button>
@@ -401,6 +486,20 @@
           <i id="topAuthIcon" data-lucide="log-in" class="w-4 h-4"></i>
           <span id="topAuthLabel">Sign In</span>
         </button>
+      </div>
+    </div>
+    <!-- Portrait Slide-Down Slim Search Bar -->
+    <div id="calMobSearchBar" class="hidden sm:hidden border-t border-slate-200/80 bg-white/95 dark:bg-slate-900/95 px-3 py-2 cal-slide-down">
+      <div class="relative flex items-center gap-2 max-w-6xl mx-auto">
+        <svg class="w-4 h-4 text-indigo-500 absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="calSearchMobInp" type="search" autocomplete="off" placeholder="Search PYQ years, subjects, Revision, Quiz..." class="flex-1 pl-9 pr-8 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+        <button id="calSearchMobClose" type="button" class="px-2.5 py-1 text-xs font-bold text-slate-500 hover:text-slate-900">Close</button>
+      </div>
+    </div>
+    <!-- Smart Search Results Panel (Features, PYQ Years, Subjects/Chapters) -->
+    <div id="calSearchResultsPanel" class="hidden absolute left-0 right-0 top-full z-50 px-3 sm:px-5 pt-1.5 pb-3 pointer-events-none">
+      <div class="max-w-2xl mx-auto pe-card rounded-2xl shadow-2xl border border-indigo-200/70 overflow-hidden pointer-events-auto cal-slide-down">
+        <div id="calSearchResultsBody" class="max-h-[68vh] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"></div>
       </div>
     </div>
   </header>
@@ -522,13 +621,16 @@
         </div>
       </div>
 
+      <!-- Mobile Palette Backdrop -->
+      <div id="cbtPaletteBackdrop" class="hidden lg:hidden fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-[1px]"></div>
+
       <!-- Palette Collapse / Expand Tab (Portrait & Landscape) -->
-      <button id="cbtPaletteToggleBtn" class="fixed right-0 top-1/2 -translate-y-1/2 z-50 bg-slate-900 text-white w-6 h-12 rounded-l-lg flex items-center justify-center shadow-lg" title="Toggle Question Palette">
-        <i data-lucide="chevron-left" class="w-4 h-4" id="cbtPalToggleIcon"></i>
+      <button id="cbtPaletteToggleBtn" type="button" class="fixed right-0 top-1/2 -translate-y-1/2 z-[55] bg-slate-900 hover:bg-indigo-700 text-white w-8 h-14 rounded-l-xl flex items-center justify-center shadow-xl border border-r-0 border-white/15 transition" title="Toggle Question Palette" aria-label="Toggle Question Palette">
+        <svg id="cbtPalToggleIcon" class="w-5 h-5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
       </button>
 
       <!-- Collapsible Right Question Palette -->
-      <aside id="cbtPaletteAside" class="hidden lg:flex fixed lg:static inset-y-0 right-0 z-40 w-72 bg-slate-50 border-l border-slate-200 flex-col shadow-2xl lg:shadow-none">
+      <aside id="cbtPaletteAside" class="hidden lg:flex fixed lg:static inset-y-0 right-0 z-50 w-72 max-w-[84vw] bg-slate-50 border-l border-slate-200 flex-col shadow-2xl lg:shadow-none">
         <div class="p-3 bg-white border-b border-slate-200 flex items-center justify-between">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-indigo-200">
@@ -808,7 +910,7 @@
             <span id="authSwitchPrompt">Don't have an account?</span>
             <button id="authSwitchModeBtn" type="button" class="font-extrabold text-blue-600 hover:underline ml-1">Sign Up</button>
           </div>
-        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.5.12</div>
+        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.6.0</div>
         </div>
       </div>
     </div>
@@ -922,7 +1024,10 @@
       </div>
       <p class="text-xs text-slate-600">For security, verify your Email &amp; Current Password. Your verified deletion request will be sent to the Admin for approval.</p>
       <input id="delAccEmail" type="email" placeholder="Registered Email" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white text-slate-900" />
-      <input id="delAccPass" type="password" placeholder="Current Password (Required)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white text-slate-900" />
+      <div class="relative">
+        <input id="delAccPass" type="password" placeholder="Current Password (Required)" class="w-full px-3 pr-11 py-2 text-xs rounded-xl border border-slate-300 bg-white text-slate-900" />
+        <button type="button" class="cal-eye-btn absolute top-1/2 -translate-y-1/2 text-slate-500" data-eye="delAccPass" aria-label="Toggle password"></button>
+      </div>
       <textarea id="delAccReason" rows="2" placeholder="Reason for deleting account (optional)..." class="w-full p-2.5 text-xs rounded-xl border border-slate-300 bg-white text-slate-900"></textarea>
       <div id="delAccErr" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg p-2"></div>
       <div class="flex justify-end gap-2">
@@ -1074,17 +1179,17 @@
 
   <!-- MODAL: CBT BACK-GUARD EXIT CONFIRMATION -->
   <div id="cbtExitModal" class="hidden fixed inset-0 z-[75] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="pe-card rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3.5">
-      <div class="flex items-start gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"><i data-lucide="shield-alert" class="w-5 h-5"></i></div>
+    <div class="pe-card rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4 cal-modal-pop">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"><i data-lucide="log-out" class="w-5 h-5"></i></div>
         <div>
-          <h3 class="text-sm font-extrabold text-slate-900">Exam in Progress</h3>
-          <p class="text-xs text-slate-600 mt-1 leading-relaxed">Your answers are auto-saved. Do you want to continue the exam or submit it now?</p>
+          <h3 class="text-sm font-extrabold text-slate-900">Leave Live Test?</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">Quit karne par yeh attempt save nahi hoga aur aapki Library history clean rahegi.</p>
         </div>
       </div>
-      <div class="flex justify-end gap-2 pt-1">
-        <button id="cbtStayBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">Continue Exam</button>
-        <button id="cbtExitSubmitBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Review &amp; Submit</button>
+      <div class="flex flex-col sm:flex-row justify-end gap-2 pt-1">
+        <button id="cbtStayBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">Resume Test</button>
+        <button id="cbtExitQuitBtn" type="button" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-extrabold">Quit Without Saving</button>
       </div>
     </div>
   </div>
@@ -1211,7 +1316,7 @@
     </div>
   </div>
 
-  <!-- WELCOME INVITE POP-UP (v2.5.10 — Shows ONLY Candidate Full Name, No Referral Code) -->
+  <!-- WELCOME INVITE POP-UP (v2.6.0 — Shows ONLY Candidate Full Name, No Referral Code) -->
   <div id="inviteWelcomeModal" class="hidden fixed inset-0 z-[97] bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="cal-auth-card w-full max-w-[400px] p-6 space-y-4 relative text-center overflow-hidden">
       <div class="relative z-10 flex flex-col items-center space-y-2.5">
@@ -1537,19 +1642,7 @@
           if (inp) inp.dispatchEvent(new Event('input'));
         });
       });
-      scope.querySelectorAll('.cal-eye-btn').forEach(btn => {
-        if (btn.dataset.wired) return;
-        btn.dataset.wired = '1';
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          const inp = document.getElementById(btn.dataset.eye);
-          if (!inp) return;
-          const isPwd = inp.type === 'password';
-          inp.type = isPwd ? 'text' : 'password';
-          btn.innerHTML = `<i data-lucide="${isPwd ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
-          refreshIcons();
-        });
-      });
+      // .cal-eye-btn handled globally via v2.6.0 inline-SVG capture delegate
     }
 
     // 5-Attempt 30-Minute Brute-Force Lockout Manager
@@ -1846,7 +1939,7 @@
       if (gd2) u = `https://lh3.googleusercontent.com/d/${gd2[1]}`;
       if (!/^https?:\/\//i.test(u)) return '';
       if (/^https:\/\/lh3\.googleusercontent\.com\/d\/[a-zA-Z0-9_-]+$/.test(u)) {
-        return u + '=w1000';
+        return u + '=w900-rw';
       }
       return u;
     }
@@ -1935,6 +2028,56 @@
           </div>`);
       }
 
+      // 2.5. Match List I / List II (pipe-separated or newline-separated, e.g. GPAT 2022/2019)
+      const listMatchRe = /([\s\S]*?)\b(List\s*(?:I|1)|Column\s*(?:I|1))\s*:\s*([\s\S]+?)\b(List\s*(?:II|2)|Column\s*(?:II|2))\s*:\s*([\s\S]+)/i;
+      const lm = text.match(listMatchRe);
+      if (lm) {
+        const intro = lm[1].trim();
+        const h1 = lm[2].trim();
+        const rawL1 = lm[3].trim();
+        const h2 = lm[4].trim();
+        let rawL2 = lm[5].trim(), tail = '';
+        const tailM = rawL2.match(/([\s\S]+?)\s+((?:Choose|Select|Which|Identify|Mark|Pick|Match)\s+(?:the\s+)?(?:correct|most|appropriate)[\s\S]*)$/i);
+        if (tailM) { rawL2 = tailM[1].trim(); tail = tailM[2].trim(); }
+        const splitItems = (s) => {
+          if (s.includes('|')) return s.split('|').map(x => x.trim()).filter(Boolean);
+          if (s.includes('\n')) return s.split(/\n+/).map(x => x.trim()).filter(Boolean);
+          const parts = s.split(/(?=(?:\([a-eA-E1-5ivxIVX]+\)|\b[A-E1-5]\.|\b[IVX]+\.)\s+)/).map(x => x.trim()).filter(Boolean);
+          return parts.length >= 2 ? parts : [s];
+        };
+        const items1 = splitItems(rawL1);
+        const items2 = splitItems(rawL2);
+        const maxLen = Math.max(items1.length, items2.length);
+        if (maxLen >= 2) {
+          const fmtCell = (str, colorCls) => {
+            if (!str) return '';
+            const mTag = str.match(/^(\(?[A-Ea-e1-5]\)?\.?|\(?[IVX]+\)?\.?|\([M-Pm-p]\))\s+([\s\S]+)$/);
+            if (mTag) return `<span class="font-extrabold ${colorCls} mr-1">${esc(mTag[1])}</span>${esc(mTag[2])}`;
+            return esc(str);
+          };
+          let rowsHtml = '';
+          for (let i = 0; i < maxLen; i++) {
+            rowsHtml += `<tr class="divide-x divide-slate-200 dark:divide-slate-700"><td class="px-3 py-2 align-top w-1/2">${fmtCell(items1[i] || '', 'text-indigo-700 dark:text-indigo-400')}</td><td class="px-3 py-2 align-top w-1/2">${fmtCell(items2[i] || '', 'text-teal-700 dark:text-teal-400')}</td></tr>`;
+          }
+          return wrapImg(`
+            <div class="space-y-2.5 text-left">
+              ${intro ? `<div class="leading-relaxed">${esc(intro)}</div>` : ''}
+              <div class="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50/70 dark:bg-slate-800/60">
+                <table class="w-full text-xs sm:text-sm border-collapse">
+                  <thead class="bg-indigo-50/80 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+                    <tr class="divide-x divide-slate-200 dark:divide-slate-700">
+                      <th class="px-3 py-1.5 text-left font-extrabold text-indigo-800 dark:text-indigo-300">${esc(h1)}</th>
+                      <th class="px-3 py-1.5 text-left font-extrabold text-teal-800 dark:text-teal-300">${esc(h2)}</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-700">${rowsHtml}</tbody>
+                </table>
+              </div>
+              ${tail ? `<div class="pt-0.5 leading-relaxed font-semibold">${esc(tail)}</div>` : ''}
+            </div>`);
+        }
+      }
+
       // 3. Match the Following formatting (2-column clean layout without noisy headers)
       if (/\bmatch\b/i.test(text)) {
         // Format A: Inline pairs e.g. "Intro: (A) Sumatriptan - I) 5-HT4 agonist; (B) Ketanserin - II) ..."
@@ -2007,6 +2150,43 @@
       }
 
       // Default: preserve explicit newlines cleanly
+      // 4. Multi-statement inline items: A. ... B. ... C. ... D. ... OR (i) ... (ii) ... (iii) ...
+      const multiAlphaRe = /(?:^|[?:.\n]\s*)(A\.\s+[\s\S]+?\s+B\.\s+[\s\S]+?\s+C\.\s+[\s\S]+)/;
+      const maM = text.match(multiAlphaRe);
+      if (maM) {
+        const splitPos = text.indexOf(maM[1]);
+        const intro = text.slice(0, splitPos).trim();
+        let rest = text.slice(splitPos).trim(), tail = '';
+        const tM = rest.match(/([\s\S]+?[.?!])\s+((?:Choose|Select|Which of the following|Identify|Mark|Pick)[\s\S]+)$/i);
+        if (tM) { rest = tM[1].trim(); tail = tM[2].trim(); }
+        const stmts = rest.split(/(?=\b[A-E]\.\s+)/).map(s => s.trim()).filter(Boolean);
+        if (stmts.length >= 3) {
+          const itemsHtml = stmts.map(s => {
+            const sm = s.match(/^([A-E])\.\s+([\s\S]+)$/);
+            if (sm) return `<div class="flex items-start gap-2 pl-1 py-0.5"><span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 font-extrabold text-[11px] shrink-0 mt-0.5">${esc(sm[1])}</span><span class="leading-snug">${esc(sm[2])}</span></div>`;
+            return `<div class="leading-snug">${esc(s)}</div>`;
+          }).join('');
+          return wrapImg(`<div class="space-y-2 text-left">${intro ? `<div class="leading-relaxed">${esc(intro)}</div>` : ''}<div class="space-y-1.5 pt-0.5">${itemsHtml}</div>${tail ? `<div class="pt-1 leading-relaxed font-semibold">${esc(tail)}</div>` : ''}</div>`);
+        }
+      }
+      const multiRomanRe = /(?:^|[?:.\n]\s*)(\(i\)\s+[\s\S]+?\s+\(ii\)\s+[\s\S]+)/i;
+      const mrM = text.match(multiRomanRe);
+      if (mrM) {
+        const splitPos = text.indexOf(mrM[1]);
+        const intro = text.slice(0, splitPos).trim();
+        let rest = text.slice(splitPos).trim(), tail = '';
+        const tM = rest.match(/([\s\S]+?[.?!])\s+((?:Choose|Select|Which of the following|Identify|Mark|Pick)[\s\S]+)$/i);
+        if (tM) { rest = tM[1].trim(); tail = tM[2].trim(); }
+        const stmts = rest.split(/(?=\((?:i|ii|iii|iv|v)\)\s+)/i).map(s => s.trim()).filter(Boolean);
+        if (stmts.length >= 2) {
+          const itemsHtml = stmts.map(s => {
+            const sm = s.match(/^(\((?:i|ii|iii|iv|v)\))\s+([\s\S]+)$/i);
+            if (sm) return `<div class="flex items-start gap-2 pl-1 py-0.5"><span class="inline-flex items-center justify-center px-1.5 h-5 rounded-md bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 font-extrabold text-[11px] shrink-0 mt-0.5">${esc(sm[1])}</span><span class="leading-snug">${esc(sm[2])}</span></div>`;
+            return `<div class="leading-snug">${esc(s)}</div>`;
+          }).join('');
+          return wrapImg(`<div class="space-y-2 text-left">${intro ? `<div class="leading-relaxed">${esc(intro)}</div>` : ''}<div class="space-y-1.5 pt-0.5">${itemsHtml}</div>${tail ? `<div class="pt-1 leading-relaxed font-semibold">${esc(tail)}</div>` : ''}</div>`);
+        }
+      }
       return wrapImg(esc(text).replace(/\n/g, '<br>'));
     }
     function copyText(text) {
@@ -2103,15 +2283,27 @@
     async function loadCloudData() {
       // Instant warm paint from sessionStorage cache (<20ms) while refreshing in background
       try {
-        const cachedQs = sessionStorage.getItem('cal_v258_qs_cache');
+        const cachedQs = sessionStorage.getItem('cal_v260_qs_cache');
         if (cachedQs && (!state.allQuestions || state.allQuestions.length <= 20)) {
           const parsed = JSON.parse(cachedQs);
           if (Array.isArray(parsed) && parsed.length) state.allQuestions = parsed;
         }
       } catch (e) {}
       if (!sb) return;
+      const fetchAllQuestionsPaginated = async () => {
+        const all = [];
+        const pageSize = 1000;
+        for (let from = 0; from < 20000; from += pageSize) {
+          const { data, error } = await sb.from('questions').select('*').order('q_id', { ascending: true }).range(from, from + pageSize - 1);
+          if (error) { if (all.length) break; throw error; }
+          if (!data || !data.length) break;
+          all.push(...data);
+          if (data.length < pageSize) break;
+        }
+        return { data: all };
+      };
       const [qRes, ltRes, setRes] = await Promise.allSettled([
-        sb.from('questions').select('*').order('q_id', { ascending: true }),
+        fetchAllQuestionsPaginated(),
         sb.from('live_tests').select('*').eq('is_active', true).order('starts_at', { ascending: false }).limit(10),
         sb.from('app_settings').select('*').eq('id', 'main').single()
       ]);
@@ -2143,7 +2335,7 @@
             natMax: r.nat_max !== null && r.nat_max !== undefined ? Number(r.nat_max) : undefined,
             exp: r.detailed_explanation || ''
           }));
-          try { sessionStorage.setItem('cal_v258_qs_cache', JSON.stringify(state.allQuestions)); } catch (e) {}
+          try { sessionStorage.setItem('cal_v260_qs_cache', JSON.stringify(state.allQuestions)); } catch (e) {}
         }
       } catch (e) {}
       try {
@@ -2377,7 +2569,11 @@
       state.activeTab = tab;
       document.querySelectorAll('.tab-view').forEach(s => s.classList.add('hidden'));
       const target = document.getElementById('tab-' + tab);
-      if (target) target.classList.remove('hidden');
+      if (target) {
+        target.classList.remove('hidden', 'cal-tab-enter');
+        void target.offsetWidth;
+        target.classList.add('cal-tab-enter');
+      }
       document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.querySelectorAll('.desk-nav').forEach(b => {
         const active = b.dataset.tab === tab;
@@ -2720,10 +2916,10 @@
             <div class="space-y-2.5">
               <div class="pe-card rounded-2xl p-4 flex items-center justify-between gap-3 border-indigo-200 bg-indigo-50/40">
                 <div>
-                  <div class="font-extrabold text-sm">${esc(title)} — Combined All-Years PYQ Mock</div>
-                  <div class="text-[11px] text-slate-500 mt-0.5">${qs.length} verified questions • Official CBT + Instant Rank</div>
+                  <div class="font-extrabold text-sm">${esc(title)} — Official-Ratio Mixed PYQ Sets</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">${Math.max(1, Math.floor(qs.length / (d.exam === 'GPAT' ? 125 : 65)))} Balanced Sets • Exam Subject Weightage + Mini-Mock</div>
                 </div>
-                <button data-yr="ALL" class="start-pyq-btn px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold hover:bg-indigo-700 shrink-0">Start</button>
+                <button id="openMixedSetsBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold hover:bg-indigo-700 shrink-0">Choose Set</button>
               </div>
               ${years.map(yr => {
                 const yqs = qs.filter(q => q.year === yr);
@@ -2764,6 +2960,8 @@
           else state.pyqDrill = { stage:'exams', exam:null, subExam:null };
           renderPyqDrill(el); refreshIcons();
         });
+        const mixBtn = document.getElementById('openMixedSetsBtn');
+        if (mixBtn) mixBtn.addEventListener('click', () => openWeightedMixedSetsModal(d.exam, title, qs));
         el.querySelectorAll('.start-pyq-btn').forEach(btn => btn.addEventListener('click', () => {
           const yr = btn.dataset.yr;
           const sh = btn.dataset.shift || '';
@@ -3196,8 +3394,14 @@
             </div>
           </div>
           <div id="quizFeedList" class="space-y-4">
-            ${feedQs.map((q, idx) => renderQuizCard(q, idx)).join('')}
-          </div>`;
+            ${(() => { const _lim = state.quizState.renderLimit || 25; const _slice = feedQs.slice(0, _lim); preloadQuestionImages(feedQs.filter(x => x.imageUrl || (x.q && x.q.includes('[IMG:'))).slice(0, 16)); return _slice.map((q, idx) => renderQuizCard(q, idx)); })().join('')}
+          </div>
+          ${(state.quizState.renderLimit || 25) < feedQs.length ? `
+          <div class="pt-3 text-center">
+            <button id="quizLoadMoreBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+              Load More Questions (Showing ${Math.min(state.quizState.renderLimit || 25, feedQs.length)} of ${feedQs.length})
+            </button>
+          </div>` : ''}`;
       }
 
       box.innerHTML = `
@@ -3221,18 +3425,18 @@
         state.quizState.focus = b.dataset.qfocus;
         state.quizState.exam = 'ALL_EXAMS';
         state.quizState.subject = null;
-        state.quizState.topic = 'ALL';
+        state.quizState.topic = 'ALL'; state.quizState.renderLimit = 25;
         renderQuiz(); refreshIcons();
       }));
       box.querySelectorAll('.qex-pill').forEach(b => b.addEventListener('click', () => {
         state.quizState.exam = b.dataset.qex;
         state.quizState.subject = null;
-        state.quizState.topic = 'ALL';
+        state.quizState.topic = 'ALL'; state.quizState.renderLimit = 25;
         renderQuiz(); refreshIcons();
       }));
       box.querySelectorAll('.qsub-card').forEach(b => b.addEventListener('click', () => {
         state.quizState.subject = b.dataset.qsub;
-        state.quizState.topic = 'ALL';
+        state.quizState.topic = 'ALL'; state.quizState.renderLimit = 25;
         state.quizState.answered = {};
         state.quizState.shuffleSeed = newShuffleSeed();
         state.quizState.qOrderSeed = newShuffleSeed();
@@ -3258,6 +3462,12 @@
 
       // Wire quiz option clicks & bookmarks via event delegation (0ms instant UI + background cloud sync)
       const feedList = document.getElementById('quizFeedList');
+      const loadMoreBtn = document.getElementById('quizLoadMoreBtn');
+      if (loadMoreBtn) loadMoreBtn.addEventListener('click', () => {
+        state.quizState.renderLimit = (state.quizState.renderLimit || 25) + 25;
+        renderQuiz();
+        refreshIcons();
+      });
       if (feedList) {
         const refreshSingleCard = (cardEl, q, idx) => {
           const tpl = document.createElement('template');
@@ -3381,11 +3591,15 @@
                     <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700">— ${a.unattempted_count || 0}</span>
                   </div>
                 </div>
-                <div class="flex items-center gap-3 shrink-0">
-                  <div class="text-right">
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <div class="text-right mr-1">
                     <div class="text-base font-black text-teal-700">${a.net_score}<span class="text-xs font-semibold text-slate-400">/${a.max_marks}</span></div>
                   </div>
-                  <button data-attidx="${i}" class="open-att-btn px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-teal-700 text-white text-xs font-extrabold">Analysis</button>
+                  <button data-attidx="${i}" class="open-att-btn px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-teal-700 text-white text-xs font-extrabold">Analysis</button>
+                  <button data-reattidx="${i}" class="reatt-btn px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold" title="Re-attempt this paper">Re-Attempt</button>
+                  <button data-delattidx="${i}" class="del-att-btn p-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-extrabold" title="Delete attempt" aria-label="Delete attempt">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                  </button>
                 </div>
               </div>`).join('')}
           </div>` : `
@@ -3401,6 +3615,8 @@
         const gt = document.getElementById('libGoTestsBtn');
         if (gt) gt.addEventListener('click', () => switchTab('tests'));
         box.querySelectorAll('.open-att-btn').forEach(b => b.addEventListener('click', () => openPastAttempt(state.attemptsHistory[Number(b.dataset.attidx)])));
+        box.querySelectorAll('.reatt-btn').forEach(b => b.addEventListener('click', () => reattemptPastTest(state.attemptsHistory[Number(b.dataset.reattidx)])));
+        box.querySelectorAll('.del-att-btn').forEach(b => b.addEventListener('click', () => deletePastAttempt(Number(b.dataset.delattidx))));
         return;
       }
 
@@ -3411,7 +3627,7 @@
         if (!byTopic[key]) byTopic[key] = [];
         byTopic[key].push(q);
       });
-      const topics = Object.keys(byTopic);
+      const topics = Object.keys(byTopic).sort((a, b) => byTopic[b].length - byTopic[a].length);
 
       box.innerHTML = tabsHtml + (state.revOpenTopic && byTopic[state.revOpenTopic] ? `
           <div class="flex items-center justify-between">
@@ -4008,16 +4224,23 @@
     function applyPaletteVisibility() {
       const aside = document.getElementById('cbtPaletteAside');
       const icon = document.getElementById('cbtPalToggleIcon');
+      const bd = document.getElementById('cbtPaletteBackdrop');
+      const tbtn = document.getElementById('cbtPaletteToggleBtn');
+      const isDesk = window.innerWidth >= 1024;
       if (state.cbt.paletteOpen) {
-        aside.classList.remove('hidden');
-        aside.classList.add('flex');
-        if (icon) icon.setAttribute('data-lucide', 'chevron-right');
+        if (aside) { aside.classList.remove('hidden'); aside.classList.add('flex', 'cal-pal-open'); }
+        if (bd && !isDesk) bd.classList.remove('hidden');
+        if (tbtn) tbtn.style.transform = isDesk ? 'translateY(-50%)' : 'translate(-min(288px, 84vw), -50%)';
+        if (icon) icon.style.transform = 'rotate(180deg)';
       } else {
-        aside.classList.add('hidden');
-        aside.classList.remove('flex');
-        if (icon) icon.setAttribute('data-lucide', 'chevron-left');
+        if (aside) {
+          aside.classList.remove('cal-pal-open');
+          if (isDesk) { aside.classList.add('hidden'); aside.classList.remove('flex'); }
+        }
+        if (bd) bd.classList.add('hidden');
+        if (tbtn) tbtn.style.transform = 'translate(0, -50%)';
+        if (icon) icon.style.transform = 'rotate(0deg)';
       }
-      refreshIcons();
     }
 
     function renderCbtScreen() {
@@ -5051,7 +5274,24 @@
       log.textContent = 'Fetching tabs from Google Sheets...';
       const batch = [];
       for (const src of sources) {
-        for (const tab of (src.tabs || [])) {
+        let tabsToSync = Array.isArray(src.tabs) ? [...src.tabs] : [];
+        // Auto-discover any newly added ready tabs from the sheet's Overview tab (e.g., GPAT_2021, GPAT_2020, GPAT_2019...)
+        try {
+          const ovUrl = `https://docs.google.com/spreadsheets/d/${src.sheet_id}/gviz/tq?tqx=out:json&sheet=Overview`;
+          const ovRes = await fetch(ovUrl);
+          if (ovRes.ok) {
+            const ovTxt = await ovRes.text();
+            const ovJson = JSON.parse(ovTxt.substring(ovTxt.indexOf('{'), ovTxt.lastIndexOf('}') + 1));
+            const ovRows = (ovJson.table && ovJson.table.rows) || [];
+            ovRows.forEach(r => {
+              const cells = (r.c || []).map(x => (x && x.v !== null && x.v !== undefined) ? String(x.v).trim() : '');
+              const tabCell = cells.find(v => /^[A-Z]+_20\d\d(?:_[A-Za-z0-9_]+)?$/.test(v));
+              const hasQs = cells.some(v => /^\d+$/.test(v) && Number(v) > 0 && Number(v) < 1000);
+              if (tabCell && hasQs && !tabsToSync.includes(tabCell)) tabsToSync.push(tabCell);
+            });
+          }
+        } catch (e) {}
+        for (const tab of tabsToSync) {
           try {
             const url = `https://docs.google.com/spreadsheets/d/${src.sheet_id}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(tab)}`;
             const res = await fetch(url);
@@ -5066,7 +5306,7 @@
                 q_id: qId, exam: c(1).toUpperCase() || src.exam_group, year: Number(c(2)) || 2025,
                 test_type: c(3) || 'PYQ', test_number: Number(c(4)) || 1, section: c(5) || c(6) || 'General',
                 subject: c(6) || 'General', chapter: c(7) || 'Core', q_type: (c(8) || 'MCQ').toUpperCase(),
-                marks: Number(c(9)) || 1, neg_marks: Number(c(10)) || 0, question_text: c(11),
+                marks: Number(c(9)) || 1, neg_marks: Math.abs(Number(c(10))) || 0, question_text: c(11),
                 option_a: c(12) || null, option_b: c(13) || null, option_c: c(14) || null, option_d: c(15) || null,
                 correct_answer: c(16), nat_min: c(17) ? Number(c(17)) : null, nat_max: c(18) ? Number(c(18)) : null,
                 detailed_explanation: c(19) || '', source_type: c(20) || 'Official Verified PYQ',
@@ -5086,13 +5326,21 @@
       const dedupMap = new Map();
       batch.forEach(row => dedupMap.set(row.q_id, row));
       const cleanBatch = Array.from(dedupMap.values());
-      let { error } = await sb.from('questions').upsert(cleanBatch, { onConflict: 'q_id' });
-      if (error && /image_url/i.test(error.message || '')) {
-        const stripped = cleanBatch.map(({ image_url, ...rest }) => rest);
-        ({ error } = await sb.from('questions').upsert(stripped, { onConflict: 'q_id' }));
+      let error = null;
+      const chunkSize = 300;
+      for (let i = 0; i < cleanBatch.length; i += chunkSize) {
+        const chunk = cleanBatch.slice(i, i + chunkSize);
+        log.textContent = `Syncing ${Math.min(i + chunk.length, cleanBatch.length)} / ${cleanBatch.length} questions...`;
+        let res = await sb.from('questions').upsert(chunk, { onConflict: 'q_id' });
+        if (res.error && /image_url/i.test(res.error.message || '')) {
+          const stripped = chunk.map(({ image_url, ...rest }) => rest);
+          res = await sb.from('questions').upsert(stripped, { onConflict: 'q_id' });
+        }
+        if (res.error) { error = res.error; break; }
       }
       if (error) log.textContent = 'Sync Error: ' + error.message;
       else {
+        try { sessionStorage.removeItem('cal_v260_qs_cache'); sessionStorage.removeItem('cal_v260_qs_cache'); } catch (e) {}
         log.textContent = `SUCCESS! Synced ${cleanBatch.length} unique verified questions into Calibra Live DB!`;
         await loadCloudData();
         renderCurrentTab();
@@ -6447,7 +6695,8 @@
     document.getElementById('cbtStayBtn').addEventListener('click', () => {
       document.getElementById('cbtExitModal').classList.add('hidden');
     });
-    document.getElementById('cbtExitSubmitBtn').addEventListener('click', () => {
+    const _oldExSub = document.getElementById('cbtExitSubmitBtn');
+    if (_oldExSub) _oldExSub.addEventListener('click', () => {
       document.getElementById('cbtExitModal').classList.add('hidden');
       document.getElementById('cbtSubmitBtn').click();
     });
@@ -7080,10 +7329,24 @@
     })();
   </script>
 
-  <!-- Question Diagram Lightbox Modal (v2.5.8) -->
-  <div id="imgZoomModal" class="hidden fixed inset-0 z-[9999] bg-black/85 backdrop-blur-xs flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
-    <button type="button" aria-label="Close zoom" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl font-bold flex items-center justify-center">&times;</button>
-    <img id="imgZoomTarget" src="" alt="Zoomed diagram" class="max-h-[90vh] max-w-[95vw] object-contain rounded-xl bg-white p-2 shadow-2xl" onclick="event.stopPropagation()" />
+  <!-- Animated Launch Transition Overlay (v2.6.0 Search & Quick Launch) -->
+  <div id="calLaunchOverlay" class="hidden fixed inset-0 z-[9990] bg-slate-950/35 backdrop-blur-[2px] flex items-center justify-center p-4 pointer-events-none opacity-0">
+    <div class="pe-card rounded-2xl px-5 py-3.5 shadow-2xl flex items-center gap-3 border border-indigo-200 cal-modal-pop">
+      <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+      </div>
+      <div>
+        <div id="calLaunchTitle" class="text-xs font-extrabold text-slate-900 dark:text-white">Opening...</div>
+        <div id="calLaunchSub" class="text-[11px] text-slate-500">Preparing your screen</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question Diagram Lightbox Modal with Scroll-Lock & Pinch/Double-Tap Zoom (v2.6.0) -->
+  <div id="imgZoomModal" class="hidden fixed inset-0 z-[9999] bg-black/90 backdrop-blur-xs flex items-center justify-center p-3 overflow-hidden" onclick="window.closeImgZoom && window.closeImgZoom()">
+    <div class="absolute top-3 left-4 text-[11px] font-semibold text-white/75 pointer-events-none select-none">Pinch or double-tap to zoom • Tap outside to close</div>
+    <button type="button" aria-label="Close zoom" onclick="event.stopPropagation();window.closeImgZoom && window.closeImgZoom()" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl font-bold flex items-center justify-center">&times;</button>
+    <img id="imgZoomTarget" src="" alt="Zoomed diagram" class="max-h-[88vh] max-w-[94vw] object-contain rounded-xl bg-white p-2 shadow-2xl" onclick="event.stopPropagation()" />
   </div>
   <script>
     window.calRenderMath = function(el) {
@@ -7100,13 +7363,402 @@
         });
       } catch (e) {}
     };
-    window.openImgZoom = function(src) {
-      const m = document.getElementById('imgZoomModal');
-      const img = document.getElementById('imgZoomTarget');
-      if (!m || !img || !src) return;
-      img.src = src;
-      m.classList.remove('hidden');
+
+    // === v2.6.0 LIGHTBOX SCROLL-LOCK + PINCH-TO-ZOOM + DOUBLE-TAP + PAN ===
+    (function() {
+      let savedScrollY = 0, scale = 1, tx = 0, ty = 0;
+      let startDist = 0, startScale = 1, panStartX = 0, panStartY = 0, startTx = 0, startTy = 0, lastTap = 0;
+      const getEls = () => ({ m: document.getElementById('imgZoomModal'), img: document.getElementById('imgZoomTarget') });
+      const applyTransform = (pinching) => {
+        const { img } = getEls();
+        if (!img) return;
+        img.classList.toggle('is-pinching', !!pinching);
+        img.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+      };
+      const resetZoom = () => { scale = 1; tx = 0; ty = 0; applyTransform(false); };
+
+      window.openImgZoom = function(src) {
+        const { m, img } = getEls();
+        if (!m || !img || !src) return;
+        // Request sharper resolution when zoomed
+        const hiSrc = src.replace(/=w\d+(?:-rw)?$/, '=w1600');
+        img.src = hiSrc;
+        resetZoom();
+        savedScrollY = window.scrollY || window.pageYOffset || 0;
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${savedScrollY}px`;
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+        document.body.style.overflow = 'hidden';
+        m.classList.remove('hidden');
+      };
+      window.closeImgZoom = function() {
+        const { m } = getEls();
+        if (!m || m.classList.contains('hidden')) return;
+        m.classList.add('hidden');
+        resetZoom();
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        document.body.style.overflow = '';
+        window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+      };
+
+      const imgEl = document.getElementById('imgZoomTarget');
+      if (imgEl) {
+        imgEl.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 2) {
+            e.preventDefault();
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            startDist = Math.hypot(dx, dy) || 1;
+            startScale = scale;
+          } else if (e.touches.length === 1) {
+            const now = Date.now();
+            if (now - lastTap < 290) {
+              e.preventDefault();
+              if (scale > 1.15) { resetZoom(); } else { scale = 2.4; tx = 0; ty = 0; applyTransform(false); }
+              lastTap = 0;
+              return;
+            }
+            lastTap = now;
+            if (scale > 1.05) {
+              panStartX = e.touches[0].clientX;
+              panStartY = e.touches[0].clientY;
+              startTx = tx; startTy = ty;
+            }
+          }
+        }, { passive: false });
+        imgEl.addEventListener('touchmove', (e) => {
+          if (e.touches.length === 2) {
+            e.preventDefault();
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            const dist = Math.hypot(dx, dy);
+            scale = Math.max(1, Math.min(4, startScale * (dist / startDist)));
+            if (scale <= 1.02) { tx = 0; ty = 0; }
+            applyTransform(true);
+          } else if (e.touches.length === 1 && scale > 1.05) {
+            e.preventDefault();
+            tx = startTx + (e.touches[0].clientX - panStartX);
+            ty = startTy + (e.touches[0].clientY - panStartY);
+            applyTransform(true);
+          }
+        }, { passive: false });
+        imgEl.addEventListener('touchend', () => {
+          if (scale < 1.05) resetZoom();
+          else applyTransform(false);
+        });
+        imgEl.addEventListener('dblclick', (e) => {
+          e.stopPropagation();
+          if (scale > 1.15) resetZoom();
+          else { scale = 2.4; tx = 0; ty = 0; applyTransform(false); }
+        });
+      }
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.closeImgZoom(); });
+    })();
+
+    // === v2.6.0 GLOBAL PASSWORD EYE DELEGATION (20px Inline SVG — Works Everywhere) ===
+    (function() {
+      const EYE_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>';
+      const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>';
+      const upgradeEyeIcons = () => {
+        document.querySelectorAll('.cal-eye-btn').forEach(btn => {
+          const inp = document.getElementById(btn.dataset.eye);
+          btn.innerHTML = (inp && inp.type === 'text') ? EYE_OFF : EYE_OPEN;
+        });
+      };
+      document.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('.cal-eye-btn') : null;
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const inp = document.getElementById(btn.dataset.eye);
+        if (!inp) return;
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        btn.innerHTML = show ? EYE_OFF : EYE_OPEN;
+        inp.focus();
+      }, true);
+      window.addEventListener('DOMContentLoaded', upgradeEyeIcons);
+      setTimeout(upgradeEyeIcons, 400);
+    })();
+
+    // === v2.6.0 LIVE CBT PALETTE EDGE SWIPE + BACKDROP + QUIT WITHOUT SAVING ===
+    (function() {
+      const bd = document.getElementById('cbtPaletteBackdrop');
+      if (bd) bd.addEventListener('click', () => {
+        if (typeof state !== 'undefined' && state.cbt) { state.cbt.paletteOpen = false; applyPaletteVisibility(); }
+      });
+      // Edge Swipe on Live CBT screen (Right-to-Left opens palette, Left-to-Right closes)
+      const cbtV = document.getElementById('cbtView');
+      let swX = 0, swY = 0;
+      if (cbtV) {
+        cbtV.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) return;
+          swX = e.touches[0].clientX; swY = e.touches[0].clientY;
+        }, { passive: true });
+        cbtV.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || !e.changedTouches.length || typeof state === 'undefined' || !state.cbt || !state.cbt.active) return;
+          const dx = e.changedTouches[0].clientX - swX;
+          const dy = Math.abs(e.changedTouches[0].clientY - swY);
+          if (dy > 70) return;
+          if (!state.cbt.paletteOpen && swX > window.innerWidth - 70 && dx < -48) {
+            state.cbt.paletteOpen = true; applyPaletteVisibility();
+          } else if (state.cbt.paletteOpen && dx > 55) {
+            state.cbt.paletteOpen = false; applyPaletteVisibility();
+          }
+        }, { passive: true });
+      }
+      // Wire Quit Without Saving inside cbtExitModal
+      const quitBtn = document.getElementById('cbtExitQuitBtn');
+      if (quitBtn) quitBtn.addEventListener('click', () => {
+        document.getElementById('cbtExitModal').classList.add('hidden');
+        if (typeof state !== 'undefined' && state.cbt) {
+          if (state.cbt.timerId) clearInterval(state.cbt.timerId);
+          state.cbt.active = false;
+          state.cbt.paletteOpen = false;
+        }
+        try { if (typeof clearActiveExamSnapshot === 'function') clearActiveExamSnapshot(); } catch (e) {}
+        try { localStorage.removeItem('pe_v2_active_exam'); } catch (e) {}
+        const cbtView = document.getElementById('cbtView');
+        if (cbtView) cbtView.classList.add('hidden');
+        const mh = document.getElementById('mainHeader'); if (mh) mh.classList.remove('hidden');
+        const mb = document.getElementById('mobileBottomNav'); if (mb) mb.classList.remove('hidden');
+        if (typeof showToast === 'function') showToast('Exited test without saving to history');
+      });
+    })();
+
+    // === v2.6.0 WEIGHTED OFFICIAL-RATIO MIXED PYQ SETS ===
+    window.openWeightedMixedSetsModal = function(examCode, title, qs) {
+      const ratios = examCode === 'GPAT'
+        ? { 'Pharmaceutics': 38, 'Pharmaceutical Chemistry': 38, 'Pharmacology': 28, 'Pharmacognosy': 10, 'Other Subjects': 11 }
+        : null;
+      const setSize = examCode === 'GPAT' ? 125 : Math.min(65, qs.length);
+      const numSets = Math.max(1, Math.min(10, Math.floor(qs.length / setSize)));
+
+      const buildWeightedSet = (seed, targetCount) => {
+        const pool = typeof shuffleListSeeded === 'function' ? shuffleListSeeded([...qs], seed) : [...qs];
+        if (!ratios) return pool.slice(0, Math.min(targetCount, pool.length));
+        const scale = targetCount / 125;
+        const picked = [];
+        const usedIds = new Set();
+        Object.entries(ratios).forEach(([sec, baseCnt]) => {
+          const want = Math.max(1, Math.round(baseCnt * scale));
+          const secPool = pool.filter(q => (q.section || '').toLowerCase() === sec.toLowerCase() && !usedIds.has(q.id));
+          secPool.slice(0, want).forEach(q => { picked.push(q); usedIds.add(q.id); });
+        });
+        if (picked.length < targetCount) {
+          pool.filter(q => !usedIds.has(q.id)).slice(0, targetCount - picked.length).forEach(q => picked.push(q));
+        }
+        return picked.slice(0, targetCount);
+      };
+
+      const modal = document.getElementById('genericModal');
+      document.getElementById('genericModalTitle').textContent = `${title} — Official-Ratio Mixed Sets`;
+      let setsHtml = '';
+      for (let s = 1; s <= numSets; s++) {
+        setsHtml += `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60">
+            <div>
+              <div class="font-extrabold text-xs">Mixed PYQ — Set ${s}</div>
+              <div class="text-[11px] text-slate-500">${setSize} Qs • Official Subject Weightage</div>
+            </div>
+            <button type="button" data-mset="${s}" class="launch-mset-btn px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">Start</button>
+          </div>`;
+      }
+      const miniCnt = Math.min(30, qs.length);
+      document.getElementById('genericModalBody').innerHTML = `
+        <div class="space-y-2.5">
+          <div class="text-[11px] text-slate-500 leading-relaxed">Har set official exam subject ratio ke hisaab se balanced hai (saare ${qs.length} Qs ek saath nahi khulenge).</div>
+          <div class="space-y-2 max-h-60 overflow-y-auto pr-0.5">${setsHtml}</div>
+          <div class="pt-1 border-t border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" id="launchMiniMixBtn" class="px-3 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold">Quick Mini-Mock (${miniCnt} Qs)</button>
+            <button type="button" id="launchRandMixBtn" class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">Fresh Random Set (${setSize} Qs)</button>
+          </div>
+        </div>`;
+      modal.classList.remove('hidden');
+      document.querySelectorAll('.launch-mset-btn').forEach(b => b.addEventListener('click', () => {
+        const s = Number(b.dataset.mset);
+        modal.classList.add('hidden');
+        const subset = buildWeightedSet(202600 + s * 97, setSize);
+        prepareCbtLaunch(examCode, `${title} — Mixed PYQ Set ${s}`, `PYQ::${examCode}::MIXSET::${s}`, subset, null);
+      }));
+      document.getElementById('launchMiniMixBtn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        const subset = buildWeightedSet(Date.now() & 0xffffff, miniCnt);
+        prepareCbtLaunch(examCode, `${title} — Quick Weighted Mini-Mock (${miniCnt} Qs)`, `PYQ::${examCode}::MINI::${Date.now()}`, subset, null);
+      });
+      document.getElementById('launchRandMixBtn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        const subset = buildWeightedSet(Date.now() & 0xffffff, setSize);
+        prepareCbtLaunch(examCode, `${title} — Random Weighted Mock`, `PYQ::${examCode}::RAND::${Date.now()}`, subset, null);
+      });
     };
+
+    // === v2.6.0 LIBRARY RE-ATTEMPT & DELETE ATTEMPT ===
+    window.reattemptPastTest = function(att) {
+      if (!att) return;
+      const resps = Array.isArray(att.question_responses) ? att.question_responses : [];
+      const qs = resps.map(r => state.allQuestions.find(x => x.id === r.q_id)).filter(Boolean);
+      if (!qs.length) { showToast('Questions for this attempt are no longer loaded.'); return; }
+      prepareCbtLaunch(att.exam_code || 'GPAT', att.test_label || 'Re-Attempt Test', att.test_key || ('REATT::' + Date.now()), qs, null);
+    };
+    window.deletePastAttempt = async function(idx) {
+      const att = state.attemptsHistory[idx];
+      if (!att) return;
+      if (!confirm(`Delete "${att.test_label}" from your Library history?`)) return;
+      state.attemptsHistory.splice(idx, 1);
+      try { localStorage.setItem('pe_v2_attempts', JSON.stringify(state.attemptsHistory)); } catch (e) {}
+      if (sb && att.id) {
+        try { await sb.from('test_attempts').delete().eq('id', att.id); } catch (e) {}
+      }
+      renderRevision();
+      refreshIcons();
+      showToast('Attempt removed from Library');
+    };
+
+    // === v2.6.0 SMART HOME SEARCH (Features, PYQ Years, Subjects/Chapters — Animated Launch) ===
+    (function() {
+      const deskInp = document.getElementById('calSearchDeskInp');
+      const mobBtn = document.getElementById('calSearchMobBtn');
+      const mobBar = document.getElementById('calMobSearchBar');
+      const mobInp = document.getElementById('calSearchMobInp');
+      const mobClose = document.getElementById('calSearchMobClose');
+      const panel = document.getElementById('calSearchResultsPanel');
+      const body = document.getElementById('calSearchResultsBody');
+
+      const closeSearch = () => {
+        if (panel) panel.classList.add('hidden');
+        if (mobBar) mobBar.classList.add('hidden');
+        if (deskInp) deskInp.value = '';
+        if (mobInp) mobInp.value = '';
+      };
+
+      const animatedLaunch = (title, sub, fn) => {
+        closeSearch();
+        const ov = document.getElementById('calLaunchOverlay');
+        const tEl = document.getElementById('calLaunchTitle');
+        const sEl = document.getElementById('calLaunchSub');
+        if (tEl) tEl.textContent = title;
+        if (sEl) sEl.textContent = sub;
+        if (ov) { ov.classList.remove('hidden'); requestAnimationFrame(() => ov.classList.remove('opacity-0')); }
+        setTimeout(() => {
+          try { fn(); } catch (e) {}
+          setTimeout(() => {
+            if (ov) { ov.classList.add('opacity-0'); setTimeout(() => ov.classList.add('hidden'), 200); }
+          }, 120);
+        }, 240);
+      };
+
+      const buildSearchIndex = () => {
+        const items = [
+          { kind:'Feature', badge:'Tool', icon:'zap', title:'Practice Quiz (Instant Key)', sub:'Topic-wise MCQ & Mixed Feed', kw:'quiz mcq practice instant key', run: () => switchTab('quiz') },
+          { kind:'Feature', badge:'Tool', icon:'book-open', title:'Official Year-Wise PYQs', sub:'GPAT, NIPER, GATE & Pharmacy Papers', kw:'pyq previous year papers mock tests', run: () => { state.testsSub='pyq'; state.pyqDrill={stage:'exams',exam:null,subExam:null}; switchTab('tests'); } },
+          { kind:'Feature', badge:'Tool', icon:'sliders', title:'Custom Test Builder', sub:'Build your own timed test', kw:'custom test builder timer', run: () => { state.testsSub='custom'; switchTab('tests'); } },
+          { kind:'Feature', badge:'Tool', icon:'radio', title:'Live Tests (24h Window)', sub:'All-India rank & leaderboard', kw:'live tests rank leaderboard', run: () => { state.testsSub='live'; switchTab('tests'); } },
+          { kind:'Feature', badge:'Library', icon:'x-circle', title:'Wrong Questions & Weak Topics', sub:'Revision sorted by most mistakes first', kw:'revision wrong mistakes weak topics library', run: () => { state.revTab='wrong'; state.revOpenTopic=null; switchTab('revision'); } },
+          { kind:'Feature', badge:'Library', icon:'bookmark', title:'Saved Bookmarks', sub:'Your bookmarked questions', kw:'saved bookmarks revision library', run: () => { state.revTab='saved'; state.revOpenTopic=null; switchTab('revision'); } },
+          { kind:'Feature', badge:'Library', icon:'history', title:'Attempted Tests History', sub:'Review, Re-attempt or Delete attempts', kw:'history attempted tests analysis library', run: () => { state.revTab='attempted'; state.revOpenTopic=null; switchTab('revision'); } },
+          { kind:'Feature', badge:'Account', icon:'user-circle', title:'Profile & Stream Settings', sub:'Switch stream, theme & account', kw:'profile account stream settings', run: () => switchTab('profile') }
+        ];
+        if (typeof state !== 'undefined' && Array.isArray(state.allQuestions) && state.allQuestions.length) {
+          // PYQ Years per Exam
+          const yrMap = new Map();
+          const subMap = new Map();
+          state.allQuestions.forEach(q => {
+            const ex = q.exam || 'GPAT';
+            const yr = q.year || 2025;
+            const sh = Number(q.testNumber) || 1;
+            const yk = `${ex}::${yr}::${sh}`;
+            if (!yrMap.has(yk)) yrMap.set(yk, { ex, yr, sh, qs: [] });
+            yrMap.get(yk).qs.push(q);
+            const sub = q.subject || 'General';
+            if (!subMap.has(sub)) subMap.set(sub, { sub, ex, cnt: 0 });
+            subMap.get(sub).cnt++;
+          });
+          // Add Mixed PYQ Sets shortcut for GPAT
+          const gpatQs = state.allQuestions.filter(q => q.exam === 'GPAT');
+          if (gpatQs.length) {
+            items.push({ kind:'PYQ', badge:'Sets', icon:'shuffle', title:'GPAT Mixed PYQ Sets (Official Ratio)', sub:`${Math.max(1, Math.floor(gpatQs.length/125))} Balanced 125-Q Sets + Mini-Mock`, kw:'gpat mixed pyq sets mock', run: () => openWeightedMixedSetsModal('GPAT', 'GPAT', gpatQs) });
+          }
+          [...yrMap.values()].sort((a,b) => b.yr - a.yr).forEach(entry => {
+            const label = entry.sh > 1 || yrMap.has(`${entry.ex}::${entry.yr}::2`)
+              ? `${entry.ex} ${entry.yr} Official Paper (Shift ${entry.sh})`
+              : `${entry.ex} ${entry.yr} Official PYQ`;
+            items.push({
+              kind: 'PYQ Paper', badge: `${entry.yr}`, icon: 'file-check-2',
+              title: label, sub: `${entry.qs.length} Verified Questions • Open CBT`,
+              kw: `${entry.ex} ${entry.yr} shift ${entry.sh} pyq paper`,
+              run: () => prepareCbtLaunch(entry.ex, label, `PYQ::${entry.ex}::ALL::${entry.yr}${entry.sh>1?'::S'+entry.sh:''}`, entry.qs, null)
+            });
+          });
+          [...subMap.values()].sort((a,b) => b.cnt - a.cnt).forEach(s => {
+            items.push({
+              kind: 'Subject', badge: `${s.cnt} Qs`, icon: 'layers',
+              title: s.sub, sub: `Open ${s.sub} in Quiz Mode`,
+              kw: `${s.sub} subject quiz mcq`,
+              run: () => { state.quizState.exam = 'ALL_EXAMS'; state.quizState.subject = s.sub; state.quizState.topic = 'ALL'; state.quizState.renderLimit = 25; switchTab('quiz'); }
+            });
+          });
+        }
+        return items;
+      };
+
+      const renderSearchResults = (query) => {
+        const q = String(query || '').trim().toLowerCase();
+        if (!q) { panel.classList.add('hidden'); return; }
+        const all = buildSearchIndex();
+        const hits = all.filter(it => (it.title + ' ' + it.sub + ' ' + it.kw).toLowerCase().includes(q)).slice(0, 10);
+        if (!hits.length) {
+          body.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">No matching feature, PYQ year, or subject found for "<strong>${esc(query)}</strong>".</div>`;
+          panel.classList.remove('hidden');
+          return;
+        }
+        body.innerHTML = hits.map((it, idx) => `
+          <button type="button" data-sidx="${idx}" class="cal-sr-item w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/70 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+                <i data-lucide="${it.icon}" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-slate-900 dark:text-slate-100 truncate">${esc(it.title)}</div>
+                <div class="text-[11px] text-slate-500 truncate">${esc(it.sub)}</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-extrabold text-indigo-700 dark:text-indigo-300 shrink-0">Open ${esc(it.badge)}</span>
+          </button>`).join('');
+        panel.classList.remove('hidden');
+        if (typeof refreshIcons === 'function') refreshIcons();
+        body.querySelectorAll('.cal-sr-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = hits[Number(btn.dataset.sidx)];
+            if (it) animatedLaunch(`Opening ${it.title}...`, it.sub, it.run);
+          });
+        });
+      };
+
+      if (mobBtn) mobBtn.addEventListener('click', () => {
+        const isHidden = mobBar.classList.contains('hidden');
+        mobBar.classList.toggle('hidden');
+        if (isHidden && mobInp) { setTimeout(() => mobInp.focus(), 40); }
+        else { panel.classList.add('hidden'); }
+      });
+      if (mobClose) mobClose.addEventListener('click', closeSearch);
+      if (mobInp) mobInp.addEventListener('input', (e) => renderSearchResults(e.target.value));
+      if (deskInp) {
+        deskInp.addEventListener('input', (e) => renderSearchResults(e.target.value));
+        deskInp.addEventListener('focus', (e) => { if (e.target.value.trim()) renderSearchResults(e.target.value); });
+      }
+      document.addEventListener('click', (e) => {
+        if (!panel || panel.classList.contains('hidden')) return;
+        const hdr = document.getElementById('mainHeader');
+        if (hdr && !hdr.contains(e.target)) panel.classList.add('hidden');
+      });
+    })();
     (function() {
       const isAllowed = (el) => {
         if (!el || !el.closest) return false;

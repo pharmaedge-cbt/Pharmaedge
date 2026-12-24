@@ -7,7 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Calibra Exams" />
-  <title>Calibra Exams — Calibrate Your Prep. Crack the Exam.</title>
+    <title>Calibra Exams — GPAT, NIPER JEE &amp; GATE XL Mock Tests &amp; Verified PYQs</title>
+  <meta name="description" content="Practice verified GPAT, NIPER JEE, GATE XL, Drug Inspector &amp; Pharmacist PYQs and exam-pattern mock tests on Calibra Exams. Calibrate Your Prep. Crack the Exam." />
+  <meta property="og:title" content="Calibra Exams — Calibrate Your Prep. Crack the Exam." />
+  <meta property="og:description" content="Verified GPAT, NIPER JEE, GATE XL &amp; Pharmacy Mock Tests and Previous Year Questions with detailed explanations." />
+  <meta property="og:type" content="website" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -1435,6 +1439,15 @@
           </div>
 
 
+          <!-- DPDP Consent Checkbox (shown in Sign Up mode) -->
+          <div id="authConsentWrap" class="hidden px-2 pt-1">
+            <label class="flex items-start gap-2.5 text-[11px] text-slate-600 cursor-pointer select-none leading-relaxed">
+              <input id="authConsentChk" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 shrink-0" />
+              <span>I agree to the <button type="button" onclick="openLegalModal('terms')" class="font-bold text-indigo-600 hover:underline">Terms &amp; Conditions</button> and <button type="button" onclick="openLegalModal('privacy')" class="font-bold text-indigo-600 hover:underline">Privacy Policy</button>, and consent to Calibra Exams storing my account &amp; practice data (if under 18, with parent/guardian permission).</span>
+            </label>
+            <div id="authConsentErr" class="cal-err-msg pl-6"></div>
+          </div>
+
           <div id="authErrBox" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-2xl p-2.5"></div>
           <div id="authOkBox" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-2xl p-2.5"></div>
 
@@ -1454,11 +1467,19 @@
             Continue with Google
           </button>
 
+          <!-- Guest Trial Skip Option (shown only on first 2 tests when not logged in) -->
+          <div id="authGuestSkipWrap" class="hidden pt-1">
+            <button id="authGuestSkipBtn" type="button" class="w-full py-2.5 px-4 rounded-full bg-slate-100 hover:bg-slate-200/80 active:scale-[0.99] transition text-xs font-extrabold text-slate-700 border border-slate-200/90 flex items-center justify-center gap-1.5">
+              <span>Skip for now &amp; Start Free Test</span>
+              <span id="authGuestSkipBadge" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-black">1/2 Free</span>
+            </button>
+          </div>
+
           <div class="text-center text-xs text-slate-500 pt-1">
             <span id="authSwitchPrompt">Don't have an account?</span>
             <button id="authSwitchModeBtn" type="button" class="font-extrabold text-blue-600 hover:underline ml-1">Sign Up</button>
           </div>
-        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.8.0</div>
+        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.8.2</div>
         </div>
       </div>
     </div>
@@ -1614,7 +1635,7 @@
           <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center"><i data-lucide="user-pen" class="w-4 h-4"></i></div>
           <div>
             <h3 class="text-sm font-extrabold text-slate-900">Edit Profile</h3>
-            <p class="text-[11px] text-slate-500">Update photo, personal details &amp; postal address</p>
+            <p class="text-[11px] text-slate-500">Update photo, name, state &amp; optional contact info</p>
           </div>
         </div>
         <button id="closeEditProfileBtn" class="p-1.5 rounded-full hover:bg-slate-200/70 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -1653,58 +1674,58 @@
             <div id="epUsernameInpErr" class="cal-err-msg"></div>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Date of Birth (DOB)</label>
-            <input id="epDobInp" type="date" class="cal-input !py-2 !text-xs !pr-3" />
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">State / UT <span class="text-indigo-600 font-semibold">(Recommended)</span></label>
+            <select id="epStateInp" class="cal-input !py-2 !text-xs !pr-3">
+              <option value="">Select your State / UT</option>
+              <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                <option value="Assam">Assam</option>
+                <option value="Bihar">Bihar</option>
+                <option value="Chhattisgarh">Chhattisgarh</option>
+                <option value="Goa">Goa</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                <option value="Jharkhand">Jharkhand</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Manipur">Manipur</option>
+                <option value="Meghalaya">Meghalaya</option>
+                <option value="Mizoram">Mizoram</option>
+                <option value="Nagaland">Nagaland</option>
+                <option value="Odisha">Odisha</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Sikkim">Sikkim</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Tripura">Tripura</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Uttarakhand">Uttarakhand</option>
+                <option value="West Bengal">West Bengal</option>
+                <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                <option value="Chandigarh">Chandigarh</option>
+                <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                <option value="Ladakh">Ladakh</option>
+                <option value="Lakshadweep">Lakshadweep</option>
+                <option value="Puducherry">Puducherry</option>
+            </select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Mobile Number (+91)</label>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Mobile Number (+91) <span class="text-slate-400 font-normal">(Optional)</span></label>
             <div class="cal-field-wrap">
-              <input id="epMobileInp" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" class="cal-input !py-2 !text-xs" />
+              <input id="epMobileInp" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile (optional)" class="cal-input !py-2 !text-xs" />
               <button type="button" class="cal-clear-btn" data-clear="epMobileInp" aria-label="Clear">×</button>
             </div>
             <div id="epMobileInpErr" class="cal-err-msg"></div>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">6-Digit Pincode <span id="epPinSpin" class="hidden text-indigo-600 font-semibold">(Fetching...)</span></label>
-            <div class="cal-field-wrap">
-              <input id="epPinInp" type="text" inputmode="numeric" maxlength="6" placeholder="e.g., 226001" class="cal-input !py-2 !text-xs font-mono" />
-              <button type="button" class="cal-clear-btn" data-clear="epPinInp" aria-label="Clear">×</button>
-            </div>
-            <div id="epPinInpErr" class="cal-err-msg"></div>
-            <div id="epPinInpOk" class="cal-ok-msg"></div>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">House / Flat / Building No.</label>
-            <div class="cal-field-wrap">
-              <input id="epLine1Inp" type="text" placeholder="House No., Floor, Building" class="cal-input !py-2 !text-xs" />
-              <button type="button" class="cal-clear-btn" data-clear="epLine1Inp" aria-label="Clear">×</button>
-            </div>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Street / Area / Locality</label>
-            <div class="cal-field-wrap">
-              <input id="epLine2Inp" type="text" placeholder="Colony, Road, Village/Town" class="cal-input !py-2 !text-xs" />
-              <button type="button" class="cal-clear-btn" data-clear="epLine2Inp" aria-label="Clear">×</button>
-            </div>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Landmark <span class="text-slate-400 font-normal">(Optional)</span></label>
-            <div class="cal-field-wrap">
-              <input id="epLandmarkInp" type="text" placeholder="Near school, hospital, etc." class="cal-input !py-2 !text-xs" />
-              <button type="button" class="cal-clear-btn" data-clear="epLandmarkInp" aria-label="Clear">×</button>
-            </div>
-          </div>
-          <div id="epPoWrap" class="hidden">
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Post Office / Locality</label>
-            <select id="epPoSel" class="cal-input !py-2 !text-xs !pr-3"></select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">District <span class="text-slate-400 font-normal">(Auto-filled)</span></label>
-            <input id="epDistrictInp" type="text" placeholder="Auto-fetched from Pincode" class="cal-input !py-2 !text-xs !pr-3 bg-slate-50" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">State <span class="text-slate-400 font-normal">(Auto-filled)</span></label>
-            <input id="epStateInp" type="text" placeholder="Auto-fetched from Pincode" class="cal-input !py-2 !text-xs !pr-3 bg-slate-50" />
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Date of Birth <span class="text-slate-400 font-normal">(Optional)</span></label>
+            <input id="epDobInp" type="date" class="cal-input !py-2 !text-xs !pr-3" />
           </div>
         </div>
         <div id="epSaveErr" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
@@ -1713,6 +1734,31 @@
         <button id="cancelEditProfileBtn" type="button" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100">Cancel</button>
         <button id="saveEditProfileBtn" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm">Save Profile</button>
       </div>
+    </div>
+  </div>
+
+  
+  <!-- MODAL: LEGAL, PRIVACY, REFUND, COPYRIGHT & GRIEVANCE POLICIES (v2.8.2) -->
+  <div id="legalModal" class="hidden fixed inset-0 z-[85] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="pe-card rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 bg-gradient-to-r from-indigo-50 via-white to-cyan-50 border-b border-indigo-100 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
+          <div>
+            <h3 id="legalModalTitle" class="text-sm font-extrabold text-slate-900">Policies &amp; Legal Info</h3>
+            <p class="text-[11px] text-slate-500">Calibra Exams • Last Updated: December 2026</p>
+          </div>
+        </div>
+        <button id="closeLegalModalBtn" type="button" class="p-1.5 rounded-full hover:bg-slate-200/70 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="px-4 py-2.5 border-b border-slate-100 flex gap-1.5 overflow-x-auto hide-scroll shrink-0 bg-slate-50/70">
+        <button type="button" data-legal-tab="privacy" onclick="openLegalModal('privacy')" class="legal-tab-btn px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border">Privacy Policy</button>
+        <button type="button" data-legal-tab="terms" onclick="openLegalModal('terms')" class="legal-tab-btn px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border">Terms of Use</button>
+        <button type="button" data-legal-tab="refund" onclick="openLegalModal('refund')" class="legal-tab-btn px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border">Refund Policy</button>
+        <button type="button" data-legal-tab="copyright" onclick="openLegalModal('copyright')" class="legal-tab-btn px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border">Copyright &amp; Takedown</button>
+        <button type="button" data-legal-tab="grievance" onclick="openLegalModal('grievance')" class="legal-tab-btn px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border">Contact &amp; Grievance</button>
+      </div>
+      <div id="legalModalBody" class="p-5 overflow-y-auto text-xs text-slate-700 space-y-3 leading-relaxed"></div>
     </div>
   </div>
 
@@ -1838,7 +1884,8 @@
   <!-- FIRST-VISIT STREAM PICKER MODAL (v2.6.1 — Landscape/Tablet/Laptop/Mobile Responsive Scroll + Pinned Save) -->
   <div id="streamPickerModal" class="hidden fixed inset-0 z-[94] bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="cal-auth-card w-full max-w-[440px] sm:max-w-[460px] max-h-[92dvh] flex flex-col overflow-hidden relative cal-modal-pop">
-      <div class="sp-head-pad text-center space-y-1 px-5 pt-5 pb-2.5 shrink-0">
+      <div class="sp-head-pad text-center space-y-1 px-5 pt-5 pb-2.5 shrink-0 relative">
+        <button id="closeStreamPickerBtn" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/90 hover:bg-slate-100 border border-slate-200/80 text-slate-500 hover:text-slate-900 flex items-center justify-center shadow-xs transition" title="Close" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
         <div class="cal-badge-3d"><i data-lucide="compass" class="w-7 h-7"></i></div>
         <h3 class="cal-tagline-font text-lg sm:text-xl font-extrabold text-slate-900 pt-0.5">Choose Your Exam Stream</h3>
         <p class="text-xs text-slate-500 leading-relaxed">Select one or more streams so Calibra shows the exact subjects, mocks &amp; PYQs made for you. Change anytime in Profile.</p>
@@ -1880,8 +1927,9 @@
           Aptitude &amp; GK (Reasoning, Quant, English, GK/GS) is included for every stream!
         </div>
       </div>
-      <div class="sp-foot-pad px-5 pt-2.5 pb-4 shrink-0 border-t border-slate-200/70 dark:border-slate-800/80">
+      <div class="sp-foot-pad px-5 pt-2.5 pb-4 shrink-0 border-t border-slate-200/70 dark:border-slate-800/80 space-y-2">
         <button id="saveStreamPickerBtn" type="button" class="cal-pill-btn">Save &amp; Continue</button>
+        <button id="skipStreamPickerBtn" type="button" class="w-full py-1.5 text-center text-xs font-bold text-slate-500 hover:text-slate-800 transition">Skip for now</button>
       </div>
     </div>
   </div>
@@ -2014,7 +2062,7 @@
     // =========================================================================
     const SUPABASE_URL = 'https://khbpempxgxybflvpgnfd.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_rbotVFYVRw14xcvzZqKxcg_BCb5_pHk';
-    const ADMIN_EMAIL = 'rajshukla1151@gmail.com';
+    // Admin access enforced strictly via Supabase profile role === 'admin' (no personal email in client code)
     const CONTACT_EMAIL = 'calibra.exams@gmail.com';
     const DEFAULT_SHEET_ID = '16kxP3vcXuk3SfK8KvtNlgcO1va8AKuObwVKTHa6xklM';
 
@@ -2315,13 +2363,11 @@
       const hasMob = /^[6-9]\d{9}$/.test(String(mob).replace(/\D/g, ''));
       const hasDob = !!dob;
       const hasAvatar = !!getAvatarUrl();
-      const hasAddr = !!(addr.pincode && String(addr.pincode).length === 6 && addr.district && addr.state);
+      const hasState = !!(addr.state && String(addr.state).trim().length >= 2);
       const items = [
         [hasName, 'Name'],
-        [hasMob, 'Mobile'],
-        [hasDob, 'DOB'],
-        [hasAvatar, 'Photo'],
-        [hasAddr, 'Address']
+        [hasState, 'State'],
+        [hasAvatar, 'Photo']
       ];
       const done = items.filter(x => x[0]).length;
       return { pct: Math.round((done / items.length) * 100), missing: items.filter(x => !x[0]).map(x => x[1]) };
@@ -2429,8 +2475,7 @@
       el._t = setTimeout(() => el.classList.add('hidden'), 3200);
     }
     function isAdmin() {
-      return (state.profile && state.profile.role === 'admin') ||
-             (state.user && state.user.email && state.user.email.toLowerCase() === ADMIN_EMAIL);
+      return !!(state.profile && state.profile.role === 'admin');
     }
     function fmtTime(sec) {
       sec = Math.max(0, Math.round(sec || 0));
@@ -3031,6 +3076,61 @@
 
     let _isLoadingSession = false;
     let _sessionLoadSeq = 0;
+    // =========================================================================
+    // GUEST FREE TRIAL (2 FREE TESTS WITHOUT SIGNUP + AUTO-SYNC ON LOGIN/SIGNUP)
+    // =========================================================================
+    const GUEST_FREE_TEST_LIMIT = 2;
+    const GUEST_PENDING_KEY = 'cal_guest_pending_attempts_v1';
+    const GUEST_COUNT_KEY = 'cal_guest_tests_count_v1';
+
+    function getGuestTestsTakenCount() {
+      try { return Math.max(0, parseInt(localStorage.getItem(GUEST_COUNT_KEY) || '0', 10) || 0); } catch (e) { return 0; }
+    }
+    function getPendingGuestAttempts() {
+      try {
+        const raw = localStorage.getItem(GUEST_PENDING_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function savePendingGuestAttempt(attemptPayload, qaRows) {
+      try {
+        const arr = getPendingGuestAttempts();
+        arr.push({ attempt: attemptPayload, qa: Array.isArray(qaRows) ? qaRows : [], savedAt: new Date().toISOString() });
+        localStorage.setItem(GUEST_PENDING_KEY, JSON.stringify(arr.slice(-5)));
+        localStorage.setItem(GUEST_COUNT_KEY, String(getGuestTestsTakenCount() + 1));
+      } catch (e) {}
+    }
+    async function syncGuestAttemptsToAccount() {
+      if (!sb || !state.user) return 0;
+      const pending = getPendingGuestAttempts();
+      if (!pending.length) return 0;
+      let synced = 0;
+      const remaining = [];
+      for (const item of pending) {
+        try {
+          const attRow = { ...item.attempt, user_id: state.user.id };
+          const { error: attErr } = await sb.from('test_attempts').insert(attRow);
+          if (attErr) { remaining.push(item); continue; }
+          if (Array.isArray(item.qa) && item.qa.length) {
+            const qaWithUser = item.qa.map(q => ({ ...q, user_id: state.user.id }));
+            try { await sb.from('question_attempts').insert(qaWithUser); } catch (e) {}
+          }
+          synced++;
+        } catch (e) {
+          remaining.push(item);
+        }
+      }
+      try {
+        if (remaining.length) localStorage.setItem(GUEST_PENDING_KEY, JSON.stringify(remaining));
+        else localStorage.removeItem(GUEST_PENDING_KEY);
+      } catch (e) {}
+      if (synced > 0) {
+        setTimeout(() => showToast(`✓ ${synced} guest test${synced > 1 ? 's' : ''} saved to your account!`), 600);
+      }
+      return synced;
+    }
+
     async function loadUserSession(forceClaim, directUser) {
       if (_isLoadingSession && !forceClaim) return;
       const mySeq = ++_sessionLoadSeq;
@@ -3157,6 +3257,7 @@
             const uWrong = getUserStore('pe_v2_wrong');
             if (uWrong) state.wrongLog = JSON.parse(uWrong);
           } catch (e) {}
+          try { await syncGuestAttemptsToAccount(); } catch (e) {}
           try {
             const [bmRes, qaRes, attRes, msgRes] = await Promise.allSettled([
               sb.from('weak_bookmarks').select('*').eq('user_id', state.user.id),
@@ -4727,6 +4828,23 @@
             </div>
           </div>` : ''}
 
+        
+        <div class="pe-card rounded-2xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-100 text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600"></i> Legal, Privacy &amp; Policies
+          </div>
+          <div class="p-3.5 grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <button type="button" onclick="openLegalModal('privacy')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 text-[11px] font-bold text-slate-700 text-left">Privacy Policy</button>
+            <button type="button" onclick="openLegalModal('terms')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 text-[11px] font-bold text-slate-700 text-left">Terms &amp; Conditions</button>
+            <button type="button" onclick="openLegalModal('refund')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 text-[11px] font-bold text-slate-700 text-left">Refund Policy</button>
+            <button type="button" onclick="openLegalModal('copyright')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 text-[11px] font-bold text-slate-700 text-left">Copyright Takedown</button>
+            <button type="button" onclick="openLegalModal('grievance')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 text-[11px] font-bold text-slate-700 text-left col-span-2 sm:col-span-2">Contact &amp; Grievance Officer</button>
+          </div>
+          <div class="px-4 pb-3 text-[10.5px] text-slate-500">
+            Calibra Exams is an independent exam-prep platform and is not affiliated with NBEMS, NTA, IITs, or NIPER. Recent non-released GPAT sets are memory-based &amp; reconstructed with original explanations.
+          </div>
+        </div>
+
         ${p ? (() => {
           const pendingDel = (state.myMessages || []).find(m => m.msg_type === 'delete_request' && (m.status === 'open' || !m.status));
           const rejectedDel = !pendingDel && (state.myMessages || []).find(m => m.msg_type === 'delete_request' && m.status === 'rejected');
@@ -5360,8 +5478,8 @@
           skipped++; skippedMarks += q.marks; secStats[sec].skipped++; secStats[sec].skippedMarks += q.marks;
         }
         items.push({ idx: i + 1, q, chosen: ev.chosenStr, state: ev.state, marks: Number(ev.marks.toFixed(2)), timeSec: tSec });
-        if (ev.state !== 'skipped' && state.user) {
-          qaInserts.push({ user_id: state.user.id, q_id: q.id, test_key: c.testKey, is_correct: ev.state === 'correct', time_sec: tSec });
+        if (ev.state !== 'skipped') {
+          qaInserts.push({ user_id: state.user ? state.user.id : null, q_id: q.id, test_key: c.testKey, is_correct: ev.state === 'correct', time_sec: tSec });
         }
       });
 
@@ -5370,27 +5488,30 @@
       const accuracy = (correct + wrong) ? Math.round((correct / (correct + wrong)) * 100) : 0;
       const timeTakenSec = Math.max(1, c.totalSecs - c.remainingSecs);
 
-      // Save to Supabase
+      const attemptPayload = {
+        exam_code: c.examCode,
+        test_label: c.label,
+        test_key: c.testKey,
+        live_test_id: c.liveTestId,
+        net_score: netScore,
+        max_marks: maxMarks,
+        correct_count: correct,
+        wrong_count: wrong,
+        unattempted_count: skipped,
+        accuracy,
+        time_taken_sec: timeTakenSec,
+        section_summary: secStats,
+        question_responses: items.map(it => ({ q_id:it.q.id, sec:it.q.section || 'General', chosen:it.chosen, state:it.state, marks:it.marks, timeSec:it.timeSec }))
+      };
+
+      // Save to Supabase if logged in, or store locally for auto-sync on Sign Up / Login!
       if (sb && state.user) {
         try {
-          await sb.from('test_attempts').insert({
-            user_id: state.user.id,
-            exam_code: c.examCode,
-            test_label: c.label,
-            test_key: c.testKey,
-            live_test_id: c.liveTestId,
-            net_score: netScore,
-            max_marks: maxMarks,
-            correct_count: correct,
-            wrong_count: wrong,
-            unattempted_count: skipped,
-            accuracy,
-            time_taken_sec: timeTakenSec,
-            section_summary: secStats,
-            question_responses: items.map(it => ({ q_id:it.q.id, sec:it.q.section || 'General', chosen:it.chosen, state:it.state, marks:it.marks, timeSec:it.timeSec }))
-          });
+          await sb.from('test_attempts').insert({ ...attemptPayload, user_id: state.user.id });
           if (qaInserts.length) await sb.from('question_attempts').insert(qaInserts);
         } catch (e) {}
+      } else {
+        savePendingGuestAttempt(attemptPayload, qaInserts);
       }
 
       // Fetch Instant Leaderboard & Crowdsourced Question Stats
@@ -5467,6 +5588,14 @@
       });
 
       box.innerHTML = `
+        ${!state.user ? `
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="text-xs sm:text-sm font-extrabold flex items-center gap-1.5">✨ Guest Test Complete — Save This Score!</div>
+              <div class="text-[11px] text-indigo-100">Create a free account or sign in now — this test score &amp; analysis will automatically sync to your profile.</div>
+            </div>
+            <button type="button" onclick="openAuthModal('signup', 'Sign up or log in now to automatically save your guest test score to your account!')" class="px-4 py-2 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 text-xs font-extrabold shadow-sm shrink-0">Save Score (Free)</button>
+          </div>` : ''}
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold">${esc(r.label)}</h2>
           <div class="text-xs text-slate-500 mt-0.5">Detailed Performance Analysis • ${totalPlayers} Attempt(s)</div>
@@ -6684,6 +6813,7 @@
           document.getElementById('authUpFields').classList.add('hidden');
           document.getElementById('authPwPolicyBox').classList.add('hidden');
           document.getElementById('authConfirmWrap').classList.add('hidden');
+      const cw = document.getElementById('authConsentWrap'); if (cw) cw.classList.add('hidden');
           document.getElementById('authForgotRow').classList.remove('hidden');
           document.getElementById('authSubmitTxt').textContent = 'Sign In';
           document.getElementById('authEmailLabel').textContent = 'Email or Username';
@@ -6697,6 +6827,7 @@
           document.getElementById('authUpFields').classList.remove('hidden');
           document.getElementById('authPwPolicyBox').classList.remove('hidden');
           document.getElementById('authConfirmWrap').classList.remove('hidden');
+      const cw = document.getElementById('authConsentWrap'); if (cw) cw.classList.remove('hidden');
           document.getElementById('authForgotRow').classList.add('hidden');
           document.getElementById('authLockBanner').classList.add('hidden');
           const sbBtn = document.getElementById('authSubmitBtn');
@@ -6823,7 +6954,7 @@
           };
 
           if (!userTypedUsername) {
-            // Auto-create username from email prefix before '@' (e.g., rajshukla1151@gmail.com -> rajshukla1151)
+            // Auto-create username from email prefix before '@' (e.g., student@example.com -> student)
             let base = (email.split('@')[0] || 'student').replace(/[^a-zA-Z0-9_]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '').slice(0, 20);
             if (base.length < 3) base = (base || 'user') + '_' + String(Math.floor(100 + Math.random() * 899));
             username = base;
@@ -6855,7 +6986,16 @@
           const pwHash = await sha256Hex(password);
           let signUpData = null, error = null;
           try {
-            const res = await calWithTimeout(sb.auth.signUp({ email, password, options: { data: { full_name, username, mobile } } }), 15000, 'Create Account');
+            const consentChk = document.getElementById('authConsentChk');
+          if (consentChk && !consentChk.checked) {
+            const cErr = document.getElementById('authConsentErr');
+            if (cErr) { cErr.textContent = 'Please accept the Terms & Privacy Policy to create your account.'; cErr.style.display = 'block'; }
+            btn.disabled = false;
+            document.getElementById('authSubmitTxt').textContent = 'Create Account';
+            return;
+          }
+          const consentAt = new Date().toISOString();
+          const res = await calWithTimeout(sb.auth.signUp({ email, password, options: { data: { full_name, username, mobile, consent_accepted_at: consentAt, consent_version: 'v2.8.2' } } }), 15000, 'Create Account');
             signUpData = res.data; error = res.error;
           } finally {
             btn.disabled = false;
@@ -7124,7 +7264,29 @@
 
       // Instructions & CBT Controls
       document.getElementById('instBackBtn').addEventListener('click', () => document.getElementById('instructionsView').classList.add('hidden'));
-      document.getElementById('instStartBtn').addEventListener('click', () => { if (!requireLogin('Sign in to start your CBT test & save your score and rank!')) return; if (state.pendingLaunch) startCbtExam(state.pendingLaunch); });
+      document.getElementById('instStartBtn').addEventListener('click', () => {
+        if (!state.user) {
+          const taken = getGuestTestsTakenCount();
+          if (taken < GUEST_FREE_TEST_LIMIT) {
+            openAuthModal(
+              'signin',
+              'Sign in to save your score & All-India Rank — or skip to try a free guest test!',
+              {
+                allowGuestSkip: true,
+                badgeText: `${taken + 1}/${GUEST_FREE_TEST_LIMIT} Free`,
+                onSkip: () => {
+                  showToast(`Guest Trial (${taken + 1}/${GUEST_FREE_TEST_LIMIT}) started — Sign up later to save your score!`);
+                  if (state.pendingLaunch) startCbtExam(state.pendingLaunch);
+                }
+              }
+            );
+            return;
+          }
+          openAuthModal('signup', 'You have completed 2 free guest tests! Create a free account to save your scores & continue unlimited practice.');
+          return;
+        }
+        if (state.pendingLaunch) startCbtExam(state.pendingLaunch);
+      });
       document.getElementById('cbtPrevBtn').addEventListener('click', () => goToCbtQ(state.cbt.idx - 1));
       document.getElementById('cbtClearBtn').addEventListener('click', () => {
         delete state.cbt.answers[state.cbt.idx];
@@ -7862,14 +8024,29 @@
       } catch (e) { return null; }
     }
 
-    function openAuthModal(mode, reasonMsg) {
+    let _authGuestSkipCallback = null;
+    function openAuthModal(mode, reasonMsg, opts) {
       const pwEl = document.getElementById('authPass'); if (pwEl) pwEl.value = '';
       const cfmEl = document.getElementById('authPassConfirm'); if (cfmEl) cfmEl.value = '';
       if (window.setAuthTab) window.setAuthTab(mode || 'signin');
       const okBox = document.getElementById('authOkBox');
-      if (okBox && reasonMsg) {
-        okBox.textContent = '✨ ' + reasonMsg;
-        okBox.classList.remove('hidden');
+      if (okBox) {
+        if (reasonMsg) {
+          okBox.textContent = '✨ ' + reasonMsg;
+          okBox.classList.remove('hidden');
+        } else {
+          okBox.classList.add('hidden');
+        }
+      }
+      const skipWrap = document.getElementById('authGuestSkipWrap');
+      const skipBadge = document.getElementById('authGuestSkipBadge');
+      if (opts && opts.allowGuestSkip && typeof opts.onSkip === 'function') {
+        _authGuestSkipCallback = opts.onSkip;
+        if (skipBadge && opts.badgeText) skipBadge.textContent = opts.badgeText;
+        if (skipWrap) skipWrap.classList.remove('hidden');
+      } else {
+        _authGuestSkipCallback = null;
+        if (skipWrap) skipWrap.classList.add('hidden');
       }
       document.getElementById('authModal').classList.remove('hidden');
       pushNavState('modal:authModal');
@@ -8173,20 +8350,9 @@
       document.getElementById('epUsernameInp').value = p.username || '';
       document.getElementById('epDobInp').value = p.dob || getUserStore('cal_v24_dob') || '';
       document.getElementById('epMobileInp').value = p.mobile || getUserStore('cal_v23_mobile') || '';
-      document.getElementById('epPinInp').value = addr.pincode || '';
-      document.getElementById('epLine1Inp').value = addr.line1 || '';
-      document.getElementById('epLine2Inp').value = addr.line2 || '';
-      document.getElementById('epLandmarkInp').value = addr.landmark || '';
-      document.getElementById('epDistrictInp').value = addr.district || '';
       document.getElementById('epStateInp').value = addr.state || '';
-      const poWrap = document.getElementById('epPoWrap');
-      const poSel = document.getElementById('epPoSel');
-      if (addr.postOffice) {
-        poSel.innerHTML = `<option value="${esc(addr.postOffice)}">${esc(addr.postOffice)}</option>`;
-        poWrap.classList.remove('hidden');
-      } else { poSel.innerHTML = ''; poWrap.classList.add('hidden'); }
       document.getElementById('epSaveErr').classList.add('hidden');
-      ['epFullNameInp','epUsernameInp','epMobileInp','epPinInp','epLine1Inp','epLine2Inp','epLandmarkInp'].forEach(id => clearFieldState(id, false));
+      ['epFullNameInp','epUsernameInp','epMobileInp'].forEach(id => clearFieldState(id, false));
       renderEditAvatarPreview();
       bindInlineFields(document.getElementById('editProfileModal'));
       document.getElementById('editProfileModal').classList.remove('hidden');
@@ -8198,59 +8364,19 @@
     document.getElementById('cancelEditProfileBtn').addEventListener('click', () => document.getElementById('editProfileModal').classList.add('hidden'));
     document.getElementById('epMobileInp').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); });
 
-    let epLastPin = '';
-    document.getElementById('epPinInp').addEventListener('input', async (e) => {
-      const pin = e.target.value.replace(/\D/g, '').slice(0, 6);
-      e.target.value = pin;
-      if (pin.length < 6) { epLastPin = ''; clearFieldState('epPinInp', false); return; }
-      if (pin === epLastPin) return;
-      epLastPin = pin;
-      const spin = document.getElementById('epPinSpin');
-      if (spin) spin.classList.remove('hidden');
-      try {
-        const res = await fetch('https://api.postalpincode.in/pincode/' + pin);
-        const json = await res.json();
-        const entry = Array.isArray(json) ? json[0] : null;
-        if (entry && entry.Status === 'Success' && entry.PostOffice && entry.PostOffice.length) {
-          const first = entry.PostOffice[0];
-          document.getElementById('epDistrictInp').value = first.District || '';
-          document.getElementById('epStateInp').value = first.State || '';
-          const poSel = document.getElementById('epPoSel');
-          const poWrap = document.getElementById('epPoWrap');
-          poSel.innerHTML = entry.PostOffice.map(po => `<option value="${esc(po.Name)}">${esc(po.Name)} (${esc(po.BranchType || 'PO')})</option>`).join('');
-          poWrap.classList.remove('hidden');
-          setFieldValid('epPinInp', `✓ ${first.District}, ${first.State}`);
-        } else {
-          setFieldError('epPinInp', 'Invalid 6-digit Pincode — please check and try again.');
-        }
-      } catch (err) {
-        setFieldError('epPinInp', 'Could not auto-fetch Pincode — enter District & State manually.');
-      }
-      if (spin) spin.classList.add('hidden');
-    });
-
     document.getElementById('saveEditProfileBtn').addEventListener('click', async () => {
       const full_name = document.getElementById('epFullNameInp').value.trim();
       const username = document.getElementById('epUsernameInp').value.trim();
       const dob = document.getElementById('epDobInp').value || null;
       const mobile = document.getElementById('epMobileInp').value.replace(/\D/g, '');
-      const pin = document.getElementById('epPinInp').value.replace(/\D/g, '');
-      const line1 = document.getElementById('epLine1Inp').value.trim();
-      const line2 = document.getElementById('epLine2Inp').value.trim();
-      const landmark = document.getElementById('epLandmarkInp').value.trim();
-      const district = document.getElementById('epDistrictInp').value.trim();
       const stateName = document.getElementById('epStateInp').value.trim();
-      const poSel = document.getElementById('epPoSel');
-      const postOffice = poSel && poSel.value ? poSel.value : '';
 
       let ok = true;
       if (full_name.length < 2) { setFieldError('epFullNameInp', 'Please enter your full name.'); ok = false; }
       if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) { setFieldError('epUsernameInp', 'Use 3–24 letters, numbers, or underscore (no spaces).'); ok = false; }
       if (mobile && !/^[6-9]\d{9}$/.test(mobile)) { setFieldError('epMobileInp', 'Enter a valid 10-digit Indian mobile number.'); ok = false; }
-      if (pin && !/^\d{6}$/.test(pin)) { setFieldError('epPinInp', 'Enter a valid 6-digit Pincode.'); ok = false; }
       if (!ok) return;
 
-      // Enforce unique username if changed
       if (sb && state.profile && username.toLowerCase() !== (state.profile.username || '').toLowerCase()) {
         try {
           const { data: free, error: uErr } = await sb.rpc('check_username_available', { p_username: username });
@@ -8261,7 +8387,7 @@
         } catch (e) {}
       }
 
-      const addrObj = (pin || line1 || district) ? { line1, line2, landmark, postOffice, district, state: stateName, pincode: pin } : null;
+      const addrObj = stateName ? { state: stateName } : null;
       const updateObj = { full_name, username, dob, mobile: mobile || null, postal_address: addrObj };
       if (pendingCroppedAvatar) updateObj.avatar_url = pendingCroppedAvatar;
 
@@ -9481,6 +9607,144 @@
       setTimeout(() => { window.loadUserNotifications(); }, 900);
       setInterval(() => { if (state.user && document.visibilityState === 'visible') window.loadUserNotifications(); }, 90000);
     })();
+  
+    // =========================================================================
+    // LEGAL & COMPLIANCE MODAL CONTROLLER (v2.8.2 — DPDP / Consumer / Takedown)
+    // =========================================================================
+    const LEGAL_DOCS = {
+      privacy: {
+        title: 'Privacy Policy (India DPDP Aligned)',
+        body: `
+          <p><strong>1. Data We Collect (Minimal Data Principle):</strong> Calibra Exams collects only the minimum details needed to run your account and save your exam progress: Full Name, Email Address, Username, Target Exam Stream, State/UT (for Indian tax invoice compliance on paid passes), and your test attempts/bookmarks. Mobile number and Date of Birth are strictly optional. We do not collect full home/postal addresses.</p>
+          <p><strong>2. How We Use Your Data:</strong> Your data is used exclusively to provide practice tests, score analytics, leaderboards, and account support. We do <strong>not</strong> sell student data or run third-party behavioral ad trackers.</p>
+          <p><strong>3. Data Storage &amp; Security:</strong> Account and test data is hosted on Supabase (Mumbai, India region — <code>ap-south-1</code>) with Row-Level Security (RLS) access controls and HTTPS encryption.</p>
+          <p><strong>4. Minors (Under 18):</strong> Students under 18 years of age should create an account only with the permission of a parent or legal guardian. We do not serve targeted advertisements to any user.</p>
+          <p><strong>5. Your Rights &amp; Account Deletion:</strong> You can update your profile anytime or request permanent deletion of your account and data directly from <em>Profile → Delete My Account</em>, or by emailing <strong>calibra.exams@gmail.com</strong>.</p>
+        `
+      },
+      terms: {
+        title: 'Terms & Conditions',
+        body: `
+          <p><strong>1. Independent Platform Disclaimer:</strong> Calibra Exams is an independent educational test-preparation platform. We are <strong>not affiliated with, endorsed by, or connected to</strong> NBEMS, NTA, IITs, IISc, NIPER, UPSC, or any government exam authority.</p>
+          <p><strong>2. Content &amp; Memory-Based PYQs:</strong> Where official exam bodies do not publish verbatim recent question papers (such as recent NBEMS GPAT shifts), practice sets are clearly treated as <em>Memory-Based / Reconstructed</em> educational questions paired with 100% original explanations and redrawn diagrams.</p>
+          <p><strong>3. Fair Use &amp; Account Integrity:</strong> Accounts are for individual personal study only. Sharing paid passes, scraping question banks, attempting to bypass test timers/security, or republishing Calibra content commercially is prohibited and may result in account suspension.</p>
+          <p><strong>4. No Rank Guarantees:</strong> Calibra Exams provides structured practice and analytics to aid preparation; exam results depend on individual effort and official exam criteria.</p>
+        `
+      },
+      refund: {
+        title: 'Refund & Cancellation Policy',
+        body: `
+          <p><strong>1. Transparent Digital Pricing:</strong> All paid passes (when enabled) are one-time, clearly displayed INR passes with no hidden auto-renewals or surprise recurring charges.</p>
+          <p><strong>2. Eligible Refunds (100% Refund):</strong> Because digital test passes unlock immediately upon activation, refunds are granted in the following cases:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Duplicate / Accidental Double Payment:</strong> Full refund of the duplicate transaction.</li>
+            <li><strong>Payment Deducted but Pass Not Activated:</strong> If we cannot activate your pass within 24 hours of reporting, a 100% refund is issued.</li>
+            <li><strong>24-Hour Fair-Use Window:</strong> If you purchased a pass by mistake and have not attempted more than 1 paid test / 10% of unlocked content, email us within 24 hours of purchase for review.</li>
+          </ul>
+          <p><strong>3. How to Request &amp; Timeline:</strong> Email <strong>calibra.exams@gmail.com</strong> with your registered email and payment/UPI reference ID. Approved refunds are processed within <strong>5–7 working days</strong> back to your original payment method.</p>
+        `
+      },
+      copyright: {
+        title: 'Copyright & Content Takedown Policy',
+        body: `
+          <p><strong>1. Respect for Intellectual Property:</strong> Calibra Exams creates original explanations, custom redrawn scientific/chemical diagrams, and independently verified practice items.</p>
+          <p><strong>2. Notice &amp; 48–72 Hour Takedown SLA:</strong> If you are a copyright owner, author, publisher, or official examination body and believe any question, diagram, or text on Calibra Exams infringes your rights, please email <strong>calibra.exams@gmail.com</strong> with the subject line <code>Copyright Takedown Notice</code>.</p>
+          <p><strong>3. Required Details:</strong> Include the specific exam set/question number, proof of ownership or official notice, and your contact details. Verified notices are reviewed and acted upon (removed or replaced) within <strong>48–72 hours</strong>.</p>
+        `
+      },
+      grievance: {
+        title: 'Contact & Grievance Officer',
+        body: `
+          <p>In accordance with the Information Technology Rules and Indian Consumer Protection / Data Protection guidelines, you can reach our Grievance &amp; Support Desk directly:</p>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div><strong>Designation:</strong> Grievance Officer, Calibra Exams</div>
+            <div><strong>Official Email:</strong> <a href="mailto:calibra.exams@gmail.com" class="text-indigo-600 font-bold underline">calibra.exams@gmail.com</a></div>
+            <div><strong>Location:</strong> Uttar Pradesh, India</div>
+            <div><strong>Response SLA:</strong> Acknowledgement within <strong>48 hours</strong>; resolution within <strong>15 working days</strong>.</div>
+          </div>
+          <p>For quick question-error reports, you can also use the in-app <em>Report Issue</em> button or <em>Profile → Contact Us</em>.</p>
+        `
+      }
+    };
+
+    function openLegalModal(tabKey) {
+      const key = LEGAL_DOCS[tabKey] ? tabKey : 'privacy';
+      const doc = LEGAL_DOCS[key];
+      const titleEl = document.getElementById('legalModalTitle');
+      const bodyEl = document.getElementById('legalModalBody');
+      const modal = document.getElementById('legalModal');
+      if (!modal || !bodyEl) return;
+      if (titleEl) titleEl.textContent = doc.title;
+      bodyEl.innerHTML = doc.body;
+      document.querySelectorAll('.legal-tab-btn').forEach(btn => {
+        const active = btn.dataset.legalTab === key;
+        btn.className = active
+          ? 'legal-tab-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap border bg-indigo-600 text-white border-indigo-600'
+          : 'legal-tab-btn px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border bg-white text-slate-600 border-slate-200 hover:bg-slate-100';
+      });
+      modal.classList.remove('hidden');
+      if (typeof pushNavState === 'function') pushNavState('modal:legalModal');
+      if (typeof refreshIcons === 'function') refreshIcons();
+    }
+    window.openLegalModal = openLegalModal;
+    const closeLegalBtn = document.getElementById('closeLegalModalBtn');
+    if (closeLegalBtn) closeLegalBtn.addEventListener('click', () => document.getElementById('legalModal').classList.add('hidden'));
+
+  
+    // =========================================================================
+    // UNIVERSAL POPUP CONTROLS: GUEST SKIP + STREAM CLOSE/SKIP + BACKDROP TAP
+    // =========================================================================
+    function dismissStreamPicker() {
+      const sp = document.getElementById('streamPickerModal');
+      if (sp) sp.classList.add('hidden');
+      try { sessionStorage.setItem('cal_sp_dismissed', '1'); } catch (e) {}
+    }
+    const closeSpBtn = document.getElementById('closeStreamPickerBtn');
+    if (closeSpBtn) closeSpBtn.addEventListener('click', dismissStreamPicker);
+    const skipSpBtn = document.getElementById('skipStreamPickerBtn');
+    if (skipSpBtn) skipSpBtn.addEventListener('click', dismissStreamPicker);
+
+    const authGuestSkipBtn = document.getElementById('authGuestSkipBtn');
+    if (authGuestSkipBtn) {
+      authGuestSkipBtn.addEventListener('click', () => {
+        const cb = _authGuestSkipCallback;
+        _authGuestSkipCallback = null;
+        const m = document.getElementById('authModal');
+        if (m) m.classList.add('hidden');
+        const sw = document.getElementById('authGuestSkipWrap');
+        if (sw) sw.classList.add('hidden');
+        if (typeof cb === 'function') cb();
+      });
+    }
+
+    // Universal tap-outside-popup-card to close (safe against drag-out from inputs!)
+    (function initUniversalModalBackdropClose() {
+      const dismissibleIds = [
+        'authModal', 'streamPickerModal', 'legalModal',
+        'notifModal', 'inviteWelcomeModal', 'imgZoomModal'
+      ];
+      dismissibleIds.forEach(id => {
+        const modal = document.getElementById(id);
+        if (!modal || modal.dataset.backdropBound) return;
+        modal.dataset.backdropBound = '1';
+        let startedOnBackdrop = false;
+        modal.addEventListener('pointerdown', (ev) => {
+          startedOnBackdrop = (ev.target === modal);
+        });
+        modal.addEventListener('click', (ev) => {
+          if (!startedOnBackdrop || ev.target !== modal) return;
+          startedOnBackdrop = false;
+          if (id === 'streamPickerModal') { dismissStreamPicker(); return; }
+          if (id === 'authModal') {
+            _authGuestSkipCallback = null;
+            const sw = document.getElementById('authGuestSkipWrap');
+            if (sw) sw.classList.add('hidden');
+          }
+          modal.classList.add('hidden');
+        });
+      });
+    })();
+
   </script>
 </body>
 </html>

@@ -858,9 +858,6 @@
       background-color: rgba(30, 41, 59, 0.88) !important;
     }
     html.dark .cal-prof-ring-track { stroke: #334155 !important; }
-    html.dark #adminModal .pe-card { background-color: #0F172A !important; border-color: #1E293B !important; }
-    html.dark #adminModal .adm-tab-bar { background-color: #111827 !important; border-color: #1E293B !important; }
-    html.dark #adminModal .adm-tab:not(.bg-indigo-600) {
       background-color: #1E293B !important;
       color: #CBD5E1 !important;
       border-color: #334155 !important;
@@ -1015,10 +1012,6 @@
         <button id="topNotifBtn" type="button" class="hidden relative w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-600 flex items-center justify-center transition active:scale-90" title="Notifications" aria-label="Notifications">
           <i data-lucide="bell" class="w-4 h-4"></i>
           <span id="topNotifBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white text-[9px] font-black flex items-center justify-center shadow-sm">0</span>
-        </button>
-        <button id="topAdminBtn" class="hidden relative px-2.5 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-bold flex items-center gap-1 hover:bg-purple-700">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Admin</span>
-          <span id="topAdminBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[9px] font-black flex items-center justify-center border-2 border-white dark:border-slate-900 shadow">0</span>
         </button>
         <button id="topThemeToggleBtn" type="button" class="w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-600 flex items-center justify-center transition active:scale-90" title="Switch Light / Dark Mode" aria-label="Toggle Theme">
           <i id="topThemeIcon" data-lucide="moon" class="w-4 h-4"></i>
@@ -1479,7 +1472,7 @@
             <span id="authSwitchPrompt">Don't have an account?</span>
             <button id="authSwitchModeBtn" type="button" class="font-extrabold text-blue-600 hover:underline ml-1">Sign Up</button>
           </div>
-        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.8.2</div>
+        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.9.0</div>
         </div>
       </div>
     </div>
@@ -1564,29 +1557,6 @@
         </div>
       </div>
       <div id="notifModalBody" class="p-3.5 overflow-y-auto flex-1 space-y-2.5 text-xs"></div>
-    </div>
-  </div>
-
-  <!-- MODAL: REDESIGNED CALIBRA ADMIN PANEL (v2.8.0 — 7 Tabs) -->
-  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 flex items-center justify-center p-2 sm:p-4">
-    <div class="pe-card rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-4 py-3 bg-[#0B1228] text-white flex items-center justify-between border-b border-slate-800">
-        <div class="flex items-center gap-2 font-extrabold text-sm">
-          <i data-lucide="shield-check" class="w-4 h-4 text-cyan-400"></i> Calibra Admin Panel
-          <span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 text-[10px] font-bold">v2.8.0</span>
-        </div>
-        <button id="closeAdminModalBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-bold hover:bg-slate-700">Close</button>
-      </div>
-      <div class="adm-tab-bar px-3 py-2 border-b border-slate-200 flex gap-1.5 overflow-x-auto hide-scroll bg-slate-50 text-xs font-bold">
-        <button data-admtab="inbox" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0 flex items-center gap-1.5">🔔 Alerts &amp; Reports <span id="admInboxTabBadge" class="hidden px-1.5 py-0.5 rounded-full bg-red-600 text-white text-[9px] font-black">0</span></button>
-        <button data-admtab="broadcast" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0">📢 Broadcast</button>
-        <button data-admtab="sync" class="adm-tab px-3 py-1.5 rounded-lg bg-indigo-600 text-white shrink-0">🔄 Sheet Sync</button>
-        <button data-admtab="livetests" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0">⏱️ Live Tests</button>
-        <button data-admtab="students" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0">👥 Students</button>
-        <button data-admtab="codes" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0">🎟️ Pro Codes</button>
-        <button data-admtab="cms" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0">⚙️ CMS</button>
-      </div>
-      <div id="adminBody" class="p-4 overflow-y-auto flex-1 text-xs"></div>
     </div>
   </div>
 
@@ -1738,7 +1708,7 @@
   </div>
 
   
-  <!-- MODAL: LEGAL, PRIVACY, REFUND, COPYRIGHT & GRIEVANCE POLICIES (v2.8.2) -->
+  <!-- MODAL: LEGAL, PRIVACY, REFUND, COPYRIGHT & GRIEVANCE POLICIES (v2.9.0) -->
   <div id="legalModal" class="hidden fixed inset-0 z-[85] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="pe-card rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
       <div class="px-5 py-4 bg-gradient-to-r from-indigo-50 via-white to-cyan-50 border-b border-indigo-100 flex items-center justify-between shrink-0">
@@ -2434,7 +2404,6 @@
       attemptsHistory: [],
       pendingLaunch: null,
       authMode: 'signin',
-      adminTab: 'sync',
       deferredInstallPrompt: null,
       charts: { donut:null, bar:null },
       cbt: {
@@ -2473,9 +2442,6 @@
       el.classList.remove('hidden');
       clearTimeout(el._t);
       el._t = setTimeout(() => el.classList.add('hidden'), 3200);
-    }
-    function isAdmin() {
-      return !!(state.profile && state.profile.role === 'admin');
     }
     function fmtTime(sec) {
       sec = Math.max(0, Math.round(sec || 0));
@@ -3003,10 +2969,41 @@
     // =========================================================================
     // 4. SUPABASE BOOTSTRAP
     // =========================================================================
+    // Server-side answer-key protection (v2.9.0): reveal correct answers & explanations ONLY on submit / quiz click / review
+    async function hydrateExamSolutionsFromServer(qs) {
+      if (!sb || !Array.isArray(qs) || !qs.length) return;
+      const missingIds = [...new Set(qs.filter(q => q && q.id && !q.ans && q.natMin === undefined).map(q => q.id))];
+      if (!missingIds.length) return;
+      const solMap = {};
+      for (let i = 0; i < missingIds.length; i += 200) {
+        const batch = missingIds.slice(i, i + 200);
+        try {
+          const { data, error } = await sb.rpc('reveal_exam_solutions', { p_q_ids: batch });
+          if (!error && Array.isArray(data)) {
+            data.forEach(r => { solMap[r.q_id] = r; });
+          }
+        } catch (e) {}
+      }
+      if (!Object.keys(solMap).length) return;
+      const applySol = (q) => {
+        if (!q || !q.id) return;
+        const s = solMap[q.id];
+        if (!s) return;
+        q.ans = s.correct_answer || '';
+        q.natMin = s.nat_min !== null && s.nat_min !== undefined ? Number(s.nat_min) : undefined;
+        q.natMax = s.nat_max !== null && s.nat_max !== undefined ? Number(s.nat_max) : undefined;
+        q.exp = s.detailed_explanation || '';
+      };
+      qs.forEach(applySol);
+      if (Array.isArray(state.allQuestions)) {
+        state.allQuestions.forEach(q => { if (solMap[q.id]) applySol(q); });
+      }
+    }
+
     async function loadCloudData() {
       // Instant warm paint from sessionStorage cache (<20ms) while refreshing in background
       try {
-        const cachedQs = sessionStorage.getItem('cal_v260_qs_cache');
+        const cachedQs = sessionStorage.getItem('cal_v290_qs_cache');
         if (cachedQs && (!state.allQuestions || state.allQuestions.length <= 20)) {
           const parsed = JSON.parse(cachedQs);
           if (Array.isArray(parsed) && parsed.length) state.allQuestions = parsed;
@@ -3017,7 +3014,11 @@
         const all = [];
         const pageSize = 1000;
         for (let from = 0; from < 20000; from += pageSize) {
-          const { data, error } = await sb.from('questions').select('*').order('q_id', { ascending: true }).range(from, from + pageSize - 1);
+          let { data, error } = await sb.from('questions_public').select('*').order('q_id', { ascending: true }).range(from, from + pageSize - 1);
+          if (error && from === 0) {
+            const fb = await sb.from('questions').select('*').order('q_id', { ascending: true }).range(from, from + pageSize - 1);
+            data = fb.data; error = fb.error;
+          }
           if (error) { if (all.length) break; throw error; }
           if (!data || !data.length) break;
           all.push(...data);
@@ -3058,7 +3059,7 @@
             natMax: r.nat_max !== null && r.nat_max !== undefined ? Number(r.nat_max) : undefined,
             exp: r.detailed_explanation || ''
           }));
-          try { sessionStorage.setItem('cal_v260_qs_cache', JSON.stringify(state.allQuestions)); } catch (e) {}
+          try { sessionStorage.setItem('cal_v290_qs_cache', JSON.stringify(state.allQuestions)); } catch (e) {}
         }
       } catch (e) {}
       try {
@@ -3302,7 +3303,6 @@
     function updateHeaderUI() {
       if (window.loadUserNotifications) setTimeout(() => window.loadUserNotifications(), 150);
       const _hst = document.getElementById('headerStreamTag'); if (_hst) _hst.textContent = state.streams.join(' • ') + ' ▾';
-      const admBtn = document.getElementById('topAdminBtn');
       const authLabel = document.getElementById('topAuthLabel');
       const avImg = document.getElementById('topAuthAvatar');
       const avInit = document.getElementById('topAuthInitials');
@@ -3313,7 +3313,6 @@
       if (state.user) {
         const pName = (state.profile && state.profile.full_name) || (state.user.user_metadata && (state.user.user_metadata.full_name || state.user.user_metadata.name)) || (state.user.email ? state.user.email.split('@')[0] : 'Account');
         authLabel.textContent = pName.split(' ')[0];
-        admBtn.classList.toggle('hidden', !isAdmin());
         avWrap.classList.remove('hidden');
         avIcon.classList.add('hidden');
         if (avUrl) { avImg.onerror = () => { avImg.classList.add('hidden'); avInit.classList.remove('hidden'); avInit.textContent = (pName || 'U').slice(0,2).toUpperCase(); }; avImg.src = avUrl; avImg.classList.remove('hidden'); avInit.classList.add('hidden'); }
@@ -3327,7 +3326,6 @@
         document.getElementById('topAuthBtn').title = comp.pct < 100 ? `Profile ${comp.pct}% complete (Missing: ${comp.missing.join(', ')})` : 'Profile 100% complete';
       } else {
         authLabel.textContent = 'Sign In';
-        admBtn.classList.add('hidden');
         avWrap.classList.add('hidden');
         avImg.classList.add('hidden');
         avIcon.classList.remove('hidden');
@@ -4271,13 +4269,19 @@
             if (window.calRenderMath) window.calRenderMath(nextCard);
           }
         };
-        feedList.addEventListener('click', (e) => {
+        feedList.addEventListener('click', async (e) => {
           const optBtn = e.target.closest('.quiz-opt-btn');
           if (optBtn) {
             const qId = optBtn.dataset.qid, optKey = optBtn.dataset.opt;
             if (state.quizState.answered[qId]) return;
             const q = state.allQuestions.find(x => x.id === qId);
             if (!q) return;
+            if (!q.ans && q.natMin === undefined) {
+              optBtn.style.opacity = '0.7';
+              await hydrateExamSolutionsFromServer([q]);
+              optBtn.style.opacity = '';
+              if (state.quizState.answered[qId]) return;
+            }
             const isCorrect = optKey === q.ans;
             state.quizState.answered[qId] = { chosen: optKey, isCorrect };
             const cardEl = optBtn.closest('[data-quiz-card]');
@@ -4304,6 +4308,8 @@
                   statusBadge.className = 'quiz-exp-status px-2 py-0.5 rounded-md font-bold ' + (isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700');
                   statusBadge.textContent = isCorrect ? 'Correct!' : 'Incorrect';
                 }
+                const expTextEl = expBox.querySelector('.text-slate-700');
+                if (expTextEl && q.exp) expTextEl.innerHTML = '<strong>Explanation:</strong> ' + esc(q.exp);
                 expBox.classList.remove('hidden');
                 if (window.calRenderMath) window.calRenderMath(expBox);
               }
@@ -4499,6 +4505,16 @@
       const backBtn = document.getElementById('revBackTopicsBtn');
       if (backBtn) backBtn.addEventListener('click', () => { state.revOpenTopic = null; renderRevision(); refreshIcons(); });
       if (window.calRenderMath) window.calRenderMath(box);
+      if (state.revOpenTopic && byTopic[state.revOpenTopic]) {
+        const missingRev = byTopic[state.revOpenTopic].filter(q => !q.ans && q.natMin === undefined);
+        if (missingRev.length && !box.dataset.hydratingRev) {
+          box.dataset.hydratingRev = '1';
+          hydrateExamSolutionsFromServer(missingRev).then(() => {
+            delete box.dataset.hydratingRev;
+            if (state.activeTab === 'revision') { renderRevision(); refreshIcons(); }
+          });
+        }
+      }
     }
 
     async function openPastAttempt(att) {
@@ -4524,6 +4540,7 @@
         }
         return { idx: p.idx, q: qObj, chosen: p.r.chosen || '', state: p.r.state || 'skipped', marks: Number(p.r.marks) || 0, timeSec: Number(p.r.timeSec) || 0 };
       });
+      await hydrateExamSolutionsFromServer(items.map(x => x.q));
       preloadQuestionImages(items.map(x => x.q));
       const posMarks = items.filter(x => x.marks > 0).reduce((sum, x) => sum + x.marks, 0);
       const negMarks = items.filter(x => x.marks < 0).reduce((sum, x) => sum + Math.abs(x.marks), 0);
@@ -4704,11 +4721,6 @@
           <!-- Clean Action / Menu Strip inside Profile Card (Theme switcher lives exclusively in top-right header) -->
           ${p ? `
           <div class="divide-y divide-slate-100 bg-white text-xs font-bold text-slate-700">
-            ${isAdmin() ? `
-            <button id="profAdminBtn" class="w-full px-5 py-3.5 flex items-center justify-between hover:bg-indigo-50/50 transition">
-              <span class="flex items-center gap-3 text-purple-700"><i data-lucide="shield-check" class="w-4 h-4"></i> Admin Panel</span>
-              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-            </button>` : ''}
             <button id="profSignOutBtn" class="w-full px-5 py-3.5 flex items-center justify-between hover:bg-red-50/60 text-red-600 transition">
               <span class="flex items-center gap-3"><i data-lucide="log-out" class="w-4 h-4"></i> Sign Out</span>
               <i data-lucide="chevron-right" class="w-4 h-4 text-red-300"></i>
@@ -4886,8 +4898,6 @@
         try { localStorage.removeItem('cal_active_sid'); } catch (e) {}
         updateHeaderUI(); renderProfile(); showToast('Signed out');
       });
-      const adBtn = document.getElementById('profAdminBtn');
-      if (adBtn) adBtn.addEventListener('click', openAdminModal);
 
       box.querySelectorAll('.prof-stream-btn').forEach(b => b.addEventListener('click', async () => {
         const st = b.dataset.pst;
@@ -5453,6 +5463,9 @@
       const items = [];
       const qaInserts = [];
 
+      // Server-side answer reveal strictly after exam submission (v2.9.0)
+      await hydrateExamSolutionsFromServer(c.questions);
+
       // Official GATE CBT: only Compulsory + Ticked Optional sections are evaluated!
       const evalQs = c.questions.map((q, i) => ({ q, i })).filter(({ q }) => {
         if (!c.gateMaxOptional) return true;
@@ -5896,605 +5909,6 @@
     }
 
     // =========================================================================
-    // 13. ADMIN PANEL (MULTI-SHEET SYNC + 24H LIVE TEST SCHEDULER + INBOX)
-    // =========================================================================
-    function openAdminModal() {
-      if (!isAdmin()) { showToast('Admin access only.'); return; }
-      document.getElementById('adminModal').classList.remove('hidden'); pushNavState('modal:adminModal');
-      renderAdminTab();
-    }
-
-    async function renderAdminTab() {
-      const box = document.getElementById('adminBody');
-      document.querySelectorAll('.adm-tab').forEach(b => {
-        const on = b.dataset.admtab === state.adminTab;
-        b.classList.toggle('bg-indigo-600', on);
-        b.classList.toggle('text-white', on);
-        b.classList.toggle('bg-white', !on);
-        b.classList.toggle('text-slate-700', !on);
-      });
-
-      if (state.adminTab === 'sync') {
-        box.innerHTML = '<div class="text-slate-500">Loading Multi-Sheet Registry...</div>';
-        let sources = [];
-        if (sb) {
-          const { data } = await sb.from('sheet_sources').select('*').order('created_at', { ascending: true });
-          if (data) sources = data;
-        }
-        box.innerHTML = `
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div class="font-extrabold text-sm">Multi-Sheet Exam Registry</div>
-                <div class="text-slate-500">Add separate Google Sheets for GPAT, GATE, Life Sciences, DI, Pharmacist &amp; sync in 1 click.</div>
-              </div>
-              <button id="admSyncAllBtn" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-extrabold hover:bg-emerald-700">Sync All Sheets</button>
-            </div>
-            <div id="admSyncLog" class="hidden p-3 rounded-xl bg-slate-900 text-emerald-300 font-mono text-[11px]"></div>
-            <div class="space-y-2.5">
-              ${sources.map(s => `
-                <div class="p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                  <div class="min-w-0">
-                    <div class="font-extrabold text-sm">${esc(s.label)} <span class="text-[10px] px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">${esc(s.exam_group)}</span></div>
-                    <div class="text-[11px] font-mono text-slate-500 truncate">${esc(s.sheet_id)}</div>
-                    <div class="text-[11px] text-slate-600 mt-0.5">Tabs: ${(s.tabs || []).join(', ')}</div>
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <button data-editid="${s.id}" class="adm-edit-tabs px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold hover:bg-slate-50">Edit Tabs</button>
-                    <button data-syncid="${s.id}" class="adm-sync-one px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold">Sync This Sheet</button>
-                  </div>
-                </div>`).join('')}
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-              <div class="font-extrabold text-xs">Add New Exam Google Sheet</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input id="nsLabel" placeholder="Label (e.g., GPAT PYQ Bank)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-                <input id="nsGroup" placeholder="Exam Group (e.g., GPAT / GATE / DI)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-                <input id="nsSheetId" placeholder="Google Sheet ID" class="px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono" />
-                <input id="nsTabs" placeholder="Tab names comma-separated (e.g., GPAT_2026,GPAT_2025)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-              </div>
-              <button id="nsAddBtn" class="px-4 py-2 rounded-lg bg-slate-900 text-white font-bold">Save Sheet Source</button>
-            </div>
-          </div>`;
-
-        document.getElementById('nsAddBtn').addEventListener('click', async () => {
-          const label = document.getElementById('nsLabel').value.trim();
-          const exam_group = document.getElementById('nsGroup').value.trim() || 'ALL';
-          const sheet_id = document.getElementById('nsSheetId').value.trim();
-          const tabs = document.getElementById('nsTabs').value.split(',').map(x => x.trim()).filter(Boolean);
-          if (!label || !sheet_id || !tabs.length) { showToast('Fill all fields.'); return; }
-          const { error } = await sb.from('sheet_sources').insert({ label, exam_group, sheet_id, tabs });
-          if (error) showToast(error.message);
-          else { showToast('Sheet source added!'); renderAdminTab(); }
-        });
-        document.getElementById('admSyncAllBtn').addEventListener('click', () => syncSheetSources(sources));
-        box.querySelectorAll('.adm-edit-tabs').forEach(b => b.addEventListener('click', async () => {
-          const one = sources.find(x => x.id === b.dataset.editid);
-          if (!one) return;
-          const next = prompt(`Update comma-separated tab names for "${one.label}":`, (one.tabs || []).join(', '));
-          if (next === null) return;
-          const tabs = next.split(',').map(x => x.trim()).filter(Boolean);
-          if (!tabs.length) { showToast('Tab list cannot be empty.'); return; }
-          const { error } = await sb.from('sheet_sources').update({ tabs }).eq('id', one.id);
-          if (error) showToast(error.message);
-          else { showToast('Tabs updated!'); renderAdminTab(); }
-        }));
-        box.querySelectorAll('.adm-sync-one').forEach(b => b.addEventListener('click', () => {
-          const one = sources.find(x => x.id === b.dataset.syncid);
-          if (one) syncSheetSources([one]);
-        }));
-      } else if (state.adminTab === 'livetests') {
-        box.innerHTML = `
-          <div class="space-y-4">
-            <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-2.5">
-              <div class="font-extrabold text-sm">Schedule 24-Hour Live Test</div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <input id="ltTitle" placeholder="Title (e.g., Sunday GPAT All-India Mock #1)" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-                <select id="ltExam" class="px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold">
-                  <option value="GPAT">GPAT</option><option value="GATE_XL">GATE XL</option><option value="GATE_BT">GATE BT</option><option value="DI">Drug Inspector</option><option value="PHARMACIST">Pharmacist</option>
-                </select>
-                <input id="ltDuration" type="number" value="60" placeholder="Duration (mins)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-                <input id="ltStart" type="datetime-local" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-                <button id="ltCreateBtn" class="px-4 py-2 rounded-lg bg-indigo-600 text-white font-extrabold">Publish 24h Live Test</button>
-              </div>
-              <p class="text-[11px] text-slate-600">Automatically opens for 24 hours from Start Time &amp; unlocks Leaderboard right after the 24-hour window!</p>
-            </div>
-            <div class="space-y-2">
-              ${state.liveTests.map(lt => `
-                <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between">
-                  <div><div class="font-bold">${esc(lt.title)}</div><div class="text-[11px] text-slate-500">${esc(lt.exam)} • ${lt.duration_mins}m • Starts ${new Date(lt.starts_at).toLocaleString()}</div></div>
-                  <button data-ltdel="${lt.id}" class="lt-del-btn px-2.5 py-1 rounded bg-red-50 text-red-600 font-bold">Delete</button>
-                </div>`).join('') || '<div class="text-slate-500">No live tests scheduled yet.</div>'}
-            </div>
-          </div>`;
-        document.getElementById('ltCreateBtn').addEventListener('click', async () => {
-          const title = document.getElementById('ltTitle').value.trim();
-          const exam = document.getElementById('ltExam').value;
-          const duration_mins = Number(document.getElementById('ltDuration').value) || 60;
-          const startVal = document.getElementById('ltStart').value;
-          if (!title || !startVal) { showToast('Enter title and start date/time.'); return; }
-          const starts = new Date(startVal);
-          const ends = new Date(starts.getTime() + 24 * 3600 * 1000);
-          const { error } = await sb.from('live_tests').insert({
-            title, exam, duration_mins, starts_at: starts.toISOString(), ends_at: ends.toISOString(), result_publish_at: ends.toISOString(), is_active: true
-          });
-          if (error) showToast(error.message);
-          else { showToast('24-Hour Live Test Published!'); await loadCloudData(); renderAdminTab(); }
-        });
-        box.querySelectorAll('.lt-del-btn').forEach(b => b.addEventListener('click', async () => {
-          await sb.from('live_tests').delete().eq('id', b.dataset.ltdel);
-          await loadCloudData(); renderAdminTab();
-        }));
-      } else if (state.adminTab === 'students') {
-        const { data } = await sb.from('profiles').select('*').order('created_at', { ascending: false }).limit(100);
-        box.innerHTML = `
-          <div class="font-extrabold text-sm mb-2">Registered Students (${(data || []).length})</div>
-          <div class="overflow-x-auto"><table class="w-full text-left">
-            <thead class="bg-slate-100 uppercase text-[10px]"><tr><th class="p-2">Student</th><th class="p-2">Mobile / DOB</th><th class="p-2">Email / City</th><th class="p-2">Streams</th><th class="p-2">Plan</th><th class="p-2">Actions</th></tr></thead>
-            <tbody class="divide-y divide-slate-200">
-              ${(data || []).map(u => `
-                <tr>
-                  <td class="p-2">
-                    <div class="flex items-center gap-2">
-                      ${u.avatar_url
-                        ? `<img src="${esc(u.avatar_url)}" alt="" class="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0" />`
-                        : `<div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-[11px] flex items-center justify-center shrink-0">${esc((u.full_name || u.username || 'U').slice(0,2).toUpperCase())}</div>`}
-                      <div>
-                        <div class="font-bold leading-tight">${esc(u.full_name || u.username)}</div>
-                        <div class="text-[10px] text-slate-400">@${esc(u.username || '')}</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td class="p-2 font-mono text-[11px] font-bold text-slate-700"><div>${u.mobile ? '+91 ' + esc(u.mobile) : '<span class="text-slate-400">—</span>'}</div>${u.dob ? `<div class="text-[10px] text-slate-500 font-sans">DOB: ${esc(u.dob)}</div>` : ''}</td>
-                  <td class="p-2"><div>${esc(u.email)}</div>${u.postal_address && u.postal_address.pincode ? `<div class="text-[10px] text-slate-500">${esc(u.postal_address.district || '')}, ${esc(u.postal_address.state || '')} (${esc(u.postal_address.pincode)})</div>` : ''}</td>
-                  <td class="p-2">${(u.streams || ['Pharmacy']).join(', ')}</td>
-                  <td class="p-2 font-bold ${u.is_pro ? 'text-emerald-600' : 'text-slate-400'}">${u.is_pro ? 'Pro' : 'Free'}</td>
-                  <td class="p-2 flex gap-1.5">
-                    <button data-pid="${u.id}" data-cur="${u.is_pro ? '1' : '0'}" class="adm-pro px-2 py-1 rounded bg-emerald-600 text-white font-bold">${u.is_pro ? 'Revoke' : 'Grant Pro'}</button>
-                    <button data-rst="${esc(u.email)}" class="adm-rst px-2 py-1 rounded bg-indigo-50 text-indigo-700 font-bold">Reset PW</button>
-                  </td>
-                </tr>`).join('')}
-            </tbody>
-          </table></div>`;
-        box.querySelectorAll('.adm-pro').forEach(b => b.addEventListener('click', async () => {
-          await sb.from('profiles').update({ is_pro: b.dataset.cur !== '1' }).eq('id', b.dataset.pid);
-          showToast('Updated Pro status!'); renderAdminTab();
-        }));
-        box.querySelectorAll('.adm-rst').forEach(b => b.addEventListener('click', async () => {
-          await sb.auth.resetPasswordForEmail(b.dataset.rst);
-          showToast('Reset link sent to ' + b.dataset.rst);
-        }));
-      } else if (state.adminTab === 'codes') {
-        const { data } = await sb.from('pass_codes').select('*').order('created_at', { ascending: false }).limit(50);
-        box.innerHTML = `
-          <div class="flex gap-2 mb-3">
-            <input id="newCodeInp" placeholder="Custom code (leave blank for random)" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white uppercase" />
-            <button id="genCodeBtn" class="px-4 py-2 rounded-lg bg-indigo-600 text-white font-bold">Generate Pro Code</button>
-          </div>
-          <div class="space-y-1.5">
-            ${(data || []).map(c => `<div class="p-2.5 rounded-xl border border-slate-200 flex justify-between"><span class="font-mono font-bold">${esc(c.code)}</span><span class="${c.is_used ? 'text-slate-400' : 'text-emerald-600 font-bold'}">${c.is_used ? 'Redeemed' : 'Active'}</span></div>`).join('')}
-          </div>`;
-        document.getElementById('genCodeBtn').addEventListener('click', async () => {
-          const code = document.getElementById('newCodeInp').value.trim().toUpperCase() || ('CALPRO-' + Math.random().toString(36).substring(2, 8).toUpperCase());
-          const { error } = await sb.from('pass_codes').insert({ code, created_by: state.user.id });
-          if (error) showToast(error.message);
-          else { showToast('Generated: ' + code); renderAdminTab(); }
-        });
-      } else if (state.adminTab === 'inbox') {
-        const [msgRes, errRes] = await Promise.all([
-          sb.from('user_messages').select('*').order('created_at', { ascending: false }).limit(80),
-          sb.from('error_reports').select('*').order('created_at', { ascending: false }).limit(80)
-        ]);
-        const allM = msgRes.data || [];
-        const allErrs = errRes.data || [];
-        const delReqs = allM.filter(m => m.msg_type === 'delete_request');
-        const contacts = allM.filter(m => m.msg_type === 'contact');
-        const suggests = allM.filter(m => m.msg_type === 'suggestion');
-        const openErrs = allErrs.filter(e => !e.status || e.status === 'open');
-        const openMsgs = contacts.filter(m => !m.admin_reply) .length + suggests.filter(m => !m.admin_reply).length + delReqs.filter(m => m.status === 'open' || !m.status).length;
-        const totalOpen = openErrs.length + openMsgs;
-        if (window.updateAdminBadgeCount) window.updateAdminBadgeCount(totalOpen);
-
-        const repFilter = state.adminRepFilter || 'open';
-        const shownErrs = repFilter === 'all' ? allErrs : repFilter === 'fixed' ? allErrs.filter(e => e.status === 'fixed' || e.status === 'dismissed') : openErrs;
-
-        const decodeQidAdmin = (qid) => {
-          const s = String(qid || '').trim();
-          const parts = s.split('-');
-          let bank = parts[0] || 'BANK', year = '', tab = '', qNum = '', rowNum = '';
-          const yrIdx = parts.findIndex(p => /^20\d{2}$/.test(p));
-          if (yrIdx >= 0) {
-            bank = parts.slice(0, yrIdx).join('_');
-            year = parts[yrIdx];
-            const rest = parts.slice(yrIdx + 1);
-            const lastNum = rest.length && /^\d+$/.test(rest[rest.length - 1]) ? parseInt(rest[rest.length - 1], 10) : null;
-            if (lastNum) { qNum = 'Q' + lastNum; rowNum = 'Row #' + (lastNum + 1); }
-            const mid = rest.length > 1 ? rest.slice(0, -1).join('_') : '';
-            if (mid === 'S1') tab = `${bank}_${year}_Shift_1`;
-            else if (mid === 'S2') tab = `${bank}_${year}_Shift_2`;
-            else if (mid) tab = `${bank}_${year}_${mid}`;
-            else tab = `${bank}_${year}`;
-          }
-          return { raw: s, bank, year, tab, qNum, rowNum };
-        };
-
-        box.innerHTML = `
-          <div class="space-y-6">
-            <!-- Summary KPI Strip -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div class="p-3 rounded-xl border border-red-200 bg-red-50/50">
-                <div class="text-[10px] font-bold uppercase text-red-600">Open Q-Reports</div>
-                <div class="text-xl font-black text-red-700">${openErrs.length}</div>
-              </div>
-              <div class="p-3 rounded-xl border border-indigo-200 bg-indigo-50/50">
-                <div class="text-[10px] font-bold uppercase text-indigo-600">Unreplied Msgs</div>
-                <div class="text-xl font-black text-indigo-700">${contacts.filter(m => !m.admin_reply).length}</div>
-              </div>
-              <div class="p-3 rounded-xl border border-amber-200 bg-amber-50/50">
-                <div class="text-[10px] font-bold uppercase text-amber-600">Suggestions</div>
-                <div class="text-xl font-black text-amber-700">${suggests.filter(m => !m.admin_reply).length}</div>
-              </div>
-              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
-                <div class="text-[10px] font-bold uppercase text-slate-500">Delete Requests</div>
-                <div class="text-xl font-black text-slate-800">${delReqs.filter(m => m.status === 'open' || !m.status).length}</div>
-              </div>
-            </div>
-
-            <!-- 1. Question Error Reports (Admin-Only Decoded Q_ID + Full Question Preview) -->
-            <div class="space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="font-extrabold text-sm text-red-600 flex items-center gap-1.5">⚑ Question Error Reports (${allErrs.length})</div>
-                <div class="flex gap-1">
-                  ${[['open', 'Open (' + openErrs.length + ')'], ['fixed', 'Resolved'], ['all', 'All']].map(([k, lbl]) => `
-                    <button type="button" data-repflt="${k}" class="adm-rep-flt px-2.5 py-1 rounded-lg text-[11px] font-bold border ${repFilter === k ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-200'}">${lbl}</button>
-                  `).join('')}
-                </div>
-              </div>
-              ${errRes.error ? `<div class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 font-bold">Could not load reports: ${esc(errRes.error.message)} — Run v2.8.0 SQL in Supabase.</div>` : ''}
-              <div class="space-y-3">
-                ${shownErrs.map(e => {
-                  const dec = decodeQidAdmin(e.q_id);
-                  const qObj = state.allQuestions.find(x => x.id === e.q_id);
-                  const st = e.status || 'open';
-                  const stBadge = st === 'fixed' ? 'bg-emerald-100 text-emerald-700' : st === 'dismissed' ? 'bg-slate-200 text-slate-600' : 'bg-red-100 text-red-700';
-                  return `
-                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-white space-y-2.5 shadow-sm">
-                      <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="px-2 py-0.5 rounded-md bg-slate-900 text-cyan-300 font-mono font-bold text-[11px]">${esc(dec.raw)}</span>
-                          ${dec.tab ? `<span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-[10.5px]">Bank: ${esc(dec.bank)} • Tab: ${esc(dec.tab)}${dec.rowNum ? ' • ' + esc(dec.rowNum) + ' (' + esc(dec.qNum) + ')' : ''}</span>` : ''}
-                          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${stBadge}">${esc(st)}</span>
-                        </div>
-                        <span class="text-[10.5px] text-slate-400">${e.user_name ? esc(e.user_name) + ' • ' : ''}${e.created_at ? new Date(e.created_at).toLocaleString() : ''}</span>
-                      </div>
-                      <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 text-slate-800 font-semibold">
-                        <span class="text-amber-700 font-extrabold">Student Note:</span> ${esc(e.note)}
-                      </div>
-                      ${qObj ? `
-                        <details class="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5">
-                          <summary class="cursor-pointer font-bold text-indigo-700 text-[11.5px]">Preview Question, Options &amp; Current Key (${esc(qObj.subject || qObj.exam)})</summary>
-                          <div class="mt-2 space-y-1.5 text-[11.5px] text-slate-800">
-                            <div class="font-semibold">${esc(qObj.q)}</div>
-                            ${Object.entries(qObj.opts || {}).filter(([,v]) => v).map(([k, v]) => `<div class="${String(qObj.ans)===k ? 'text-emerald-700 font-bold' : 'text-slate-600'}"><strong>${k}.</strong> ${esc(v)} ${String(qObj.ans)===k ? '✓' : ''}</div>`).join('')}
-                            <div class="pt-1 border-t border-slate-200"><strong>Key:</strong> <span class="text-emerald-700 font-extrabold">${esc(qObj.ans)}</span></div>
-                            <div class="text-slate-600"><strong>Exp:</strong> ${esc(qObj.exp || '-')}</div>
-                          </div>
-                        </details>` : `<div class="text-[11px] text-slate-400 italic">Question not currently cached in browser (check Sheet Tab: ${esc(dec.tab || dec.raw)}).</div>`}
-                      ${e.admin_note ? `<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold">Resolution Note: ${esc(e.admin_note)}</div>` : ''}
-                      ${st === 'open' ? `
-                        <div class="flex flex-wrap gap-2 pt-1">
-                          <input id="errFixNote-${e.id}" type="text" placeholder="Optional note for student (e.g., Answer key updated!)..." class="flex-1 min-w-[200px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
-                          <button type="button" data-fixerr="${e.id}" data-fixuid="${esc(e.user_id || '')}" data-fixqid="${esc(e.q_id || '')}" class="adm-fix-err px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">✓ Mark Fixed &amp; Notify</button>
-                          <button type="button" data-diserr="${e.id}" class="adm-dis-err px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold">Dismiss</button>
-                        </div>` : ''}
-                    </div>`;
-                }).join('') || '<div class="p-4 rounded-xl border border-slate-200 text-center text-slate-500">No question reports in this filter.</div>'}
-              </div>
-            </div>
-
-            <!-- 2. Direct Contact Messages (With Private Student Notification) -->
-            <div class="space-y-2">
-              <div class="font-extrabold text-sm">Direct Contact Messages (${contacts.length})</div>
-              <div class="space-y-2.5">
-                ${contacts.map(m => `
-                  <div class="p-3.5 rounded-xl border border-slate-200 space-y-2">
-                    <div class="flex flex-wrap justify-between gap-2">
-                      <span class="font-bold">${esc(m.user_name)} (${esc(m.user_email)})</span>
-                      <a href="mailto:${esc(m.user_email)}?subject=Calibra%20Support%20Reply" class="text-indigo-600 font-bold hover:underline">Reply via Gmail</a>
-                    </div>
-                    <div class="text-slate-800">${esc(m.message)}</div>
-                    ${m.admin_reply ? `<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold">Your Reply: ${esc(m.admin_reply)}</div>` : ''}
-                    <div class="flex gap-2">
-                      <input id="repInp-${m.id}" type="text" placeholder="Type private reply (notifies only this student)..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
-                      <button data-repmid="${m.id}" data-repuid="${esc(m.user_id || '')}" data-reptype="contact" class="adm-send-rep px-3 py-1.5 rounded-lg bg-teal-700 text-white font-bold">Send Reply</button>
-                    </div>
-                  </div>`).join('') || '<div class="text-slate-500">No direct messages yet.</div>'}
-              </div>
-            </div>
-
-            <!-- 3. Student Suggestions (Now With Private Reply + Student Notification!) -->
-            <div class="space-y-2">
-              <div class="font-extrabold text-sm">Student Suggestions (${suggests.length})</div>
-              <div class="space-y-2">
-                ${suggests.map(m => `
-                  <div class="p-3 rounded-xl border border-slate-200 space-y-2">
-                    <div class="font-bold">${esc(m.user_name || 'Student')} <span class="text-[10.5px] font-normal text-slate-400">${m.user_email ? '(' + esc(m.user_email) + ')' : ''}</span></div>
-                    <div class="text-slate-800">${esc(m.message)}</div>
-                    ${m.admin_reply ? `<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold">Your Reply: ${esc(m.admin_reply)}</div>` : ''}
-                    <div class="flex gap-2">
-                      <input id="repInp-${m.id}" type="text" placeholder="Reply to suggestion (notifies only this student)..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
-                      <button data-repmid="${m.id}" data-repuid="${esc(m.user_id || '')}" data-reptype="suggestion" class="adm-send-rep px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold">Reply</button>
-                    </div>
-                  </div>`).join('') || '<div class="text-slate-500">No suggestions yet.</div>'}
-              </div>
-            </div>
-
-            <!-- 4. Account Deletion Requests -->
-            <div class="space-y-2">
-              <div class="font-extrabold text-sm text-red-600">Account Deletion Requests (${delReqs.length})</div>
-              <div class="space-y-2">
-                ${delReqs.map(m => `
-                  <div class="p-3 rounded-xl border border-red-200 bg-red-50/40 flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <div class="font-bold">${esc(m.user_name)} (${esc(m.user_email)}) <span class="px-2 py-0.5 rounded bg-white text-[10px] font-bold uppercase">${esc(m.status)}</span></div>
-                      <div class="text-slate-700 mt-0.5">${esc(m.message)}</div>
-                    </div>
-                    ${m.status === 'open' ? `
-                      <div class="flex gap-1.5">
-                        <button data-deluid="${m.user_id}" data-delmid="${m.id}" class="adm-approve-del px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold">Approve &amp; Delete Data</button>
-                        <button data-rejmid="${m.id}" class="adm-reject-del px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 font-bold">Reject</button>
-                      </div>` : ''}
-                  </div>`).join('') || '<div class="text-slate-500">No pending deletion requests.</div>'}
-              </div>
-            </div>
-          </div>`;
-
-        box.querySelectorAll('.adm-rep-flt').forEach(b => b.addEventListener('click', () => {
-          state.adminRepFilter = b.dataset.repflt;
-          renderAdminTab();
-        }));
-        box.querySelectorAll('.adm-fix-err').forEach(b => b.addEventListener('click', async () => {
-          const eid = b.dataset.fixerr, uid = b.dataset.fixuid;
-          const noteEl = document.getElementById('errFixNote-' + eid);
-          const fixNote = (noteEl && noteEl.value.trim()) || 'Thank you for reporting! Our team reviewed and updated the question.';
-          let up = await sb.from('error_reports').update({ status: 'fixed', admin_note: fixNote, resolved_at: new Date().toISOString() }).eq('id', eid);
-          if (up.error) { showToast('Update failed: ' + up.error.message); return; }
-          if (uid) {
-            try {
-              await sb.from('notifications').insert({
-                user_id: uid,
-                notif_type: 'report_fixed',
-                title: 'Reported Question Fixed',
-                body: fixNote,
-                is_broadcast: false
-              });
-            } catch (err) {}
-          }
-          showToast('Marked Fixed & notified student!');
-          renderAdminTab();
-        }));
-        box.querySelectorAll('.adm-dis-err').forEach(b => b.addEventListener('click', async () => {
-          const { error } = await sb.from('error_reports').update({ status: 'dismissed', resolved_at: new Date().toISOString() }).eq('id', b.dataset.diserr);
-          if (error) showToast(error.message);
-          else { showToast('Report dismissed.'); renderAdminTab(); }
-        }));
-        box.querySelectorAll('.adm-send-rep').forEach(b => b.addEventListener('click', async () => {
-          const id = b.dataset.repmid, uid = b.dataset.repuid, rtype = b.dataset.reptype;
-          const val = document.getElementById('repInp-' + id).value.trim();
-          if (!val) return;
-          const { error } = await sb.from('user_messages').update({ admin_reply: val, status: 'replied', replied_at: new Date().toISOString() }).eq('id', id);
-          if (error) { showToast(error.message); return; }
-          if (uid) {
-            try {
-              await sb.from('notifications').insert({
-                user_id: uid,
-                notif_type: 'admin_reply',
-                title: rtype === 'suggestion' ? 'Reply to Your Suggestion' : 'Admin Support Reply',
-                body: val,
-                is_broadcast: false
-              });
-            } catch (err) {}
-          }
-          showToast('Private reply sent & student notified!');
-          renderAdminTab();
-        }));
-        box.querySelectorAll('.adm-approve-del').forEach(b => b.addEventListener('click', async () => {
-          const uid = b.dataset.deluid, mid = b.dataset.delmid;
-          if (!confirm('Permanently delete this student account, auth login, and all test data? The student will be logged out immediately.')) return;
-          b.disabled = true; b.textContent = 'Deleting...';
-          const { error } = await sb.rpc('admin_delete_student_data', { p_user_id: uid });
-          if (error) { b.disabled = false; b.textContent = 'Approve & Delete Data'; showToast('Delete RPC failed: ' + error.message); return; }
-          await sb.from('user_messages').update({ status: 'approved_deleted' }).eq('id', mid);
-          showToast('Student account permanently deleted & logged out!');
-          renderAdminTab();
-        }));
-        box.querySelectorAll('.adm-reject-del').forEach(b => b.addEventListener('click', async () => {
-          await sb.from('user_messages').update({ status: 'rejected' }).eq('id', b.dataset.rejmid);
-          showToast('Deletion request rejected.'); renderAdminTab();
-        }));
-      } else if (state.adminTab === 'broadcast') {
-        const { data: bcasts, error: bErr } = await sb.from('notifications').select('*').eq('is_broadcast', true).order('created_at', { ascending: false }).limit(25);
-        box.innerHTML = `
-          <div class="space-y-4 max-w-2xl">
-            <div>
-              <div class="font-extrabold text-sm">📢 Student Announcements (Broadcast to All Logged-in Students)</div>
-              <div class="text-slate-500">Post new exam papers, updates, or alerts — every logged-in student sees it in their 🔔 Bell icon.</div>
-            </div>
-            ${bErr ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-bold">Notifications table setup needed: ${esc(bErr.message)} — Run v2.8.0 SQL in Supabase.</div>` : ''}
-            <div class="p-3.5 rounded-2xl border border-slate-200 space-y-2.5 bg-slate-50/50">
-              <input id="bcastTitleInp" type="text" placeholder="Title (e.g., New GPAT 2017–2026 PYQs Added!)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold" />
-              <textarea id="bcastBodyInp" rows="3" placeholder="Write short announcement message for students..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"></textarea>
-              <button id="sendBcastBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-sm">Send Announcement to All Students</button>
-            </div>
-            <div class="space-y-2">
-              <div class="font-extrabold text-xs uppercase tracking-wider text-slate-500">Active Broadcasts (${(bcasts || []).length})</div>
-              ${(bcasts || []).map(n => `
-                <div class="p-3 rounded-xl border border-slate-200 flex items-start justify-between gap-3">
-                  <div>
-                    <div class="font-extrabold text-slate-900">${esc(n.title)}</div>
-                    <div class="text-slate-600 mt-0.5">${esc(n.body)}</div>
-                    <div class="text-[10px] text-slate-400 mt-1">${n.created_at ? new Date(n.created_at).toLocaleString() : ''}</div>
-                  </div>
-                  <button type="button" data-delbcast="${n.id}" class="adm-del-bcast px-2.5 py-1 rounded-lg bg-red-50 text-red-600 border border-red-200 font-bold shrink-0">Delete</button>
-                </div>`).join('') || '<div class="text-slate-500">No announcements posted yet.</div>'}
-            </div>
-          </div>`;
-        document.getElementById('sendBcastBtn').addEventListener('click', async () => {
-          const title = document.getElementById('bcastTitleInp').value.trim();
-          const body = document.getElementById('bcastBodyInp').value.trim();
-          if (!title || !body) { showToast('Enter both title and message.'); return; }
-          const { error } = await sb.from('notifications').insert({ user_id: null, notif_type: 'announcement', title, body, is_broadcast: true });
-          if (error) showToast('Failed: ' + error.message);
-          else { showToast('Announcement sent to all students!'); renderAdminTab(); }
-        });
-        box.querySelectorAll('.adm-del-bcast').forEach(b => b.addEventListener('click', async () => {
-          await sb.from('notifications').delete().eq('id', b.dataset.delbcast);
-          showToast('Announcement deleted.'); renderAdminTab();
-        }));
-      } else if (state.adminTab === 'cms') {
-        const c = state.appSettings;
-        box.innerHTML = `
-          <div class="space-y-4 max-w-2xl">
-            <div>
-              <div class="font-extrabold text-sm">App Control (CMS) — Edit Dashboard Live Without Code!</div>
-              <div class="text-slate-500">Change Weekly → Monthly, switch banner color, or toggle sections anytime in 1 click.</div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="font-bold text-slate-600 block mb-1">Banner Tag / Badge</label>
-                <input id="cmsBadge" value="${esc(c.banner_badge)}" placeholder="e.g., MONTHLY LIVE MOCK" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-              </div>
-              <div>
-                <label class="font-bold text-slate-600 block mb-1">Banner Color Theme</label>
-                <select id="cmsTheme" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold">
-                  <option value="teal_slate" ${c.banner_theme==='teal_slate'?'selected':''}>Deep Teal Slate (Recommended)</option>
-                  <option value="clean_emerald" ${c.banner_theme==='clean_emerald'?'selected':''}>Clean Light Emerald</option>
-                  <option value="midnight" ${c.banner_theme==='midnight'?'selected':''}>Minimal Midnight Slate</option>
-                  <option value="soft_indigo" ${c.banner_theme==='soft_indigo'?'selected':''}>Deep Indigo Slate</option>
-                </select>
-              </div>
-              <div class="sm:col-span-2">
-                <label class="font-bold text-slate-600 block mb-1">Banner Title</label>
-                <input id="cmsTitle" value="${esc(c.banner_title)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-              </div>
-              <div class="sm:col-span-2">
-                <label class="font-bold text-slate-600 block mb-1">Banner Subtitle</label>
-                <input id="cmsSub" value="${esc(c.banner_subtitle)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-              </div>
-              <div class="sm:col-span-2">
-                <label class="font-bold text-slate-600 block mb-1">Top Announcement Notice Bar (Leave blank to hide)</label>
-                <input id="cmsNotice" value="${esc(c.notice_text || '')}" placeholder="e.g., GPAT 2026 Official PYQs are now LIVE!" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-              </div>
-            </div>
-            <div class="flex flex-wrap gap-4 p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <label class="flex items-center gap-2 font-bold cursor-pointer"><input id="cmsShowLive" type="checkbox" class="accent-teal-700" ${c.show_live_tests!==false?'checked':''} /> Show Live Test Banner</label>
-              <label class="flex items-center gap-2 font-bold cursor-pointer"><input id="cmsShowCust" type="checkbox" class="accent-teal-700" ${c.show_custom_test!==false?'checked':''} /> Show Custom Test Card</label>
-            </div>
-            <button id="cmsSaveBtn" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold">Save &amp; Publish Changes Live</button>
-          </div>`;
-        document.getElementById('cmsSaveBtn').addEventListener('click', async () => {
-          const next = {
-            banner_badge: document.getElementById('cmsBadge').value.trim() || '24-HOUR LIVE TEST',
-            banner_theme: document.getElementById('cmsTheme').value,
-            banner_title: document.getElementById('cmsTitle').value.trim() || 'All-India Live Mock Series',
-            banner_subtitle: document.getElementById('cmsSub').value.trim(),
-            notice_text: document.getElementById('cmsNotice').value.trim(),
-            show_live_tests: document.getElementById('cmsShowLive').checked,
-            show_custom_test: document.getElementById('cmsShowCust').checked,
-            show_refer: true
-          };
-          state.appSettings = next;
-          try { localStorage.setItem('pe_v2_settings', JSON.stringify(next)); } catch (e) {}
-          if (sb) {
-            const { error } = await sb.from('app_settings').upsert({ id: 'main', config: next, updated_at: new Date().toISOString() }, { onConflict: 'id' });
-            if (error) { showToast('Saved locally (run Phase 2 SQL for cloud CMS): ' + error.message); }
-            else showToast('Dashboard settings published live for all students!');
-          }
-          updateHeaderUI(); renderCurrentTab();
-        });
-      }
-    }
-
-    async function syncSheetSources(sources) {
-      const log = document.getElementById('admSyncLog');
-      log.classList.remove('hidden');
-      log.textContent = 'Fetching tabs from Google Sheets...';
-      const batch = [];
-      for (const src of sources) {
-        let tabsToSync = Array.isArray(src.tabs) ? [...src.tabs] : [];
-        // Auto-discover any newly added ready tabs from the sheet's Overview tab (e.g., GPAT_2021, GPAT_2020, GPAT_2019...)
-        try {
-          const ovUrl = `https://docs.google.com/spreadsheets/d/${src.sheet_id}/gviz/tq?tqx=out:json&sheet=Overview`;
-          const ovRes = await fetch(ovUrl);
-          if (ovRes.ok) {
-            const ovTxt = await ovRes.text();
-            const ovJson = JSON.parse(ovTxt.substring(ovTxt.indexOf('{'), ovTxt.lastIndexOf('}') + 1));
-            const ovRows = (ovJson.table && ovJson.table.rows) || [];
-            ovRows.forEach(r => {
-              const cells = (r.c || []).map(x => (x && x.v !== null && x.v !== undefined) ? String(x.v).trim() : '');
-              const tabCell = cells.find(v => /^[A-Z]+_20\d\d(?:_[A-Za-z0-9_]+)?$/.test(v));
-              const hasQs = cells.some(v => /^\d+$/.test(v) && Number(v) > 0 && Number(v) < 1000);
-              if (tabCell && hasQs && !tabsToSync.includes(tabCell)) tabsToSync.push(tabCell);
-            });
-          }
-        } catch (e) {}
-        for (const tab of tabsToSync) {
-          try {
-            const url = `https://docs.google.com/spreadsheets/d/${src.sheet_id}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(tab)}`;
-            const res = await fetch(url);
-            const txt = await res.text();
-            const json = JSON.parse(txt.substring(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
-            const rows = (json.table && json.table.rows) || [];
-            rows.forEach(r => {
-              const c = (idx) => (r.c && r.c[idx] && r.c[idx].v !== null && r.c[idx].v !== undefined) ? String(r.c[idx].v).trim() : '';
-              const qId = c(0);
-              if (!qId || qId === 'Q_ID') return;
-              batch.push({
-                q_id: qId, exam: c(1).toUpperCase() || src.exam_group, year: Number(c(2)) || 2025,
-                test_type: c(3) || 'PYQ', test_number: Number(c(4)) || 1, section: c(5) || c(6) || 'General',
-                subject: c(6) || 'General', chapter: c(7) || 'Core', q_type: (c(8) || 'MCQ').toUpperCase(),
-                marks: Number(c(9)) || 1, neg_marks: Math.abs(Number(c(10))) || 0, question_text: c(11),
-                option_a: c(12) || null, option_b: c(13) || null, option_c: c(14) || null, option_d: c(15) || null,
-                correct_answer: c(16), nat_min: c(17) ? Number(c(17)) : null, nat_max: c(18) ? Number(c(18)) : null,
-                detailed_explanation: c(19) || '', source_type: c(20) || 'Official Verified PYQ',
-                official_key_status: c(21) || 'Final Key Verified',
-                sub_exam: c(22) || c(1).toUpperCase(), difficulty: c(23) || 'Medium', source_sheet_id: src.sheet_id,
-                ...(c(25) ? { image_url: c(25) } : {})
-              });
-            });
-          } catch (e) {}
-        }
-      }
-      if (!batch.length) {
-        log.textContent = '0 rows fetched. Make sure the Google Sheet is shared as "Anyone with the link -> Viewer".';
-        return;
-      }
-      // Deduplicate by q_id (later separate exam sheets override older starter master rows)
-      const dedupMap = new Map();
-      batch.forEach(row => dedupMap.set(row.q_id, row));
-      const cleanBatch = Array.from(dedupMap.values());
-      let error = null;
-      const chunkSize = 300;
-      for (let i = 0; i < cleanBatch.length; i += chunkSize) {
-        const chunk = cleanBatch.slice(i, i + chunkSize);
-        log.textContent = `Syncing ${Math.min(i + chunk.length, cleanBatch.length)} / ${cleanBatch.length} questions...`;
-        let res = await sb.from('questions').upsert(chunk, { onConflict: 'q_id' });
-        if (res.error && /image_url/i.test(res.error.message || '')) {
-          const stripped = chunk.map(({ image_url, ...rest }) => rest);
-          res = await sb.from('questions').upsert(stripped, { onConflict: 'q_id' });
-        }
-        if (res.error) { error = res.error; break; }
-      }
-      if (error) log.textContent = 'Sync Error: ' + error.message;
-      else {
-        try { sessionStorage.removeItem('cal_v260_qs_cache'); sessionStorage.removeItem('cal_v260_qs_cache'); } catch (e) {}
-        log.textContent = `SUCCESS! Synced ${cleanBatch.length} unique verified questions into Calibra Live DB!`;
-        await loadCloudData();
-        renderCurrentTab();
-      }
-    }
-
-    // =========================================================================
     // 14. GLOBAL EVENT WIRING, CALCULATOR & PWA INSTALL
     // =========================================================================
     function initEvents() {
@@ -6507,15 +5921,12 @@
         }
         switchTab('home');
       });
-      document.getElementById('topAdminBtn').addEventListener('click', openAdminModal);
       document.getElementById('topAuthBtn').addEventListener('click', () => {
         if (state.user) switchTab('profile');
         else openAuthModal('signin');
       });
       document.getElementById('closeAuthModalBtn').addEventListener('click', () => document.getElementById('authModal').classList.add('hidden'));
       document.getElementById('closeGenericModalBtn').addEventListener('click', () => document.getElementById('genericModal').classList.add('hidden'));
-      document.getElementById('closeAdminModalBtn').addEventListener('click', () => document.getElementById('adminModal').classList.add('hidden'));
-      document.querySelectorAll('.adm-tab').forEach(b => b.addEventListener('click', () => { state.adminTab = b.dataset.admtab; renderAdminTab(); }));
 
       // Auth v2.4: Light-theme tabs, Google/FB OAuth, 2-box strong PW, RPC email checks, Wrong-PW OTP screen, 30-min lockout
       bindInlineFields(document.getElementById('authModal'));
@@ -6995,7 +6406,7 @@
             return;
           }
           const consentAt = new Date().toISOString();
-          const res = await calWithTimeout(sb.auth.signUp({ email, password, options: { data: { full_name, username, mobile, consent_accepted_at: consentAt, consent_version: 'v2.8.2' } } }), 15000, 'Create Account');
+          const res = await calWithTimeout(sb.auth.signUp({ email, password, options: { data: { full_name, username, mobile, consent_accepted_at: consentAt, consent_version: 'v2.9.0' } } }), 15000, 'Create Account');
             signUpData = res.data; error = res.error;
           } finally {
             btn.disabled = false;
@@ -8079,7 +7490,7 @@
         return;
       }
       // Priority 3: Topmost open modal
-      const modals = ['cropModal','editProfileModal','cbtExitModal','resumeExamModal','gateResetModal','deleteAccModal','adminModal','submitModal','genericModal','sciCalcModal','authModal'];
+      const modals = ['cropModal','editProfileModal','cbtExitModal','resumeExamModal','gateResetModal','deleteAccModal','submitModal','genericModal','sciCalcModal','authModal'];
       for (const id of modals) {
         const el = document.getElementById(id);
         if (el && !el.classList.contains('hidden')) {
@@ -9445,7 +8856,7 @@
         if (cbt && !cbt.classList.contains('hidden')) return true;
         const ana = document.getElementById('analysisScreen');
         if (ana && !ana.classList.contains('hidden')) return true;
-        const modals = ['adminModal','notifModal','genericModal','authModal','editProfileModal','streamPickerModal','cropModal','deleteAccModal','cbtExitModal','resumeExamModal','submitModal','contactModal','suggestModal','chgPwdModal'];
+        const modals = ['notifModal','genericModal','authModal','editProfileModal','streamPickerModal','cropModal','deleteAccModal','cbtExitModal','resumeExamModal','submitModal','contactModal','suggestModal','chgPwdModal'];
         for (const id of modals) {
           const el = document.getElementById(id);
           if (el && !el.classList.contains('hidden')) return true;
@@ -9490,16 +8901,6 @@
       let _myNotifs = [];
       const SEEN_BCAST_KEY = 'cal_seen_bcast_ts';
 
-      window.updateAdminBadgeCount = (count) => {
-        const b1 = document.getElementById('topAdminBadge');
-        const b2 = document.getElementById('admInboxTabBadge');
-        [b1, b2].forEach(el => {
-          if (!el) return;
-          if (count > 0) { el.textContent = count > 99 ? '99+' : String(count); el.classList.remove('hidden'); }
-          else { el.classList.add('hidden'); }
-        });
-      };
-
       const renderNotifBadge = () => {
         const btn = document.getElementById('topNotifBtn');
         const badge = document.getElementById('topNotifBadge');
@@ -9527,22 +8928,6 @@
           if (!error && Array.isArray(data)) _myNotifs = data;
         } catch (e) {}
         renderNotifBadge();
-
-        // Also fetch Admin unread count asynchronously if Admin
-        if (typeof isAdmin === 'function' && isAdmin()) {
-          try {
-            const [eRes, mRes] = await Promise.all([
-              sb.from('error_reports').select('id,status').limit(100),
-              sb.from('user_messages').select('id,msg_type,status,admin_reply').limit(100)
-            ]);
-            const openE = (eRes.data || []).filter(x => !x.status || x.status === 'open').length;
-            const openM = (mRes.data || []).filter(m =>
-              (m.msg_type === 'delete_request' && (!m.status || m.status === 'open')) ||
-              ((m.msg_type === 'contact' || m.msg_type === 'suggestion') && !m.admin_reply)
-            ).length;
-            window.updateAdminBadgeCount(openE + openM);
-          } catch (e) {}
-        }
       };
 
       const renderNotifModal = () => {
@@ -9594,22 +8979,13 @@
       if (notifModalEl) notifModalEl.addEventListener('click', (e) => { if (e.target === notifModalEl) notifModalEl.classList.add('hidden'); });
       if (markReadBtn) markReadBtn.addEventListener('click', () => { markAllRead(); showToast('All notifications marked read'); });
 
-      // Open Alerts & Reports tab automatically if Admin has unread alerts!
-      const topAdmBtn = document.getElementById('topAdminBtn');
-      if (topAdmBtn) {
-        topAdmBtn.addEventListener('click', () => {
-          const b = document.getElementById('topAdminBadge');
-          if (b && !b.classList.contains('hidden')) { state.adminTab = 'inbox'; renderAdminTab(); }
-        });
-      }
-
       // Hook into header updates & initial boot cleanly (non-blocking)
       setTimeout(() => { window.loadUserNotifications(); }, 900);
       setInterval(() => { if (state.user && document.visibilityState === 'visible') window.loadUserNotifications(); }, 90000);
     })();
   
     // =========================================================================
-    // LEGAL & COMPLIANCE MODAL CONTROLLER (v2.8.2 — DPDP / Consumer / Takedown)
+    // LEGAL & COMPLIANCE MODAL CONTROLLER (v2.9.0 — DPDP / Consumer / Takedown)
     // =========================================================================
     const LEGAL_DOCS = {
       privacy: {

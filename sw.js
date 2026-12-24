@@ -1,4 +1,4 @@
-const CACHE = 'calibra-v282.8.0';
+const CACHE = 'calibra-v290.8.0';
 const IMG_CACHE = 'calibra-q-imgs-v1';
 const SHELL = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/favicon.png'];
 

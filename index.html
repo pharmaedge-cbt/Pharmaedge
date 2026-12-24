@@ -981,12 +981,9 @@
   <!-- TOP APP BAR (Hidden during CBT Exam) -->
   <header id="mainHeader" class="sticky top-0 z-30 pe-card border-b shadow-sm">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
-      <button id="brandHomeBtn" class="flex items-center gap-2.5 text-left">
-        <img src="icon-192.png" alt="Calibra" class="w-10 h-10 rounded-xl shadow-sm object-cover shrink-0" />
-        <div>
-          <div class="font-extrabold text-base tracking-tight leading-none flex items-center gap-1.5">Calibra <span class="hidden sm:inline text-[10px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded-md">Accuracy First. Rank Next.</span></div>
-          <div id="headerStreamTag" role="button" tabindex="0" title="Tap to switch Exam Stream" class="text-[11px] text-slate-500 font-medium mt-0.5 inline-flex items-center gap-1 cursor-pointer hover:text-indigo-600 transition">Pharmacy • Official CBT</div>
-        </div>
+      <button id="brandHomeBtn" class="flex items-center gap-2 text-left shrink-0 whitespace-nowrap">
+        <img src="icon-192.png" alt="Calibra" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-sm object-cover shrink-0" />
+        <span class="font-extrabold text-base sm:text-lg tracking-tight leading-none whitespace-nowrap">Calibra</span>
       </button>
 
       <!-- Desktop/Tablet Top Nav (visible md+) -->
@@ -3203,7 +3200,7 @@
     }
     function updateHeaderUI() {
       if (window.loadUserNotifications) setTimeout(() => window.loadUserNotifications(), 150);
-      document.getElementById('headerStreamTag').textContent = state.streams.join(' • ') + ' ▾';
+      const _hst = document.getElementById('headerStreamTag'); if (_hst) _hst.textContent = state.streams.join(' • ') + ' ▾';
       const admBtn = document.getElementById('topAdminBtn');
       const authLabel = document.getElementById('topAuthLabel');
       const avImg = document.getElementById('topAuthAvatar');
@@ -3360,10 +3357,10 @@
         <!-- Active Streams Strip -->
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 flex-wrap">
-            ${state.streams.map(st => `<span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold">${esc(st)}</span>`).join('')}
+            ${state.streams.map(st => `<span class="px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 text-xs font-bold whitespace-nowrap">${esc(st)}</span>`).join('')}
           </div>
-          <button id="homeEditStreamsBtn" class="text-xs font-bold text-teal-700 flex items-center gap-1 hover:underline">
-            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Change Stream
+          <button id="homeEditStreamsBtn" class="text-xs font-bold text-teal-700 dark:text-teal-400 flex items-center gap-1.5 hover:underline shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200/70 dark:border-teal-800/60">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 shrink-0"></i> Change Stream
           </button>
         </div>
 
@@ -4465,8 +4462,76 @@
         },
         leaderboard, qStats, solSection: 'ALL', topicSection: Object.keys(secStats)[0] || ''
       };
-      document.getElementById('analysisView').classList.remove('hidden'); pushNavState('view:analysis');
-      renderAnalysisView();
+      try {
+        const localAtt = {
+          exam_code: c.examCode,
+          test_label: c.label,
+          test_key: c.testKey,
+          live_test_id: c.liveTestId,
+          net_score: netScore,
+          max_marks: maxMarks,
+          correct_count: correct,
+          wrong_count: wrong,
+          unattempted_count: skipped,
+          accuracy,
+          time_taken_sec: timeTakenSec,
+          section_summary: secStats,
+          question_responses: items.map(it => ({ q_id:it.q.id, sec:it.q.section || 'General', chosen:it.chosen, state:it.state, marks:it.marks, timeSec:it.timeSec })),
+          created_at: new Date().toISOString()
+        };
+        if (!Array.isArray(state.attemptsHistory)) state.attemptsHistory = [];
+        state.attemptsHistory.unshift(localAtt);
+      } catch (e) {}
+
+      document.getElementById('mainHeader').classList.remove('hidden');
+      document.getElementById('mainContent').classList.remove('hidden');
+      document.getElementById('bottomNav').classList.remove('hidden');
+      renderCurrentTab();
+      const gm = document.getElementById('genericModal');
+      document.getElementById('genModalTitle').textContent = 'Test Submitted!';
+      document.getElementById('genModalBody').innerHTML = `
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white text-center">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">${esc(c.label)}</div>
+            <div class="text-4xl font-black mt-1.5">${netScore} <span class="text-base font-bold text-slate-300">/ ${maxMarks}</span></div>
+            <div class="text-xs text-slate-300 mt-1">Accuracy: <span class="font-extrabold text-emerald-400">${accuracy}%</span> • Time: ${fmtTime(timeTakenSec)}</div>
+            <div class="grid grid-cols-3 gap-2 mt-3.5 text-xs">
+              <div class="py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30"><div class="font-black text-emerald-300 text-base">${correct}</div><div class="text-[10px] text-emerald-100">Correct</div></div>
+              <div class="py-2 rounded-xl bg-rose-500/15 border border-rose-400/30"><div class="font-black text-rose-300 text-base">${wrong}</div><div class="text-[10px] text-rose-100">Wrong</div></div>
+              <div class="py-2 rounded-xl bg-slate-500/20 border border-slate-400/30"><div class="font-black text-slate-200 text-base">${skipped}</div><div class="text-[10px] text-slate-300">Skipped</div></div>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <button id="postSubViewAnaBtn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition">
+              <i data-lucide="bar-chart-3" class="w-4 h-4"></i> View Full Analysis &amp; Solutions
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="postSubShareBtn" class="py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Story Scorecard
+              </button>
+              <button id="postSubBackBtn" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-extrabold transition">
+                Back to Tests
+              </button>
+            </div>
+          </div>
+        </div>`;
+      gm.classList.remove('hidden');
+      refreshIcons();
+      document.getElementById('postSubViewAnaBtn').addEventListener('click', () => {
+        gm.classList.add('hidden');
+        document.getElementById('mainHeader').classList.add('hidden');
+        document.getElementById('mainContent').classList.add('hidden');
+        document.getElementById('bottomNav').classList.add('hidden');
+        document.getElementById('analysisView').classList.remove('hidden');
+        pushNavState('view:analysis');
+        renderAnalysisView();
+      });
+      document.getElementById('postSubShareBtn').addEventListener('click', () => {
+        downloadRankCardPng();
+      });
+      document.getElementById('postSubBackBtn').addEventListener('click', () => {
+        gm.classList.add('hidden');
+      });
     }
 
     // =========================================================================
@@ -4720,7 +4785,7 @@
       }));
 
       const senderFull = (p && p.full_name) ? p.full_name.trim() : '';
-      const refShareUrl = 'https://pharmaedge.pharmaedge.workers.dev/' + (senderFull ? '?by=' + encodeURIComponent(senderFull) : '');
+      const refShareUrl = 'https://calibraexams.pages.dev/' + (senderFull ? '?by=' + encodeURIComponent(senderFull) : '');
       const refPreviewEl = document.getElementById('refLinkPreview');
       if (refPreviewEl) refPreviewEl.textContent = refShareUrl.replace(/^https?:\/\//, '');
       const refShareMsg = `${senderFull ? senderFull + ' invited you to' : 'Join'} Calibra — Calibrate Your Prep. Crack the Exam! Official CBT Mocks, Verified PYQs & Aptitude Practice:`;
@@ -4811,10 +4876,60 @@
     // =========================================================================
     // 11. PRE-EXAM NTA INSTRUCTIONS + REAL CBT ENGINE
     // =========================================================================
-    function prepareCbtLaunch(examCode, label, testKey, questions, liveTestId, customMins) {
+    function findExistingAttemptForKey(testKey) {
+      if (!testKey || !Array.isArray(state.attemptsHistory)) return null;
+      return state.attemptsHistory.find(a => a && a.test_key === testKey) || null;
+    }
+
+    function openAttemptedChoiceModal(att, launchCfg) {
+      const m = document.getElementById('genericModal');
+      const net = att.net_score != null ? att.net_score : 0;
+      const mx = att.max_marks || 100;
+      const acc = att.accuracy != null ? att.accuracy : 0;
+      const dt = att.created_at ? new Date(att.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : 'Recent';
+      document.getElementById('genModalTitle').textContent = 'Already Attempted';
+      document.getElementById('genModalBody').innerHTML = `
+        <div class="space-y-4">
+          <div class="p-3.5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-800/60">
+            <div class="text-xs font-extrabold text-indigo-950 dark:text-indigo-200">${esc(launchCfg.label)}</div>
+            <div class="mt-2 flex flex-wrap items-center gap-3 text-xs font-bold text-slate-600 dark:text-slate-300">
+              <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-indigo-700 dark:text-indigo-300">Score: ${net} / ${mx}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-emerald-700 dark:text-emerald-300">Accuracy: ${acc}%</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">Attempted ${esc(dt)}</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="attChoiceViewBtn" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition">
+              <i data-lucide="bar-chart-3" class="w-4 h-4"></i> View Analysis &amp; Solutions
+            </button>
+            <button id="attChoiceReattBtn" class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-extrabold flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700 transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Re-Attempt Test
+            </button>
+          </div>
+        </div>`;
+      m.classList.remove('hidden');
+      refreshIcons();
+      document.getElementById('attChoiceViewBtn').addEventListener('click', () => {
+        m.classList.add('hidden');
+        openPastAttempt(att);
+      });
+      document.getElementById('attChoiceReattBtn').addEventListener('click', () => {
+        m.classList.add('hidden');
+        showInstructionsScreen(launchCfg);
+      });
+    }
+
+    function prepareCbtLaunch(examCode, label, testKey, questions, liveTestId, customMins, forceFresh) {
       if (!questions || !questions.length) { showToast('No questions available yet.'); return; }
-      // Real GATE XL CBT behavior: show ALL compulsory + optional sections inside the exam directly (no pre-exam section lock).
-      showInstructionsScreen({ examCode, label, testKey, questions, liveTestId, customMins });
+      const cfg = { examCode, label, testKey, questions, liveTestId, customMins };
+      if (!forceFresh && !liveTestId) {
+        const prev = findExistingAttemptForKey(testKey);
+        if (prev) {
+          openAttemptedChoiceModal(prev, cfg);
+          return;
+        }
+      }
+      showInstructionsScreen(cfg);
     }
 
     function showInstructionsScreen(cfg) {
@@ -7097,8 +7212,16 @@
           };
           let res = await sb.from('error_reports').insert(fullPayload);
           if (res.error && /column|schema/i.test(res.error.message || '')) {
-            // Backward-compatible fallback if v2.8 SQL columns not added yet
-            res = await sb.from('error_reports').insert({ q_id: q.id, user_id: state.user ? state.user.id : null, note: finalNote });
+            const fallbacks = [
+              { q_id: q.id, user_id: state.user ? state.user.id : null, note: finalNote },
+              { q_id: q.id, user_id: state.user ? state.user.id : null, reason: finalNote },
+              { q_id: q.id, user_id: state.user ? state.user.id : null, description: finalNote },
+              { q_id: q.id, user_id: state.user ? state.user.id : null, message: finalNote }
+            ];
+            for (const fb of fallbacks) {
+              res = await sb.from('error_reports').insert(fb);
+              if (!res.error) break;
+            }
           }
           if (res.error) {
             btn.disabled = false; btn.textContent = 'Submit Report';
@@ -7277,26 +7400,200 @@
       });
     }
 
-    function downloadRankCardPng() {
-      const r = state.analysis.result;
+    async function downloadRankCardPng() {
+      const r = state.analysis && state.analysis.result;
       if (!r) return;
+      const W = 1080, H = 1920;
       const cv = document.createElement('canvas');
-      cv.width = 900; cv.height = 480;
+      cv.width = W; cv.height = H;
       const ctx = cv.getContext('2d');
-      ctx.fillStyle = '#4F46E5'; ctx.fillRect(0, 0, 900, 480);
-      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(36, 36, 828, 408);
-      ctx.fillStyle = '#4F46E5'; ctx.font = 'bold 28px Inter, sans-serif'; ctx.fillText('Calibra Official Scorecard', 70, 95);
-      ctx.fillStyle = '#0F172A'; ctx.font = 'bold 24px Inter, sans-serif'; ctx.fillText(r.label.slice(0, 48), 70, 140);
-      ctx.fillStyle = '#64748B'; ctx.font = '18px Inter, sans-serif'; ctx.fillText(`Candidate: ${(state.profile && state.profile.full_name) || 'Student'} • Accuracy: ${r.accuracy}% • Time: ${fmtTime(r.timeTakenSec)}`, 70, 178);
-      ctx.fillStyle = '#EEF2FF'; ctx.fillRect(70, 215, 760, 140);
-      ctx.fillStyle = '#4F46E5'; ctx.font = 'bold 54px Inter, sans-serif'; ctx.fillText(`${r.netScore} / ${r.maxMarks}`, 105, 300);
-      ctx.fillStyle = '#0F172A'; ctx.font = 'bold 22px Inter, sans-serif'; ctx.fillText(`✓ ${r.correct} Correct   ✗ ${r.wrong} Wrong   — ${r.skipped} Skipped`, 420, 295);
-      ctx.fillStyle = '#64748B'; ctx.font = '16px Inter, sans-serif'; ctx.fillText('Practice free official PYQs & Real CBT Mocks at pharmaedge.pharmaedge.workers.dev', 70, 405);
+
+      const rr = (x, y, w, h, rad) => {
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      };
+
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#070D1F');
+      bg.addColorStop(0.5, '#0B1533');
+      bg.addColorStop(1, '#101C42');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const g1 = ctx.createRadialGradient(180, 260, 20, 180, 260, 480);
+      g1.addColorStop(0, 'rgba(34, 211, 238, 0.22)');
+      g1.addColorStop(1, 'rgba(34, 211, 238, 0)');
+      ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+
+      const g2 = ctx.createRadialGradient(920, 1480, 20, 920, 1480, 520);
+      g2.addColorStop(0, 'rgba(139, 92, 246, 0.26)');
+      g2.addColorStop(1, 'rgba(139, 92, 246, 0)');
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      rr(80, 110, 920, 130, 32);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(155, 175);
+      const emGrad = ctx.createLinearGradient(-34, -34, 34, 34);
+      emGrad.addColorStop(0, '#22D3EE');
+      emGrad.addColorStop(1, '#818CF8');
+      ctx.strokeStyle = emGrad;
+      ctx.lineWidth = 12;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(0, 0, 30, 0.55, Math.PI * 2 - 0.55);
+      ctx.stroke();
+      ctx.fillStyle = '#22D3EE';
+      ctx.beginPath();
+      ctx.arc(32, 0, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 44px Inter, system-ui, sans-serif';
+      ctx.fillText('Calibra Exams', 218, 172);
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 24px Inter, system-ui, sans-serif';
+      ctx.fillText('Calibrate Your Prep. Crack the Exam.', 218, 212);
+
+      const pctVal = Math.max(0, Math.min(100, Number(r.pct) || 0));
+      const tier = pctVal >= 75 ? { text: 'ELITE PERFORMER', c1: '#10B981', c2: '#059669' }
+        : pctVal >= 50 ? { text: 'STRONG CONTENDER', c1: '#38BDF8', c2: '#6366F1' }
+        : { text: 'KEEP CALIBRATING', c1: '#F59E0B', c2: '#EA580C' };
+
+      rr(315, 290, 450, 66, 33);
+      const pillG = ctx.createLinearGradient(315, 290, 765, 356);
+      pillG.addColorStop(0, tier.c1); pillG.addColorStop(1, tier.c2);
+      ctx.fillStyle = pillG;
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 26px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(tier.text, W / 2, 333);
+
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '800 48px Inter, system-ui, sans-serif';
+      const titleLines = [];
+      const words = String(r.label || 'Official Mock Test').split(' ');
+      let cur = '';
+      for (const w of words) {
+        if ((cur + ' ' + w).trim().length > 26 && cur) { titleLines.push(cur); cur = w; }
+        else cur = (cur + ' ' + w).trim();
+      }
+      if (cur) titleLines.push(cur);
+      titleLines.slice(0, 2).forEach((ln, i) => ctx.fillText(ln, W / 2, 440 + i * 60));
+
+      const candName = (state.profile && (state.profile.full_name || state.profile.username)) || 'Aspirant';
+      const dateStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 28px Inter, system-ui, sans-serif';
+      ctx.fillText(`${candName}  •  ${dateStr}`, W / 2, 565);
+
+      const cx = W / 2, cy = 860, rad = 220;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 28;
+      ctx.stroke();
+
+      const ringGrad = ctx.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad);
+      ringGrad.addColorStop(0, '#22D3EE');
+      ringGrad.addColorStop(0.5, '#6366F1');
+      ringGrad.addColorStop(1, '#A855F7');
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * Math.max(0.04, pctVal / 100)));
+      ctx.strokeStyle = ringGrad;
+      ctx.lineWidth = 28;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '700 26px Inter, system-ui, sans-serif';
+      ctx.fillText('NET SCORE', cx, cy - 68);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 92px Inter, system-ui, sans-serif';
+      ctx.fillText(`${r.netScore}`, cx, cy + 28);
+
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = '700 34px Inter, system-ui, sans-serif';
+      ctx.fillText(`out of ${r.maxMarks}  (${pctVal}%)`, cx, cy + 92);
+
+      const cards = [
+        { label: 'CORRECT', val: String(r.correct), col: '#34D399', bg: 'rgba(16, 185, 129, 0.12)', bd: 'rgba(52, 211, 153, 0.35)' },
+        { label: 'WRONG', val: String(r.wrong), col: '#FB7185', bg: 'rgba(244, 63, 94, 0.12)', bd: 'rgba(251, 113, 133, 0.35)' },
+        { label: 'ACCURACY', val: `${r.accuracy}%`, col: '#38BDF8', bg: 'rgba(56, 189, 248, 0.12)', bd: 'rgba(56, 189, 248, 0.35)' },
+        { label: 'TIME TAKEN', val: fmtTime(r.timeTakenSec), col: '#C084FC', bg: 'rgba(192, 132, 252, 0.12)', bd: 'rgba(192, 132, 252, 0.35)' }
+      ];
+      cards.forEach((c, idx) => {
+        const colIdx = idx % 2, rowIdx = Math.floor(idx / 2);
+        const x = 90 + colIdx * 465;
+        const y = 1170 + rowIdx * 215;
+        rr(x, y, 435, 185, 32);
+        ctx.fillStyle = c.bg; ctx.fill();
+        ctx.strokeStyle = c.bd; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '700 24px Inter, system-ui, sans-serif';
+        ctx.fillText(c.label, x + 217, y + 66);
+        ctx.fillStyle = c.col;
+        ctx.font = '900 62px Inter, system-ui, sans-serif';
+        ctx.fillText(c.val, x + 217, y + 142);
+      });
+
+      rr(90, 1645, 900, 175, 32);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '700 28px Inter, system-ui, sans-serif';
+      ctx.fillText('Free Mock Tests & Verified PYQs • GATE • GPAT • DI • Pharmacist', W / 2, 1715);
+      ctx.fillStyle = '#22D3EE';
+      ctx.font = '800 36px Inter, system-ui, sans-serif';
+      ctx.fillText('calibraexams.pages.dev', W / 2, 1775);
+
+      ctx.textAlign = 'left';
+
+      try {
+        const blob = await new Promise(resolve => cv.toBlob(resolve, 'image/png'));
+        if (blob && navigator.canShare && navigator.share) {
+          const file = new File([blob], `Calibra_Story_Scorecard_${Date.now()}.png`, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: 'My Calibra Exams Scorecard',
+              text: `Scored ${r.netScore}/${r.maxMarks} (${r.accuracy}% accuracy) on ${r.label} — Calibra Exams (calibraexams.pages.dev)`
+            });
+            showToast('Scorecard ready to share!');
+            return;
+          }
+        }
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+
       const a = document.createElement('a');
       a.href = cv.toDataURL('image/png');
-      a.download = `Calibra_Scorecard_${Date.now()}.png`;
+      a.download = `Calibra_Story_Scorecard_${Date.now()}.png`;
       a.click();
-      showToast('Scorecard PNG downloaded!');
+      showToast('HD Story Scorecard saved! Ready for Status/Story.');
     }
 
     // Account Deletion Modal Events
@@ -8323,35 +8620,56 @@
               try { if (sessionStorage.getItem('cal_sp_nudged') === '1') return; } catch (e) {}
               let taps = 0;
               let fired = false;
+              let sx = 0, sy = 0;
               const fireNudge = () => {
                 if (fired) return;
                 try {
                   if (localStorage.getItem('pe_v2_stream_chosen') === '1') return;
                   if (sessionStorage.getItem('cal_sp_nudged') === '1') return;
-                  sessionStorage.setItem('cal_sp_nudged', '1');
                 } catch (e) {}
-                // Don't interrupt if another modal or live test is open
                 const authOpen = !document.getElementById('authModal')?.classList.contains('hidden');
                 const cbtOpen = !!(state.cbt && state.cbt.active);
                 if (authOpen || cbtOpen) return;
+                try { sessionStorage.setItem('cal_sp_nudged', '1'); } catch (e) {}
                 fired = true;
                 cleanup();
-                if (window.openStreamPickerModal) window.openStreamPickerModal();
+                setTimeout(() => {
+                  if (window.openStreamPickerModal) window.openStreamPickerModal();
+                }, 140);
               };
-              const onScroll = () => { if (window.scrollY >= 320) fireNudge(); };
+              const onScroll = () => { if (window.scrollY >= 90) fireNudge(); };
+              const onTouchStart = (ev) => {
+                if (ev.touches && ev.touches.length === 1) {
+                  sx = ev.touches[0].clientX; sy = ev.touches[0].clientY;
+                }
+              };
+              const onTouchEnd = (ev) => {
+                if (!ev.changedTouches || !ev.changedTouches.length) return;
+                const dx = Math.abs(ev.changedTouches[0].clientX - sx);
+                const dy = Math.abs(ev.changedTouches[0].clientY - sy);
+                if (dx >= 45 || dy >= 55) fireNudge();
+              };
               const onExploreClick = (ev) => {
                 if (!ev.target || !ev.target.closest) return;
                 if (ev.target.closest('#mainHeader, #pwaInstallBanner, #authModal, #streamPickerModal')) return;
-                if (ev.target.closest('button, a, .pe-card, .nav-item, .desk-nav')) {
+                if (ev.target.closest('.nav-item, .desk-nav')) {
+                  fireNudge();
+                  return;
+                }
+                if (ev.target.closest('button, a, .pe-card')) {
                   taps += 1;
-                  if (taps >= 3) fireNudge();
+                  if (taps >= 2) fireNudge();
                 }
               };
               const cleanup = () => {
                 window.removeEventListener('scroll', onScroll);
+                window.removeEventListener('touchstart', onTouchStart);
+                window.removeEventListener('touchend', onTouchEnd);
                 document.removeEventListener('click', onExploreClick, true);
               };
               window.addEventListener('scroll', onScroll, { passive: true });
+              window.addEventListener('touchstart', onTouchStart, { passive: true });
+              window.addEventListener('touchend', onTouchEnd, { passive: true });
               document.addEventListener('click', onExploreClick, true);
             };
             armSmartStreamNudge();
@@ -8720,7 +9038,7 @@
       const resps = Array.isArray(att.question_responses) ? att.question_responses : [];
       const qs = resps.map(r => state.allQuestions.find(x => x.id === r.q_id)).filter(Boolean);
       if (!qs.length) { showToast('Questions for this attempt are no longer loaded.'); return; }
-      prepareCbtLaunch(att.exam_code || 'GPAT', att.test_label || 'Re-Attempt Test', att.test_key || ('REATT::' + Date.now()), qs, null);
+      prepareCbtLaunch(att.exam_code || 'GPAT', att.test_label || 'Re-Attempt Test', att.test_key || ('REATT::' + Date.now()), qs, null, null, true);
     };
     window.deletePastAttempt = async function(idx) {
       const att = state.attemptsHistory[idx];

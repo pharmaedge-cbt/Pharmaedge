@@ -674,7 +674,7 @@
     }
 
 
-    /* === CALIBRA v2.7.0 COMPLETE DARK/LIGHT MODE AUDIT & NATIVE SELECT POLISH === */
+    /* === CALIBRA v2.8.0 COMPLETE DARK/LIGHT MODE AUDIT & NATIVE SELECT POLISH === */
     :root { color-scheme: light; }
     html.dark { color-scheme: dark; }
 
@@ -782,7 +782,7 @@
     html.dark .cal-sr-kind-topic { background: rgba(45, 212, 191, 0.16); color: #5EEAD4; }
 
 
-    /* === v2.7.0 YOUTUBE-STYLE SHIMMER SKELETON & CROSS-DEVICE POLISH === */
+    /* === v2.8.0 YOUTUBE-STYLE SHIMMER SKELETON & CROSS-DEVICE POLISH === */
     @keyframes calShimmer {
       0% { background-position: -400px 0; }
       100% { background-position: 400px 0; }
@@ -840,6 +840,50 @@
     #pwaInstallBanner:not(.hidden) {
       animation: calSlideDown 240ms cubic-bezier(0.16, 1, 0.3, 1);
     }
+
+    /* === CALIBRA v2.8.0: PROFILE DARK MODE, ADMIN DARK MODE, SWIPE ANIMATIONS & NOTIF BELL === */
+    html.dark .cal-prof-hero {
+      background: linear-gradient(135deg, #0F172A 0%, #16203A 55%, #1B1842 100%) !important;
+      border-bottom: 1px solid rgba(129, 140, 248, 0.18) !important;
+    }
+    html.dark .cal-prof-stream-box {
+      background: linear-gradient(135deg, #111827 0%, #172036 60%, #1E293B 100%) !important;
+      border-color: rgba(129, 140, 248, 0.28) !important;
+    }
+    html.dark .bg-white\/80, html.dark .bg-white\/90, html.dark .bg-white\/95 {
+      background-color: rgba(30, 41, 59, 0.88) !important;
+    }
+    html.dark .cal-prof-ring-track { stroke: #334155 !important; }
+    html.dark #adminModal .pe-card { background-color: #0F172A !important; border-color: #1E293B !important; }
+    html.dark #adminModal .adm-tab-bar { background-color: #111827 !important; border-color: #1E293B !important; }
+    html.dark #adminModal .adm-tab:not(.bg-indigo-600) {
+      background-color: #1E293B !important;
+      color: #CBD5E1 !important;
+      border-color: #334155 !important;
+    }
+    html.dark #notifModal .pe-card { background-color: #0F172A !important; border-color: #1E293B !important; }
+    html.dark #topNotifBtn {
+      background-color: rgba(99, 102, 241, 0.16) !important;
+      border-color: rgba(129, 140, 248, 0.28) !important;
+      color: #C7D2FE !important;
+    }
+
+    /* Directional Tab Swipe Animations (WhatsApp / Instagram feel) */
+    @keyframes calSlideFromRight {
+      0% { opacity: 0.35; transform: translate3d(38px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes calSlideFromLeft {
+      0% { opacity: 0.35; transform: translate3d(-38px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .cal-tab-slide-left { animation: calSlideFromRight 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .cal-tab-slide-right { animation: calSlideFromLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* Instant Quiz Option Tap Feedback */
+    .quiz-opt-btn { transition: background-color 0.08s ease, border-color 0.08s ease, color 0.08s ease; }
+    .quiz-exp-box { animation: calFadeInFast 0.12s ease-out both; }
+    @keyframes calFadeInFast { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
 </head>
@@ -967,8 +1011,13 @@
         <button id="installTopBtn" class="hidden px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 text-xs font-bold flex items-center gap-1 hover:bg-teal-100" title="Install App">
           <i data-lucide="download" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Install</span>
         </button>
-        <button id="topAdminBtn" class="hidden px-2.5 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-bold flex items-center gap-1 hover:bg-purple-700">
+        <button id="topNotifBtn" type="button" class="hidden relative w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-600 flex items-center justify-center transition active:scale-90" title="Notifications" aria-label="Notifications">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span id="topNotifBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white text-[9px] font-black flex items-center justify-center shadow-sm">0</span>
+        </button>
+        <button id="topAdminBtn" class="hidden relative px-2.5 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-bold flex items-center gap-1 hover:bg-purple-700">
           <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Admin</span>
+          <span id="topAdminBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[9px] font-black flex items-center justify-center border-2 border-white dark:border-slate-900 shadow">0</span>
         </button>
         <button id="topThemeToggleBtn" type="button" class="w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-600 flex items-center justify-center transition active:scale-90" title="Switch Light / Dark Mode" aria-label="Toggle Theme">
           <i id="topThemeIcon" data-lucide="moon" class="w-4 h-4"></i>
@@ -1003,7 +1052,7 @@
     </div>
   </header>
 
-  <!-- PWA INSTALL POP-UP BANNER (Enhanced v2.7.0) -->
+  <!-- PWA INSTALL POP-UP BANNER (Enhanced v2.8.0) -->
   <div id="pwaInstallBanner" class="hidden max-w-6xl w-full mx-auto px-3 sm:px-5 pt-2.5">
     <div class="pe-card rounded-2xl px-3 py-2.5 shadow-md flex items-center justify-between gap-2.5 border border-cyan-500/25 bg-gradient-to-r from-[#0B1228] via-[#131C3A] to-[#1E1B4B] text-white">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -1412,7 +1461,7 @@
             <span id="authSwitchPrompt">Don't have an account?</span>
             <button id="authSwitchModeBtn" type="button" class="font-extrabold text-blue-600 hover:underline ml-1">Sign Up</button>
           </div>
-        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.7.0</div>
+        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.8.0</div>
         </div>
       </div>
     </div>
@@ -1484,22 +1533,40 @@
     </div>
   </div>
 
-  <!-- MODAL: ADMIN PANEL (5 Tabs) -->
-  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 flex items-center justify-center p-2 sm:p-4">
-    <div class="pe-card rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
-        <div class="flex items-center gap-2 font-extrabold text-sm">
-          <i data-lucide="shield-check" class="w-4 h-4 text-purple-400"></i> Calibra Admin Panel
+  <!-- MODAL: STUDENT NOTIFICATION CENTER (v2.8.0) -->
+  <div id="notifModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 flex items-center justify-center p-3 sm:p-4">
+    <div class="pe-card rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2 font-extrabold text-sm text-slate-900">
+          <i data-lucide="bell" class="w-4 h-4 text-indigo-600"></i> Notifications
         </div>
-        <button id="closeAdminModalBtn" class="px-2.5 py-1 rounded bg-slate-800 text-xs font-bold hover:bg-slate-700">Close</button>
+        <div class="flex items-center gap-2">
+          <button id="markAllNotifReadBtn" type="button" class="text-[11px] font-bold text-indigo-600 hover:underline">Mark all read</button>
+          <button id="closeNotifModalBtn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
       </div>
-      <div class="px-3 py-2 border-b border-slate-200 flex gap-1.5 overflow-x-auto hide-scroll bg-slate-50 text-xs font-bold">
-        <button data-admtab="sync" class="adm-tab px-3 py-1.5 rounded-lg bg-indigo-600 text-white shrink-0">1. Multi-Sheet Sync</button>
-        <button data-admtab="livetests" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0">2. 24h Live Tests</button>
-        <button data-admtab="students" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0">3. Students</button>
-        <button data-admtab="codes" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0">4. Pro Codes</button>
-        <button data-admtab="inbox" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0">5. Inbox &amp; Delete Req</button>
-        <button data-admtab="cms" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0">6. App Control (CMS)</button>
+      <div id="notifModalBody" class="p-3.5 overflow-y-auto flex-1 space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: REDESIGNED CALIBRA ADMIN PANEL (v2.8.0 — 7 Tabs) -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 flex items-center justify-center p-2 sm:p-4">
+    <div class="pe-card rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 bg-[#0B1228] text-white flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-2 font-extrabold text-sm">
+          <i data-lucide="shield-check" class="w-4 h-4 text-cyan-400"></i> Calibra Admin Panel
+          <span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 text-[10px] font-bold">v2.8.0</span>
+        </div>
+        <button id="closeAdminModalBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-bold hover:bg-slate-700">Close</button>
+      </div>
+      <div class="adm-tab-bar px-3 py-2 border-b border-slate-200 flex gap-1.5 overflow-x-auto hide-scroll bg-slate-50 text-xs font-bold">
+        <button data-admtab="inbox" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0 flex items-center gap-1.5">🔔 Alerts &amp; Reports <span id="admInboxTabBadge" class="hidden px-1.5 py-0.5 rounded-full bg-red-600 text-white text-[9px] font-black">0</span></button>
+        <button data-admtab="broadcast" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0">📢 Broadcast</button>
+        <button data-admtab="sync" class="adm-tab px-3 py-1.5 rounded-lg bg-indigo-600 text-white shrink-0">🔄 Sheet Sync</button>
+        <button data-admtab="livetests" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0">⏱️ Live Tests</button>
+        <button data-admtab="students" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0">👥 Students</button>
+        <button data-admtab="codes" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0">🎟️ Pro Codes</button>
+        <button data-admtab="cms" class="adm-tab px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shrink-0">⚙️ CMS</button>
       </div>
       <div id="adminBody" class="p-4 overflow-y-auto flex-1 text-xs"></div>
     </div>
@@ -3135,6 +3202,7 @@
       return (state.profile && state.profile.avatar_url) || state.localAvatar || '';
     }
     function updateHeaderUI() {
+      if (window.loadUserNotifications) setTimeout(() => window.loadUserNotifications(), 150);
       document.getElementById('headerStreamTag').textContent = state.streams.join(' • ') + ' ▾';
       const admBtn = document.getElementById('topAdminBtn');
       const authLabel = document.getElementById('topAuthLabel');
@@ -4114,10 +4182,38 @@
             if (!q) return;
             const isCorrect = optKey === q.ans;
             state.quizState.answered[qId] = { chosen: optKey, isCorrect };
-            if (!isCorrect) recordWrongLocal(q);
             const cardEl = optBtn.closest('[data-quiz-card]');
-            const idx = cardEl ? Number(cardEl.dataset.quizIdx || 0) : 0;
-            refreshSingleCard(cardEl, q, idx);
+            // 0ms Instant in-place DOM update (ZERO DOM rebuild, ZERO image flicker!)
+            if (cardEl) {
+              cardEl.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+                const k = btn.dataset.opt;
+                btn.classList.remove('border-slate-200', 'hover:border-indigo-400', 'bg-white', 'text-slate-800');
+                const badgeEl = btn.querySelector('.quiz-opt-badge');
+                if (k === q.ans) {
+                  btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-bold');
+                  if (badgeEl) { badgeEl.className = 'quiz-opt-badge text-[11px] font-extrabold text-emerald-700 shrink-0'; badgeEl.textContent = '✓ Correct'; }
+                } else if (k === optKey) {
+                  btn.classList.add('border-red-400', 'bg-red-50', 'text-red-900', 'font-bold');
+                  if (badgeEl) { badgeEl.className = 'quiz-opt-badge text-[11px] font-extrabold text-red-600 shrink-0'; badgeEl.textContent = '✗ Your answer'; }
+                } else {
+                  btn.classList.add('border-slate-200', 'bg-slate-50/70', 'text-slate-500');
+                }
+              });
+              const expBox = cardEl.querySelector('.quiz-exp-box');
+              if (expBox) {
+                const statusBadge = expBox.querySelector('.quiz-exp-status');
+                if (statusBadge) {
+                  statusBadge.className = 'quiz-exp-status px-2 py-0.5 rounded-md font-bold ' + (isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700');
+                  statusBadge.textContent = isCorrect ? 'Correct!' : 'Incorrect';
+                }
+                expBox.classList.remove('hidden');
+                if (window.calRenderMath) window.calRenderMath(expBox);
+              }
+              const srcEl = cardEl.querySelector('.quiz-src-suffix');
+              if (srcEl) srcEl.classList.remove('hidden');
+            }
+            // Non-blocking background tracking
+            if (!isCorrect) { try { recordWrongLocal(q); } catch (err) {} }
             if (sb && state.user) {
               Promise.resolve(sb.from('question_attempts').insert({
                 user_id: state.user.id, q_id: q.id, test_key: 'QUIZ', is_correct: isCorrect, time_sec: 15
@@ -4130,9 +4226,8 @@
             const q = state.allQuestions.find(x => x.id === bmBtn.dataset.qid);
             if (!q) return;
             toggleBookmark(q);
-            const cardEl = bmBtn.closest('[data-quiz-card]');
-            const idx = cardEl ? Number(cardEl.dataset.quizIdx || 0) : 0;
-            refreshSingleCard(cardEl, q, idx);
+            const bmNow = isBookmarked(q.id);
+            bmBtn.className = 'quiz-bm-btn p-1.5 rounded-lg ' + (bmNow ? 'bg-amber-50 text-amber-600' : 'text-slate-400 hover:bg-slate-100');
           }
         });
       }
@@ -4152,35 +4247,34 @@
           </div>
           <div class="text-sm font-semibold leading-relaxed mb-3.5 space-y-1.5">
             <div>${formatQuestionHtml(q.q, q.imageUrl)}</div>
-            ${ansObj && formatSourceSuffix(q, 'quiz', '') ? `<div class="text-[11px] font-medium text-slate-400 text-right">${esc(formatSourceSuffix(q, 'quiz', ''))}</div>` : ''}
+            ${formatSourceSuffix(q, 'quiz', '') ? `<div class="quiz-src-suffix ${ansObj ? '' : 'hidden'} text-[11px] font-medium text-slate-400 text-right">${esc(formatSourceSuffix(q, 'quiz', ''))}</div>` : ''}
           </div>
           ${dispOpts.length ? `
             <div class="space-y-2">
               ${dispOpts.map(item => {
                 const k = item.origKey;
                 let cls = 'border-slate-200 hover:border-indigo-400 bg-white text-slate-800';
-                let badge = '';
+                let badgeHtml = '<span class="quiz-opt-badge shrink-0"></span>';
                 if (ansObj) {
-                  if (k === q.ans) { cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold'; badge = '<span class="text-[11px] font-extrabold text-emerald-700 shrink-0">✓ Correct</span>'; }
-                  else if (k === ansObj.chosen) { cls = 'border-red-400 bg-red-50 text-red-900 font-bold'; badge = '<span class="text-[11px] font-extrabold text-red-600 shrink-0">✗ Your answer</span>'; }
+                  if (k === q.ans) { cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold'; badgeHtml = '<span class="quiz-opt-badge text-[11px] font-extrabold text-emerald-700 shrink-0">✓ Correct</span>'; }
+                  else if (k === ansObj.chosen) { cls = 'border-red-400 bg-red-50 text-red-900 font-bold'; badgeHtml = '<span class="quiz-opt-badge text-[11px] font-extrabold text-red-600 shrink-0">✗ Your answer</span>'; }
                   else { cls = 'border-slate-200 bg-slate-50/70 text-slate-500'; }
                 }
                 return `
-                  <button data-qid="${esc(q.id)}" data-opt="${k}" class="quiz-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 transition ${cls}">
+                  <button data-qid="${esc(q.id)}" data-opt="${k}" class="quiz-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 ${cls}">
                     <span><strong class="mr-1.5">${item.label}.</strong> ${esc(item.text)}</span>
-                    ${badge}
+                    ${badgeHtml}
                   </button>`;
               }).join('')}
             </div>` : `
-            <div class="text-xs text-slate-500 italic">Numerical/MSQ question — best practiced in CBT mode. Correct Answer: <strong>${esc(q.ans)}</strong></div>`}
-          ${ansObj ? `
-            <div class="mt-3.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md font-bold ${ansObj.isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}">${ansObj.isCorrect ? 'Correct!' : 'Incorrect'}</span>
-                <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold">Difficulty: ${esc(q.difficulty || 'Medium')}</span>
-              </div>
-              <div class="text-slate-700 leading-relaxed"><strong>Explanation:</strong> ${esc(q.exp || 'Official verified answer key.')}</div>
-            </div>` : ''}
+            <div class="text-xs text-slate-500 italic">Numerical/MSQ question — best practiced in Full Exam mode. Correct Answer: <strong>${esc(q.ans)}</strong></div>`}
+          <div class="quiz-exp-box ${ansObj ? '' : 'hidden'} mt-3.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="quiz-exp-status px-2 py-0.5 rounded-md font-bold ${ansObj && ansObj.isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}">${ansObj ? (ansObj.isCorrect ? 'Correct!' : 'Incorrect') : ''}</span>
+              <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold">Difficulty: ${esc(q.difficulty || 'Medium')}</span>
+            </div>
+            <div class="text-slate-700 leading-relaxed"><strong>Explanation:</strong> ${esc(q.exp || 'Official verified answer key.')}</div>
+          </div>
         </div>`;
     }
 
@@ -4398,7 +4492,7 @@
       box.innerHTML = `
         <!-- Clean Calibra-Themed Unified Profile Header Card with Single Top-Right Edit (✏️) -->
         <div class="pe-card rounded-3xl overflow-hidden border border-indigo-100 shadow-sm">
-          <div class="relative bg-gradient-to-br from-indigo-50 via-white to-cyan-50 px-5 pt-6 pb-5 text-center">
+          <div class="relative cal-prof-hero bg-gradient-to-br from-indigo-50 via-white to-cyan-50 px-5 pt-6 pb-5 text-center">
             ${p ? `
               <button id="openEditProfileBtn" type="button" class="absolute top-4 right-4 px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-extrabold shadow-sm inline-flex items-center gap-1.5 transition" title="Edit Profile">
                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
@@ -4406,7 +4500,7 @@
             <div class="cal-ring-wrap w-20 h-20 mx-auto" title="${p ? (comp.pct < 100 ? 'Profile ' + comp.pct + '% complete' : 'Profile 100% complete') : 'Guest User'}">
               ${p ? `
               <svg class="cal-ring-svg" viewBox="0 0 60 60">
-                <circle cx="30" cy="30" r="27" fill="none" stroke="#E2E8F0" stroke-width="3"></circle>
+                <circle cx="30" cy="30" r="27" fill="none" class="cal-prof-ring-track" stroke="#E2E8F0" stroke-width="3"></circle>
                 <circle cx="30" cy="30" r="27" fill="none" stroke="${ringColor}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="${dashOff}"></circle>
               </svg>` : ''}
               <div class="w-[68px] h-[68px] rounded-full ${p ? 'bg-indigo-600 text-white' : 'bg-indigo-100 text-indigo-400'} flex items-center justify-center overflow-hidden shadow-md">
@@ -4457,7 +4551,7 @@
         </div>
 
         <!-- My Exam Streams (Elevated Standout Card Grid — v2.5.8) -->
-        <div class="rounded-2xl p-4 sm:p-5 space-y-3.5 bg-gradient-to-br from-blue-50/90 via-indigo-50/60 to-white border border-indigo-200/80 shadow-sm">
+        <div class="cal-prof-stream-box rounded-2xl p-4 sm:p-5 space-y-3.5 bg-gradient-to-br from-blue-50/90 via-indigo-50/60 to-white border border-indigo-200/80 shadow-sm">
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 flex items-center gap-1.5">
@@ -4554,13 +4648,13 @@
           </div>
         </div>
 
-        ${state.myMessages.filter(m => m.msg_type === 'contact').length ? `
+        ${state.myMessages.filter(m => m.msg_type === 'contact' || m.msg_type === 'suggestion').length ? `
           <div class="pe-card rounded-2xl p-4 space-y-2.5">
             <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
               <i data-lucide="message-square-reply" class="w-4 h-4 text-teal-600"></i> My Support Messages &amp; Admin Replies
             </div>
             <div class="space-y-2">
-              ${state.myMessages.filter(m => m.msg_type === 'contact').map(m => `
+              ${state.myMessages.filter(m => m.msg_type === 'contact' || m.msg_type === 'suggestion').map(m => `
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
                   <div class="text-slate-800 font-semibold">You: ${esc(m.message)}</div>
                   ${m.admin_reply ? `<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold">Admin Reply: ${esc(m.admin_reply)}</div>` : `<div class="text-[11px] text-slate-400">Waiting for Admin reply...</div>`}
@@ -5477,7 +5571,8 @@
                   <span class="font-extrabold">Question ${it.idx} <span class="text-slate-400 font-semibold">• ${esc(q.section)}</span></span>
                   <div class="flex items-center gap-2">
                     <span class="text-[11px]"><span class="text-emerald-600 font-bold">+${q.marks}</span> | <span class="text-red-600 font-bold">-${q.neg}</span></span>
-                    <button data-solbm="${esc(q.id)}" class="sol-bm-btn p-1 rounded ${bm ? 'text-amber-500' : 'text-slate-400'}"><i data-lucide="bookmark" class="w-4 h-4"></i></button>
+                    <button data-solbm="${esc(q.id)}" class="sol-bm-btn p-1 rounded ${bm ? 'text-amber-500' : 'text-slate-400'}" title="Save Question"><i data-lucide="bookmark" class="w-4 h-4"></i></button>
+                    <button data-solrep="${esc(q.id)}" class="sol-rep-btn p-1 rounded text-slate-400 hover:text-red-500 transition" title="Report an issue"><i data-lucide="flag" class="w-3.5 h-3.5"></i></button>
                   </div>
                 </div>
                 <div class="text-sm font-medium leading-relaxed flex flex-wrap items-baseline justify-between gap-x-2"><div class="w-full">${formatQuestionHtml(q.q, q.imageUrl)}</div>${formatSourceSuffix(q, 'solution', r.label) ? `<span class="text-[11px] font-normal text-slate-400 ml-auto shrink-0">${esc(formatSourceSuffix(q, 'solution', r.label))}</span>` : ''}</div>
@@ -5515,6 +5610,10 @@
       box.querySelectorAll('.sol-bm-btn').forEach(b => b.addEventListener('click', async () => {
         const q = state.allQuestions.find(x => x.id === b.dataset.solbm);
         if (q) { await toggleBookmark(q); renderAnalysisView(); }
+      }));
+      box.querySelectorAll('.sol-rep-btn').forEach(b => b.addEventListener('click', () => {
+        const q = state.allQuestions.find(x => x.id === b.dataset.solrep);
+        if (q && window.openCalibraReportModal) window.openCalibraReportModal(q);
       }));
     }
 
@@ -5739,18 +5838,156 @@
         });
       } else if (state.adminTab === 'inbox') {
         const [msgRes, errRes] = await Promise.all([
-          sb.from('user_messages').select('*').order('created_at', { ascending: false }).limit(60),
-          sb.from('error_reports').select('*').order('created_at', { ascending: false }).limit(50)
+          sb.from('user_messages').select('*').order('created_at', { ascending: false }).limit(80),
+          sb.from('error_reports').select('*').order('created_at', { ascending: false }).limit(80)
         ]);
         const allM = msgRes.data || [];
+        const allErrs = errRes.data || [];
         const delReqs = allM.filter(m => m.msg_type === 'delete_request');
         const contacts = allM.filter(m => m.msg_type === 'contact');
         const suggests = allM.filter(m => m.msg_type === 'suggestion');
+        const openErrs = allErrs.filter(e => !e.status || e.status === 'open');
+        const openMsgs = contacts.filter(m => !m.admin_reply) .length + suggests.filter(m => !m.admin_reply).length + delReqs.filter(m => m.status === 'open' || !m.status).length;
+        const totalOpen = openErrs.length + openMsgs;
+        if (window.updateAdminBadgeCount) window.updateAdminBadgeCount(totalOpen);
+
+        const repFilter = state.adminRepFilter || 'open';
+        const shownErrs = repFilter === 'all' ? allErrs : repFilter === 'fixed' ? allErrs.filter(e => e.status === 'fixed' || e.status === 'dismissed') : openErrs;
+
+        const decodeQidAdmin = (qid) => {
+          const s = String(qid || '').trim();
+          const parts = s.split('-');
+          let bank = parts[0] || 'BANK', year = '', tab = '', qNum = '', rowNum = '';
+          const yrIdx = parts.findIndex(p => /^20\d{2}$/.test(p));
+          if (yrIdx >= 0) {
+            bank = parts.slice(0, yrIdx).join('_');
+            year = parts[yrIdx];
+            const rest = parts.slice(yrIdx + 1);
+            const lastNum = rest.length && /^\d+$/.test(rest[rest.length - 1]) ? parseInt(rest[rest.length - 1], 10) : null;
+            if (lastNum) { qNum = 'Q' + lastNum; rowNum = 'Row #' + (lastNum + 1); }
+            const mid = rest.length > 1 ? rest.slice(0, -1).join('_') : '';
+            if (mid === 'S1') tab = `${bank}_${year}_Shift_1`;
+            else if (mid === 'S2') tab = `${bank}_${year}_Shift_2`;
+            else if (mid) tab = `${bank}_${year}_${mid}`;
+            else tab = `${bank}_${year}`;
+          }
+          return { raw: s, bank, year, tab, qNum, rowNum };
+        };
+
         box.innerHTML = `
-          <div class="space-y-5">
-            <!-- Account Deletion Requests -->
-            <div>
-              <div class="font-extrabold text-sm text-red-600 mb-2">Account Deletion Requests (${delReqs.length})</div>
+          <div class="space-y-6">
+            <!-- Summary KPI Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="p-3 rounded-xl border border-red-200 bg-red-50/50">
+                <div class="text-[10px] font-bold uppercase text-red-600">Open Q-Reports</div>
+                <div class="text-xl font-black text-red-700">${openErrs.length}</div>
+              </div>
+              <div class="p-3 rounded-xl border border-indigo-200 bg-indigo-50/50">
+                <div class="text-[10px] font-bold uppercase text-indigo-600">Unreplied Msgs</div>
+                <div class="text-xl font-black text-indigo-700">${contacts.filter(m => !m.admin_reply).length}</div>
+              </div>
+              <div class="p-3 rounded-xl border border-amber-200 bg-amber-50/50">
+                <div class="text-[10px] font-bold uppercase text-amber-600">Suggestions</div>
+                <div class="text-xl font-black text-amber-700">${suggests.filter(m => !m.admin_reply).length}</div>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+                <div class="text-[10px] font-bold uppercase text-slate-500">Delete Requests</div>
+                <div class="text-xl font-black text-slate-800">${delReqs.filter(m => m.status === 'open' || !m.status).length}</div>
+              </div>
+            </div>
+
+            <!-- 1. Question Error Reports (Admin-Only Decoded Q_ID + Full Question Preview) -->
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-extrabold text-sm text-red-600 flex items-center gap-1.5">⚑ Question Error Reports (${allErrs.length})</div>
+                <div class="flex gap-1">
+                  ${[['open', 'Open (' + openErrs.length + ')'], ['fixed', 'Resolved'], ['all', 'All']].map(([k, lbl]) => `
+                    <button type="button" data-repflt="${k}" class="adm-rep-flt px-2.5 py-1 rounded-lg text-[11px] font-bold border ${repFilter === k ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-200'}">${lbl}</button>
+                  `).join('')}
+                </div>
+              </div>
+              ${errRes.error ? `<div class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 font-bold">Could not load reports: ${esc(errRes.error.message)} — Run v2.8.0 SQL in Supabase.</div>` : ''}
+              <div class="space-y-3">
+                ${shownErrs.map(e => {
+                  const dec = decodeQidAdmin(e.q_id);
+                  const qObj = state.allQuestions.find(x => x.id === e.q_id);
+                  const st = e.status || 'open';
+                  const stBadge = st === 'fixed' ? 'bg-emerald-100 text-emerald-700' : st === 'dismissed' ? 'bg-slate-200 text-slate-600' : 'bg-red-100 text-red-700';
+                  return `
+                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-white space-y-2.5 shadow-sm">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="px-2 py-0.5 rounded-md bg-slate-900 text-cyan-300 font-mono font-bold text-[11px]">${esc(dec.raw)}</span>
+                          ${dec.tab ? `<span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-[10.5px]">Bank: ${esc(dec.bank)} • Tab: ${esc(dec.tab)}${dec.rowNum ? ' • ' + esc(dec.rowNum) + ' (' + esc(dec.qNum) + ')' : ''}</span>` : ''}
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${stBadge}">${esc(st)}</span>
+                        </div>
+                        <span class="text-[10.5px] text-slate-400">${e.user_name ? esc(e.user_name) + ' • ' : ''}${e.created_at ? new Date(e.created_at).toLocaleString() : ''}</span>
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 text-slate-800 font-semibold">
+                        <span class="text-amber-700 font-extrabold">Student Note:</span> ${esc(e.note)}
+                      </div>
+                      ${qObj ? `
+                        <details class="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5">
+                          <summary class="cursor-pointer font-bold text-indigo-700 text-[11.5px]">Preview Question, Options &amp; Current Key (${esc(qObj.subject || qObj.exam)})</summary>
+                          <div class="mt-2 space-y-1.5 text-[11.5px] text-slate-800">
+                            <div class="font-semibold">${esc(qObj.q)}</div>
+                            ${Object.entries(qObj.opts || {}).filter(([,v]) => v).map(([k, v]) => `<div class="${String(qObj.ans)===k ? 'text-emerald-700 font-bold' : 'text-slate-600'}"><strong>${k}.</strong> ${esc(v)} ${String(qObj.ans)===k ? '✓' : ''}</div>`).join('')}
+                            <div class="pt-1 border-t border-slate-200"><strong>Key:</strong> <span class="text-emerald-700 font-extrabold">${esc(qObj.ans)}</span></div>
+                            <div class="text-slate-600"><strong>Exp:</strong> ${esc(qObj.exp || '-')}</div>
+                          </div>
+                        </details>` : `<div class="text-[11px] text-slate-400 italic">Question not currently cached in browser (check Sheet Tab: ${esc(dec.tab || dec.raw)}).</div>`}
+                      ${e.admin_note ? `<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold">Resolution Note: ${esc(e.admin_note)}</div>` : ''}
+                      ${st === 'open' ? `
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          <input id="errFixNote-${e.id}" type="text" placeholder="Optional note for student (e.g., Answer key updated!)..." class="flex-1 min-w-[200px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+                          <button type="button" data-fixerr="${e.id}" data-fixuid="${esc(e.user_id || '')}" data-fixqid="${esc(e.q_id || '')}" class="adm-fix-err px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">✓ Mark Fixed &amp; Notify</button>
+                          <button type="button" data-diserr="${e.id}" class="adm-dis-err px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold">Dismiss</button>
+                        </div>` : ''}
+                    </div>`;
+                }).join('') || '<div class="p-4 rounded-xl border border-slate-200 text-center text-slate-500">No question reports in this filter.</div>'}
+              </div>
+            </div>
+
+            <!-- 2. Direct Contact Messages (With Private Student Notification) -->
+            <div class="space-y-2">
+              <div class="font-extrabold text-sm">Direct Contact Messages (${contacts.length})</div>
+              <div class="space-y-2.5">
+                ${contacts.map(m => `
+                  <div class="p-3.5 rounded-xl border border-slate-200 space-y-2">
+                    <div class="flex flex-wrap justify-between gap-2">
+                      <span class="font-bold">${esc(m.user_name)} (${esc(m.user_email)})</span>
+                      <a href="mailto:${esc(m.user_email)}?subject=Calibra%20Support%20Reply" class="text-indigo-600 font-bold hover:underline">Reply via Gmail</a>
+                    </div>
+                    <div class="text-slate-800">${esc(m.message)}</div>
+                    ${m.admin_reply ? `<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold">Your Reply: ${esc(m.admin_reply)}</div>` : ''}
+                    <div class="flex gap-2">
+                      <input id="repInp-${m.id}" type="text" placeholder="Type private reply (notifies only this student)..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                      <button data-repmid="${m.id}" data-repuid="${esc(m.user_id || '')}" data-reptype="contact" class="adm-send-rep px-3 py-1.5 rounded-lg bg-teal-700 text-white font-bold">Send Reply</button>
+                    </div>
+                  </div>`).join('') || '<div class="text-slate-500">No direct messages yet.</div>'}
+              </div>
+            </div>
+
+            <!-- 3. Student Suggestions (Now With Private Reply + Student Notification!) -->
+            <div class="space-y-2">
+              <div class="font-extrabold text-sm">Student Suggestions (${suggests.length})</div>
+              <div class="space-y-2">
+                ${suggests.map(m => `
+                  <div class="p-3 rounded-xl border border-slate-200 space-y-2">
+                    <div class="font-bold">${esc(m.user_name || 'Student')} <span class="text-[10.5px] font-normal text-slate-400">${m.user_email ? '(' + esc(m.user_email) + ')' : ''}</span></div>
+                    <div class="text-slate-800">${esc(m.message)}</div>
+                    ${m.admin_reply ? `<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold">Your Reply: ${esc(m.admin_reply)}</div>` : ''}
+                    <div class="flex gap-2">
+                      <input id="repInp-${m.id}" type="text" placeholder="Reply to suggestion (notifies only this student)..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                      <button data-repmid="${m.id}" data-repuid="${esc(m.user_id || '')}" data-reptype="suggestion" class="adm-send-rep px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold">Reply</button>
+                    </div>
+                  </div>`).join('') || '<div class="text-slate-500">No suggestions yet.</div>'}
+              </div>
+            </div>
+
+            <!-- 4. Account Deletion Requests -->
+            <div class="space-y-2">
+              <div class="font-extrabold text-sm text-red-600">Account Deletion Requests (${delReqs.length})</div>
               <div class="space-y-2">
                 ${delReqs.map(m => `
                   <div class="p-3 rounded-xl border border-red-200 bg-red-50/40 flex flex-wrap items-center justify-between gap-2">
@@ -5766,64 +6003,63 @@
                   </div>`).join('') || '<div class="text-slate-500">No pending deletion requests.</div>'}
               </div>
             </div>
-
-            <!-- Direct Contact Messages (With Inline Reply + Gmail Reply) -->
-            <div>
-              <div class="font-extrabold text-sm mb-2">Direct Contact Messages (${contacts.length})</div>
-              <div class="space-y-2.5">
-                ${contacts.map(m => `
-                  <div class="p-3.5 rounded-xl border border-slate-200 space-y-2">
-                    <div class="flex flex-wrap justify-between gap-2">
-                      <span class="font-bold">${esc(m.user_name)} (${esc(m.user_email)})</span>
-                      <a href="mailto:${esc(m.user_email)}?subject=Calibra%20Support%20Reply" class="text-indigo-600 font-bold hover:underline">Reply via Gmail</a>
-                    </div>
-                    <div class="text-slate-800">${esc(m.message)}</div>
-                    ${m.admin_reply ? `<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold">Your Reply: ${esc(m.admin_reply)}</div>` : ''}
-                    <div class="flex gap-2">
-                      <input id="repInp-${m.id}" type="text" placeholder="Type in-app reply (shows in student's Profile)..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
-                      <button data-repmid="${m.id}" class="adm-send-rep px-3 py-1.5 rounded-lg bg-teal-700 text-white font-bold">Send Reply</button>
-                    </div>
-                  </div>`).join('') || '<div class="text-slate-500">No direct messages yet.</div>'}
-              </div>
-            </div>
-
-            <!-- Suggestions (1-way feedback) -->
-            <div>
-              <div class="font-extrabold text-sm mb-2">Student Suggestions (${suggests.length})</div>
-              <div class="space-y-1.5">
-                ${suggests.map(m => `<div class="p-2.5 rounded-xl border border-slate-200"><strong>${esc(m.user_name)}:</strong> ${esc(m.message)}</div>`).join('') || '<div class="text-slate-500">No suggestions yet.</div>'}
-              </div>
-            </div>
-
-            <!-- Error Reports -->
-            <div>
-              <div class="font-extrabold text-sm mb-2">Question Error Reports (${(errRes.data || []).length})</div>
-              <div class="space-y-1.5">
-                ${(errRes.data || []).map(e => `<div class="p-2.5 rounded-xl border border-slate-200"><strong>${esc(e.q_id)}</strong> — ${esc(e.note)}</div>`).join('') || '<div class="text-slate-500">No error reports yet.</div>'}
-              </div>
-            </div>
           </div>`;
 
+        box.querySelectorAll('.adm-rep-flt').forEach(b => b.addEventListener('click', () => {
+          state.adminRepFilter = b.dataset.repflt;
+          renderAdminTab();
+        }));
+        box.querySelectorAll('.adm-fix-err').forEach(b => b.addEventListener('click', async () => {
+          const eid = b.dataset.fixerr, uid = b.dataset.fixuid;
+          const noteEl = document.getElementById('errFixNote-' + eid);
+          const fixNote = (noteEl && noteEl.value.trim()) || 'Thank you for reporting! Our team reviewed and updated the question.';
+          let up = await sb.from('error_reports').update({ status: 'fixed', admin_note: fixNote, resolved_at: new Date().toISOString() }).eq('id', eid);
+          if (up.error) { showToast('Update failed: ' + up.error.message); return; }
+          if (uid) {
+            try {
+              await sb.from('notifications').insert({
+                user_id: uid,
+                notif_type: 'report_fixed',
+                title: 'Reported Question Fixed',
+                body: fixNote,
+                is_broadcast: false
+              });
+            } catch (err) {}
+          }
+          showToast('Marked Fixed & notified student!');
+          renderAdminTab();
+        }));
+        box.querySelectorAll('.adm-dis-err').forEach(b => b.addEventListener('click', async () => {
+          const { error } = await sb.from('error_reports').update({ status: 'dismissed', resolved_at: new Date().toISOString() }).eq('id', b.dataset.diserr);
+          if (error) showToast(error.message);
+          else { showToast('Report dismissed.'); renderAdminTab(); }
+        }));
         box.querySelectorAll('.adm-send-rep').forEach(b => b.addEventListener('click', async () => {
-          const id = b.dataset.repmid;
+          const id = b.dataset.repmid, uid = b.dataset.repuid, rtype = b.dataset.reptype;
           const val = document.getElementById('repInp-' + id).value.trim();
           if (!val) return;
           const { error } = await sb.from('user_messages').update({ admin_reply: val, status: 'replied', replied_at: new Date().toISOString() }).eq('id', id);
-          if (error) showToast(error.message);
-          else { showToast('Reply sent to student!'); renderAdminTab(); }
+          if (error) { showToast(error.message); return; }
+          if (uid) {
+            try {
+              await sb.from('notifications').insert({
+                user_id: uid,
+                notif_type: 'admin_reply',
+                title: rtype === 'suggestion' ? 'Reply to Your Suggestion' : 'Admin Support Reply',
+                body: val,
+                is_broadcast: false
+              });
+            } catch (err) {}
+          }
+          showToast('Private reply sent & student notified!');
+          renderAdminTab();
         }));
         box.querySelectorAll('.adm-approve-del').forEach(b => b.addEventListener('click', async () => {
           const uid = b.dataset.deluid, mid = b.dataset.delmid;
           if (!confirm('Permanently delete this student account, auth login, and all test data? The student will be logged out immediately.')) return;
-          b.disabled = true;
-          b.textContent = 'Deleting...';
+          b.disabled = true; b.textContent = 'Deleting...';
           const { error } = await sb.rpc('admin_delete_student_data', { p_user_id: uid });
-          if (error) {
-            b.disabled = false;
-            b.textContent = 'Approve & Delete Data';
-            showToast('Delete RPC failed: ' + error.message + ' — Run v2.4.8 SQL in Supabase!');
-            return;
-          }
+          if (error) { b.disabled = false; b.textContent = 'Approve & Delete Data'; showToast('Delete RPC failed: ' + error.message); return; }
           await sb.from('user_messages').update({ status: 'approved_deleted' }).eq('id', mid);
           showToast('Student account permanently deleted & logged out!');
           renderAdminTab();
@@ -5831,6 +6067,45 @@
         box.querySelectorAll('.adm-reject-del').forEach(b => b.addEventListener('click', async () => {
           await sb.from('user_messages').update({ status: 'rejected' }).eq('id', b.dataset.rejmid);
           showToast('Deletion request rejected.'); renderAdminTab();
+        }));
+      } else if (state.adminTab === 'broadcast') {
+        const { data: bcasts, error: bErr } = await sb.from('notifications').select('*').eq('is_broadcast', true).order('created_at', { ascending: false }).limit(25);
+        box.innerHTML = `
+          <div class="space-y-4 max-w-2xl">
+            <div>
+              <div class="font-extrabold text-sm">📢 Student Announcements (Broadcast to All Logged-in Students)</div>
+              <div class="text-slate-500">Post new exam papers, updates, or alerts — every logged-in student sees it in their 🔔 Bell icon.</div>
+            </div>
+            ${bErr ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-bold">Notifications table setup needed: ${esc(bErr.message)} — Run v2.8.0 SQL in Supabase.</div>` : ''}
+            <div class="p-3.5 rounded-2xl border border-slate-200 space-y-2.5 bg-slate-50/50">
+              <input id="bcastTitleInp" type="text" placeholder="Title (e.g., New GPAT 2017–2026 PYQs Added!)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold" />
+              <textarea id="bcastBodyInp" rows="3" placeholder="Write short announcement message for students..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"></textarea>
+              <button id="sendBcastBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-sm">Send Announcement to All Students</button>
+            </div>
+            <div class="space-y-2">
+              <div class="font-extrabold text-xs uppercase tracking-wider text-slate-500">Active Broadcasts (${(bcasts || []).length})</div>
+              ${(bcasts || []).map(n => `
+                <div class="p-3 rounded-xl border border-slate-200 flex items-start justify-between gap-3">
+                  <div>
+                    <div class="font-extrabold text-slate-900">${esc(n.title)}</div>
+                    <div class="text-slate-600 mt-0.5">${esc(n.body)}</div>
+                    <div class="text-[10px] text-slate-400 mt-1">${n.created_at ? new Date(n.created_at).toLocaleString() : ''}</div>
+                  </div>
+                  <button type="button" data-delbcast="${n.id}" class="adm-del-bcast px-2.5 py-1 rounded-lg bg-red-50 text-red-600 border border-red-200 font-bold shrink-0">Delete</button>
+                </div>`).join('') || '<div class="text-slate-500">No announcements posted yet.</div>'}
+            </div>
+          </div>`;
+        document.getElementById('sendBcastBtn').addEventListener('click', async () => {
+          const title = document.getElementById('bcastTitleInp').value.trim();
+          const body = document.getElementById('bcastBodyInp').value.trim();
+          if (!title || !body) { showToast('Enter both title and message.'); return; }
+          const { error } = await sb.from('notifications').insert({ user_id: null, notif_type: 'announcement', title, body, is_broadcast: true });
+          if (error) showToast('Failed: ' + error.message);
+          else { showToast('Announcement sent to all students!'); renderAdminTab(); }
+        });
+        box.querySelectorAll('.adm-del-bcast').forEach(b => b.addEventListener('click', async () => {
+          await sb.from('notifications').delete().eq('id', b.dataset.delbcast);
+          showToast('Announcement deleted.'); renderAdminTab();
         }));
       } else if (state.adminTab === 'cms') {
         const c = state.appSettings;
@@ -6773,20 +7048,70 @@
         document.getElementById('genericModalBody').innerHTML = state.cbt.questions.map((q, i) => `<div class="p-3 rounded-xl border border-slate-200"><strong>Q${i + 1} (${esc(q.section)}):</strong> ${esc(q.q)}</div>`).join('');
         document.getElementById('genericModal').classList.remove('hidden');
       });
-      document.getElementById('cbtReportBtn').addEventListener('click', () => {
-        const q = state.cbt.questions[state.cbt.idx];
-        document.getElementById('genericModalTitle').textContent = `Report Error — ${q.id}`;
+      window.openCalibraReportModal = (q) => {
+        if (!q) return;
+        // STRICT PRIVACY: Never expose internal q.id to students!
+        document.getElementById('genericModalTitle').textContent = 'Report an Issue';
         document.getElementById('genericModalBody').innerHTML = `
-          <textarea id="errNoteInp" rows="3" placeholder="Describe any typo or key issue..." class="w-full p-2.5 rounded-xl border border-slate-300 bg-white"></textarea>
-          <button id="errSendBtn" class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold">Submit Error Report</button>`;
+          <div class="space-y-3">
+            <p class="text-xs text-slate-500">Spot a typo, wrong answer key, or missing image? Let our team review it — you'll get a notification once it's fixed.</p>
+            <div class="flex flex-wrap gap-1.5" id="repReasonChips">
+              ${['Wrong Answer Key', 'Typo / Formula Error', 'Image Issue', 'Explanation Unclear'].map((r, i) => `
+                <button type="button" data-reason="${r}" class="rep-chip px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition ${i === 0 ? 'bg-red-50 border-red-400 text-red-700' : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-300'}">${r}</button>
+              `).join('')}
+            </div>
+            <textarea id="errNoteInp" rows="3" placeholder="Add brief details (optional if reason selected)..." class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-xs"></textarea>
+            <div id="errRepStatus" class="hidden text-xs font-bold text-red-600"></div>
+            <div class="flex justify-end gap-2">
+              <button type="button" id="errCancelBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+              <button type="button" id="errSendBtn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm">Submit Report</button>
+            </div>
+          </div>`;
         document.getElementById('genericModal').classList.remove('hidden');
-        document.getElementById('errSendBtn').addEventListener('click', async () => {
-          const note = document.getElementById('errNoteInp').value.trim();
-          if (!note) return;
-          if (sb) { try { await sb.from('error_reports').insert({ q_id: q.id, user_id: state.user ? state.user.id : null, note }); } catch (e) {} }
-          document.getElementById('genericModal').classList.add('hidden');
-          showToast('Error report sent to Admin!');
+        let selectedReason = 'Wrong Answer Key';
+        document.querySelectorAll('.rep-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            selectedReason = chip.dataset.reason;
+            document.querySelectorAll('.rep-chip').forEach(c => {
+              const on = c === chip;
+              c.className = 'rep-chip px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition ' + (on ? 'bg-red-50 border-red-400 text-red-700' : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-300');
+            });
+          });
         });
+        document.getElementById('errCancelBtn').addEventListener('click', () => document.getElementById('genericModal').classList.add('hidden'));
+        document.getElementById('errSendBtn').addEventListener('click', async () => {
+          const btn = document.getElementById('errSendBtn');
+          const statusEl = document.getElementById('errRepStatus');
+          const rawNote = document.getElementById('errNoteInp').value.trim();
+          const finalNote = rawNote ? `[${selectedReason}] ${rawNote}` : `[${selectedReason}]`;
+          if (!sb) { showToast('Offline — please try again when connected.'); return; }
+          btn.disabled = true; btn.textContent = 'Submitting...';
+          statusEl.classList.add('hidden');
+          const fullPayload = {
+            q_id: q.id,
+            user_id: state.user ? state.user.id : null,
+            user_name: (state.profile && (state.profile.full_name || state.profile.username)) || 'Student',
+            user_email: (state.profile && state.profile.email) || (state.user && state.user.email) || '',
+            note: finalNote,
+            status: 'open'
+          };
+          let res = await sb.from('error_reports').insert(fullPayload);
+          if (res.error && /column|schema/i.test(res.error.message || '')) {
+            // Backward-compatible fallback if v2.8 SQL columns not added yet
+            res = await sb.from('error_reports').insert({ q_id: q.id, user_id: state.user ? state.user.id : null, note: finalNote });
+          }
+          if (res.error) {
+            btn.disabled = false; btn.textContent = 'Submit Report';
+            statusEl.textContent = 'Could not submit report: ' + res.error.message;
+            statusEl.classList.remove('hidden');
+            return;
+          }
+          document.getElementById('genericModal').classList.add('hidden');
+          showToast('Report submitted! We will notify you once reviewed.');
+        });
+      };
+      document.getElementById('cbtReportBtn').addEventListener('click', () => {
+        window.openCalibraReportModal(state.cbt.questions[state.cbt.idx]);
       });
       window.openExamSummaryModal = (isAutoSubmit) => {
         const c = state.cbt;
@@ -6909,7 +7234,7 @@
       document.getElementById('cbtCalcBtn').addEventListener('click', () => document.getElementById('sciCalcModal').classList.toggle('hidden'));
       document.getElementById('closeCalcBtn').addEventListener('click', () => document.getElementById('sciCalcModal').classList.add('hidden'));
 
-      // PWA Install Prompt Capture (v2.7.0 — 7-day dismiss memory + iOS Safari support)
+      // PWA Install Prompt Capture (v2.8.0 — 7-day dismiss memory + iOS Safari support)
       const isPwaDismissed = () => {
         try {
           const ts = Number(localStorage.getItem('cal_pwa_dismiss_ts') || 0);
@@ -7993,7 +8318,7 @@
           if (alreadyChosen) {
             checkResumeOngoingExam();
           } else {
-            // Smart Non-Blocking Stream Picker (v2.7.0): Opens ONLY after user scrolls down or clicks 3 items exploring
+            // Smart Non-Blocking Stream Picker (v2.8.0): Opens ONLY after user scrolls down or clicks 3 items exploring
             const armSmartStreamNudge = () => {
               try { if (sessionStorage.getItem('cal_sp_nudged') === '1') return; } catch (e) {}
               let taps = 0;
@@ -8203,7 +8528,7 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.closeImgZoom(); });
     })();
 
-    // === v2.7.0 ZERO-BOUNCE PASSWORD EYE DELEGATION (Focus-Safe pointerdown — Android/iOS Fixed) ===
+    // === v2.8.0 ZERO-BOUNCE PASSWORD EYE DELEGATION (Focus-Safe pointerdown — Android/iOS Fixed) ===
     (function() {
       const EYE_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>';
       const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>';
@@ -8250,7 +8575,7 @@
       setTimeout(upgradeEyeIcons, 400);
     })();
 
-    // === v2.7.0 ZERO-LAG ASYNC USAGE PING (0ms UI impact, silent background only) ===
+    // === v2.8.0 ZERO-LAG ASYNC USAGE PING (0ms UI impact, silent background only) ===
     (function() {
       const startTs = Date.now();
       const getDeviceType = () => {
@@ -8652,6 +8977,191 @@
           if (sel && sel.trim().length > 0) e.preventDefault();
         }
       });
+    })();
+
+    // =========================================================================
+    // CALIBRA v2.8.0: SWIPE TAB NAVIGATION + IN-APP NOTIFICATIONS + ADMIN BADGE
+    // =========================================================================
+    (function initCalibraV28() {
+      const TAB_ORDER = ['home', 'tests', 'quiz', 'revision', 'profile'];
+
+      // 1. WhatsApp / Instagram-style Smooth Horizontal Swipe Between Bottom Tabs
+      let sx = 0, sy = 0, st = 0, swipeBlocked = false;
+      const isScrollableHoriz = (el) => {
+        let cur = el;
+        while (cur && cur !== document.body) {
+          const cs = window.getComputedStyle(cur);
+          if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && cur.scrollWidth > cur.clientWidth + 8) return true;
+          cur = cur.parentElement;
+        }
+        return false;
+      };
+      const anyBlockingViewOpen = () => {
+        const cbt = document.getElementById('cbtScreen');
+        if (cbt && !cbt.classList.contains('hidden')) return true;
+        const ana = document.getElementById('analysisScreen');
+        if (ana && !ana.classList.contains('hidden')) return true;
+        const modals = ['adminModal','notifModal','genericModal','authModal','editProfileModal','streamPickerModal','cropModal','deleteAccModal','cbtExitModal','resumeExamModal','submitModal','contactModal','suggestModal','chgPwdModal'];
+        for (const id of modals) {
+          const el = document.getElementById(id);
+          if (el && !el.classList.contains('hidden')) return true;
+        }
+        return false;
+      };
+
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1 || anyBlockingViewOpen()) { swipeBlocked = true; return; }
+        const t = e.target;
+        if (t && (t.closest('input, textarea, select, [contenteditable]') || isScrollableHoriz(t))) {
+          swipeBlocked = true; return;
+        }
+        swipeBlocked = false;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        st = Date.now();
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (swipeBlocked || !e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        const dt = Date.now() - st;
+        if (dt > 650 || Math.abs(dx) < 58 || Math.abs(dx) < Math.abs(dy) * 1.65) return;
+        const curIdx = TAB_ORDER.indexOf(state.activeTab || 'home');
+        if (curIdx < 0) return;
+        const dir = dx < 0 ? 1 : -1; // swipe left -> next tab; swipe right -> prev tab
+        const nextIdx = curIdx + dir;
+        if (nextIdx < 0 || nextIdx >= TAB_ORDER.length) return;
+        const nextTab = TAB_ORDER[nextIdx];
+        switchTab(nextTab);
+        const target = document.getElementById('tab-' + nextTab);
+        if (target) {
+          target.classList.remove('cal-tab-enter', 'cal-tab-slide-left', 'cal-tab-slide-right');
+          void target.offsetWidth;
+          target.classList.add(dir > 0 ? 'cal-tab-slide-left' : 'cal-tab-slide-right');
+        }
+      }, { passive: true });
+
+      // 2. Notification Bell Controller (Private Per-Student + Broadcasts)
+      let _myNotifs = [];
+      const SEEN_BCAST_KEY = 'cal_seen_bcast_ts';
+
+      window.updateAdminBadgeCount = (count) => {
+        const b1 = document.getElementById('topAdminBadge');
+        const b2 = document.getElementById('admInboxTabBadge');
+        [b1, b2].forEach(el => {
+          if (!el) return;
+          if (count > 0) { el.textContent = count > 99 ? '99+' : String(count); el.classList.remove('hidden'); }
+          else { el.classList.add('hidden'); }
+        });
+      };
+
+      const renderNotifBadge = () => {
+        const btn = document.getElementById('topNotifBtn');
+        const badge = document.getElementById('topNotifBadge');
+        if (!btn || !badge) return;
+        if (!state.user) { btn.classList.add('hidden'); return; }
+        btn.classList.remove('hidden');
+        const seenTs = Number(localStorage.getItem(SEEN_BCAST_KEY) || 0);
+        const unread = _myNotifs.filter(n => n.is_broadcast ? (new Date(n.created_at).getTime() > seenTs) : !n.is_read).length;
+        if (unread > 0) {
+          badge.textContent = unread > 9 ? '9+' : String(unread);
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      };
+
+      window.loadUserNotifications = async () => {
+        if (!sb || !state.user) { _myNotifs = []; renderNotifBadge(); return; }
+        try {
+          const { data, error } = await sb.from('notifications')
+            .select('*')
+            .or(`user_id.eq.${state.user.id},is_broadcast.eq.true`)
+            .order('created_at', { ascending: false })
+            .limit(30);
+          if (!error && Array.isArray(data)) _myNotifs = data;
+        } catch (e) {}
+        renderNotifBadge();
+
+        // Also fetch Admin unread count asynchronously if Admin
+        if (typeof isAdmin === 'function' && isAdmin()) {
+          try {
+            const [eRes, mRes] = await Promise.all([
+              sb.from('error_reports').select('id,status').limit(100),
+              sb.from('user_messages').select('id,msg_type,status,admin_reply').limit(100)
+            ]);
+            const openE = (eRes.data || []).filter(x => !x.status || x.status === 'open').length;
+            const openM = (mRes.data || []).filter(m =>
+              (m.msg_type === 'delete_request' && (!m.status || m.status === 'open')) ||
+              ((m.msg_type === 'contact' || m.msg_type === 'suggestion') && !m.admin_reply)
+            ).length;
+            window.updateAdminBadgeCount(openE + openM);
+          } catch (e) {}
+        }
+      };
+
+      const renderNotifModal = () => {
+        const body = document.getElementById('notifModalBody');
+        if (!body) return;
+        const seenTs = Number(localStorage.getItem(SEEN_BCAST_KEY) || 0);
+        if (!_myNotifs.length) {
+          body.innerHTML = `<div class="py-10 text-center text-slate-400 font-semibold">No notifications yet. You'll see updates here when your reported questions are fixed, Admin replies to you, or new exams are added!</div>`;
+          return;
+        }
+        body.innerHTML = _myNotifs.map(n => {
+          const isUnread = n.is_broadcast ? (new Date(n.created_at).getTime() > seenTs) : !n.is_read;
+          const icon = n.notif_type === 'report_fixed' ? '✓' : n.notif_type === 'admin_reply' ? '💬' : '📢';
+          const tag = n.is_broadcast ? 'Announcement' : n.notif_type === 'report_fixed' ? 'Report Fixed' : 'Admin Reply';
+          const tagCls = n.is_broadcast ? 'bg-indigo-50 text-indigo-700' : n.notif_type === 'report_fixed' ? 'bg-emerald-50 text-emerald-700' : 'bg-teal-50 text-teal-700';
+          return `
+            <div class="p-3 rounded-xl border ${isUnread ? 'border-indigo-300 bg-indigo-50/40' : 'border-slate-200 bg-white'} space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-extrabold text-slate-900 flex items-center gap-1.5"><span>${icon}</span> ${esc(n.title)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${tagCls}">${tag}</span>
+              </div>
+              <div class="text-slate-600 leading-relaxed">${esc(n.body)}</div>
+              <div class="text-[10px] text-slate-400">${n.created_at ? new Date(n.created_at).toLocaleString() : ''}</div>
+            </div>`;
+        }).join('');
+      };
+
+      const markAllRead = async () => {
+        localStorage.setItem(SEEN_BCAST_KEY, String(Date.now()));
+        const unreadPersonalIds = _myNotifs.filter(n => !n.is_broadcast && !n.is_read).map(n => n.id);
+        _myNotifs.forEach(n => { if (!n.is_broadcast) n.is_read = true; });
+        renderNotifBadge();
+        renderNotifModal();
+        if (sb && state.user && unreadPersonalIds.length) {
+          Promise.resolve(sb.from('notifications').update({ is_read: true }).eq('user_id', state.user.id).in('id', unreadPersonalIds)).catch(() => {});
+        }
+      };
+
+      const notifBtn = document.getElementById('topNotifBtn');
+      const closeNotifBtn = document.getElementById('closeNotifModalBtn');
+      const markReadBtn = document.getElementById('markAllNotifReadBtn');
+      if (notifBtn) notifBtn.addEventListener('click', () => {
+        renderNotifModal();
+        document.getElementById('notifModal').classList.remove('hidden');
+        markAllRead();
+      });
+      const notifModalEl = document.getElementById('notifModal');
+      if (closeNotifBtn) closeNotifBtn.addEventListener('click', () => notifModalEl.classList.add('hidden'));
+      if (notifModalEl) notifModalEl.addEventListener('click', (e) => { if (e.target === notifModalEl) notifModalEl.classList.add('hidden'); });
+      if (markReadBtn) markReadBtn.addEventListener('click', () => { markAllRead(); showToast('All notifications marked read'); });
+
+      // Open Alerts & Reports tab automatically if Admin has unread alerts!
+      const topAdmBtn = document.getElementById('topAdminBtn');
+      if (topAdmBtn) {
+        topAdmBtn.addEventListener('click', () => {
+          const b = document.getElementById('topAdminBadge');
+          if (b && !b.classList.contains('hidden')) { state.adminTab = 'inbox'; renderAdminTab(); }
+        });
+      }
+
+      // Hook into header updates & initial boot cleanly (non-blocking)
+      setTimeout(() => { window.loadUserNotifications(); }, 900);
+      setInterval(() => { if (state.user && document.visibilityState === 'visible') window.loadUserNotifications(); }, 90000);
     })();
   </script>
 </body>

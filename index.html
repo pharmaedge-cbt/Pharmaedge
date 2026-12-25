@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
-  <meta name="theme-color" content="#0B1228" />
+  <meta name="theme-color" content="#0D1530" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Calibra Exams" />
@@ -13,8 +13,8 @@
   <meta property="og:description" content="Verified GPAT, NIPER JEE, GATE XL &amp; Pharmacy Mock Tests and Previous Year Questions with detailed explanations." />
   <meta property="og:type" content="website" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="favicon.png?v=210" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=210" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin />
   <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
@@ -885,46 +885,85 @@
     .quiz-opt-btn { transition: background-color 0.08s ease, border-color 0.08s ease, color 0.08s ease; }
     .quiz-exp-box { animation: calFadeInFast 0.12s ease-out both; }
     @keyframes calFadeInFast { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* v2.10.0: Official TCS iON GATE Exam Skin */
+    #cbtView.cal-tcs-gate .cal-cbt-topbar {
+      background: #2C6CB0 !important;
+      border-bottom: 1px solid #1E4E8C;
+    }
+    #cbtView.cal-tcs-gate .cal-cbt-topbar #cbtTopTitle {
+      color: #FFFFFF !important;
+    }
+    #cbtView.cal-tcs-gate .cal-cbt-secstrip {
+      background: #EDF2F7 !important;
+      border-bottom: 1px solid #CBD5E1 !important;
+    }
+    #sciCalcDragBar {
+      cursor: move;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .cal-star-btn {
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+    .cal-star-btn:active {
+      transform: scale(1.18);
+    }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- DARK MIDNIGHT-NAVY WELCOME SPLASH SCREEN (Cold Launch Only — Skipped on Pull-to-Refresh) -->
-  <div id="calSplash" class="fixed inset-0 z-[120] overflow-hidden bg-[#0B1228] flex flex-col items-center justify-between py-12 px-6 text-center select-none">
-    <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-cyan-500/15 blur-3xl"></div>
-    <div class="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-violet-600/20 blur-3xl"></div>
+  <div id="calSplash" class="fixed inset-0 z-[120] overflow-hidden flex flex-col items-center justify-between py-12 px-6 text-center select-none" style="background: radial-gradient(circle at 50% 28%, #162454 0%, #0D1530 48%, #070B1A 100%);">
+    <!-- Subtle Ambient Orbs & Grid -->
+    <div class="pointer-events-none absolute -top-28 -left-24 w-80 h-80 rounded-full bg-cyan-400/18 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-indigo-500/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 left-1/4 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute inset-0 opacity-[0.07]" style="background-image: radial-gradient(#94A3B8 1px, transparent 1px); background-size: 26px 26px;"></div>
 
-    <div class="relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-cyan-400/25 text-cyan-300 text-xs font-bold backdrop-blur-sm">
-      Welcome to Calibra Exams
+    <!-- Top Brand Pill -->
+    <div class="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.08] border border-cyan-400/30 text-cyan-200 text-[11px] font-extrabold tracking-widest uppercase backdrop-blur-md shadow-lg">
+      <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+      India's Smart CBT Prep Platform
     </div>
 
+    <!-- Center Brand Hero -->
     <div class="relative z-10 flex flex-col items-center">
       <div class="relative">
-        <div class="absolute -inset-5 rounded-full bg-gradient-to-tr from-cyan-400/30 via-blue-500/25 to-violet-500/30 blur-2xl"></div>
-        <div class="cal-splash-logo relative p-1.5 rounded-[28px] bg-[#0B1228] shadow-2xl ring-1 ring-cyan-400/30">
-          <img src="icon-192.png" alt="Calibra Exams" class="w-24 h-24 rounded-[22px] object-cover" />
+        <div class="absolute -inset-6 rounded-[36px] bg-gradient-to-tr from-cyan-400/35 via-blue-500/30 to-violet-500/35 blur-2xl"></div>
+        <div class="cal-splash-logo relative p-2 rounded-[30px] bg-gradient-to-br from-white/15 to-white/5 shadow-2xl ring-1 ring-cyan-300/40 backdrop-blur-md">
+          <img src="icon-192.png?v=210" alt="Calibra Exams" class="w-24 h-24 sm:w-28 sm:h-28 rounded-[22px] object-cover shadow-inner" />
         </div>
       </div>
-      <div class="mt-6 space-y-1.5">
-        <h1 class="cal-tagline-font text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-          Calibra Exams
+
+      <div class="mt-7 space-y-2">
+        <h1 class="cal-tagline-font text-4xl sm:text-5xl font-black tracking-tight text-white">
+          Calibra <span class="bg-gradient-to-r from-cyan-300 via-blue-400 to-indigo-300 bg-clip-text text-transparent">Exams</span>
         </h1>
-        <p class="cal-tagline-font text-sm sm:text-base font-semibold text-cyan-300">
+        <p class="text-[11px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-amber-300/95">
+          Learn <span class="text-cyan-400 mx-1">•</span> Prepare <span class="text-cyan-400 mx-1">•</span> Achieve
+        </p>
+        <p class="cal-tagline-font text-xs sm:text-sm font-medium text-slate-300/90 pt-0.5">
           Calibrate Your Prep. Crack the Exam.
         </p>
-        <div class="flex flex-wrap items-center justify-center gap-1.5 pt-2.5 text-[11px] font-semibold text-slate-300">
-          <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">Mock Tests</span>
-          <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">Verified PYQs</span>
-          <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">Smart Analytics</span>
+
+        <div class="flex flex-wrap items-center justify-center gap-1.5 pt-3 max-w-xs mx-auto">
+          <span class="px-2.5 py-1 rounded-full bg-white/[0.08] border border-white/15 text-[10.5px] font-bold text-slate-100 backdrop-blur-sm">GPAT</span>
+          <span class="px-2.5 py-1 rounded-full bg-white/[0.08] border border-white/15 text-[10.5px] font-bold text-slate-100 backdrop-blur-sm">NIPER</span>
+          <span class="px-2.5 py-1 rounded-full bg-white/[0.08] border border-white/15 text-[10.5px] font-bold text-slate-100 backdrop-blur-sm">GATE XL &amp; BT</span>
+          <span class="px-2.5 py-1 rounded-full bg-white/[0.08] border border-white/15 text-[10.5px] font-bold text-slate-100 backdrop-blur-sm">DI</span>
+          <span class="px-2.5 py-1 rounded-full bg-white/[0.08] border border-white/15 text-[10.5px] font-bold text-slate-100 backdrop-blur-sm">Pharmacist</span>
         </div>
       </div>
     </div>
 
-    <div class="relative z-10 flex flex-col items-center w-full max-w-[200px]">
-      <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+    <!-- Bottom Progress Bar -->
+    <div class="relative z-10 flex flex-col items-center w-full max-w-[220px]">
+      <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden ring-1 ring-white/10">
         <div class="cal-splash-bar h-full rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500"></div>
       </div>
-      <div class="mt-2.5 text-[11px] font-semibold tracking-wide text-slate-400">Engineering &bull; Pharmacy &bull; Life Sciences</div>
+      <div class="mt-2.5 text-[11px] font-semibold text-slate-400 tracking-wide">Loading your CBT workspace...</div>
     </div>
   </div>
   <script>
@@ -983,7 +1022,7 @@
   <header id="mainHeader" class="sticky top-0 z-30 pe-card border-b shadow-sm">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
       <button id="brandHomeBtn" class="flex items-center gap-2 text-left shrink-0 whitespace-nowrap">
-        <img src="icon-192.png" alt="Calibra" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-sm object-cover shrink-0" />
+        <img src="icon-192.png?v=210" alt="Calibra" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-sm object-cover shrink-0" />
         <span class="font-extrabold text-base sm:text-lg tracking-tight leading-none whitespace-nowrap">Calibra</span>
       </button>
 
@@ -1050,7 +1089,7 @@
   <div id="pwaInstallBanner" class="hidden max-w-6xl w-full mx-auto px-3 sm:px-5 pt-2.5">
     <div class="pe-card rounded-2xl px-3 py-2.5 shadow-md flex items-center justify-between gap-2.5 border border-cyan-500/25 bg-gradient-to-r from-[#0B1228] via-[#131C3A] to-[#1E1B4B] text-white">
       <div class="flex items-center gap-2.5 min-w-0">
-        <img src="icon-192.png" alt="Calibra Exams" class="w-10 h-10 rounded-xl ring-1 ring-cyan-400/40 shadow-sm object-cover shrink-0" />
+        <img src="icon-192.png?v=210" alt="Calibra Exams" class="w-10 h-10 rounded-xl ring-1 ring-cyan-400/40 shadow-sm object-cover shrink-0" />
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-xs sm:text-[13px] font-extrabold text-white truncate">Install Calibra Exams</span>
@@ -1107,7 +1146,7 @@
   <!-- REAL CBT EXAM SCREEN (Zero-Spoiler, Responsive Landscape + Portrait) -->
   <section id="cbtView" class="hidden fixed inset-0 z-40 bg-white flex flex-col">
     <!-- Top Slim Dark Bar -->
-    <div class="bg-slate-900 text-white px-3 sm:px-4 h-11 flex items-center justify-between gap-2 shrink-0">
+    <div class="cal-cbt-topbar bg-slate-900 text-white px-3 sm:px-4 h-11 flex items-center justify-between gap-2 shrink-0">
       <div id="cbtTopTitle" class="text-xs sm:text-sm font-bold text-amber-300 truncate">Calibra CBT</div>
       <div class="flex items-center gap-2 shrink-0">
         <button id="cbtCalcBtn" class="hidden px-2.5 py-1 rounded bg-indigo-600 hover:bg-indigo-500 text-[11px] font-bold flex items-center gap-1">
@@ -1123,7 +1162,7 @@
     </div>
 
     <!-- Timer + Section Tabs + Marks Bar (NO Difficulty/Attempt%!) -->
-    <div class="bg-slate-50 border-b border-slate-200 px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+    <div class="cal-cbt-secstrip bg-slate-50 border-b border-slate-200 px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
       <div id="cbtSectionTabs" class="flex items-center gap-1.5 overflow-x-auto hide-scroll"></div>
       <div class="flex items-center gap-3 text-xs font-bold ml-auto">
         <span id="cbtMarksMeta" class="text-[11px] text-slate-600 hidden sm:inline"></span>
@@ -1154,13 +1193,15 @@
 
         <!-- Responsive Footer (Portrait 2-row vs Landscape 1-row) -->
         <div class="border-t border-slate-200 bg-slate-50 p-2.5 sm:px-4 shrink-0">
-          <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center justify-between gap-2">
-            <button id="cbtPrevBtn" class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100">Previous</button>
-            <button id="cbtClearBtn" class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100">Clear</button>
-            <button id="cbtMarkNextBtn" class="px-2.5 py-2 rounded-lg bg-purple-600 text-white text-xs font-bold hover:bg-purple-700 truncate">Mark &amp; Next</button>
-            <div class="col-span-3 sm:col-span-1 grid grid-cols-2 sm:flex gap-2 sm:ml-auto">
-              <button id="cbtSaveNextBtn" class="px-4 py-2.5 sm:py-2 rounded-lg bg-indigo-600 text-white text-xs font-extrabold hover:bg-indigo-700">Save &amp; Next</button>
-              <button id="cbtSubmitBtn" class="px-4 py-2.5 sm:py-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold shadow-xs hover:bg-emerald-700">Submit</button>
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <button id="cbtPrevBtn" class="flex-1 sm:flex-none px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100">Previous</button>
+              <button id="cbtMarkNextBtn" class="flex-1 sm:flex-none px-2.5 py-2 rounded-lg bg-purple-600 text-white text-xs font-bold hover:bg-purple-700 truncate">Mark &amp; Next</button>
+            </div>
+            <div class="flex items-center gap-1.5 sm:gap-2 sm:ml-auto">
+              <button id="cbtClearBtn" class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100">Clear</button>
+              <button id="cbtSaveNextBtn" class="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-extrabold hover:bg-indigo-700">Save &amp; Next</button>
+              <button id="cbtSubmitBtn" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold shadow-xs hover:bg-emerald-700">Submit</button>
             </div>
           </div>
         </div>
@@ -1201,6 +1242,9 @@
           <span id="cbtPalSecLabel" class="opacity-90 font-normal">All</span>
         </div>
         <div id="cbtPaletteGrid" class="p-3 flex flex-wrap gap-2 overflow-y-auto flex-1 content-start"></div>
+        <div class="p-3 bg-white border-t border-slate-200 shrink-0">
+          <button id="cbtPalSubmitBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5">Submit Exam</button>
+        </div>
       </aside>
     </div>
   </section>
@@ -1256,7 +1300,7 @@
         <button id="closeAuthModalBtn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-slate-200/80 text-slate-500 hover:text-slate-900 flex items-center justify-center shadow-xs transition" title="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
 
         <div class="inline-flex items-center gap-2 justify-center">
-          <img src="icon-192.png" alt="Calibra" class="w-8 h-8 rounded-xl shadow-sm object-cover" />
+          <img src="icon-192.png?v=210" alt="Calibra" class="w-8 h-8 rounded-xl shadow-sm object-cover" />
           <span class="cal-tagline-font text-lg font-extrabold tracking-tight text-slate-900">Calibra</span>
         </div>
 
@@ -1472,7 +1516,7 @@
             <span id="authSwitchPrompt">Don't have an account?</span>
             <button id="authSwitchModeBtn" type="button" class="font-extrabold text-blue-600 hover:underline ml-1">Sign Up</button>
           </div>
-        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.9.0</div>
+        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.10.0</div>
         </div>
       </div>
     </div>
@@ -1562,9 +1606,9 @@
 
   <!-- FLOATING GATE VIRTUAL SCIENTIFIC CALCULATOR -->
   <div id="sciCalcModal" class="hidden fixed bottom-4 right-4 z-50 w-72 pe-card rounded-2xl shadow-2xl overflow-hidden border-2 border-indigo-500">
-    <div class="bg-indigo-600 text-white px-3 py-2 flex items-center justify-between text-xs font-bold">
-      <span>GATE Scientific Calculator</span>
-      <button id="closeCalcBtn" class="hover:text-amber-200">Close</button>
+    <div id="sciCalcDragBar" class="bg-indigo-600 text-white px-3 py-2 flex items-center justify-between text-xs font-bold">
+      <span class="flex items-center gap-1.5"><span>⋮⋮</span> GATE Scientific Calculator</span>
+      <button id="closeCalcBtn" type="button" class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-white">Close</button>
     </div>
     <div class="p-3 bg-slate-50">
       <input id="calcDisplay" type="text" readonly value="0" class="w-full text-right font-mono text-base font-bold px-2.5 py-2 mb-2 bg-white border border-slate-300 rounded-lg text-slate-900" />
@@ -1909,7 +1953,7 @@
     <div class="cal-auth-card w-full max-w-[400px] p-6 space-y-4 relative text-center overflow-hidden">
       <div class="relative z-10 flex flex-col items-center space-y-2.5">
         <div class="p-1.5 rounded-3xl bg-white shadow-lg ring-1 ring-indigo-100">
-          <img src="icon-192.png" alt="Calibra" class="w-16 h-16 rounded-2xl object-cover" />
+          <img src="icon-192.png?v=210" alt="Calibra" class="w-16 h-16 rounded-2xl object-cover" />
         </div>
         <div>
           <h3 class="cal-tagline-font text-2xl font-extrabold text-slate-900 tracking-tight">Welcome to Calibra!</h3>
@@ -2014,8 +2058,18 @@
       <button id="closeSuggestModalBtn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-slate-200 text-slate-500 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
       <div class="text-center space-y-2">
         <div class="cal-badge-3d !bg-gradient-to-br !from-amber-400 !to-orange-500 !shadow-amber-500/35"><i data-lucide="lightbulb" class="w-6 h-6"></i></div>
-        <h3 class="cal-tagline-font text-xl font-extrabold text-slate-900">Suggestion Box</h3>
-        <p class="text-xs text-slate-500">Help us make Calibra even better for your exam prep!</p>
+        <h3 class="cal-tagline-font text-xl font-extrabold text-slate-900">Feedback &amp; Suggestions</h3>
+        <p class="text-xs text-slate-500">Rate your experience &amp; help us make Calibra even better!</p>
+      </div>
+      <div class="flex flex-col items-center gap-1 py-1">
+        <div class="flex items-center gap-1.5" id="suggestStarRow" role="radiogroup" aria-label="Rate Calibra">
+          <button type="button" data-star="1" class="cal-star-btn text-2xl text-slate-300 hover:text-amber-400" aria-label="1 star">★</button>
+          <button type="button" data-star="2" class="cal-star-btn text-2xl text-slate-300 hover:text-amber-400" aria-label="2 stars">★</button>
+          <button type="button" data-star="3" class="cal-star-btn text-2xl text-slate-300 hover:text-amber-400" aria-label="3 stars">★</button>
+          <button type="button" data-star="4" class="cal-star-btn text-2xl text-slate-300 hover:text-amber-400" aria-label="4 stars">★</button>
+          <button type="button" data-star="5" class="cal-star-btn text-2xl text-slate-300 hover:text-amber-400" aria-label="5 stars">★</button>
+        </div>
+        <div id="suggestStarLabel" class="text-[11px] font-bold text-slate-500">Tap a star to rate (optional)</div>
       </div>
       <div class="flex flex-wrap justify-center gap-1.5" id="suggestTagRow">
         <button type="button" data-stag="[New Exam] " class="sug-tag-btn px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold hover:bg-amber-100">+ New Exam</button>
@@ -2131,8 +2185,26 @@
     function isCompulsoryGateSection(examCode, secName) {
       const rule = getGateBranchRule(examCode);
       if (!rule || rule.maxOptional === 0) return true;
-      const s = String(secName || '').toLowerCase();
-      return rule.compulsoryPatterns.some(p => s === p || s.includes(p));
+      const ex = String(examCode || '').toUpperCase().replace(/[\s-]+/g, '_');
+      const s = String(secName || '').toLowerCase().trim();
+      // General Aptitude is always compulsory across all GATE papers
+      if (/\bgeneral\s+aptitude\b|\bga\b|^aptitude$/.test(s)) return true;
+      if (ex === 'GATE_XL') {
+        // Explicit exclusion: Biochemistry (XL-Q) is OPTIONAL, never compulsory!
+        if (/\bbiochemistry\b|\bxl[\s\-_]*q\b/.test(s)) return false;
+        // Only XL-P / Chemistry (exact word, not Biochemistry) is compulsory alongside GA
+        return /(^|[\s\-:(])chemistry\b|\bxl[\s\-_]*p\b/.test(s);
+      }
+      if (ex === 'GATE_XE') {
+        return /\bengineering\s+mathematics\b|\bxe[\s\-_]*a\b/.test(s);
+      }
+      if (ex === 'GATE_AR') {
+        return /\bpart[\s\-_]*a\b|\bcommon\b/.test(s);
+      }
+      return rule.compulsoryPatterns.some(p => {
+        const escP = String(p).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return new RegExp(`(^|[\\s\\-:(])${escP}\\b`, 'i').test(s);
+      });
     }
 
     // Standard Cross-Exam Short Form Map (GPAT, RJDI, UPSCDI, TSDI, JHDI, Pharmacist, etc.)
@@ -2567,8 +2639,8 @@
       if (!text && !imgHtml) return '';
       const wrapImg = (h) => imgHtml ? `${h}${imgHtml}` : h;
 
-      // 1. Assertion (A) & Reason (R) formatting
-      const arRe = /([\s\S]*?)\b(Assertion\s*(?:\(A\)|\[A\])?\s*:)\s*([\s\S]+?)\s*\b(Reason\s*(?:\(R\)|\[R\])?\s*:)\s*([\s\S]+)/i;
+      // 1. Assertion (A) & Reason (R) formatting (handles Assertion (A)/[a]/A: and Reason (R)/[r]/R:)
+      const arRe = /([\s\S]*?)(?:^|\s)((?:Assertion\s*(?:\([Aa]\)|\[[Aa]\])?|\bA)\s*:)\s*([\s\S]+?)\s*(?:^|\s)((?:Reason\s*(?:\([Rr]\)|\[[Rr]\])?|\bR)\s*:)\s*([\s\S]+)/i;
       const arM = text.match(arRe);
       if (arM) {
         const intro = arM[1].trim();
@@ -2609,8 +2681,8 @@
           </div>`);
       }
 
-      // 2.5. Match List I / List II (pipe-separated or newline-separated, e.g. GPAT 2022/2019)
-      const listMatchRe = /([\s\S]*?)\b((?:List|Column|Group|Set)[\s-]*(?:I|1))\s*:\s*([\s\S]+?)\b((?:List|Column|Group|Set)[\s-]*(?:II|2))\s*:\s*([\s\S]+)/i;
+      // 2.5. Match List I / List II / Column A / Column B / Group I / Group II (pipe, newline, or inline markers)
+      const listMatchRe = /([\s\S]*?)\b((?:List|Column|Group|Set)[\s-]*(?:I|1|A))\s*[:-]\s*([\s\S]+?)\b((?:List|Column|Group|Set)[\s-]*(?:II|2|B))\s*[:-]\s*([\s\S]+)/i;
       const lm = text.match(listMatchRe);
       if (lm) {
         const intro = lm[1].trim();
@@ -2623,7 +2695,7 @@
         const splitItems = (s) => {
           if (s.includes('|')) return s.split('|').map(x => x.trim()).filter(Boolean);
           if (s.includes('\n')) return s.split(/\n+/).map(x => x.trim()).filter(Boolean);
-          const parts = s.split(/(?=(?:\([a-eA-E1-5ivxIVX]+\)|\b[A-E1-5]\.|\b[IVX]+\.)\s+)/).map(x => x.trim()).filter(Boolean);
+          const parts = s.split(/(?=(?:\([a-eA-Ep-tP-T1-6ivxIVX]+\)|\b[A-EP-T1-6][.)]|\b[ivxIVX]+[.)])\s+)/).map(x => x.trim()).filter(Boolean);
           return parts.length >= 2 ? parts : [s];
         };
         const items1 = splitItems(rawL1);
@@ -3080,12 +3152,23 @@
     // =========================================================================
     // GUEST FREE TRIAL (2 FREE TESTS WITHOUT SIGNUP + AUTO-SYNC ON LOGIN/SIGNUP)
     // =========================================================================
-    const GUEST_FREE_TEST_LIMIT = 2;
+    const GUEST_FREE_TEST_LIMIT = 2; // Tests #1 & #2: free analysis + scorecard
+    const GUEST_SOFT_GATE_TEST_NUM = 3; // Test #3: allowed to take & submit, analysis/scorecard gated behind signup
+    const GUEST_FREE_QUIZ_LIMIT = 100; // 100 free quiz questions for guests
     const GUEST_PENDING_KEY = 'cal_guest_pending_attempts_v1';
     const GUEST_COUNT_KEY = 'cal_guest_tests_count_v1';
+    const GUEST_QUIZ_COUNT_KEY = 'cal_guest_quiz_count_v1';
 
     function getGuestTestsTakenCount() {
       try { return Math.max(0, parseInt(localStorage.getItem(GUEST_COUNT_KEY) || '0', 10) || 0); } catch (e) { return 0; }
+    }
+    function getGuestQuizCount() {
+      try { return Math.max(0, parseInt(localStorage.getItem(GUEST_QUIZ_COUNT_KEY) || '0', 10) || 0); } catch (e) { return 0; }
+    }
+    function incrementGuestQuizCount() {
+      const next = getGuestQuizCount() + 1;
+      try { localStorage.setItem(GUEST_QUIZ_COUNT_KEY, String(next)); } catch (e) {}
+      return next;
     }
     function getPendingGuestAttempts() {
       try {
@@ -3094,13 +3177,33 @@
         return Array.isArray(arr) ? arr : [];
       } catch (e) { return []; }
     }
+    function hydrateGuestAttemptsIntoHistory() {
+      const pending = getPendingGuestAttempts();
+      return pending.slice().reverse().map((item, idx) => ({
+        ...(item.attempt || {}),
+        submitted_at: item.savedAt || (item.attempt && item.attempt.submitted_at) || new Date().toISOString(),
+        _isGuestLocal: true,
+        _guestAttemptNum: item.attemptNum || (pending.length - idx),
+        _lockedGuestAnalysis: Boolean(item.lockedAnalysis)
+      }));
+    }
     function savePendingGuestAttempt(attemptPayload, qaRows) {
+      const newCount = getGuestTestsTakenCount() + 1;
+      const lockedAnalysis = newCount >= GUEST_SOFT_GATE_TEST_NUM;
+      const savedAt = new Date().toISOString();
       try {
         const arr = getPendingGuestAttempts();
-        arr.push({ attempt: attemptPayload, qa: Array.isArray(qaRows) ? qaRows : [], savedAt: new Date().toISOString() });
-        localStorage.setItem(GUEST_PENDING_KEY, JSON.stringify(arr.slice(-5)));
-        localStorage.setItem(GUEST_COUNT_KEY, String(getGuestTestsTakenCount() + 1));
+        arr.push({
+          attempt: { ...attemptPayload, submitted_at: savedAt },
+          qa: Array.isArray(qaRows) ? qaRows : [],
+          savedAt,
+          attemptNum: newCount,
+          lockedAnalysis
+        });
+        localStorage.setItem(GUEST_PENDING_KEY, JSON.stringify(arr.slice(-10)));
+        localStorage.setItem(GUEST_COUNT_KEY, String(newCount));
       } catch (e) {}
+      return { newCount, lockedAnalysis, savedAt };
     }
     async function syncGuestAttemptsToAccount() {
       if (!sb || !state.user) return 0;
@@ -3287,6 +3390,7 @@
           } catch (e) {}
         } else {
           clearUserSessionState();
+          state.attemptsHistory = hydrateGuestAttemptsIntoHistory();
         }
       } catch (e) {
         console.warn('loadUserSession error:', e);
@@ -3342,6 +3446,37 @@
     // =========================================================================
     // 5. NAVIGATION (5 TABS)
     // =========================================================================
+    function saveSubRouteState() {
+      try {
+        const snap = {
+          tab: state.activeTab || 'home',
+          testSubTab: state.testSubTab || 'pyqs',
+          pyqDrill: state.pyqDrill || null,
+          revTab: state.revTab || 'attempted',
+          quizFocus: (state.quizState && state.quizState.focus) || 'ALL',
+          quizExam: (state.quizState && state.quizState.exam) || 'ALL_EXAMS',
+          quizSubject: (state.quizState && state.quizState.subject) || null
+        };
+        sessionStorage.setItem('cal_sub_route_v1', JSON.stringify(snap));
+      } catch (e) {}
+    }
+    function restoreSubRouteState() {
+      try {
+        const raw = sessionStorage.getItem('cal_sub_route_v1');
+        if (!raw) return;
+        const snap = JSON.parse(raw);
+        if (!snap || typeof snap !== 'object') return;
+        if (snap.testSubTab) state.testSubTab = snap.testSubTab;
+        if (snap.pyqDrill && snap.pyqDrill.exam) state.pyqDrill = snap.pyqDrill;
+        if (snap.revTab) state.revTab = snap.revTab;
+        if (state.quizState) {
+          if (snap.quizFocus) state.quizState.focus = snap.quizFocus;
+          if (snap.quizExam) state.quizState.exam = snap.quizExam;
+          if (snap.quizSubject) state.quizState.subject = snap.quizSubject;
+        }
+      } catch (e) {}
+    }
+
     function switchTab(tab, fromPop) {
       const validTabs = ['home', 'tests', 'quiz', 'revision', 'profile'];
       if (!validTabs.includes(tab)) tab = 'home';
@@ -3368,11 +3503,13 @@
         b.classList.toggle('text-indigo-700', active);
         b.classList.toggle('font-bold', active);
       });
+      saveSubRouteState();
       renderCurrentTab();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function renderCurrentTab() {
+      saveSubRouteState();
       if (state.activeTab === 'home') renderHome();
       else if (state.activeTab === 'tests') renderTests();
       else if (state.activeTab === 'quiz') renderQuiz();
@@ -3714,23 +3851,37 @@
                 if (shifts.length > 1) {
                   return shifts.map(sn => {
                     const sqs = yqs.filter(q => (Number(q.testNumber) || 1) === sn);
+                    const sKey = `PYQ::${d.exam}::${d.subExam || 'ALL'}::${yr}::S${sn}`;
+                    const prevAtt = findExistingAttemptForKey(sKey);
                     return `
-                  <div class="pe-card rounded-2xl p-4 flex items-center justify-between gap-3">
-                    <div>
+                  <div class="pe-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
                       <div class="font-extrabold text-sm">${esc(title)} ${yr} Official Paper — Shift ${sn}</div>
-                      <div class="text-[11px] text-slate-500 mt-0.5">${sqs.length} verified questions • Final Official Key</div>
+                      <div class="text-[11px] text-slate-500 mt-0.5">${sqs.length} verified questions • Final Official Key${prevAtt ? ` • <span class="text-emerald-700 font-bold">Attempted (${prevAtt.net_score}/${prevAtt.max_marks})</span>` : ''}</div>
                     </div>
-                    <button data-yr="${yr}" data-shift="${sn}" class="start-pyq-btn px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold shadow-xs hover:bg-indigo-600 shrink-0">Start</button>
+                    ${prevAtt ? `
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <button data-attkey="${esc(sKey)}" class="pyq-view-analysis-btn px-3 py-2 rounded-xl bg-slate-900 hover:bg-teal-700 text-white text-xs font-extrabold">View Analysis</button>
+                        <button data-yr="${yr}" data-shift="${sn}" data-fresh="1" class="start-pyq-btn px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold">Reattempt</button>
+                      </div>` : `
+                      <button data-yr="${yr}" data-shift="${sn}" class="start-pyq-btn px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold shadow-xs hover:bg-indigo-600 shrink-0">Start</button>`}
                   </div>`;
                   }).join('');
                 }
+                const yKey = `PYQ::${d.exam}::${d.subExam || 'ALL'}::${yr}`;
+                const prevAtt = findExistingAttemptForKey(yKey);
                 return `
-                  <div class="pe-card rounded-2xl p-4 flex items-center justify-between gap-3">
-                    <div>
+                  <div class="pe-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
                       <div class="font-extrabold text-sm">${esc(title)} ${yr} Official Paper</div>
-                      <div class="text-[11px] text-slate-500 mt-0.5">${yqs.length} verified questions • Final Official Key</div>
+                      <div class="text-[11px] text-slate-500 mt-0.5">${yqs.length} verified questions • Final Official Key${prevAtt ? ` • <span class="text-emerald-700 font-bold">Attempted (${prevAtt.net_score}/${prevAtt.max_marks})</span>` : ''}</div>
                     </div>
-                    <button data-yr="${yr}" data-shift="" class="start-pyq-btn px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold shadow-xs hover:bg-indigo-600 shrink-0">Start</button>
+                    ${prevAtt ? `
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <button data-attkey="${esc(yKey)}" class="pyq-view-analysis-btn px-3 py-2 rounded-xl bg-slate-900 hover:bg-teal-700 text-white text-xs font-extrabold">View Analysis</button>
+                        <button data-yr="${yr}" data-shift="" data-fresh="1" class="start-pyq-btn px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold">Reattempt</button>
+                      </div>` : `
+                      <button data-yr="${yr}" data-shift="" class="start-pyq-btn px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold shadow-xs hover:bg-indigo-600 shrink-0">Start</button>`}
                   </div>`;
               }).join('')}
             </div>` : `
@@ -3767,7 +3918,16 @@
             : sh
               ? `PYQ::${d.exam}::${d.subExam || 'ALL'}::${yr}::S${sh}`
               : `PYQ::${d.exam}::${d.subExam || 'ALL'}::${yr}`;
-          prepareCbtLaunch(d.exam, label, testKey, subset, null);
+          prepareCbtLaunch(d.exam, label, testKey, subset, null, null, btn.dataset.fresh === '1');
+        }));
+        el.querySelectorAll('.pyq-view-analysis-btn').forEach(btn => btn.addEventListener('click', () => {
+          const att = findExistingAttemptForKey(btn.dataset.attkey);
+          if (!att) return;
+          if (!state.user && att._lockedGuestAnalysis) {
+            openAuthModal('signup', 'Create a free account to unlock your Test #3 Analysis & Shareable Scorecard!');
+            return;
+          }
+          openPastAttemptAnalysis(att);
         }));
       }
     }
@@ -4274,8 +4434,13 @@
           if (optBtn) {
             const qId = optBtn.dataset.qid, optKey = optBtn.dataset.opt;
             if (state.quizState.answered[qId]) return;
+            if (!state.user && getGuestQuizCount() >= GUEST_FREE_QUIZ_LIMIT) {
+              openAuthModal('signup', `You've practiced ${GUEST_FREE_QUIZ_LIMIT} free quiz questions! Create a free account to continue unlimited quizzes.`);
+              return;
+            }
             const q = state.allQuestions.find(x => x.id === qId);
             if (!q) return;
+            if (!state.user) incrementGuestQuizCount();
             if (!q.ans && q.natMin === undefined) {
               optBtn.style.opacity = '0.7';
               await hydrateExamSolutionsFromServer([q]);
@@ -5103,6 +5268,8 @@
       document.getElementById('mainHeader').classList.add('hidden');
       document.getElementById('mobileBottomNav').classList.add('hidden');
       document.getElementById('pwaInstallBanner').classList.add('hidden');
+      const _cbtViewEl = document.getElementById('cbtView');
+      if (_cbtViewEl) _cbtViewEl.classList.toggle('cal-tcs-gate', String(cfg.examCode || '').toUpperCase().startsWith('GATE'));
 
       // Official Exam-Aware CBT Section Naming (GPAT: Section A-E; NIPER: Sec A/B; DI/Pharm: Part I/II; GATE: Official Branch Tabs)
       const normQuestions = normalizeOfficialCbtSections(cfg.examCode, cfg.questions, cfg.label, cfg.testKey);
@@ -5447,7 +5614,19 @@
       refreshIcons();
     }
 
+    function closeAllExamOverlays() {
+      ['genericModal', 'sciCalcModal', 'imgZoomModal', 'cbtExitModal', 'gateResetModal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      const aside = document.getElementById('cbtPaletteAside');
+      const bd = document.getElementById('cbtPaletteBackdrop');
+      if (aside && window.innerWidth < 1024) aside.classList.add('hidden');
+      if (bd) bd.classList.add('hidden');
+    }
+
     async function finalizeCbtSubmission() {
+      closeAllExamOverlays();
       recordCurrentQTime();
       clearInterval(state.cbt.timerId);
       const c = state.cbt;
@@ -5455,7 +5634,6 @@
       clearActiveExamSnapshot();
       document.getElementById('submitModal').classList.add('hidden');
       document.getElementById('cbtView').classList.add('hidden');
-      document.getElementById('sciCalcModal').classList.add('hidden');
 
       let posMarks = 0, negMarks = 0, skippedMarks = 0, maxMarks = 0;
       let correct = 0, wrong = 0, skipped = 0;
@@ -5517,14 +5695,18 @@
         question_responses: items.map(it => ({ q_id:it.q.id, sec:it.q.section || 'General', chosen:it.chosen, state:it.state, marks:it.marks, timeSec:it.timeSec }))
       };
 
-      // Save to Supabase if logged in, or store locally for auto-sync on Sign Up / Login!
+      // Save to Supabase if logged in, or store locally for Library + auto-sync on Sign Up / Login!
+      let guestSaveInfo = null;
       if (sb && state.user) {
         try {
           await sb.from('test_attempts').insert({ ...attemptPayload, user_id: state.user.id });
           if (qaInserts.length) await sb.from('question_attempts').insert(qaInserts);
         } catch (e) {}
+        if (!Array.isArray(state.attemptsHistory)) state.attemptsHistory = [];
+        state.attemptsHistory.unshift({ ...attemptPayload, submitted_at: new Date().toISOString() });
       } else {
-        savePendingGuestAttempt(attemptPayload, qaInserts);
+        guestSaveInfo = savePendingGuestAttempt(attemptPayload, qaInserts);
+        state.attemptsHistory = hydrateGuestAttemptsIntoHistory();
       }
 
       // Fetch Instant Leaderboard & Crowdsourced Question Stats
@@ -5556,6 +5738,17 @@
         solSection: 'ALL',
         topicSection: Object.keys(secStats)[0] || ''
       };
+
+      if (!state.user && guestSaveInfo && guestSaveInfo.lockedAnalysis) {
+        document.getElementById('mainHeader').classList.remove('hidden');
+        document.getElementById('mobileBottomNav').classList.remove('hidden');
+        renderCurrentTab();
+        openAuthModal(
+          'signup',
+          'Your Test #3 is submitted! Create a free account to unlock your detailed Analysis & Shareable Scorecard.'
+        );
+        return;
+      }
 
       document.getElementById('analysisView').classList.remove('hidden'); pushNavState('view:analysis');
       renderAnalysisView();
@@ -5870,7 +6063,7 @@
       }));
       box.querySelectorAll('.sol-rep-btn').forEach(b => b.addEventListener('click', () => {
         const q = state.allQuestions.find(x => x.id === b.dataset.solrep);
-        if (q && window.openCalibraReportModal) window.openCalibraReportModal(q);
+        if (q && window.openCalibraReportModal) window.openCalibraReportModal(q, 'analysis');
       }));
     }
 
@@ -6547,8 +6740,31 @@
         await sendUserMessage('contact', 'contactMsgInp');
         document.getElementById('contactUsModal').classList.add('hidden');
       });
+      let _suggestStarVal = 0;
+      const _starLabels = ['', '1/5 — Needs Improvement', '2/5 — Fair', '3/5 — Good', '4/5 — Very Good', '5/5 — Loved It!'];
+      const paintSuggestStars = (val) => {
+        document.querySelectorAll('#suggestStarRow .cal-star-btn').forEach(b => {
+          const s = Number(b.dataset.star || 0);
+          b.classList.toggle('text-amber-400', s <= val);
+          b.classList.toggle('text-slate-300', s > val);
+        });
+        const lbl = document.getElementById('suggestStarLabel');
+        if (lbl) lbl.textContent = val ? _starLabels[val] : 'Tap a star to rate (optional)';
+      };
+      document.querySelectorAll('#suggestStarRow .cal-star-btn').forEach(b => b.addEventListener('click', () => {
+        _suggestStarVal = Number(b.dataset.star || 0);
+        paintSuggestStars(_suggestStarVal);
+      }));
       document.getElementById('sendSuggestBtn').addEventListener('click', async () => {
+        const ta = document.getElementById('suggestMsgInp');
+        const rawText = (ta ? ta.value : '').trim();
+        if (!rawText && !_suggestStarVal) { showToast('Please select a rating or write feedback first.'); return; }
+        if (ta && _suggestStarVal) {
+          ta.value = `[Rating: ${_suggestStarVal}/5] ${rawText || 'Star rating submitted'}`;
+        }
         await sendUserMessage('suggestion', 'suggestMsgInp');
+        _suggestStarVal = 0;
+        paintSuggestStars(0);
         document.getElementById('suggestionModal').classList.add('hidden');
       });
 
@@ -6678,22 +6894,12 @@
       document.getElementById('instStartBtn').addEventListener('click', () => {
         if (!state.user) {
           const taken = getGuestTestsTakenCount();
-          if (taken < GUEST_FREE_TEST_LIMIT) {
-            openAuthModal(
-              'signin',
-              'Sign in to save your score & All-India Rank — or skip to try a free guest test!',
-              {
-                allowGuestSkip: true,
-                badgeText: `${taken + 1}/${GUEST_FREE_TEST_LIMIT} Free`,
-                onSkip: () => {
-                  showToast(`Guest Trial (${taken + 1}/${GUEST_FREE_TEST_LIMIT}) started — Sign up later to save your score!`);
-                  if (state.pendingLaunch) startCbtExam(state.pendingLaunch);
-                }
-              }
-            );
+          if (taken >= GUEST_SOFT_GATE_TEST_NUM) {
+            openAuthModal('signup', 'You have completed your guest trial tests! Create a free account to continue taking tests & unlock all your analyses.');
             return;
           }
-          openAuthModal('signup', 'You have completed 2 free guest tests! Create a free account to save your scores & continue unlimited practice.');
+          // Tests #1, #2 & #3 launch directly with ZERO pre-test blocking popup!
+          if (state.pendingLaunch) startCbtExam(state.pendingLaunch);
           return;
         }
         if (state.pendingLaunch) startCbtExam(state.pendingLaunch);
@@ -6736,15 +6942,22 @@
         document.getElementById('genericModalBody').innerHTML = state.cbt.questions.map((q, i) => `<div class="p-3 rounded-xl border border-slate-200"><strong>Q${i + 1} (${esc(q.section)}):</strong> ${esc(q.q)}</div>`).join('');
         document.getElementById('genericModal').classList.remove('hidden');
       });
-      window.openCalibraReportModal = (q) => {
+      window.openCalibraReportModal = (q, context) => {
         if (!q) return;
+        const isLiveExam = context === 'exam';
+        const reasons = isLiveExam
+          ? ['Typo / Formula Error', 'Image / Diagram Issue', 'Question Ambiguity']
+          : ['Wrong Answer Key', 'Explanation Unclear', 'Typo / Formula Error', 'Image / Diagram Issue'];
+        const subtitle = isLiveExam
+          ? 'Spot a typo, broken image, or ambiguous wording? Let our team review it.'
+          : 'Spot a wrong answer key, unclear explanation, typo, or image issue? Let our team review it.';
         // STRICT PRIVACY: Never expose internal q.id to students!
         document.getElementById('genericModalTitle').textContent = 'Report an Issue';
         document.getElementById('genericModalBody').innerHTML = `
           <div class="space-y-3">
-            <p class="text-xs text-slate-500">Spot a typo, wrong answer key, or missing image? Let our team review it — you'll get a notification once it's fixed.</p>
+            <p class="text-xs text-slate-500">${subtitle}</p>
             <div class="flex flex-wrap gap-1.5" id="repReasonChips">
-              ${['Wrong Answer Key', 'Typo / Formula Error', 'Image Issue', 'Explanation Unclear'].map((r, i) => `
+              ${reasons.map((r, i) => `
                 <button type="button" data-reason="${r}" class="rep-chip px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition ${i === 0 ? 'bg-red-50 border-red-400 text-red-700' : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-300'}">${r}</button>
               `).join('')}
             </div>
@@ -6756,7 +6969,7 @@
             </div>
           </div>`;
         document.getElementById('genericModal').classList.remove('hidden');
-        let selectedReason = 'Wrong Answer Key';
+        let selectedReason = reasons[0];
         document.querySelectorAll('.rep-chip').forEach(chip => {
           chip.addEventListener('click', () => {
             selectedReason = chip.dataset.reason;
@@ -6807,9 +7020,10 @@
         });
       };
       document.getElementById('cbtReportBtn').addEventListener('click', () => {
-        window.openCalibraReportModal(state.cbt.questions[state.cbt.idx]);
+        window.openCalibraReportModal(state.cbt.questions[state.cbt.idx], 'exam');
       });
       window.openExamSummaryModal = (isAutoSubmit) => {
+        closeAllExamOverlays();
         const c = state.cbt;
         const secMap = {};
         (c.sections || []).forEach(sec => {
@@ -6888,6 +7102,40 @@
         refreshIcons();
       };
       document.getElementById('cbtSubmitBtn').addEventListener('click', () => openExamSummaryModal(false));
+      const palSubBtn = document.getElementById('cbtPalSubmitBtn');
+      if (palSubBtn) palSubBtn.addEventListener('click', () => openExamSummaryModal(false));
+
+      // Draggable GATE Scientific Calculator (Touch + Mouse, Viewport Clamped)
+      (function initDraggableCalc() {
+        const calcEl = document.getElementById('sciCalcModal');
+        const dragBar = document.getElementById('sciCalcDragBar');
+        if (!calcEl || !dragBar) return;
+        let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+        dragBar.addEventListener('pointerdown', (e) => {
+          if (e.target && e.target.closest('button')) return;
+          dragging = true;
+          const rect = calcEl.getBoundingClientRect();
+          calcEl.style.left = rect.left + 'px';
+          calcEl.style.top = rect.top + 'px';
+          calcEl.style.right = 'auto';
+          calcEl.style.bottom = 'auto';
+          startX = e.clientX; startY = e.clientY;
+          origLeft = rect.left; origTop = rect.top;
+          try { dragBar.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+        dragBar.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const maxL = Math.max(8, window.innerWidth - calcEl.offsetWidth - 8);
+          const maxT = Math.max(8, window.innerHeight - calcEl.offsetHeight - 8);
+          const nextL = Math.min(maxL, Math.max(8, origLeft + (e.clientX - startX)));
+          const nextT = Math.min(maxT, Math.max(8, origTop + (e.clientY - startY)));
+          calcEl.style.left = nextL + 'px';
+          calcEl.style.top = nextT + 'px';
+        });
+        const stopDrag = () => { dragging = false; };
+        dragBar.addEventListener('pointerup', stopDrag);
+        dragBar.addEventListener('pointercancel', stopDrag);
+      })();
       document.getElementById('cancelSubmitBtn').addEventListener('click', () => document.getElementById('submitModal').classList.add('hidden'));
       document.getElementById('confirmSubmitBtn').addEventListener('click', finalizeCbtSubmission);
 
@@ -6939,19 +7187,29 @@
       };
       const isStandaloneApp = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       const isIOSDevice = () => /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-      if (isIOSDevice() && !isStandaloneApp() && !isPwaDismissed()) {
-        setTimeout(() => {
-          const b = document.getElementById('pwaInstallBanner');
-          if (b) b.classList.remove('hidden');
-        }, 1800);
+      if (!isStandaloneApp()) {
+        const topBtn = document.getElementById('installTopBtn');
+        if (topBtn) topBtn.classList.remove('hidden');
+        if (!isPwaDismissed()) {
+          setTimeout(() => {
+            if (!isStandaloneApp() && !isPwaDismissed()) {
+              const b = document.getElementById('pwaInstallBanner');
+              if (b) b.classList.remove('hidden');
+            }
+          }, 1500);
+        }
       }
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         state.deferredInstallPrompt = e;
-        if (!isPwaDismissed() && !isStandaloneApp()) {
-          document.getElementById('pwaInstallBanner').classList.remove('hidden');
+        if (!isStandaloneApp()) {
+          const topBtn = document.getElementById('installTopBtn');
+          if (topBtn) topBtn.classList.remove('hidden');
+          if (!isPwaDismissed()) {
+            const b = document.getElementById('pwaInstallBanner');
+            if (b) b.classList.remove('hidden');
+          }
         }
-        document.getElementById('installTopBtn').classList.remove('hidden');
       });
       const triggerInstall = async () => {
         if (state.deferredInstallPrompt) {
@@ -8102,6 +8360,7 @@
           if (_validTabs.includes(_st)) _initTab = _st;
         }
       } catch (e) {}
+      restoreSubRouteState();
       switchTab(_initTab, true);
       if (sb && sb.auth && sb.auth.onAuthStateChange) {
         sb.auth.onAuthStateChange((event, session) => {
@@ -9073,7 +9332,10 @@
     function dismissStreamPicker() {
       const sp = document.getElementById('streamPickerModal');
       if (sp) sp.classList.add('hidden');
-      try { sessionStorage.setItem('cal_sp_dismissed', '1'); } catch (e) {}
+      try {
+        localStorage.setItem('pe_v2_stream_chosen', '1');
+        sessionStorage.setItem('cal_sp_dismissed', '1');
+      } catch (e) {}
     }
     const closeSpBtn = document.getElementById('closeStreamPickerBtn');
     if (closeSpBtn) closeSpBtn.addEventListener('click', dismissStreamPicker);
@@ -9097,7 +9359,10 @@
     (function initUniversalModalBackdropClose() {
       const dismissibleIds = [
         'authModal', 'streamPickerModal', 'legalModal',
-        'notifModal', 'inviteWelcomeModal', 'imgZoomModal'
+        'notifModal', 'inviteWelcomeModal', 'imgZoomModal',
+        'genericModal', 'deleteAccModal', 'editProfileModal',
+        'cropModal', 'changePwdModal', 'contactUsModal',
+        'suggestionModal', 'linkExpiredModal'
       ];
       dismissibleIds.forEach(id => {
         const modal = document.getElementById(id);

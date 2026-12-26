@@ -911,7 +911,7 @@
       transform: scale(1.18);
     }
   
-    /* === CALIBRA v2.11.0: MODAL LOCK, PASTEL TINTS, SWIPE DELETE & FOOTER === */
+    /* === CALIBRA v2.11.1: MODAL LOCK, PASTEL TINTS, SWIPE DELETE & FOOTER === */
     body.cal-modal-open { overflow: hidden !important; overscroll-behavior: none !important; touch-action: none; }
     body.cal-modal-open .overflow-y-auto { touch-action: pan-y; }
     .cal-past-sky    { background-color: #F0F9FF; border-color: #BAE6FD; }
@@ -1137,29 +1137,32 @@
     <!-- TAB 5: PROFILE -->
     <section id="tab-profile" class="tab-view hidden space-y-4"></section>
 
-    <!-- CLEAN SITE FOOTER (v2.11.0 — DPDP & AdSense Ready) -->
-    <footer id="calSiteFooter" class="mt-8 mb-4 rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 px-5 py-6 text-slate-600 dark:text-slate-400">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/70 dark:border-slate-800">
+    <!-- CLEAN SITE FOOTER (v2.11.1 — DPDP & AdSense Ready) -->
+    <footer id="calSiteFooter" class="mt-10 mb-2 rounded-3xl border border-slate-800/90 dark:border-slate-700/80 bg-[#0F172A] dark:bg-[#070B19] text-slate-300 px-5 sm:px-7 py-7 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-5 border-b border-slate-700/70">
         <div>
-          <div class="text-sm font-black tracking-tight text-slate-900 dark:text-white">Calibra Exams</div>
-          <p class="text-[11.5px] text-slate-500 dark:text-slate-400 mt-0.5">India's focused CBT &amp; Verified PYQ platform for Pharmacy, Life Sciences &amp; GATE.</p>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-600 text-white font-black text-xs shadow-sm">C·</span>
+            <span class="text-base font-black tracking-tight text-white">Calibra Exams</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1.5 max-w-md leading-relaxed">India's focused CBT &amp; Previous Year Question practice platform for Pharmacy, Life Sciences &amp; GATE.</p>
         </div>
-        <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-[11.5px] font-bold text-slate-600 dark:text-slate-300">
-          <button type="button" onclick="switchTab('home')" class="hover:text-indigo-600 dark:hover:text-indigo-400">Home</button>
-          <button type="button" onclick="state.testsSub='pyq';switchTab('tests')" class="hover:text-indigo-600 dark:hover:text-indigo-400">Official PYQs</button>
-          <button type="button" onclick="switchTab('quiz')" class="hover:text-indigo-600 dark:hover:text-indigo-400">Subject Quiz</button>
-          <button type="button" onclick="openLegalModal('privacy')" class="hover:text-indigo-600 dark:hover:text-indigo-400">Privacy Policy</button>
-          <button type="button" onclick="openLegalModal('terms')" class="hover:text-indigo-600 dark:hover:text-indigo-400">Terms &amp; Disclaimer</button>
-          <button type="button" onclick="openCookiePrefsModal()" class="hover:text-indigo-600 dark:hover:text-indigo-400">Cookie Settings</button>
-          <button type="button" onclick="openLegalModal('grievance')" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</button>
+        <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold text-slate-200">
+          <button type="button" onclick="switchTab('home')" class="hover:text-indigo-400 transition">Home</button>
+          <button type="button" onclick="state.testsSub='pyq';switchTab('tests')" class="hover:text-indigo-400 transition">PYQ Archive</button>
+          <button type="button" onclick="switchTab('quiz')" class="hover:text-indigo-400 transition">Subject Quiz</button>
+          <button type="button" onclick="openLegalModal('privacy')" class="hover:text-indigo-400 transition">Privacy Policy</button>
+          <button type="button" onclick="openLegalModal('terms')" class="hover:text-indigo-400 transition">Terms &amp; Disclaimer</button>
+          <button type="button" onclick="openCookiePrefsModal()" class="hover:text-indigo-400 transition">Cookie &amp; Privacy Settings</button>
+          <button type="button" onclick="openLegalModal('grievance')" class="hover:text-indigo-400 transition">Contact</button>
         </div>
       </div>
-      <p class="text-[10.5px] text-slate-400 dark:text-slate-500 mt-3 leading-relaxed">
-        Disclaimer: Calibra Exams is an independent educational platform and is not affiliated with, endorsed by, or connected to NBEMS, NTA, IITs, IISc, NIPER, or any government examination authority.
+      <p class="text-[11px] text-slate-400 mt-4 leading-relaxed">
+        <strong class="text-slate-300">Disclaimer:</strong> Calibra Exams is an independent exam preparation platform and is not affiliated with, endorsed by, or connected to NBEMS, NTA, IITs, IISc, NIPER, PCI, or any government examination authority. All exam names belong to their respective conducting bodies.
       </p>
-      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+      <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-400">
         <span>© 2026 Calibra Exams · All rights reserved</span>
-        <span>Made with <span class="text-rose-500">❤️</span> for Indian exam aspirants</span>
+        <span>Built for Indian competitive exam aspirants</span>
       </div>
     </footer>
 
@@ -1559,7 +1562,7 @@
             <span id="authSwitchPrompt">Don't have an account?</span>
             <button id="authSwitchModeBtn" type="button" class="font-extrabold text-blue-600 hover:underline ml-1">Sign Up</button>
           </div>
-        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.11.0</div>
+        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.11.1</div>
         </div>
       </div>
     </div>
@@ -1611,7 +1614,7 @@
       </div>
       <div id="submitSummaryBox" class="overflow-x-auto overflow-y-auto flex-1"></div>
       <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-[11px] text-indigo-900 leading-relaxed">
-        <strong>Official Evaluation Rule:</strong> Questions in <strong>Answered &amp; Marked for Review</strong> WILL be evaluated (both positive &amp; negative marking apply). Plain <strong>Marked for Review</strong> (unanswered) will NOT be evaluated.
+        <strong>Exam Marking Scheme:</strong> Questions in <strong>Answered &amp; Marked for Review</strong> WILL be evaluated (both positive &amp; negative marking apply). Plain <strong>Marked for Review</strong> (unanswered) will NOT be evaluated.
       </div>
       <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
         <button id="cancelSubmitBtn" type="button" class="px-4 py-2 text-xs font-bold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">No, Go Back</button>
@@ -2009,7 +2012,7 @@
           <span id="inviteWelcomeByName">Invited by a friend</span>
         </div>
         <p class="text-xs text-slate-500 leading-relaxed pt-0.5">
-          Practice Official CBT Mocks, Verified PYQs, and Aptitude &amp; GK across Pharmacy, Life Sciences &amp; Engineering.
+          Practice Exam-Pattern CBT Mocks, Cross-Checked PYQs, and Aptitude &amp; GK across Pharmacy, Life Sciences &amp; Engineering.
         </p>
         <button id="inviteWelcomeStartBtn" type="button" class="cal-pill-btn mt-1">
           Get Started <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -2123,6 +2126,82 @@
       <button id="sendSuggestBtn" type="button" class="cal-pill-btn !bg-gradient-to-r !from-amber-500 !to-orange-500 !shadow-amber-500/35">Submit Suggestion</button>
     </div>
   </div>
+  
+  <!-- UNDO SNACKBAR (v2.11.1 — placed before script so listeners always bind) -->
+  <div id="calUndoSnackbar" class="hidden fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-[75] px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-2xl border border-slate-700 flex items-center gap-3">
+    <span id="calUndoMsg">Removed</span>
+    <button id="calUndoBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-[11px] font-extrabold">Undo</button>
+  </div>
+
+  <!-- COOKIE CONSENT BANNER (v2.11.1 — 2 equal primary buttons: Accept All + Decline + Preferences link) -->
+  <div id="cookieConsentBar" class="hidden fixed bottom-16 sm:bottom-4 left-3 right-3 sm:left-auto sm:right-4 sm:max-w-md z-[65] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-4 space-y-3">
+    <div class="flex items-start gap-2.5">
+      <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+        <i data-lucide="cookie" class="w-4 h-4"></i>
+      </div>
+      <div class="min-w-0 text-xs">
+        <div class="font-extrabold text-slate-900 dark:text-white">Your Privacy &amp; Cookie Choices</div>
+        <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+          Essential storage keeps your login, CBT timer &amp; bookmarks working. Optional Analytics &amp; Ads help keep Calibra free — declining them will never block your study access.
+          <button type="button" onclick="openLegalModal('privacy')" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline ml-0.5">Privacy Policy</button>
+        </p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="ccAcceptAllBtn" type="button" class="flex-1 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11.5px] font-extrabold transition">Accept All</button>
+      <button id="ccDeclineBtn" type="button" class="flex-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-[11.5px] font-extrabold border border-slate-200 dark:border-slate-700 transition">Decline</button>
+      <button id="ccPrefsBtn" type="button" class="px-2.5 py-2 rounded-xl text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-[11.5px] font-bold transition">Preferences</button>
+    </div>
+  </div>
+
+  <!-- MODAL: COOKIE & PRIVACY PREFERENCES (v2.11.1 — standard modal, left-side tick boxes, backdrop & Esc close) -->
+  <div id="cookiePrefsModal" class="hidden fixed inset-0 z-[80] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cookiePrefsTitle">
+    <div class="pe-card rounded-2xl max-w-md w-full max-h-[88vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div id="cookiePrefsTitle" class="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i> Cookie &amp; Privacy Preferences</div>
+        <button id="closeCookiePrefsBtn" type="button" aria-label="Close" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold transition">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <label class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-start gap-3">
+          <input type="checkbox" checked disabled class="mt-0.5 w-4 h-4 rounded accent-emerald-600 shrink-0 cursor-not-allowed">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-slate-900 dark:text-white">Essential Site Storage</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold shrink-0">Always Active</span>
+            </div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Required for login session, CBT timer, theme &amp; bookmarks. Cannot be turned off.</div>
+          </div>
+        </label>
+        <label class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-start gap-3 cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-700 transition">
+          <input id="ccOptAnalytics" type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-indigo-600 shrink-0 cursor-pointer">
+          <div class="min-w-0">
+            <div class="font-extrabold text-slate-900 dark:text-white">Usage Analytics (Optional)</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Helps us understand which PYQ exams and features need improvement.</div>
+          </div>
+        </label>
+        <label class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-start gap-3 cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-700 transition">
+          <input id="ccOptAds" type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-indigo-600 shrink-0 cursor-pointer">
+          <div class="min-w-0">
+            <div class="font-extrabold text-slate-900 dark:text-white">Personalized Advertising (Optional)</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Allows relevant ads that help keep Calibra Exams free for students.</div>
+          </div>
+        </label>
+        <div class="p-3 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/60 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+          By using Calibra Exams, you agree to our
+          <button type="button" onclick="openLegalModal('terms')" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Terms &amp; Disclaimer</button>
+          and
+          <button type="button" onclick="openLegalModal('privacy')" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Privacy Policy</button>.
+          Declining optional cookies never restricts your access to PYQs or CBT tests.
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <button id="ccSavePrefsBtn" type="button" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-extrabold transition">Save Preferences</button>
+        <button id="ccModalAcceptAllBtn" type="button" class="flex-1 px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">Accept All</button>
+      </div>
+      <button id="ccDeclinePrefsBtn" type="button" class="w-full py-2 rounded-xl text-[11.5px] font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Decline Optional Cookies</button>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. LIVE SUPABASE CONFIG & OFFICIAL EXAM CATALOG
@@ -3028,78 +3107,175 @@
         return false;
       });
     }
-    // === v2.11.0 CANONICAL SUBJECT NORMALIZER + PASTEL ALLIED-GROUP TINTS ===
-    const GPAT_SUBJECT_PRIORITY = [
-      'Pharmacology', 'Pharmaceutics', 'Pharmaceutical Chemistry', 'Pharmacognosy',
-      'Pharmaceutical Analysis', 'Physical Pharmacy', 'Organic Chemistry', 'Biochemistry',
-      'Microbiology', 'Pharmaceutical Jurisprudence', 'Medicinal Chemistry',
-      'Biopharmaceutics & Pharmacokinetics', 'Management, Biostatistics & Others',
-      'Pharmaceutical Engineering', 'Pathophysiology', 'Human Anatomy & Physiology',
-      'Industrial & Dispensing Pharmacy', 'Biotechnology'
+        // === v2.11.1 CANONICAL SUBJECT NORMALIZER + 5 ALLIED-GROUP COLOR CLUSTERS ===
+    // Official GPAT / PCI 5-Bucket Allied Structure (keeps every color group physically adjacent):
+    // Group 1 (sky):    Pharmaceutics Allied (Pharmaceutics, Physical Pharmacy, Dispensing & Community Pharmacy, Biopharmaceutics & Pharmacokinetics, Pharmaceutical Technology & NDDS, Pharmaceutical Engineering)
+    // Group 2 (indigo): Pharmaceutical Chemistry Allied (Organic Chemistry, Medicinal Chemistry, Pharmaceutical Inorganic Chemistry, Pharmaceutical Analysis, Biochemistry, Pharmaceutical Chemistry)
+    // Group 3 (rose):   Pharmacology Allied (Pharmacology, Human Anatomy & Physiology, Pathophysiology)
+    // Group 4 (mint):   Pharmacognosy (Pharmacognosy)
+    // Group 5 (amber):  Other / Minor & Practice Subjects (Pharmaceutical Jurisprudence, Microbiology, Biotechnology, Hospital & Clinical Pharmacy, Pharmacovigilance, Management, Biostatistics & Others)
+    const ALLIED_SUBJECT_ORDER = [
+      // Group 1: Pharmaceutics Allied (sky)
+      'Pharmaceutics',
+      'Physical Pharmacy',
+      'Biopharmaceutics & Pharmacokinetics',
+      'Pharmaceutical Technology & NDDS',
+      'Dispensing & Community Pharmacy',
+      'Pharmaceutical Engineering',
+      // Group 2: Pharmaceutical Chemistry Allied (indigo)
+      'Organic Chemistry',
+      'Medicinal Chemistry',
+      'Pharmaceutical Analysis',
+      'Pharmaceutical Inorganic Chemistry',
+      'Pharmaceutical Chemistry',
+      'Biochemistry',
+      // Group 3: Pharmacology Allied (rose)
+      'Pharmacology',
+      'Human Anatomy & Physiology',
+      'Pathophysiology',
+      // Group 4: Pharmacognosy (mint)
+      'Pharmacognosy',
+      // Group 5: Other / Minor & Practice Subjects (amber)
+      'Pharmaceutical Jurisprudence',
+      'Microbiology',
+      'Biotechnology',
+      'Hospital & Clinical Pharmacy',
+      'Pharmacovigilance',
+      'Management, Biostatistics & Others'
     ];
+    const PHARMA_EXAMS_SET = new Set(['GPAT', 'NIPER', 'DI', 'DRUGS_INSPECTOR', 'PHARMACIST', 'ESIC_PHARMACIST', 'RRB_PHARMACIST', 'AIIMS_PHARMACIST', 'SEPOY_PHARMA', 'EXIT_EXAM', 'DPEE']);
+
     function normalizeSubject(raw, exam) {
       const s = String(raw || '').trim();
       if (!s) return 'General';
-      const ex = String(exam || '').toUpperCase();
-      if (ex !== 'GPAT') return s;
-      const k = s.toLowerCase().replace(/\s+/g, ' ');
+      const ex = String(exam || '').toUpperCase().replace(/[\s-]+/g, '_');
+      const isPharma = PHARMA_EXAMS_SET.has(ex) || /GPAT|NIPER|PHARM|DRUG/.test(ex);
+      if (!isPharma) return s;
+
+      const k = s.toLowerCase().replace(/\s+/g, ' ').trim();
       const exact = {
-        'pharmacology': 'Pharmacology',
         'pharmaceutics': 'Pharmaceutics',
-        'pharmaceutical chemistry': 'Pharmaceutical Chemistry',
-        'pharmacognosy': 'Pharmacognosy',
-        'pharmaceutical analysis': 'Pharmaceutical Analysis',
         'physical pharmacy': 'Physical Pharmacy',
-        'organic chemistry': 'Organic Chemistry',
-        'biochemistry': 'Biochemistry',
-        'microbiology': 'Microbiology',
-        'pharmaceutical jurisprudence': 'Pharmaceutical Jurisprudence',
-        'medicinal chemistry': 'Medicinal Chemistry',
         'biopharmaceutics & pharmacokinetics': 'Biopharmaceutics & Pharmacokinetics',
-        'management, biostatistics & others': 'Management, Biostatistics & Others',
+        'biopharmaceutics': 'Biopharmaceutics & Pharmacokinetics',
+        'pharmacokinetics': 'Biopharmaceutics & Pharmacokinetics',
+        'pharmaceutical technology & ndds': 'Pharmaceutical Technology & NDDS',
+        'pharmaceutical technology': 'Pharmaceutical Technology & NDDS',
+        'ndds': 'Pharmaceutical Technology & NDDS',
+        'novel drug delivery system': 'Pharmaceutical Technology & NDDS',
+        'dispensing & community pharmacy': 'Dispensing & Community Pharmacy',
+        'dispensing pharmacy': 'Dispensing & Community Pharmacy',
+        'industrial & dispensing pharmacy': 'Dispensing & Community Pharmacy',
         'pharmaceutical engineering': 'Pharmaceutical Engineering',
-        'pathophysiology': 'Pathophysiology',
+        'organic chemistry': 'Organic Chemistry',
+        'medicinal chemistry': 'Medicinal Chemistry',
+        'pharmaceutical analysis': 'Pharmaceutical Analysis',
+        'pharmaceutical inorganic chemistry': 'Pharmaceutical Inorganic Chemistry',
+        'inorganic chemistry': 'Pharmaceutical Inorganic Chemistry',
+        'pharmaceutical chemistry': 'Pharmaceutical Chemistry',
+        'biochemistry': 'Biochemistry',
+        'pharmacology': 'Pharmacology',
         'human anatomy & physiology': 'Human Anatomy & Physiology',
-        'industrial & dispensing pharmacy': 'Industrial & Dispensing Pharmacy',
-        'biotechnology': 'Biotechnology'
+        'human anatomy and physiology': 'Human Anatomy & Physiology',
+        'anatomy & physiology': 'Human Anatomy & Physiology',
+        'physiology': 'Human Anatomy & Physiology',
+        'hap': 'Human Anatomy & Physiology',
+        'pathophysiology': 'Pathophysiology',
+        'pharmacognosy': 'Pharmacognosy',
+        'pharmaceutical jurisprudence': 'Pharmaceutical Jurisprudence',
+        'jurisprudence': 'Pharmaceutical Jurisprudence',
+        'microbiology': 'Microbiology',
+        'pharmaceutical microbiology': 'Microbiology',
+        'biotechnology': 'Biotechnology',
+        'pharmaceutical biotechnology': 'Biotechnology',
+        'hospital & clinical pharmacy': 'Hospital & Clinical Pharmacy',
+        'hospital pharmacy': 'Hospital & Clinical Pharmacy',
+        'pharmacy practice': 'Hospital & Clinical Pharmacy',
+        'clinical pharmacy': 'Hospital & Clinical Pharmacy',
+        'pharmacovigilance': 'Pharmacovigilance',
+        'management, biostatistics & others': 'Management, Biostatistics & Others',
+        'biostatistics': 'Management, Biostatistics & Others'
       };
       if (exact[k]) return exact[k];
-      if (/pharmacology|clinical pharmacy|toxicology|pharmacotherapy|posology/.test(k)) return 'Pharmacology';
-      if (/biopharmaceutic|pharmacokinetic/.test(k)) return 'Biopharmaceutics & Pharmacokinetics';
-      if (/physical pharmac|physical chem/.test(k)) return 'Physical Pharmacy';
-      if (/dispensing|hospital pharmacy|industrial pharmacy|cosmetic|packaging/.test(k)) return 'Industrial & Dispensing Pharmacy';
-      if (/engineering/.test(k)) return 'Pharmaceutical Engineering';
-      if (/pharmaceutic|pharmaceutical tech|dosage form|ndds/.test(k)) return 'Pharmaceutics';
-      if (/medicinal chem/.test(k)) return 'Medicinal Chemistry';
-      if (/organic chem/.test(k)) return 'Organic Chemistry';
-      if (/analysis|analytical|spectroscop|chromatograph|instrumentation/.test(k)) return 'Pharmaceutical Analysis';
-      if (/inorganic|pharmaceutical chem|pharma chem/.test(k)) return 'Pharmaceutical Chemistry';
-      if (/pharmacognos|phytochem|herbal/.test(k)) return 'Pharmacognosy';
-      if (/microbiolog|immunolog/.test(k)) return 'Microbiology';
-      if (/biotech|genetic|molecular bio/.test(k)) return 'Biotechnology';
-      if (/biochem/.test(k)) return 'Biochemistry';
+
+      // Group 5 specific checks first (avoid misrouting Pharmacovigilance/Jurisprudence/Hospital/Micro/Biotech)
+      if (/pharmacovigilance|adr\b|adverse drug/.test(k)) return 'Pharmacovigilance';
+      if (/jurisprudence|forensic|drug.*cosmetic.*act|ethics|patent|schedule\s*[a-z]|ndps|d&c/.test(k)) return 'Pharmaceutical Jurisprudence';
+      if (/hospital\s*pharm|pharmacy\s*practice|clinical\s*pharm|community\s*health|patient\s*counsel/.test(k)) return 'Hospital & Clinical Pharmacy';
+      if (/microbiolog|immunolog|steril|bacteri|virolog|fung|vaccine|aseptic/.test(k)) return 'Microbiology';
+      if (/biotech|genetic|recombinant|monoclonal|pcr\b|ferment|molecular\s*bio/.test(k)) return 'Biotechnology';
+      if (/biostat|management|marketing|economics|computer|inventory|accounting|general\s*apt|other/.test(k)) return 'Management, Biostatistics & Others';
+
+      // Group 4: Pharmacognosy
+      if (/pharmacognos|phytochem|herbal|alkaloid|glycoside|terpenoid|tannin|volatile\s*oil|crude\s*drug|ayurved/.test(k)) return 'Pharmacognosy';
+
+      // Group 3: Pharmacology Allied
       if (/pathophys/.test(k)) return 'Pathophysiology';
       if (/anatomy|physiology|\bhap\b/.test(k)) return 'Human Anatomy & Physiology';
-      if (/jurisprudence|ethics|forensic/.test(k)) return 'Pharmaceutical Jurisprudence';
-      if (/management|biostat|marketing|economics|computer|general|other/.test(k)) return 'Management, Biostatistics & Others';
-      return s;
+      if (/pharmacology|toxicology|pharmacotherapy|posology|autacoid|ans\b|cns\b|cvs\b|chemotherapy|diuretic|endocrine|receptor/.test(k)) return 'Pharmacology';
+
+      // Group 1: Pharmaceutics Allied
+      if (/biopharmaceutic|pharmacokinetic|bioavailability|bioequivalence|dissolution|absorption/.test(k)) return 'Biopharmaceutics & Pharmacokinetics';
+      if (/physical\s*pharmac|rheolog|micromerit|surface.*interfac|colloid|kinetics|solubilit/.test(k)) return 'Physical Pharmacy';
+      if (/ndds|novel\s*drug|liposom|nanoparticl|transdermal|sustained|controlled\s*release|pharmaceutical\s*tech|tablet|capsule|parenteral|ophthalmic|aerosol|cosmetic/.test(k)) return 'Pharmaceutical Technology & NDDS';
+      if (/dispensing|community\s*pharm|prescription|incompatibil|industrial\s*pharm|packaging/.test(k)) return 'Dispensing & Community Pharmacy';
+      if (/engineering|size\s*reduction|filtration|drying|distillation|evaporation|mixing|heat\s*transfer|fluid\s*flow|centrifug/.test(k)) return 'Pharmaceutical Engineering';
+      if (/pharmaceutic|dosage\s*form|emulsion|suspension|suppositor|ointment|powder|formulation/.test(k)) return 'Pharmaceutics';
+
+      // Group 2: Pharmaceutical Chemistry Allied
+      if (/biochem|enzyme|metabol|amino\s*acid|carbohydrate|lipid|nucleic|vitamin/.test(k)) return 'Biochemistry';
+      if (/medicinal\s*chem|sar\b|prodrug|qsar/.test(k)) return 'Medicinal Chemistry';
+      if (/organic\s*chem|heterocycl|stereochem|named\s*reaction|rearrangement|isomer/.test(k)) return 'Organic Chemistry';
+      if (/analysis|analytical|spectroscop|chromatograph|titrat|hplc|nmr|mass\s*spec|ir\b|uv\b|potentiometr|polarograph|validation|instrumentation/.test(k)) return 'Pharmaceutical Analysis';
+      if (/inorganic|limit\s*test|antacid|electrolyte|radiopharm/.test(k)) return 'Pharmaceutical Inorganic Chemistry';
+      if (/pharmaceutical\s*chem|pharma\s*chem|chemistry/.test(k)) return 'Pharmaceutical Chemistry';
+
+      // Strict fallback: prevent any leaked chapter/topic string from creating a 38th subject
+      return 'Management, Biostatistics & Others';
     }
-    function getSubjectPastelClass(sub) {
+
+    function getSubjectAlliedGroup(sub) {
       const k = String(sub || '').toLowerCase();
-      if (/pharmaceutic|physical pharmacy|biopharmaceutic|dispensing|engineering/.test(k)) return 'cal-past-sky';
-      if (/pharmacology|pathophys|anatomy|physiology|zoology/.test(k)) return 'cal-past-rose';
-      if (/chemistry|analysis|organic|medicinal|biochem/.test(k)) return 'cal-past-indigo';
-      if (/pharmacognos|microbiolog|biotech|botany|food/.test(k)) return 'cal-past-mint';
-      return 'cal-past-amber';
+      // 1: Pharmaceutics Allied (sky)
+      if (/pharmaceutic|physical pharmacy|biopharmaceutic|dispensing|engineering|ndds|pharmaceutical tech/.test(k) && !/chemistry|analysis|jurisprudence/.test(k)) {
+        return { order: 1, cls: 'cal-past-sky', label: 'Pharmaceutics Allied' };
+      }
+      // 2: Pharmaceutical Chemistry Allied (indigo)
+      if (/chemistry|analysis|organic|medicinal|biochem|inorganic/.test(k)) {
+        return { order: 2, cls: 'cal-past-indigo', label: 'Pharma Chemistry Allied' };
+      }
+      // 3: Pharmacology Allied (rose)
+      if (/pharmacology|pathophys|anatomy|physiology|zoology/.test(k)) {
+        return { order: 3, cls: 'cal-past-rose', label: 'Pharmacology Allied' };
+      }
+      // 4: Pharmacognosy (mint)
+      if (/pharmacognos|botany/.test(k)) {
+        return { order: 4, cls: 'cal-past-mint', label: 'Pharmacognosy' };
+      }
+      // 5: Other / Minor & Practice Subjects (amber)
+      return { order: 5, cls: 'cal-past-amber', label: 'Other & Practice Subjects' };
     }
+
+    function getSubjectPastelClass(sub) {
+      return getSubjectAlliedGroup(sub).cls;
+    }
+
     function sortSubjectsByWeightage(subjects, qs) {
       const counts = {};
       qs.forEach(q => { counts[q.subject] = (counts[q.subject] || 0) + 1; });
       return [...subjects].sort((a, b) => {
+        // Primary sort: keep every Allied Color Group physically adjacent (1 -> 5)
+        const ga = getSubjectAlliedGroup(a).order;
+        const gb = getSubjectAlliedGroup(b).order;
+        if (ga !== gb) return ga - gb;
+        // Secondary sort inside same Allied Group: canonical syllabus order, then question count
+        const ia = ALLIED_SUBJECT_ORDER.indexOf(a);
+        const ib = ALLIED_SUBJECT_ORDER.indexOf(b);
+        if (ia !== -1 && ib !== -1 && ia !== ib) return ia - ib;
+        if (ia !== -1 && ib === -1) return -1;
+        if (ib !== -1 && ia === -1) return 1;
         const diff = (counts[b] || 0) - (counts[a] || 0);
         if (diff !== 0) return diff;
-        const ia = GPAT_SUBJECT_PRIORITY.indexOf(a), ib = GPAT_SUBJECT_PRIORITY.indexOf(b);
-        if (ia >= 0 && ib >= 0) return ia - ib;
         return a.localeCompare(b);
       });
     }
@@ -3627,6 +3803,8 @@
         b.classList.toggle('text-indigo-700', active);
         b.classList.toggle('font-bold', active);
       });
+      const _siteFooter = document.getElementById('calSiteFooter');
+      if (_siteFooter) _siteFooter.classList.toggle('hidden', tab !== 'home');
       saveSubRouteState();
       renderCurrentTab();
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -3740,7 +3918,7 @@
             <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
               <i data-lucide="book-open-check" class="w-6 h-6"></i>
             </div>
-            <div class="text-sm sm:text-base font-extrabold">Official PYQs</div>
+            <div class="text-sm sm:text-base font-extrabold">Previous Year Questions</div>
             <div class="text-xs text-slate-500 mt-0.5">Year-wise real CBT</div>
           </button>
           <button data-qact="quiz" class="home-quick pe-card rounded-2xl p-4 sm:p-5 text-left hover:border-emerald-400 hover:shadow-md transition group">
@@ -3759,7 +3937,7 @@
           </button>
         </div>
 
-        <!-- Enhanced Progress & Readiness Card (v2.11.0) -->
+        <!-- Enhanced Progress & Readiness Card (v2.11.1) -->
         ${(() => {
           // 7-day activity dots & streak from attempts + daily activity log
           const dayKeys = new Set();
@@ -3936,7 +4114,7 @@
       if (d.stage === 'exams') {
         const examKeys = getStreamExams();
         el.innerHTML = `
-          <div class="text-xs font-bold text-slate-500 mb-3">Select Exam for Official Year-Wise PYQs</div>
+          <div class="text-xs font-bold text-slate-500 mb-3">Select Exam for Year-Wise PYQs</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             ${examKeys.map(k => {
               if (k === 'GATE') {
@@ -4073,13 +4251,13 @@
         el.innerHTML = `
           <div class="flex items-center justify-between mb-3">
             <button id="pyqBackBtn" class="text-xs font-bold text-indigo-600 flex items-center gap-1"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back</button>
-            <span class="text-xs font-extrabold text-slate-700">${esc(title)} — Official PYQs</span>
+            <span class="text-xs font-extrabold text-slate-700">${esc(title)} — Year-Wise PYQs</span>
           </div>
           ${years.length ? `
             <div class="space-y-2.5">
               <div class="pe-card rounded-2xl p-4 flex items-center justify-between gap-3 border-indigo-200 bg-indigo-50/40">
                 <div>
-                  <div class="font-extrabold text-sm">${esc(title)} — Official-Ratio Mixed PYQ Sets</div>
+                  <div class="font-extrabold text-sm">${esc(title)} — Blueprint-Ratio Mixed PYQ Sets</div>
                   <div class="text-[11px] text-slate-500 mt-0.5">${Math.max(1, Math.floor(qs.length / (d.exam === 'GPAT' ? 125 : 65)))} Balanced Sets • Exam Subject Weightage + Mini-Mock</div>
                 </div>
                 <button id="openMixedSetsBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold hover:bg-indigo-700 shrink-0">Choose Set</button>
@@ -4095,8 +4273,8 @@
                     return `
                   <div class="pe-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                     <div class="min-w-0 flex-1">
-                      <div class="font-extrabold text-sm">${esc(title)} ${yr} Official Paper — Shift ${sn}</div>
-                      <div class="text-[11px] text-slate-500 mt-0.5">${sqs.length} verified questions • Final Official Key${prevAtt ? ` • <span class="text-emerald-700 font-bold">Attempted (${prevAtt.net_score}/${prevAtt.max_marks})</span>` : ''}</div>
+                      <div class="font-extrabold text-sm">${esc(title)} ${yr} PYQ Paper — Shift ${sn}</div>
+                      <div class="text-[11px] text-slate-500 mt-0.5">${sqs.length} verified questions • Cross-Checked Key${prevAtt ? ` • <span class="text-emerald-700 font-bold">Attempted (${prevAtt.net_score}/${prevAtt.max_marks})</span>` : ''}</div>
                     </div>
                     ${prevAtt ? `
                       <div class="flex items-center gap-1.5 shrink-0">
@@ -4112,8 +4290,8 @@
                 return `
                   <div class="pe-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                     <div class="min-w-0 flex-1">
-                      <div class="font-extrabold text-sm">${esc(title)} ${yr} Official Paper</div>
-                      <div class="text-[11px] text-slate-500 mt-0.5">${yqs.length} verified questions • Final Official Key${prevAtt ? ` • <span class="text-emerald-700 font-bold">Attempted (${prevAtt.net_score}/${prevAtt.max_marks})</span>` : ''}</div>
+                      <div class="font-extrabold text-sm">${esc(title)} ${yr} PYQ Paper</div>
+                      <div class="text-[11px] text-slate-500 mt-0.5">${yqs.length} verified questions • Cross-Checked Key${prevAtt ? ` • <span class="text-emerald-700 font-bold">Attempted (${prevAtt.net_score}/${prevAtt.max_marks})</span>` : ''}</div>
                     </div>
                     ${prevAtt ? `
                       <div class="flex items-center gap-1.5 shrink-0">
@@ -4129,7 +4307,7 @@
                 <i data-lucide="clock-4" class="w-7 h-7"></i>
               </div>
               <div class="font-extrabold text-base">${esc(title)} PYQs — Coming Soon</div>
-              <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Official verified papers with final answer keys are being prepared for this exam. Check back shortly!</p>
+              <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Cross-checked previous year papers with answer keys are being prepared for this exam. Check back shortly!</p>
             </div>`}`;
         document.getElementById('pyqBackBtn').addEventListener('click', () => {
           if (d.exam.startsWith('GATE')) state.pyqDrill = { stage:'gate_branches', exam:'GATE', subExam:null };
@@ -4150,8 +4328,8 @@
           const label = yr === 'ALL'
             ? `${title} Combined PYQ`
             : sh
-              ? `${title} ${yr} Official Paper — Shift ${sh}`
-              : `${title} ${yr} Official PYQ`;
+              ? `${title} ${yr} PYQ Paper — Shift ${sh}`
+              : `${title} ${yr} PYQ Paper`;
           const testKey = yr === 'ALL'
             ? `PYQ::${d.exam}::${d.subExam || 'ALL'}::ALL`
             : sh
@@ -4466,7 +4644,7 @@
     async function showLiveLeaderboardModal(lt) {
       document.getElementById('genericModalTitle').textContent = `${lt.title} — All-India Rank List`;
       const body = document.getElementById('genericModalBody');
-      body.innerHTML = '<div class="py-6 text-center text-slate-500">Loading official leaderboard...</div>';
+      body.innerHTML = '<div class="py-6 text-center text-slate-500">Loading leaderboard...</div>';
       document.getElementById('genericModal').classList.remove('hidden');
       let rows = [];
       if (sb) {
@@ -4827,7 +5005,7 @@
               <span class="quiz-exp-status px-2 py-0.5 rounded-md font-bold ${ansObj && ansObj.isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}">${ansObj ? (ansObj.isCorrect ? 'Correct!' : 'Incorrect') : ''}</span>
               <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold">Difficulty: ${esc(q.difficulty || 'Medium')}</span>
             </div>
-            <div class="text-slate-700 leading-relaxed"><strong>Explanation:</strong> ${esc(q.exp || 'Official verified answer key.')}</div>
+            <div class="text-slate-700 leading-relaxed"><strong>Explanation:</strong> ${esc(q.exp || 'Cross-checked answer key.')}</div>
           </div>
         </div>`;
     }
@@ -5320,7 +5498,7 @@
       const refShareUrl = 'https://calibraexams.pages.dev/' + (senderFull ? '?by=' + encodeURIComponent(senderFull) : '');
       const refPreviewEl = document.getElementById('refLinkPreview');
       if (refPreviewEl) refPreviewEl.textContent = refShareUrl.replace(/^https?:\/\//, '');
-      const refShareMsg = `${senderFull ? senderFull + ' invited you to' : 'Join'} Calibra — Calibrate Your Prep. Crack the Exam! Official CBT Mocks, Verified PYQs & Aptitude Practice:`;
+      const refShareMsg = `${senderFull ? senderFull + ' invited you to' : 'Join'} Calibra — Calibrate Your Prep. Crack the Exam! Exam-Pattern CBT Mocks, Verified PYQs & Aptitude Practice:`;
       const copyRef = document.getElementById('copyRefBtn');
       if (copyRef) copyRef.addEventListener('click', () => copyText(`${refShareMsg} ${refShareUrl}`));
       const shareRef = document.getElementById('shareRefBtn');
@@ -6326,7 +6504,7 @@
                       return `<div class="px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 ${cls}"><span><strong>${k}.</strong> ${esc(v)}</span>${tag}</div>`;
                     }).join('')}
                   </div>` : `
-                  <div class="text-xs p-3 rounded-xl bg-slate-50 border border-slate-200">Your Answer: <strong>${esc(it.chosen || 'Skipped')}</strong> • Official Key: <strong class="text-emerald-700">${esc(q.ans)}</strong></div>`}
+                  <div class="text-xs p-3 rounded-xl bg-slate-50 border border-slate-200">Your Answer: <strong>${esc(it.chosen || 'Skipped')}</strong> • Answer Key: <strong class="text-emerald-700">${esc(q.ans)}</strong></div>`}
                 <!-- Exact 6-Metric Stats Grid (Screenshot #5) -->
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                   <div><div class="text-[10px] text-slate-500">Marks awarded</div><div class="font-extrabold ${it.marks>0?'text-emerald-600':it.marks<0?'text-red-600':'text-slate-600'}">${it.marks > 0 ? '+' + it.marks : it.marks}</div></div>
@@ -6337,7 +6515,7 @@
                   <div><div class="text-[10px] text-slate-500">Avg time</div><div class="font-extrabold">${fmtTime(avgT)}</div></div>
                 </div>
                 <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs leading-relaxed text-slate-700">
-                  <strong>Explanation:</strong> ${esc(q.exp || 'Verified official answer key.')}
+                  <strong>Explanation:</strong> ${esc(q.exp || 'Cross-checked answer key.')}
                 </div>
               </div>`;
           }).join('')}
@@ -6715,7 +6893,7 @@
           refreshLockoutUI(document.getElementById('authEmail').value.trim());
         } else {
           document.getElementById('authHeroTitle').textContent = 'Create Account';
-          document.getElementById('authHeroSub').textContent = 'Start practicing official CBT mocks & verified PYQs.';
+          document.getElementById('authHeroSub').textContent = 'Start practicing exam-pattern CBT mocks & PYQs.';
           document.getElementById('authUpFields').classList.remove('hidden');
           document.getElementById('authPwPolicyBox').classList.remove('hidden');
           document.getElementById('authConfirmWrap').classList.remove('hidden');
@@ -7467,7 +7645,7 @@
       document.getElementById('cbtCalcBtn').addEventListener('click', () => document.getElementById('sciCalcModal').classList.toggle('hidden'));
       document.getElementById('closeCalcBtn').addEventListener('click', () => document.getElementById('sciCalcModal').classList.add('hidden'));
 
-      // PWA Install Prompt Capture (v2.11.0 — Permanent hide when installed + getInstalledRelatedApps + 7d dismiss cooldown)
+      // PWA Install Prompt Capture (v2.11.1 — Permanent hide when installed + getInstalledRelatedApps + 7d dismiss cooldown)
       const isPwaDismissed = () => {
         try {
           const ts = Number(localStorage.getItem('cal_pwa_dismiss_ts') || 0);
@@ -7644,7 +7822,7 @@
       ctx.fillStyle = '#F8FAFC';
       ctx.font = '800 48px Inter, system-ui, sans-serif';
       const titleLines = [];
-      const words = String(r.label || 'Official Mock Test').split(' ');
+      const words = String(r.label || 'CBT Mock Test').split(' ');
       let cur = '';
       for (const w of words) {
         if ((cur + ' ' + w).trim().length > 26 && cur) { titleLines.push(cur); cur = w; }
@@ -9111,14 +9289,14 @@
       };
 
       const modal = document.getElementById('genericModal');
-      document.getElementById('genericModalTitle').textContent = `${title} — Official-Ratio Mixed Sets`;
+      document.getElementById('genericModalTitle').textContent = `${title} — Blueprint-Ratio Mixed Sets`;
       let setsHtml = '';
       for (let s = 1; s <= numSets; s++) {
         setsHtml += `
           <div class="cal-mset-row flex items-center justify-between gap-2 p-3 rounded-xl">
             <div>
               <div class="font-extrabold text-xs">Mixed PYQ — Set ${s}</div>
-              <div class="text-[11px] text-slate-500">${setSize} Qs • Official Subject Weightage</div>
+              <div class="text-[11px] text-slate-500">${setSize} Qs • Exam Blueprint Weightage</div>
             </div>
             <button type="button" data-mset="${s}" class="launch-mset-btn px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs">Start</button>
           </div>`;
@@ -9126,7 +9304,7 @@
       const miniCnt = Math.min(30, qs.length);
       document.getElementById('genericModalBody').innerHTML = `
         <div class="space-y-2.5">
-          <div class="text-[11px] text-slate-500 leading-relaxed">Har set official exam subject ratio ke hisaab se balanced hai (saare ${qs.length} Qs ek saath nahi khulenge).</div>
+          <div class="text-[11px] text-slate-500 leading-relaxed">Har set exam syllabus subject ratio ke hisaab se balanced hai (saare ${qs.length} Qs ek saath nahi khulenge).</div>
           <div class="space-y-2 max-h-60 overflow-y-auto pr-0.5">${setsHtml}</div>
           <div class="pt-2 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button type="button" id="launchMiniMixBtn" class="px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs">Quick Mini-Mock (${miniCnt} Qs)</button>
@@ -9266,7 +9444,7 @@
       const buildSearchIndex = () => {
         const items = [
           { kind:'Feature', badge:'Tool', icon:'zap', title:'Practice Quiz (Instant Key)', sub:'Topic-wise MCQ & Mixed Feed', kw:'quiz mcq practice instant key', run: () => switchTab('quiz') },
-          { kind:'Feature', badge:'Tool', icon:'book-open', title:'Official Year-Wise PYQs', sub:'GPAT, NIPER, GATE & Pharmacy Papers', kw:'pyq previous year papers mock tests', run: () => { state.testsSub='pyq'; state.pyqDrill={stage:'exams',exam:null,subExam:null}; switchTab('tests'); } },
+          { kind:'Feature', badge:'Tool', icon:'book-open', title:'Year-Wise PYQ Papers', sub:'GPAT, NIPER, GATE & Pharmacy Papers', kw:'pyq previous year papers mock tests', run: () => { state.testsSub='pyq'; state.pyqDrill={stage:'exams',exam:null,subExam:null}; switchTab('tests'); } },
           { kind:'Feature', badge:'Tool', icon:'sliders', title:'Custom Test Builder', sub:'Build your own timed test', kw:'custom test builder timer', run: () => { state.testsSub='custom'; switchTab('tests'); } },
           { kind:'Feature', badge:'Tool', icon:'radio', title:'Live Tests (24h Window)', sub:'All-India rank & leaderboard', kw:'live tests rank leaderboard', run: () => { state.testsSub='live'; switchTab('tests'); } },
           { kind:'Feature', badge:'Library', icon:'x-circle', title:'Wrong Questions & Weak Topics', sub:'Revision sorted by most mistakes first', kw:'revision wrong mistakes weak topics library', run: () => { state.revTab='wrong'; state.revOpenTopic=null; switchTab('revision'); } },
@@ -9300,12 +9478,12 @@
 
           const gpatQs = state.allQuestions.filter(q => q.exam === 'GPAT');
           if (gpatQs.length) {
-            items.push({ kind:'PYQ', badge:'Sets', icon:'shuffle', title:'GPAT Mixed PYQ Sets (Official Ratio)', sub:`${Math.max(1, Math.floor(gpatQs.length/125))} Balanced 125-Q Sets + Mini-Mock`, kw:'gpat mixed pyq sets mock', run: () => openWeightedMixedSetsModal('GPAT', 'GPAT', gpatQs) });
+            items.push({ kind:'PYQ', badge:'Sets', icon:'shuffle', title:'GPAT Mixed PYQ Sets (Blueprint Ratio)', sub:`${Math.max(1, Math.floor(gpatQs.length/125))} Balanced 125-Q Sets + Mini-Mock`, kw:'gpat mixed pyq sets mock', run: () => openWeightedMixedSetsModal('GPAT', 'GPAT', gpatQs) });
           }
           [...yrMap.values()].sort((a,b) => b.yr - a.yr).forEach(entry => {
             const label = entry.sh > 1 || yrMap.has(`${entry.ex}::${entry.yr}::2`)
-              ? `${entry.ex} ${entry.yr} Official Paper (Shift ${entry.sh})`
-              : `${entry.ex} ${entry.yr} Official PYQ`;
+              ? `${entry.ex} ${entry.yr} PYQ Paper (Shift ${entry.sh})`
+              : `${entry.ex} ${entry.yr} PYQ Paper`;
             items.push({
               kind: 'PYQ Paper', badge: `${entry.yr}`, icon: 'file-check-2',
               title: label, sub: `${entry.qs.length} Verified Questions • Open CBT`,
@@ -9735,12 +9913,16 @@
 
 
     // =========================================================================
-    // DPDP + ADSENSE COOKIE CONSENT CONTROLLER (v2.11.0)
+    // DPDP + ADSENSE COOKIE CONSENT CONTROLLER (v2.11.1)
     // =========================================================================
     (function initCookieConsent() {
       const KEY = 'cal_cookie_consent_v1';
       const getConsent = () => {
         try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+      };
+      const closePrefsModal = () => {
+        const mod = document.getElementById('cookiePrefsModal');
+        if (mod) mod.classList.add('hidden');
       };
       const saveConsent = (analytics, ads) => {
         const obj = { essential: true, analytics: !!analytics, ads: !!ads, ts: Date.now() };
@@ -9748,8 +9930,7 @@
         window.CALIBRA_CONSENT = obj;
         const bar = document.getElementById('cookieConsentBar');
         if (bar) bar.classList.add('hidden');
-        const mod = document.getElementById('cookiePrefsModal');
-        if (mod) mod.classList.add('hidden');
+        closePrefsModal();
         if (typeof window.onCalibraConsentChange === 'function') {
           try { window.onCalibraConsentChange(obj); } catch (e) {}
         }
@@ -9761,7 +9942,10 @@
         if (aChk) aChk.checked = !!cur.analytics;
         if (adChk) adChk.checked = !!cur.ads;
         const mod = document.getElementById('cookiePrefsModal');
-        if (mod) { mod.classList.remove('hidden'); if (typeof refreshIcons === 'function') refreshIcons(); }
+        if (mod) {
+          mod.classList.remove('hidden');
+          if (typeof refreshIcons === 'function') refreshIcons();
+        }
       };
       const existing = getConsent();
       if (existing) {
@@ -9769,93 +9953,43 @@
       } else {
         setTimeout(() => {
           const bar = document.getElementById('cookieConsentBar');
-          if (bar && !getConsent()) { bar.classList.remove('hidden'); if (typeof refreshIcons === 'function') refreshIcons(); }
-        }, 2600);
+          if (bar && !getConsent()) {
+            bar.classList.remove('hidden');
+            if (typeof refreshIcons === 'function') refreshIcons();
+          }
+        }, 2200);
       }
       const bAll = document.getElementById('ccAcceptAllBtn');
-      if (bAll) bAll.addEventListener('click', () => { saveConsent(true, true); showToast('Cookie preferences saved'); });
-      const bEss = document.getElementById('ccEssentialOnlyBtn');
-      if (bEss) bEss.addEventListener('click', () => { saveConsent(false, false); showToast('Essential cookies only'); });
+      if (bAll) bAll.addEventListener('click', () => { saveConsent(true, true); showToast('All cookie preferences accepted'); });
+      const bDec = document.getElementById('ccDeclineBtn');
+      if (bDec) bDec.addEventListener('click', () => { saveConsent(false, false); showToast('Optional cookies declined'); });
       const bPref = document.getElementById('ccPrefsBtn');
       if (bPref) bPref.addEventListener('click', window.openCookiePrefsModal);
       const bClose = document.getElementById('closeCookiePrefsBtn');
-      if (bClose) bClose.addEventListener('click', () => document.getElementById('cookiePrefsModal').classList.add('hidden'));
+      if (bClose) bClose.addEventListener('click', closePrefsModal);
       const bSave = document.getElementById('ccSavePrefsBtn');
       if (bSave) bSave.addEventListener('click', () => {
         const a = document.getElementById('ccOptAnalytics');
         const ad = document.getElementById('ccOptAds');
         saveConsent(a && a.checked, ad && ad.checked);
-        showToast('Privacy preferences updated');
+        showToast('Privacy preferences saved');
       });
-      const bRej = document.getElementById('ccRejectAllPrefsBtn');
-      if (bRej) bRej.addEventListener('click', () => { saveConsent(false, false); showToast('Essential cookies only'); });
+      const bModAll = document.getElementById('ccModalAcceptAllBtn');
+      if (bModAll) bModAll.addEventListener('click', () => { saveConsent(true, true); showToast('All cookie preferences accepted'); });
+      const bDecP = document.getElementById('ccDeclinePrefsBtn');
+      if (bDecP) bDecP.addEventListener('click', () => { saveConsent(false, false); showToast('Optional cookies declined'); });
+      const modEl = document.getElementById('cookiePrefsModal');
+      if (modEl) {
+        modEl.addEventListener('click', (e) => { if (e.target === modEl) closePrefsModal(); });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (modEl && !modEl.classList.contains('hidden')) closePrefsModal();
+        }
+      });
     })();
 
   </script>
-
-  <!-- FLOATING COOKIE CONSENT BANNER (v2.11.0 — India DPDP Act 2023 + Google AdSense) -->
-  <div id="cookieConsentBar" class="hidden fixed bottom-16 sm:bottom-4 left-3 right-3 sm:left-auto sm:right-4 sm:max-w-md z-[65] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-4 space-y-3">
-    <div class="flex items-start gap-2.5">
-      <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-        <i data-lucide="cookie" class="w-4 h-4"></i>
-      </div>
-      <div class="min-w-0 text-xs">
-        <div class="font-extrabold text-slate-900 dark:text-white">Your Privacy &amp; Cookie Choices</div>
-        <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
-          We use essential storage to save your study progress. Optional Analytics &amp; Advertising cookies help keep Calibra free. You can change or withdraw consent anytime.
-          <button type="button" onclick="openLegalModal('privacy')" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline ml-0.5">Privacy Policy</button>
-        </p>
-      </div>
-    </div>
-    <div class="flex flex-wrap items-center gap-2">
-      <button id="ccAcceptAllBtn" type="button" class="flex-1 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold">Accept All</button>
-      <button id="ccEssentialOnlyBtn" type="button" class="flex-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-[11px] font-extrabold border border-slate-200 dark:border-slate-700">Essential Only</button>
-      <button id="ccPrefsBtn" type="button" class="px-3 py-2 rounded-xl text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-[11px] font-bold">Preferences</button>
-    </div>
-  </div>
-
-  <!-- MODAL: COOKIE & CONSENT PREFERENCES (v2.11.0) -->
-  <div id="cookiePrefsModal" class="hidden fixed inset-0 z-[80] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="pe-card rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <div class="font-extrabold text-sm flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-indigo-600"></i> Cookie &amp; Privacy Preferences</div>
-        <button id="closeCookiePrefsBtn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold">✕</button>
-      </div>
-      <div class="space-y-2.5 text-xs">
-        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
-          <div>
-            <div class="font-extrabold text-slate-900 dark:text-white">Strictly Necessary</div>
-            <div class="text-[11px] text-slate-500">Login session, test timer, bookmarks &amp; consent choice. Always active.</div>
-          </div>
-          <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-extrabold shrink-0">Always On</span>
-        </div>
-        <label class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3 cursor-pointer">
-          <div>
-            <div class="font-extrabold text-slate-900 dark:text-white">Analytics (Google Analytics)</div>
-            <div class="text-[11px] text-slate-500">Anonymized usage stats to improve exam sets &amp; speed.</div>
-          </div>
-          <input id="ccOptAnalytics" type="checkbox" class="w-4 h-4 accent-indigo-600 shrink-0" />
-        </label>
-        <label class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3 cursor-pointer">
-          <div>
-            <div class="font-extrabold text-slate-900 dark:text-white">Advertising (Google AdSense)</div>
-            <div class="text-[11px] text-slate-500">Supports free PYQ practice. Only loaded if you opt in.</div>
-          </div>
-          <input id="ccOptAds" type="checkbox" class="w-4 h-4 accent-indigo-600 shrink-0" />
-        </label>
-      </div>
-      <div class="flex gap-2 pt-1">
-        <button id="ccSavePrefsBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">Save Preferences</button>
-        <button id="ccRejectAllPrefsBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">Essential Only</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- UNDO SNACKBAR FOR MESSAGE DELETE (v2.11.0) -->
-  <div id="calUndoSnackbar" class="hidden fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-[75] px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-xl flex items-center gap-3">
-    <span id="calUndoMsg">Message removed</span>
-    <button id="calUndoBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold">Undo</button>
-  </div>
 
 </body>
 </html>

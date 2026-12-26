@@ -858,9 +858,319 @@
       background-color: rgba(30, 41, 59, 0.88) !important;
     }
     html.dark .cal-prof-ring-track { stroke: #334155 !important; }
-      background-color: #1E293B !important;
+
+    /* === CALIBRA v2.12.1: ZERO-OVERFLOW VIEWPORT, ZERO-FLICKER QUIZ, OFFICIAL CBT, DARK MODE === */
+    html, body {
+      overflow-x: clip !important;
+      max-width: 100% !important;
+      width: 100%;
+    }
+    #appShell, .tab-view {
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    nav#mobileBottomNav {
+      width: 100% !important;
+      max-width: 100vw !important;
+      left: 0 !important;
+      right: 0 !important;
+      box-sizing: border-box !important;
+    }
+    #tab-quiz .katex-display, #cbtView .katex-display, #genericModal .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding: 2px 0;
+    }
+    #quizTopicSel {
+      max-width: min(210px, 52vw);
+      min-width: 0;
+    }
+
+    /* Smooth 0ms Quiz Option Feedback & 100ms Explanation Reveal (Zero Flicker) */
+    .quiz-opt-btn {
+      transition: background-color 110ms ease, border-color 110ms ease, color 110ms ease, box-shadow 110ms ease;
+      will-change: background-color, border-color;
+    }
+    .quiz-exp-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition: grid-template-rows 105ms cubic-bezier(0.22, 1, 0.36, 1), opacity 105ms ease, margin-top 105ms ease;
+      pointer-events: none;
+    }
+    .quiz-exp-wrap.quiz-exp-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0.875rem;
+      pointer-events: auto;
+    }
+    .quiz-exp-wrap > .quiz-exp-inner {
+      overflow: hidden;
+    }
+    html.dark .quiz-opt-btn.quiz-opt-default {
+      background-color: #131D33 !important;
+      border-color: #293856 !important;
+      color: #E2E8F0 !important;
+    }
+    html.dark .quiz-opt-btn.quiz-opt-default:hover {
+      border-color: #818CF8 !important;
+    }
+    html.dark .quiz-opt-btn.quiz-opt-correct {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+      border-color: #10B981 !important;
+      color: #A7F3D0 !important;
+    }
+    html.dark .quiz-opt-btn.quiz-opt-wrong {
+      background-color: rgba(239, 68, 68, 0.16) !important;
+      border-color: #EF4444 !important;
+      color: #FECACA !important;
+    }
+    html.dark .quiz-opt-btn.quiz-opt-muted {
+      background-color: rgba(15, 23, 42, 0.65) !important;
+      border-color: #1E293B !important;
+      color: #64748B !important;
+    }
+    html.dark .quiz-exp-card {
+      background-color: #0F172A !important;
+      border-color: #233252 !important;
       color: #CBD5E1 !important;
-      border-color: #334155 !important;
+    }
+
+    /* Official TCS iON / GATE / NTA 5-Shape Question Palette Symbols */
+    .pal-not-visited {
+      background: linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%) !important;
+      color: #1E293B !important;
+      border: 1.5px solid #94A3B8 !important;
+      border-radius: 5px !important;
+    }
+    .pal-not-answered {
+      background: linear-gradient(180deg, #EF4444 0%, #DC2626 100%) !important;
+      color: #FFFFFF !important;
+      clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%) !important;
+      border-radius: 3px 3px 0 0 !important;
+    }
+    .pal-answered {
+      background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%) !important;
+      color: #FFFFFF !important;
+      clip-path: polygon(50% 0, 100% 32%, 100% 100%, 0 100%, 0 32%) !important;
+      border-radius: 0 0 3px 3px !important;
+    }
+    .pal-marked {
+      background: linear-gradient(180deg, #7C3AED 0%, #5B21B6 100%) !important;
+      color: #FFFFFF !important;
+      border-radius: 9999px !important;
+    }
+    .pal-answered-marked {
+      background: linear-gradient(180deg, #7C3AED 0%, #5B21B6 100%) !important;
+      color: #FFFFFF !important;
+      border-radius: 9999px !important;
+    }
+    .pal-answered-marked::after {
+      content: '✓' !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-size: 7px !important;
+      font-weight: 900 !important;
+      line-height: 1 !important;
+      color: #FFFFFF !important;
+      position: absolute !important;
+      right: -2px !important;
+      bottom: -2px !important;
+      width: 13px !important;
+      height: 13px !important;
+      background: #16A34A !important;
+      border: 1.5px solid #FFFFFF !important;
+      border-radius: 9999px !important;
+    }
+
+    /* Bulletproof CBT Side Panel Open/Close (Desktop & Mobile) */
+    #cbtPaletteAside {
+      display: flex !important;
+      flex-direction: column;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), width 220ms ease;
+    }
+    @media (min-width: 1024px) {
+      #cbtPaletteAside.cal-pal-collapsed {
+        display: none !important;
+      }
+      #cbtPaletteAside:not(.cal-pal-collapsed) {
+        position: static !important;
+        transform: none !important;
+        pointer-events: auto !important;
+      }
+    }
+    @media (max-width: 1023px) {
+      #cbtPaletteAside {
+        position: fixed !important;
+        top: 0; bottom: 0; right: 0;
+        transform: translateX(100%);
+        pointer-events: none;
+      }
+      #cbtPaletteAside.cal-pal-open {
+        transform: translateX(0);
+        pointer-events: auto;
+      }
+    }
+    #cbtPaletteToggleBtn {
+      transition: right 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease;
+    }
+
+    /* Section Tab Info (i) Button & Floating Summary Popover */
+    .cbt-sec-info-btn {
+      width: 16px; height: 16px;
+      border-radius: 9999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 900; font-style: italic; font-family: Georgia, serif;
+      background: rgba(15, 23, 42, 0.14);
+      color: inherit;
+      margin-left: 2px;
+      cursor: pointer;
+      transition: transform 120ms ease, background-color 120ms ease;
+      flex-shrink: 0;
+    }
+    .cbt-sec-pill.active .cbt-sec-info-btn {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+    .cbt-sec-info-btn:hover { transform: scale(1.12); }
+
+    /* CBT Zoomable Question Content Wrapper */
+    #cbtZoomWrap {
+      font-size: calc(1rem * var(--cbt-zoom, 1));
+      transition: font-size 120ms ease;
+    }
+    #cbtZoomWrap #cbtQText { font-size: 1em; line-height: 1.65; }
+    #cbtZoomWrap #cbtOptionsArea { font-size: 0.94em; }
+
+    /* Official GATE / TCS iON Virtual Scientific Calculator Styling (v2.12.1 Exact 11-Col Grid) */
+    #sciCalcModal {
+      width: min(468px, 96vw) !important;
+      max-width: 96vw !important;
+    }
+    #calcKeys {
+      display: grid;
+      grid-template-columns: repeat(11, minmax(0, 1fr));
+      gap: 3px;
+    }
+    .tcs-calc-eq-tall {
+      grid-column: 11 / 12;
+      grid-row: 4 / 6;
+      height: 100% !important;
+    }
+    .tcs-calc-zero-wide {
+      grid-column: 7 / 9;
+    }
+    html.dark #cbtOptionsArea label {
+      border-color: #293856;
+      background-color: #111A2E;
+      color: #E2E8F0;
+    }
+    html.dark #cbtOptionsArea label.cbt-opt-selected {
+      border-color: #6366F1 !important;
+      background-color: rgba(79, 70, 229, 0.22) !important;
+    }
+    .tcs-calc-btn {
+      height: 31px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid #CBD5E1;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+      color: #0F172A;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: background 80ms ease, transform 60ms ease;
+      padding: 0 2px;
+      white-space: nowrap;
+    }
+    .tcs-calc-btn:hover { background: #E2E8F0; }
+    .tcs-calc-btn:active { transform: scale(0.95); }
+    .tcs-calc-num { background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%); font-size: 12.5px; font-weight: 800; }
+    .tcs-calc-op { background: linear-gradient(180deg, #EEF2FF 0%, #E0E7FF 100%); color: #3730A3; border-color: #C7D2FE; }
+    .tcs-calc-mem { background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%); color: #92400E; border-color: #FCD34D; }
+    .tcs-calc-danger { background: linear-gradient(180deg, #FEE2E2 0%, #FECACA 100%); color: #B91C1C; border-color: #FCA5A5; }
+    .tcs-calc-eq { background: linear-gradient(180deg, #16A34A 0%, #15803D 100%) !important; color: #FFFFFF !important; border-color: #15803D !important; font-size: 14px; font-weight: 900; }
+    html.dark #sciCalcModal .tcs-calc-body { background: #0F172A !important; color: #F1F5F9 !important; }
+    html.dark #sciCalcModal .tcs-calc-screen { background: #020617 !important; border-color: #334155 !important; }
+    html.dark #sciCalcModal #calcExprLine { color: #94A3B8 !important; }
+    html.dark #sciCalcModal #calcDisplay { color: #F8FAFC !important; }
+    html.dark .tcs-calc-btn { background: #1E293B; color: #E2E8F0; border-color: #334155; }
+    html.dark .tcs-calc-btn:hover { background: #334155; }
+    html.dark .tcs-calc-num { background: #172033; color: #FFFFFF; }
+    html.dark .tcs-calc-op { background: #1E1B4B; color: #C7D2FE; border-color: #3730A3; }
+    html.dark .tcs-calc-mem { background: #422006; color: #FDE68A; border-color: #78350F; }
+    html.dark .tcs-calc-danger { background: #450A0A; color: #FECACA; border-color: #7F1D1D; }
+
+    /* Dark Mode Fixes for Legal Modal, Edit Profile Modal, Generic Modal, Instructions & CBT */
+    html.dark #legalModal .cal-modal-hdr,
+    html.dark #editProfileModal .cal-modal-hdr {
+      background: linear-gradient(135deg, #0F172A 0%, #16203A 55%, #1E1B4B 100%) !important;
+      border-color: #233252 !important;
+    }
+    html.dark #legalModal .cal-legal-tabs {
+      background: #0D1528 !important;
+      border-color: #1E293B !important;
+    }
+    html.dark #legalModal .legal-tab-btn:not(.bg-indigo-600) {
+      background: #18243E !important;
+      color: #CBD5E1 !important;
+      border-color: #2A3B5E !important;
+    }
+    html.dark #legalModalTitle,
+    html.dark #editProfileModal h3,
+    html.dark #genericModalTitle {
+      color: #F8FAFC !important;
+    }
+    html.dark #legalModalBody {
+      color: #CBD5E1 !important;
+    }
+    html.dark #legalModalBody h4,
+    html.dark #legalModalBody strong {
+      color: #F8FAFC !important;
+    }
+    html.dark #legalModalBody .bg-slate-50,
+    html.dark #legalModalBody .bg-indigo-50,
+    html.dark #legalModalBody .bg-amber-50,
+    html.dark #genericModalBody .bg-slate-50,
+    html.dark #genericModalBody .bg-indigo-50 {
+      background-color: #162038 !important;
+      border-color: #293856 !important;
+      color: #E2E8F0 !important;
+    }
+    html.dark #closeLegalModalBtn,
+    html.dark #closeEditProfileBtn,
+    html.dark #closeGenericModalBtn {
+      color: #CBD5E1 !important;
+    }
+    html.dark #closeLegalModalBtn:hover,
+    html.dark #closeEditProfileBtn:hover,
+    html.dark #closeGenericModalBtn:hover {
+      background-color: #1E293B !important;
+      color: #FFFFFF !important;
+    }
+    html.dark #cbtView,
+    html.dark #instructionsView {
+      background-color: #0B1120 !important;
+      color: #F1F5F9 !important;
+    }
+    html.dark #cbtView .bg-white,
+    html.dark #instructionsView .bg-white {
+      background-color: #0F172A !important;
+      color: #F1F5F9 !important;
+      border-color: #1E293B !important;
+    }
+    html.dark #cbtView .bg-slate-50,
+    html.dark #instructionsView .bg-slate-50 {
+      background-color: #111A2E !important;
+      color: #E2E8F0 !important;
+      border-color: #1E293B !important;
     }
     html.dark #notifModal .pe-card { background-color: #0F172A !important; border-color: #1E293B !important; }
     html.dark #topNotifBtn {
@@ -911,7 +1221,7 @@
       transform: scale(1.18);
     }
   
-    /* === CALIBRA v2.11.1: MODAL LOCK, PASTEL TINTS, SWIPE DELETE & FOOTER === */
+    /* === CALIBRA v2.12.1: MODAL LOCK, PASTEL TINTS, SWIPE DELETE & FOOTER === */
     body.cal-modal-open { overflow: hidden !important; overscroll-behavior: none !important; touch-action: none; }
     body.cal-modal-open .overflow-y-auto { touch-action: pan-y; }
     .cal-past-sky    { background-color: #F0F9FF; border-color: #BAE6FD; }
@@ -1137,32 +1447,52 @@
     <!-- TAB 5: PROFILE -->
     <section id="tab-profile" class="tab-view hidden space-y-4"></section>
 
-    <!-- CLEAN SITE FOOTER (v2.11.1 — DPDP & AdSense Ready) -->
-    <footer id="calSiteFooter" class="mt-10 mb-2 rounded-3xl border border-slate-800/90 dark:border-slate-700/80 bg-[#0F172A] dark:bg-[#070B19] text-slate-300 px-5 sm:px-7 py-7 shadow-xl">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-5 border-b border-slate-700/70">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-600 text-white font-black text-xs shadow-sm">C·</span>
-            <span class="text-base font-black tracking-tight text-white">Calibra Exams</span>
+    <!-- STANDARD MODERN SITE FOOTER (v2.12.1 — Home Tab Only, Light + Dark Balanced) -->
+    <footer id="calSiteFooter" class="mt-12 mb-3 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-900 dark:bg-[#090F1E] text-slate-300 overflow-hidden shadow-lg">
+      <div class="h-1 bg-gradient-to-r from-indigo-500 via-sky-400 to-teal-400"></div>
+      <div class="px-5 sm:px-8 pt-7 pb-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-7 pb-6 border-b border-slate-800">
+          <!-- Col 1: Brand -->
+          <div class="md:col-span-5 space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <img src="icon-192.png" alt="Calibra Exams" class="w-8 h-8 rounded-xl shadow-sm border border-white/10" />
+              <div>
+                <div class="text-base font-black tracking-tight text-white leading-tight">Calibra Exams</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-300">Calibrate Your Prep. Crack the Exam.</div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+              Independent exam-pattern mock test &amp; Previous Year Question (PYQ) practice platform for GPAT, NIPER JEE, GATE XL, Drug Inspector &amp; Pharmacist aspirants.
+            </p>
           </div>
-          <p class="text-xs text-slate-400 mt-1.5 max-w-md leading-relaxed">India's focused CBT &amp; Previous Year Question practice platform for Pharmacy, Life Sciences &amp; GATE.</p>
+          <!-- Col 2: Practice -->
+          <div class="md:col-span-3 space-y-2">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Practice</div>
+            <ul class="space-y-1.5 text-xs font-semibold text-slate-200">
+              <li><button type="button" onclick="switchTab('home')" class="hover:text-indigo-300 transition">Home Dashboard</button></li>
+              <li><button type="button" onclick="state.testsSub='pyq';switchTab('tests')" class="hover:text-indigo-300 transition">Year-Wise PYQ Papers</button></li>
+              <li><button type="button" onclick="state.testsSub='custom';switchTab('tests')" class="hover:text-indigo-300 transition">Custom Test Builder</button></li>
+              <li><button type="button" onclick="switchTab('quiz')" class="hover:text-indigo-300 transition">Subject-Wise Quiz</button></li>
+            </ul>
+          </div>
+          <!-- Col 3: Legal & Support -->
+          <div class="md:col-span-4 space-y-2">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Legal &amp; Support</div>
+            <ul class="space-y-1.5 text-xs font-semibold text-slate-200">
+              <li><button type="button" onclick="openLegalModal('privacy')" class="hover:text-indigo-300 transition">Privacy Policy</button></li>
+              <li><button type="button" onclick="openLegalModal('terms')" class="hover:text-indigo-300 transition">Terms of Use &amp; Disclaimer</button></li>
+              <li><button type="button" onclick="openCookiePrefsModal()" class="hover:text-indigo-300 transition">Cookie &amp; Privacy Settings</button></li>
+              <li><button type="button" onclick="openLegalModal('grievance')" class="hover:text-indigo-300 transition">Contact &amp; Support (calibra.exams@gmail.com)</button></li>
+            </ul>
+          </div>
         </div>
-        <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold text-slate-200">
-          <button type="button" onclick="switchTab('home')" class="hover:text-indigo-400 transition">Home</button>
-          <button type="button" onclick="state.testsSub='pyq';switchTab('tests')" class="hover:text-indigo-400 transition">PYQ Archive</button>
-          <button type="button" onclick="switchTab('quiz')" class="hover:text-indigo-400 transition">Subject Quiz</button>
-          <button type="button" onclick="openLegalModal('privacy')" class="hover:text-indigo-400 transition">Privacy Policy</button>
-          <button type="button" onclick="openLegalModal('terms')" class="hover:text-indigo-400 transition">Terms &amp; Disclaimer</button>
-          <button type="button" onclick="openCookiePrefsModal()" class="hover:text-indigo-400 transition">Cookie &amp; Privacy Settings</button>
-          <button type="button" onclick="openLegalModal('grievance')" class="hover:text-indigo-400 transition">Contact</button>
+        <p class="text-[11px] text-slate-400 mt-4 leading-relaxed">
+          <strong class="text-slate-300">Non-Affiliation Disclaimer:</strong> Calibra Exams is an independent exam preparation platform and is not affiliated with, endorsed by, or connected to NBEMS, NTA, IITs, IISc, NIPER, PCI, or any government examination authority. All exam names belong to their respective conducting bodies.
+        </p>
+        <div class="mt-4 pt-3.5 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-400">
+          <span>© 2026 Calibra Exams. All rights reserved.</span>
+          <span class="text-slate-500">Made for Indian competitive exam aspirants</span>
         </div>
-      </div>
-      <p class="text-[11px] text-slate-400 mt-4 leading-relaxed">
-        <strong class="text-slate-300">Disclaimer:</strong> Calibra Exams is an independent exam preparation platform and is not affiliated with, endorsed by, or connected to NBEMS, NTA, IITs, IISc, NIPER, PCI, or any government examination authority. All exam names belong to their respective conducting bodies.
-      </p>
-      <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-400">
-        <span>© 2026 Calibra Exams · All rights reserved</span>
-        <span>Built for Indian competitive exam aspirants</span>
       </div>
     </footer>
 
@@ -1194,14 +1524,19 @@
     <!-- Top Slim Dark Bar -->
     <div class="cal-cbt-topbar bg-slate-900 text-white px-3 sm:px-4 h-11 flex items-center justify-between gap-2 shrink-0">
       <div id="cbtTopTitle" class="text-xs sm:text-sm font-bold text-amber-300 truncate">Calibra CBT</div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="cbtCalcBtn" class="hidden px-2.5 py-1 rounded bg-indigo-600 hover:bg-indigo-500 text-[11px] font-bold flex items-center gap-1">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="inline-flex items-center rounded bg-slate-800 border border-slate-700 overflow-hidden text-[11px] font-bold" title="Zoom Question Interface">
+          <button id="cbtZoomOutBtn" type="button" class="px-2 py-1 hover:bg-slate-700 text-slate-200 transition" aria-label="Zoom Out">A−</button>
+          <button id="cbtZoomResetBtn" type="button" class="px-1.5 py-1 hover:bg-slate-700 text-amber-300 border-x border-slate-700 font-mono text-[10px]" title="Reset Zoom">100%</button>
+          <button id="cbtZoomInBtn" type="button" class="px-2 py-1 hover:bg-slate-700 text-slate-200 transition" aria-label="Zoom In">A+</button>
+        </div>
+        <button id="cbtCalcBtn" type="button" class="hidden px-2.5 py-1 rounded bg-indigo-600 hover:bg-indigo-500 text-[11px] font-bold flex items-center gap-1">
           <i data-lucide="calculator" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Calc</span>
         </button>
-        <button id="cbtPaperBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold flex items-center gap-1">
+        <button id="cbtPaperBtn" type="button" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold flex items-center gap-1">
           <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-400"></i> <span class="hidden sm:inline">Question Paper</span>
         </button>
-        <button id="cbtReportBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold flex items-center gap-1">
+        <button id="cbtReportBtn" type="button" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold flex items-center gap-1">
           <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-amber-400"></i> <span class="hidden sm:inline">Report</span>
         </button>
       </div>
@@ -1232,7 +1567,7 @@
             </button>
           </div>
         </div>
-        <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+        <div id="cbtZoomWrap" class="flex-1 overflow-y-auto p-4 sm:p-6">
           <div id="cbtQText" class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed mb-5 whitespace-pre-line"></div>
           <div id="cbtOptionsArea" class="max-w-2xl space-y-2.5"></div>
         </div>
@@ -1242,10 +1577,10 @@
           <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 sm:gap-2">
               <button id="cbtPrevBtn" class="flex-1 sm:flex-none px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100">Previous</button>
-              <button id="cbtMarkNextBtn" class="flex-1 sm:flex-none px-2.5 py-2 rounded-lg bg-purple-600 text-white text-xs font-bold hover:bg-purple-700 truncate">Mark &amp; Next</button>
+              <button id="cbtMarkNextBtn" class="flex-1 sm:flex-none px-2.5 py-2 rounded-lg bg-purple-600 text-white text-xs font-bold hover:bg-purple-700 truncate">Mark for Review &amp; Next</button>
             </div>
             <div class="flex items-center gap-1.5 sm:gap-2 sm:ml-auto">
-              <button id="cbtClearBtn" class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100">Clear</button>
+              <button id="cbtClearBtn" class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100 truncate">Clear Response</button>
               <button id="cbtSaveNextBtn" class="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-extrabold hover:bg-indigo-700">Save &amp; Next</button>
               <button id="cbtSubmitBtn" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold shadow-xs hover:bg-emerald-700">Submit</button>
             </div>
@@ -1261,8 +1596,8 @@
         <svg id="cbtPalToggleIcon" class="w-5 h-5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
       </button>
 
-      <!-- Collapsible Right Question Palette -->
-      <aside id="cbtPaletteAside" class="hidden lg:flex fixed lg:static inset-y-0 right-0 z-50 w-72 max-w-[84vw] bg-slate-50 border-l border-slate-200 flex-col shadow-2xl lg:shadow-none">
+      <!-- Collapsible Right Question Palette (Official TCS iON / GATE / NTA Symbols & Labels) -->
+      <aside id="cbtPaletteAside" class="fixed lg:static inset-y-0 right-0 z-50 w-72 max-w-[84vw] bg-slate-50 border-l border-slate-200 flex-col shadow-2xl lg:shadow-none">
         <div class="p-3 bg-white border-b border-slate-200 flex items-center justify-between">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-indigo-200">
@@ -1274,14 +1609,14 @@
               <div id="cbtSideRoll" class="text-[10px] text-slate-500 font-mono truncate">CAL-2027-0000</div>
             </div>
           </div>
-          <button id="cbtPalCloseMobBtn" class="lg:hidden p-1 rounded text-slate-500 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          <button id="cbtPalCloseMobBtn" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100" aria-label="Close Question Palette"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
-        <div class="p-2.5 bg-white border-b border-slate-200 grid grid-cols-2 gap-1.5 text-[10px] text-slate-600">
-          <div class="flex items-center gap-1.5"><span class="pal-btn pal-answered !w-6 !h-5 !text-[10px]" id="legAns">0</span> Answered</div>
-          <div class="flex items-center gap-1.5"><span class="pal-btn pal-not-answered !w-6 !h-5 !text-[10px]" id="legNotAns">0</span> Not Answered</div>
-          <div class="flex items-center gap-1.5"><span class="pal-btn pal-not-visited !w-6 !h-5 !text-[10px]" id="legNotVis">0</span> Not Visited</div>
-          <div class="flex items-center gap-1.5"><span class="pal-btn pal-marked !w-6 !h-5 !text-[10px]" id="legMarked">0</span> Marked</div>
-          <div class="col-span-2 flex items-center gap-1.5"><span class="pal-btn pal-answered-marked !w-6 !h-5 !text-[10px]" id="legAnsMarked">0</span> Answered &amp; Marked</div>
+        <div class="p-2.5 bg-white border-b border-slate-200 grid grid-cols-2 gap-x-2 gap-y-2 text-[10.5px] font-semibold text-slate-700 leading-tight">
+          <div class="flex items-center gap-1.5"><span class="pal-btn pal-answered !w-7 !h-6 !text-[10px] shrink-0" id="legAns">0</span><span>Answered</span></div>
+          <div class="flex items-center gap-1.5"><span class="pal-btn pal-not-answered !w-7 !h-6 !text-[10px] shrink-0" id="legNotAns">0</span><span>Not Answered</span></div>
+          <div class="flex items-center gap-1.5"><span class="pal-btn pal-not-visited !w-7 !h-6 !text-[10px] shrink-0" id="legNotVis">0</span><span>Not Visited</span></div>
+          <div class="flex items-center gap-1.5"><span class="pal-btn pal-marked !w-7 !h-6 !text-[10px] shrink-0" id="legMarked">0</span><span>Marked for Review</span></div>
+          <div class="col-span-2 flex items-center gap-2"><span class="pal-btn pal-answered-marked !w-7 !h-6 !text-[10px] shrink-0" id="legAnsMarked">0</span><span>Answered &amp; Marked for Review <span class="text-[9.5px] text-slate-500 font-normal">(will also be evaluated)</span></span></div>
         </div>
         <div class="px-3 py-1.5 bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-between">
           <span>Choose a Question</span>
@@ -1292,6 +1627,14 @@
           <button id="cbtPalSubmitBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5">Submit Exam</button>
         </div>
       </aside>
+    </div>
+    <!-- Official TCS iON Section Summary Info Popover (v2.12.1) -->
+    <div id="cbtSecInfoPopover" class="hidden fixed z-[75] w-64 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-3 text-xs">
+      <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200 dark:border-slate-700">
+        <span id="cbtSecInfoTitle" class="font-extrabold text-slate-900 dark:text-white truncate">Section Summary</span>
+        <button id="cbtSecInfoClose" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white font-bold px-1">✕</button>
+      </div>
+      <div id="cbtSecInfoBody" class="space-y-2 text-[11px] font-semibold text-slate-700 dark:text-slate-200"></div>
     </div>
   </section>
 
@@ -1562,7 +1905,7 @@
             <span id="authSwitchPrompt">Don't have an account?</span>
             <button id="authSwitchModeBtn" type="button" class="font-extrabold text-blue-600 hover:underline ml-1">Sign Up</button>
           </div>
-        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.11.1</div>
+        <div class="text-center text-[10px] text-slate-400/80 font-mono pt-1">Calibra v2.12.1</div>
         </div>
       </div>
     </div>
@@ -1650,15 +1993,38 @@
     </div>
   </div>
 
-  <!-- FLOATING GATE VIRTUAL SCIENTIFIC CALCULATOR -->
-  <div id="sciCalcModal" class="hidden fixed bottom-4 right-4 z-50 w-72 pe-card rounded-2xl shadow-2xl overflow-hidden border-2 border-indigo-500">
-    <div id="sciCalcDragBar" class="bg-indigo-600 text-white px-3 py-2 flex items-center justify-between text-xs font-bold">
-      <span class="flex items-center gap-1.5"><span>⋮⋮</span> GATE Scientific Calculator</span>
-      <button id="closeCalcBtn" type="button" class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-white">Close</button>
+  <!-- OFFICIAL GATE / TCS iON VIRTUAL SCIENTIFIC CALCULATOR (v2.12.1) -->
+  <div id="sciCalcModal" class="hidden fixed bottom-4 right-4 z-[70] pe-card rounded-xl shadow-2xl overflow-hidden border-2 border-indigo-600">
+    <div id="sciCalcDragBar" class="bg-[#1D4ED8] text-white px-3 py-2 flex items-center justify-between text-xs font-bold cursor-move select-none">
+      <span class="flex items-center gap-1.5"><span>⋮⋮</span> Scientific Calculator</span>
+      <div class="flex items-center gap-1.5">
+        <button id="calcHelpBtn" type="button" class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-[10px] font-bold">Help</button>
+        <button id="closeCalcBtn" type="button" class="w-6 h-6 rounded bg-red-500/90 hover:bg-red-600 text-white font-black flex items-center justify-center" aria-label="Close Calculator">✕</button>
+      </div>
     </div>
-    <div class="p-3 bg-slate-50">
-      <input id="calcDisplay" type="text" readonly value="0" class="w-full text-right font-mono text-base font-bold px-2.5 py-2 mb-2 bg-white border border-slate-300 rounded-lg text-slate-900" />
-      <div class="grid grid-cols-5 gap-1.5" id="calcKeys"></div>
+    <div id="calcHelpBox" class="hidden px-3 py-2 bg-amber-50 dark:bg-slate-800 border-b border-amber-200 dark:border-slate-700 text-[10.5px] text-amber-900 dark:text-amber-200 leading-snug">
+      <strong>GATE Virtual Calculator:</strong> Enter number first or use expression syntax. Toggle <strong>Deg/Rad</strong> for trig. Memory: <strong>MC</strong> (Clear), <strong>MR</strong> (Recall), <strong>MS</strong> (Store), <strong>M+</strong>/<strong>M−</strong>.
+    </div>
+    <div class="tcs-calc-body p-2.5 bg-slate-100 space-y-2">
+      <div class="tcs-calc-screen bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 shadow-inner">
+        <div id="calcExprLine" class="text-right font-mono text-[10.5px] text-slate-500 min-h-[15px] truncate"></div>
+        <input id="calcDisplay" type="text" readonly value="0" class="w-full text-right font-mono text-lg font-extrabold bg-transparent text-slate-900 outline-none" />
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-bold px-0.5">
+        <div class="flex items-center gap-2.5">
+          <label class="inline-flex items-center gap-1 cursor-pointer"><input type="radio" name="calcAngleMode" value="DEG" checked class="accent-indigo-600" /> Deg</label>
+          <label class="inline-flex items-center gap-1 cursor-pointer"><input type="radio" name="calcAngleMode" value="RAD" class="accent-indigo-600" /> Rad</label>
+          <span id="calcMemBadge" class="hidden px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 text-[10px] font-black">M</span>
+        </div>
+        <div id="calcMemRow" class="flex items-center gap-1">
+          <button type="button" data-ck="MC" class="tcs-calc-btn tcs-calc-mem !h-6 px-2 !text-[10px]">MC</button>
+          <button type="button" data-ck="MR" class="tcs-calc-btn tcs-calc-mem !h-6 px-2 !text-[10px]">MR</button>
+          <button type="button" data-ck="MS" class="tcs-calc-btn tcs-calc-mem !h-6 px-2 !text-[10px]">MS</button>
+          <button type="button" data-ck="M+" class="tcs-calc-btn tcs-calc-mem !h-6 px-2 !text-[10px]">M+</button>
+          <button type="button" data-ck="M-" class="tcs-calc-btn tcs-calc-mem !h-6 px-2 !text-[10px]">M−</button>
+        </div>
+      </div>
+      <div id="calcKeys"></div>
     </div>
   </div>
 
@@ -1690,9 +2056,9 @@
   <!-- MODAL: UNIFIED EDIT PROFILE (Calibra Theme: Photo + Name + DOB + Mobile + Postal Address) -->
   <div id="editProfileModal" class="hidden fixed inset-0 z-[65] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="pe-card rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
-      <div class="px-5 py-4 bg-gradient-to-r from-indigo-50 via-white to-cyan-50 border-b border-indigo-100 flex items-center justify-between shrink-0">
+      <div class="cal-modal-hdr px-5 py-4 bg-gradient-to-r from-indigo-50 via-white to-cyan-50 border-b border-indigo-100 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center"><i data-lucide="user-pen" class="w-4 h-4"></i></div>
+          <div class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 flex items-center justify-center"><i data-lucide="user-pen" class="w-4 h-4"></i></div>
           <div>
             <h3 class="text-sm font-extrabold text-slate-900">Edit Profile</h3>
             <p class="text-[11px] text-slate-500">Update photo, name, state &amp; optional contact info</p>
@@ -1801,17 +2167,17 @@
   <!-- MODAL: LEGAL, PRIVACY, REFUND, COPYRIGHT & GRIEVANCE POLICIES (v2.9.0) -->
   <div id="legalModal" class="hidden fixed inset-0 z-[85] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="pe-card rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
-      <div class="px-5 py-4 bg-gradient-to-r from-indigo-50 via-white to-cyan-50 border-b border-indigo-100 flex items-center justify-between shrink-0">
+      <div class="cal-modal-hdr px-5 py-4 bg-gradient-to-r from-indigo-50 via-white to-cyan-50 border-b border-indigo-100 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
+          <div class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 flex items-center justify-center"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
           <div>
-            <h3 id="legalModalTitle" class="text-sm font-extrabold text-slate-900">Policies &amp; Legal Info</h3>
-            <p class="text-[11px] text-slate-500">Calibra Exams • Last Updated: December 2026</p>
+            <h3 id="legalModalTitle" class="text-sm font-extrabold text-slate-900 dark:text-white">Policies &amp; Legal Info</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Calibra Exams • Last Updated: December 2026</p>
           </div>
         </div>
-        <button id="closeLegalModalBtn" type="button" class="p-1.5 rounded-full hover:bg-slate-200/70 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button id="closeLegalModalBtn" type="button" class="p-1.5 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <div class="px-4 py-2.5 border-b border-slate-100 flex gap-1.5 overflow-x-auto hide-scroll shrink-0 bg-slate-50/70">
+      <div class="cal-legal-tabs px-4 py-2.5 border-b border-slate-100 dark:border-slate-800 flex gap-1.5 overflow-x-auto hide-scroll shrink-0 bg-slate-50/70 dark:bg-slate-900">
         <button type="button" data-legal-tab="privacy" onclick="openLegalModal('privacy')" class="legal-tab-btn px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border">Privacy Policy</button>
         <button type="button" data-legal-tab="terms" onclick="openLegalModal('terms')" class="legal-tab-btn px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border">Terms of Use</button>
         <button type="button" data-legal-tab="refund" onclick="openLegalModal('refund')" class="legal-tab-btn px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border">Refund Policy</button>
@@ -2127,13 +2493,13 @@
     </div>
   </div>
   
-  <!-- UNDO SNACKBAR (v2.11.1 — placed before script so listeners always bind) -->
+  <!-- UNDO SNACKBAR (v2.12.1 — placed before script so listeners always bind) -->
   <div id="calUndoSnackbar" class="hidden fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-[75] px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-2xl border border-slate-700 flex items-center gap-3">
     <span id="calUndoMsg">Removed</span>
     <button id="calUndoBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-[11px] font-extrabold">Undo</button>
   </div>
 
-  <!-- COOKIE CONSENT BANNER (v2.11.1 — 2 equal primary buttons: Accept All + Decline + Preferences link) -->
+  <!-- COOKIE CONSENT BANNER (v2.12.1 — 2 equal primary buttons: Accept All + Decline + Preferences link) -->
   <div id="cookieConsentBar" class="hidden fixed bottom-16 sm:bottom-4 left-3 right-3 sm:left-auto sm:right-4 sm:max-w-md z-[65] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-4 space-y-3">
     <div class="flex items-start gap-2.5">
       <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
@@ -2154,7 +2520,7 @@
     </div>
   </div>
 
-  <!-- MODAL: COOKIE & PRIVACY PREFERENCES (v2.11.1 — standard modal, left-side tick boxes, backdrop & Esc close) -->
+  <!-- MODAL: COOKIE & PRIVACY PREFERENCES (v2.12.1 — standard modal, left-side tick boxes, backdrop & Esc close) -->
   <div id="cookiePrefsModal" class="hidden fixed inset-0 z-[80] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cookiePrefsTitle">
     <div class="pe-card rounded-2xl max-w-md w-full max-h-[88vh] overflow-y-auto p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between gap-2">
@@ -3107,7 +3473,7 @@
         return false;
       });
     }
-        // === v2.11.1 CANONICAL SUBJECT NORMALIZER + 5 ALLIED-GROUP COLOR CLUSTERS ===
+        // === v2.12.1 CANONICAL SUBJECT NORMALIZER + 5 ALLIED-GROUP COLOR CLUSTERS ===
     // Official GPAT / PCI 5-Bucket Allied Structure (keeps every color group physically adjacent):
     // Group 1 (sky):    Pharmaceutics Allied (Pharmaceutics, Physical Pharmacy, Dispensing & Community Pharmacy, Biopharmaceutics & Pharmacokinetics, Pharmaceutical Technology & NDDS, Pharmaceutical Engineering)
     // Group 2 (indigo): Pharmaceutical Chemistry Allied (Organic Chemistry, Medicinal Chemistry, Pharmaceutical Inorganic Chemistry, Pharmaceutical Analysis, Biochemistry, Pharmaceutical Chemistry)
@@ -3937,7 +4303,7 @@
           </button>
         </div>
 
-        <!-- Enhanced Progress & Readiness Card (v2.11.1) -->
+        <!-- Enhanced Progress & Readiness Card (v2.12.1) -->
         ${(() => {
           // 7-day activity dots & streak from attempts + daily activity log
           const dayKeys = new Set();
@@ -4804,7 +5170,17 @@
             </div>
           </div>
           <div id="quizFeedList" class="space-y-4">
-            ${(() => { const _lim = state.quizState.renderLimit || 25; const _slice = feedQs.slice(0, _lim); preloadQuestionImages(feedQs.filter(x => x.imageUrl || (x.q && x.q.includes('[IMG:'))).slice(0, 16)); return _slice.map((q, idx) => renderQuizCard(q, idx)); })().join('')}
+            ${(() => {
+              const _lim = state.quizState.renderLimit || 25;
+              const _slice = feedQs.slice(0, _lim);
+              preloadQuestionImages(feedQs.filter(x => x.imageUrl || (x.q && x.q.includes('[IMG:'))).slice(0, 16));
+              // Pre-hydrate practice quiz keys in background for 0ms zero-flicker option tap
+              const _needHydrate = _slice.filter(x => !x.ans && x.natMin === undefined);
+              if (_needHydrate.length && typeof hydrateExamSolutionsFromServer === 'function') {
+                Promise.resolve(hydrateExamSolutionsFromServer(_needHydrate)).catch(() => {});
+              }
+              return _slice.map((q, idx) => renderQuizCard(q, idx));
+            })().join('')}
           </div>
           ${(state.quizState.renderLimit || 25) < feedQs.length ? `
           <div class="pt-3 text-center">
@@ -4824,7 +5200,7 @@
           </div>
           ${state.quizState.focus === 'NON_PHARMA' ? '<span class="text-[11px] font-bold text-teal-700">General Aptitude, Reasoning, Quant, English &amp; GK/GS</span>' : ''}
         </div>
-        <div class="flex items-center gap-2 overflow-x-auto hide-scroll pb-1">
+        <div class="flex items-center gap-2 overflow-x-auto hide-scroll pb-1 max-w-full min-w-0">
           ${exams.map(ex => `
             <button data-qex="${ex}" class="qex-pill px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border ${state.quizState.exam===ex ? 'bg-indigo-600 text-white border-indigo-600' : 'pe-card text-slate-600'}">${ex === 'ALL_EXAMS' ? 'All Exams (Mix)' : (EXAM_META[ex] ? EXAM_META[ex].name : ex)}</button>`).join('')}
         </div>
@@ -4905,41 +5281,39 @@
             if (!q) return;
             if (!state.user) incrementGuestQuizCount();
             if (!q.ans && q.natMin === undefined) {
-              optBtn.style.opacity = '0.7';
               await hydrateExamSolutionsFromServer([q]);
-              optBtn.style.opacity = '';
               if (state.quizState.answered[qId]) return;
             }
             const isCorrect = optKey === q.ans;
             state.quizState.answered[qId] = { chosen: optKey, isCorrect };
             const cardEl = optBtn.closest('[data-quiz-card]');
-            // 0ms Instant in-place DOM update (ZERO DOM rebuild, ZERO image flicker!)
+            // 0ms Instant zero-flicker option update + smooth 0.1s explanation reveal
             if (cardEl) {
               cardEl.querySelectorAll('.quiz-opt-btn').forEach(btn => {
                 const k = btn.dataset.opt;
-                btn.classList.remove('border-slate-200', 'hover:border-indigo-400', 'bg-white', 'text-slate-800');
+                btn.classList.remove('quiz-opt-default', 'border-slate-200', 'hover:border-indigo-400', 'bg-white', 'text-slate-800');
                 const badgeEl = btn.querySelector('.quiz-opt-badge');
                 if (k === q.ans) {
-                  btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-bold');
-                  if (badgeEl) { badgeEl.className = 'quiz-opt-badge text-[11px] font-extrabold text-emerald-700 shrink-0'; badgeEl.textContent = '✓ Correct'; }
+                  btn.classList.add('quiz-opt-correct', 'border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-bold');
+                  if (badgeEl) { badgeEl.className = 'quiz-opt-badge text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300 shrink-0'; badgeEl.textContent = '✓ Correct'; }
                 } else if (k === optKey) {
-                  btn.classList.add('border-red-400', 'bg-red-50', 'text-red-900', 'font-bold');
-                  if (badgeEl) { badgeEl.className = 'quiz-opt-badge text-[11px] font-extrabold text-red-600 shrink-0'; badgeEl.textContent = '✗ Your answer'; }
+                  btn.classList.add('quiz-opt-wrong', 'border-red-400', 'bg-red-50', 'text-red-900', 'font-bold');
+                  if (badgeEl) { badgeEl.className = 'quiz-opt-badge text-[11px] font-extrabold text-red-600 dark:text-red-300 shrink-0'; badgeEl.textContent = '✗ Wrong'; }
                 } else {
-                  btn.classList.add('border-slate-200', 'bg-slate-50/70', 'text-slate-500');
+                  btn.classList.add('quiz-opt-muted', 'border-slate-200', 'bg-slate-50/70', 'text-slate-500');
                 }
               });
-              const expBox = cardEl.querySelector('.quiz-exp-box');
-              if (expBox) {
-                const statusBadge = expBox.querySelector('.quiz-exp-status');
+              const expWrap = cardEl.querySelector('.quiz-exp-wrap');
+              if (expWrap) {
+                const statusBadge = expWrap.querySelector('.quiz-exp-status');
                 if (statusBadge) {
-                  statusBadge.className = 'quiz-exp-status px-2 py-0.5 rounded-md font-bold ' + (isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700');
-                  statusBadge.textContent = isCorrect ? 'Correct!' : 'Incorrect';
+                  statusBadge.className = 'quiz-exp-status px-2 py-0.5 rounded-md font-bold ' + (isCorrect ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300' : 'bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300');
+                  statusBadge.textContent = isCorrect ? '✓ Correct!' : '✗ Incorrect';
                 }
-                const expTextEl = expBox.querySelector('.text-slate-700');
+                const expTextEl = expWrap.querySelector('.quiz-exp-text');
                 if (expTextEl && q.exp) expTextEl.innerHTML = '<strong>Explanation:</strong> ' + esc(q.exp);
-                expBox.classList.remove('hidden');
-                if (window.calRenderMath) window.calRenderMath(expBox);
+                expWrap.classList.add('quiz-exp-open');
+                if (window.calRenderMath) window.calRenderMath(expWrap);
               }
               const srcEl = cardEl.querySelector('.quiz-src-suffix');
               if (srcEl) srcEl.classList.remove('hidden');
@@ -4985,27 +5359,31 @@
             <div class="space-y-2">
               ${dispOpts.map(item => {
                 const k = item.origKey;
-                let cls = 'border-slate-200 hover:border-indigo-400 bg-white text-slate-800';
+                let cls = 'quiz-opt-default border-slate-200 hover:border-indigo-400 bg-white text-slate-800';
                 let badgeHtml = '<span class="quiz-opt-badge shrink-0"></span>';
                 if (ansObj) {
-                  if (k === q.ans) { cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold'; badgeHtml = '<span class="quiz-opt-badge text-[11px] font-extrabold text-emerald-700 shrink-0">✓ Correct</span>'; }
-                  else if (k === ansObj.chosen) { cls = 'border-red-400 bg-red-50 text-red-900 font-bold'; badgeHtml = '<span class="quiz-opt-badge text-[11px] font-extrabold text-red-600 shrink-0">✗ Your answer</span>'; }
-                  else { cls = 'border-slate-200 bg-slate-50/70 text-slate-500'; }
+                  if (k === q.ans) { cls = 'quiz-opt-correct border-emerald-500 bg-emerald-50 text-emerald-900 font-bold'; badgeHtml = '<span class="quiz-opt-badge text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300 shrink-0">✓ Correct</span>'; }
+                  else if (k === ansObj.chosen) { cls = 'quiz-opt-wrong border-red-400 bg-red-50 text-red-900 font-bold'; badgeHtml = '<span class="quiz-opt-badge text-[11px] font-extrabold text-red-600 dark:text-red-300 shrink-0">✗ Wrong</span>'; }
+                  else { cls = 'quiz-opt-muted border-slate-200 bg-slate-50/70 text-slate-500'; }
                 }
                 return `
-                  <button data-qid="${esc(q.id)}" data-opt="${k}" class="quiz-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 ${cls}">
-                    <span><strong class="mr-1.5">${item.label}.</strong> ${esc(item.text)}</span>
+                  <button type="button" data-qid="${esc(q.id)}" data-opt="${k}" class="quiz-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 ${cls}">
+                    <span class="min-w-0 break-words"><strong class="mr-1.5">${item.label}.</strong> ${esc(item.text)}</span>
                     ${badgeHtml}
                   </button>`;
               }).join('')}
             </div>` : `
             <div class="text-xs text-slate-500 italic">Numerical/MSQ question — best practiced in Full Exam mode. Correct Answer: <strong>${esc(q.ans)}</strong></div>`}
-          <div class="quiz-exp-box ${ansObj ? '' : 'hidden'} mt-3.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="quiz-exp-status px-2 py-0.5 rounded-md font-bold ${ansObj && ansObj.isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}">${ansObj ? (ansObj.isCorrect ? 'Correct!' : 'Incorrect') : ''}</span>
-              <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold">Difficulty: ${esc(q.difficulty || 'Medium')}</span>
+          <div class="quiz-exp-wrap ${ansObj ? 'quiz-exp-open' : ''}">
+            <div class="quiz-exp-inner">
+              <div class="quiz-exp-card p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="quiz-exp-status px-2 py-0.5 rounded-md font-bold ${ansObj && ansObj.isCorrect ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300' : 'bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300'}">${ansObj ? (ansObj.isCorrect ? '✓ Correct!' : '✗ Incorrect') : ''}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 font-bold">Difficulty: ${esc(q.difficulty || 'Medium')}</span>
+                </div>
+                <div class="quiz-exp-text text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Explanation:</strong> ${esc(q.exp || 'Cross-checked answer key.')}</div>
+              </div>
             </div>
-            <div class="text-slate-700 leading-relaxed"><strong>Explanation:</strong> ${esc(q.exp || 'Cross-checked answer key.')}</div>
           </div>
         </div>`;
     }
@@ -5806,11 +6184,30 @@
       state.cbt.lastEnterTs = now;
     }
 
+    function cloneCbtAns(v) {
+      if (Array.isArray(v)) return [...v];
+      return v;
+    }
+    function syncDraftFromSaved() {
+      const c = state.cbt;
+      c.draftIdx = c.idx;
+      c.draftAns = cloneCbtAns(c.answers[c.idx]);
+    }
+    function commitDraftToSaved() {
+      const c = state.cbt;
+      if (c.draftIdx !== c.idx) return;
+      const v = c.draftAns;
+      const empty = v === undefined || v === null || (Array.isArray(v) && !v.length) || (!Array.isArray(v) && String(v).trim() === '');
+      if (empty) delete c.answers[c.idx];
+      else c.answers[c.idx] = cloneCbtAns(v);
+    }
     function goToCbtQ(newIdx) {
       if (newIdx < 0 || newIdx >= state.cbt.questions.length) return;
       recordCurrentQTime();
+      // Strict Official TCS iON Rule: Jumping directly via Palette / Section / Previous discards unsaved draft!
       state.cbt.idx = newIdx;
       state.cbt.lastQSavedOnce = false;
+      syncDraftFromSaved();
       if (state.cbt.status[newIdx] === 'not-visited') state.cbt.status[newIdx] = 'not-answered';
       state.cbt.activeSection = state.cbt.questions[newIdx].section || 'Section A';
       saveActiveExamSnapshot();
@@ -5824,20 +6221,35 @@
       const tbtn = document.getElementById('cbtPaletteToggleBtn');
       const isDesk = window.innerWidth >= 1024;
       if (state.cbt.paletteOpen) {
-        if (aside) { aside.classList.remove('hidden'); aside.classList.add('flex', 'cal-pal-open'); }
-        if (bd && !isDesk) bd.classList.remove('hidden');
-        if (tbtn) tbtn.style.transform = isDesk ? 'translateY(-50%)' : 'translate(-min(288px, 84vw), -50%)';
+        if (aside) {
+          aside.classList.remove('hidden', 'cal-pal-collapsed');
+          aside.classList.add('cal-pal-open');
+        }
+        if (bd) bd.classList.toggle('hidden', isDesk);
+        if (tbtn) {
+          tbtn.style.transform = 'translateY(-50%)';
+          tbtn.style.right = isDesk ? '288px' : 'min(288px, 84vw)';
+          tbtn.setAttribute('aria-expanded', 'true');
+        }
         if (icon) icon.style.transform = 'rotate(180deg)';
       } else {
         if (aside) {
           aside.classList.remove('cal-pal-open');
-          if (isDesk) { aside.classList.add('hidden'); aside.classList.remove('flex'); }
+          aside.classList.add('cal-pal-collapsed');
         }
         if (bd) bd.classList.add('hidden');
-        if (tbtn) tbtn.style.transform = 'translate(0, -50%)';
+        if (tbtn) {
+          tbtn.style.transform = 'translateY(-50%)';
+          tbtn.style.right = '0px';
+          tbtn.setAttribute('aria-expanded', 'false');
+        }
         if (icon) icon.style.transform = 'rotate(0deg)';
       }
     }
+    window.addEventListener('resize', () => {
+      const cbtV = document.getElementById('cbtView');
+      if (cbtV && !cbtV.classList.contains('hidden')) applyPaletteVisibility();
+    });
 
     function renderCbtScreen() {
       const c = state.cbt;
@@ -5855,14 +6267,53 @@
           <div data-csec="${esc(sec)}" class="csec-btn cbt-sec-pill ${isAct ? 'active' : ''} ${opt && !ticked ? 'opt-unticked' : ''}">
             ${opt ? `<input type="checkbox" data-optchk="${esc(sec)}" class="cbt-opt-chk w-3.5 h-3.5 accent-emerald-500 cursor-pointer" ${ticked ? 'checked' : ''} title="Tick to select optional section (max ${c.gateMaxOptional})" />` : ''}
             <span>${esc(sec)}</span>
+            <button type="button" data-secinfo="${esc(sec)}" class="cbt-sec-info-btn" title="View ${esc(sec)} status summary" aria-label="Section info">i</button>
           </div>`;
       }).join('');
 
       document.querySelectorAll('.csec-btn').forEach(b => b.addEventListener('click', (e) => {
-        if (e.target && e.target.classList.contains('cbt-opt-chk')) return;
+        if (e.target && (e.target.classList.contains('cbt-opt-chk') || e.target.closest('.cbt-sec-info-btn'))) return;
         const firstIdx = c.questions.findIndex(x => (x.section || 'General') === b.dataset.csec);
         if (firstIdx >= 0) goToCbtQ(firstIdx);
       }));
+
+      // Section Info (i) Popover Handler (Official TCS iON Style)
+      const openSecInfoPopover = (secName, anchorEl) => {
+        const pop = document.getElementById('cbtSecInfoPopover');
+        const ttl = document.getElementById('cbtSecInfoTitle');
+        const body = document.getElementById('cbtSecInfoBody');
+        if (!pop || !ttl || !body) return;
+        let sa = 0, sna = 0, snv = 0, sm = 0, sam = 0;
+        c.questions.forEach((item, idx) => {
+          if ((item.section || 'General') !== secName) return;
+          const st = c.status[idx];
+          if (st === 'answered') sa++;
+          else if (st === 'not-answered') sna++;
+          else if (st === 'not-visited') snv++;
+          else if (st === 'marked') sm++;
+          else if (st === 'answered-marked') sam++;
+        });
+        ttl.textContent = secName;
+        body.innerHTML = `
+          <div class="flex items-center justify-between gap-2"><span class="flex items-center gap-2"><span class="pal-btn pal-answered !w-6 !h-5 !text-[10px]">${sa}</span> Answered</span><span class="font-mono font-bold">${sa}</span></div>
+          <div class="flex items-center justify-between gap-2"><span class="flex items-center gap-2"><span class="pal-btn pal-not-answered !w-6 !h-5 !text-[10px]">${sna}</span> Not Answered</span><span class="font-mono font-bold">${sna}</span></div>
+          <div class="flex items-center justify-between gap-2"><span class="flex items-center gap-2"><span class="pal-btn pal-not-visited !w-6 !h-5 !text-[10px]">${snv}</span> Not Visited</span><span class="font-mono font-bold">${snv}</span></div>
+          <div class="flex items-center justify-between gap-2"><span class="flex items-center gap-2"><span class="pal-btn pal-marked !w-6 !h-5 !text-[10px]">${sm}</span> Marked for Review</span><span class="font-mono font-bold">${sm}</span></div>
+          <div class="flex items-center justify-between gap-2"><span class="flex items-center gap-2"><span class="pal-btn pal-answered-marked !w-6 !h-5 !text-[10px]">${sam}</span> <span class="leading-tight">Answered &amp; Marked for Review <span class="text-[9.5px] opacity-75 font-normal">(will also be evaluated)</span></span></span><span class="font-mono font-bold">${sam}</span></div>`;
+        pop.classList.remove('hidden');
+        const r = anchorEl.getBoundingClientRect();
+        const pw = 256;
+        const left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.left - pw / 2 + r.width / 2));
+        const top = Math.min(window.innerHeight - 230, r.bottom + 8);
+        pop.style.left = left + 'px';
+        pop.style.top = top + 'px';
+      };
+      document.querySelectorAll('.cbt-sec-info-btn').forEach(ib => {
+        ib.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openSecInfoPopover(ib.dataset.secinfo, ib);
+        });
+      });
 
       // Official GATE Optional Checkbox Handler (Tick up to maxOptional; Uncheck/Switch -> Official RESET / BACK modal)
       document.querySelectorAll('.cbt-opt-chk').forEach(chk => chk.addEventListener('change', (e) => {
@@ -5905,9 +6356,10 @@
       const bmBtn = document.getElementById('cbtBookmarkBtn');
       bmBtn.classList.toggle('text-amber-500', isBookmarked(q.id));
 
-      // Options area (MCQ / MSQ / NAT)
+      // Options area (MCQ / MSQ / NAT) — Strict Official TCS iON Draft Selection (Committed ONLY on Save & Next / Mark for Review & Next)
+      if (c.draftIdx !== c.idx) syncDraftFromSaved();
       const optBox = document.getElementById('cbtOptionsArea');
-      const curAns = c.answers[c.idx];
+      const curAns = c.draftAns;
       const lockBanner = activeLocked ? `
         <div class="mb-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold flex items-center justify-between gap-2">
           <span>View-Only Mode: Tick the checkbox next to <strong>${esc(c.activeSection)}</strong> in the top bar to attempt &amp; save answers (max ${c.gateMaxOptional} optional sections).</span>
@@ -5919,39 +6371,55 @@
             <label class="text-xs font-bold text-slate-600 block">Enter Numerical Answer:</label>
             <input id="natInput" type="text" value="${esc(curAns || '')}" placeholder="e.g., 0.17" class="w-full px-3 py-2.5 text-base font-mono font-bold bg-white border border-slate-300 rounded-xl text-slate-900" />
             <div class="grid grid-cols-3 gap-1.5" id="natPad">
-              ${['7','8','9','4','5','6','1','2','3','-','0','.','BKSP','CLR'].map(k => `<button data-nk="${k}" class="nat-key py-2 rounded-lg bg-white border border-slate-300 text-xs font-extrabold hover:bg-indigo-50 ${k==='CLR'?'col-span-2 text-red-600':''}">${k}</button>`).join('')}
+              ${['7','8','9','4','5','6','1','2','3','-','0','.','BKSP','CLR'].map(k => `<button type="button" data-nk="${k}" class="nat-key py-2 rounded-lg bg-white border border-slate-300 text-xs font-extrabold hover:bg-indigo-50 ${k==='CLR'?'col-span-2 text-red-600':''}">${k}</button>`).join('')}
             </div>
           </div>`;
         const inp = document.getElementById('natInput');
-        inp.addEventListener('input', () => { c.answers[c.idx] = inp.value.trim(); });
+        inp.addEventListener('input', () => { c.draftAns = inp.value.trim(); });
         optBox.querySelectorAll('.nat-key').forEach(k => k.addEventListener('click', () => {
           const v = k.dataset.nk;
           if (v === 'CLR') inp.value = '';
           else if (v === 'BKSP') inp.value = inp.value.slice(0, -1);
           else inp.value += v;
-          c.answers[c.idx] = inp.value.trim();
+          c.draftAns = inp.value.trim();
         }));
       } else if (q.qType === 'MSQ') {
         const chosenSet = new Set(Array.isArray(curAns) ? curAns : []);
         optBox.innerHTML = lockBanner + Object.entries(q.opts).filter(([, v]) => v).map(([k, v]) => `
-          <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${chosenSet.has(k) ? 'border-indigo-500 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${chosenSet.has(k) ? 'cbt-opt-selected border-indigo-500 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
             <input type="checkbox" value="${k}" class="msq-chk mt-0.5 accent-indigo-600" ${chosenSet.has(k) ? 'checked' : ''} />
-            <span class="text-sm text-slate-800"><strong>${k}.</strong> ${esc(v)}</span>
+            <span class="text-sm text-slate-800 dark:text-slate-100"><strong>${k}.</strong> ${esc(v)}</span>
           </label>`).join('');
         optBox.querySelectorAll('.msq-chk').forEach(chk => chk.addEventListener('change', () => {
           const vals = [...optBox.querySelectorAll('.msq-chk:checked')].map(x => x.value).sort();
-          c.answers[c.idx] = vals.length ? vals : undefined;
-          renderCbtScreen();
+          c.draftAns = vals.length ? vals : undefined;
+          // In-place highlight toggle (ZERO screen re-render, ZERO flicker!)
+          optBox.querySelectorAll('label').forEach(lbl => {
+            const box = lbl.querySelector('.msq-chk');
+            const on = !!(box && box.checked);
+            lbl.classList.toggle('cbt-opt-selected', on);
+            lbl.classList.toggle('border-indigo-500', on);
+            lbl.classList.toggle('bg-indigo-50/70', on);
+            lbl.classList.toggle('border-slate-200', !on);
+          });
         }));
       } else {
         optBox.innerHTML = lockBanner + Object.entries(q.opts).filter(([, v]) => v).map(([k, v]) => `
-          <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${curAns === k ? 'border-indigo-500 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${curAns === k ? 'cbt-opt-selected border-indigo-500 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
             <input type="radio" name="cbtMcq" value="${k}" class="mcq-rad mt-0.5 accent-indigo-600" ${curAns === k ? 'checked' : ''} />
-            <span class="text-sm text-slate-800"><strong>${k}.</strong> ${esc(v)}</span>
+            <span class="text-sm text-slate-800 dark:text-slate-100"><strong>${k}.</strong> ${esc(v)}</span>
           </label>`).join('');
         optBox.querySelectorAll('.mcq-rad').forEach(rad => rad.addEventListener('change', () => {
-          c.answers[c.idx] = rad.value;
-          renderCbtScreen();
+          c.draftAns = rad.value;
+          // In-place highlight toggle (ZERO screen re-render, ZERO flicker!)
+          optBox.querySelectorAll('label').forEach(lbl => {
+            const r = lbl.querySelector('.mcq-rad');
+            const on = !!(r && r.checked);
+            lbl.classList.toggle('cbt-opt-selected', on);
+            lbl.classList.toggle('border-indigo-500', on);
+            lbl.classList.toggle('bg-indigo-50/70', on);
+            lbl.classList.toggle('border-slate-200', !on);
+          });
         }));
       }
 
@@ -6030,6 +6498,7 @@
         }
       });
       c.selectedOptional = c.selectedOptional.filter(s => s !== secName);
+      syncDraftFromSaved();
     }
     function openGateResetModal(secName) {
       const modal = document.getElementById('gateResetModal');
@@ -6585,7 +7054,7 @@
         else openAuthModal('signin');
       });
       document.getElementById('closeAuthModalBtn').addEventListener('click', () => document.getElementById('authModal').classList.add('hidden'));
-      document.getElementById('closeGenericModalBtn').addEventListener('click', () => document.getElementById('genericModal').classList.add('hidden'));
+      document.getElementById('closeGenericModalBtn').addEventListener('click', () => { const m = document.getElementById('genericModal'); if (m) { m.classList.add('hidden'); const c = m.querySelector('.pe-card'); if (c) { c.classList.remove('max-w-4xl'); c.classList.add('max-w-2xl'); } } });
 
       // Auth v2.4: Light-theme tabs, Google/FB OAuth, 2-box strong PW, RPC email checks, Wrong-PW OTP screen, 30-min lockout
       bindInlineFields(document.getElementById('authModal'));
@@ -7372,11 +7841,14 @@
       });
       document.getElementById('cbtPrevBtn').addEventListener('click', () => goToCbtQ(state.cbt.idx - 1));
       document.getElementById('cbtClearBtn').addEventListener('click', () => {
+        state.cbt.draftAns = undefined;
         delete state.cbt.answers[state.cbt.idx];
         state.cbt.status[state.cbt.idx] = 'not-answered';
+        saveActiveExamSnapshot();
         renderCbtScreen();
       });
       document.getElementById('cbtSaveNextBtn').addEventListener('click', () => {
+        commitDraftToSaved();
         const isLastQ = state.cbt.idx === state.cbt.questions.length - 1;
         state.cbt.status[state.cbt.idx] = hasResponse(state.cbt.idx) ? 'answered' : 'not-answered';
         saveActiveExamSnapshot();
@@ -7393,20 +7865,111 @@
         }
       });
       document.getElementById('cbtMarkNextBtn').addEventListener('click', () => {
+        commitDraftToSaved();
         state.cbt.status[state.cbt.idx] = hasResponse(state.cbt.idx) ? 'answered-marked' : 'marked';
+        saveActiveExamSnapshot();
         if (state.cbt.idx < state.cbt.questions.length - 1) goToCbtQ(state.cbt.idx + 1);
         else renderCbtScreen();
       });
       document.getElementById('cbtPaletteToggleBtn').addEventListener('click', () => { state.cbt.paletteOpen = !state.cbt.paletteOpen; applyPaletteVisibility(); });
       document.getElementById('cbtPalCloseMobBtn').addEventListener('click', () => { state.cbt.paletteOpen = false; applyPaletteVisibility(); });
+      const _palBd = document.getElementById('cbtPaletteBackdrop');
+      if (_palBd) _palBd.addEventListener('click', () => { state.cbt.paletteOpen = false; applyPaletteVisibility(); });
+      const _secPopClose = document.getElementById('cbtSecInfoClose');
+      if (_secPopClose) _secPopClose.addEventListener('click', () => document.getElementById('cbtSecInfoPopover').classList.add('hidden'));
+      document.addEventListener('click', (e) => {
+        const pop = document.getElementById('cbtSecInfoPopover');
+        if (pop && !pop.classList.contains('hidden') && !e.target.closest('#cbtSecInfoPopover') && !e.target.closest('.cbt-sec-info-btn')) {
+          pop.classList.add('hidden');
+        }
+      });
+
+      // Official CBT Interface Zoom In / Zoom Out / Reset (80% - 150%)
+      (function initCbtZoom() {
+        let z = 100;
+        try { z = Math.min(150, Math.max(80, Number(sessionStorage.getItem('cal_cbt_zoom') || 100))); } catch (e) {}
+        const applyZ = () => {
+          const wrap = document.getElementById('cbtZoomWrap');
+          const lbl = document.getElementById('cbtZoomResetBtn');
+          if (wrap) wrap.style.setProperty('--cbt-zoom', String(z / 100));
+          if (lbl) lbl.textContent = z + '%';
+          try { sessionStorage.setItem('cal_cbt_zoom', String(z)); } catch (e) {}
+        };
+        const bOut = document.getElementById('cbtZoomOutBtn');
+        const bIn = document.getElementById('cbtZoomInBtn');
+        const bRes = document.getElementById('cbtZoomResetBtn');
+        if (bOut) bOut.addEventListener('click', () => { z = Math.max(80, z - 10); applyZ(); });
+        if (bIn) bIn.addEventListener('click', () => { z = Math.min(150, z + 10); applyZ(); });
+        if (bRes) bRes.addEventListener('click', () => { z = 100; applyZ(); });
+        applyZ();
+      })();
+
       document.getElementById('cbtBookmarkBtn').addEventListener('click', async () => {
         await toggleBookmark(state.cbt.questions[state.cbt.idx]);
         renderCbtScreen();
       });
+
+      // Official TCS iON / GATE / NTA Question Paper View Mode (Full Formatting, Images, Tables, KaTeX, Options, Section Filter)
       document.getElementById('cbtPaperBtn').addEventListener('click', () => {
-        document.getElementById('genericModalTitle').textContent = 'Full Question Paper';
-        document.getElementById('genericModalBody').innerHTML = state.cbt.questions.map((q, i) => `<div class="p-3 rounded-xl border border-slate-200"><strong>Q${i + 1} (${esc(q.section)}):</strong> ${esc(q.q)}</div>`).join('');
-        document.getElementById('genericModal').classList.remove('hidden');
+        const modal = document.getElementById('genericModal');
+        const card = modal ? modal.querySelector('.pe-card') : null;
+        if (card) { card.classList.remove('max-w-2xl'); card.classList.add('max-w-4xl'); }
+        document.getElementById('genericModalTitle').textContent = 'Question Paper — ' + (state.cbt.title || 'Exam View');
+        const body = document.getElementById('genericModalBody');
+        const secs = ['ALL', ...(state.cbt.sections || [])];
+        let activePaperSec = 'ALL';
+
+        const renderPaperList = () => {
+          const items = state.cbt.questions.map((q, i) => ({ q, i })).filter(x => activePaperSec === 'ALL' || (x.q.section || 'General') === activePaperSec);
+          const tabsHtml = secs.length > 2 ? `
+            <div class="sticky top-0 z-10 pb-2.5 pt-0.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 flex items-center gap-1.5 overflow-x-auto hide-scroll">
+              ${secs.map(s => {
+                const cnt = s === 'ALL' ? state.cbt.questions.length : state.cbt.questions.filter(q => (q.section || 'General') === s).length;
+                const on = activePaperSec === s;
+                return `<button type="button" data-psec="${esc(s)}" class="qp-sec-btn px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 border transition ${on ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'}">${s === 'ALL' ? 'All Sections' : esc(s)} (${cnt})</button>`;
+              }).join('')}
+            </div>` : '';
+
+          const qsHtml = items.map(({ q, i }) => {
+            const optsEntries = q.opts ? Object.entries(q.opts).filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== '') : [];
+            const optsHtml = (q.qType === 'NAT' || !optsEntries.length)
+              ? `<div class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700/60 text-[11px] font-bold text-amber-800 dark:text-amber-200">Numerical Answer Type (NAT) — Enter numeric value on exam screen</div>`
+              : `<div class="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  ${optsEntries.map(([k, v]) => `
+                    <div class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-xs sm:text-[13px] text-slate-800 dark:text-slate-100 leading-snug">
+                      <strong class="text-indigo-700 dark:text-indigo-300 mr-1">${esc(k)}.</strong> ${esc(v)}
+                    </div>`).join('')}
+                </div>`;
+            return `
+              <div class="p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/80 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md bg-slate-900 dark:bg-indigo-600 text-white text-[11px] font-extrabold">Q.${i + 1}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-[10.5px] font-bold">${esc(q.section || 'General')}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10.5px] font-bold">${esc(q.qType || 'MCQ')}</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-[11px] font-bold">
+                    <span class="text-emerald-600 dark:text-emerald-400">+${q.marks}</span>
+                    <span class="text-slate-300 dark:text-slate-600">|</span>
+                    <span class="text-red-600 dark:text-red-400">-${q.neg}</span>
+                  </div>
+                </div>
+                <div class="text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 leading-relaxed whitespace-pre-line">${formatQuestionHtml(q.q, q.imageUrl)}</div>
+                ${optsHtml}
+              </div>`;
+          }).join('');
+
+          body.innerHTML = tabsHtml + `<div class="space-y-3 pt-1">${qsHtml}</div>`;
+          body.querySelectorAll('.qp-sec-btn').forEach(b => b.addEventListener('click', () => {
+            activePaperSec = b.dataset.psec;
+            renderPaperList();
+          }));
+
+          if (window.calRenderMath) window.calRenderMath(body);
+        };
+
+        renderPaperList();
+        modal.classList.remove('hidden');
       });
       window.openCalibraReportModal = (q, context) => {
         if (!q) return;
@@ -7620,32 +8183,216 @@
       });
       document.getElementById('downloadRankPngBtn').addEventListener('click', downloadRankCardPng);
 
-      // GATE Scientific Calculator
-      const calcBtns = ['sin','cos','tan','log','ln','sqrt','^','(',')','C','7','8','9','/','pi','4','5','6','*','e','1','2','3','-','BK','0','.','=','+','1/x'];
-      let calcExpr = '';
-      document.getElementById('calcKeys').innerHTML = calcBtns.map(k => `<button data-ck="${k}" class="calc-key ${k==='='?'bg-indigo-600 !text-white':k==='C'?'!text-red-600':''}">${k}</button>`).join('');
-      document.querySelectorAll('.calc-key').forEach(b => b.addEventListener('click', () => {
-        const k = b.dataset.ck, disp = document.getElementById('calcDisplay');
-        if (k === 'C') { calcExpr = ''; disp.value = '0'; return; }
-        if (k === 'BK') { calcExpr = calcExpr.slice(0, -1); disp.value = calcExpr || '0'; return; }
-        if (k === '=') {
-          try {
-            const safe = calcExpr.replace(/pi/g, 'Math.PI').replace(/\be\b/g, 'Math.E').replace(/sqrt\(/g, 'Math.sqrt(').replace(/sin\(/g, 'Math.sin(').replace(/cos\(/g, 'Math.cos(').replace(/tan\(/g, 'Math.tan(').replace(/log\(/g, 'Math.log10(').replace(/ln\(/g, 'Math.log(').replace(/\^/g, '**');
-            const val = Function('"use strict";return (' + safe + ')')();
-            calcExpr = String(Number(val.toFixed(6)));
-            disp.value = calcExpr;
-          } catch (e) { disp.value = 'Error'; calcExpr = ''; }
-          return;
-        }
-        if (['sin','cos','tan','log','ln','sqrt'].includes(k)) calcExpr += k + '(';
-        else if (k === '1/x') calcExpr = `1/(${calcExpr || '1'})`;
-        else calcExpr += k;
-        disp.value = calcExpr;
-      }));
+      // Exact Official GATE / TCS iON Virtual Scientific Calculator Engine (v2.12.1 — 11-Col Grid + logᵧx + wide 0 + tall =)
+      (function initOfficialGateCalc() {
+        const calcRoot = document.getElementById('sciCalcModal');
+        const keysBox = document.getElementById('calcKeys');
+        const disp = document.getElementById('calcDisplay');
+        const exprEl = document.getElementById('calcExprLine');
+        const memBadge = document.getElementById('calcMemBadge');
+        const helpBtn = document.getElementById('calcHelpBtn');
+        const helpBox = document.getElementById('calcHelpBox');
+        if (!calcRoot || !keysBox || !disp) return;
+        if (helpBtn && helpBox) helpBtn.addEventListener('click', () => helpBox.classList.toggle('hidden'));
+
+        let mem = 0, cur = '0', expr = '', fresh = true, pendingBin = null;
+        const isDeg = () => {
+          const r = document.querySelector('input[name="calcAngleMode"]:checked');
+          return !r || r.value === 'DEG';
+        };
+        const toRad = (v) => isDeg() ? (v * Math.PI / 180) : v;
+        const fromRad = (v) => isDeg() ? (v * 180 / Math.PI) : v;
+        const fmt = (n) => {
+          if (!Number.isFinite(n)) return 'Error';
+          if (Math.abs(n) < 1e-14) return '0';
+          return String(Number(n.toPrecision(10)));
+        };
+        const fact = (n) => {
+          if (n < 0 || !Number.isInteger(n) || n > 170) return NaN;
+          let r = 1; for (let i = 2; i <= n; i++) r *= i; return r;
+        };
+        const syncUI = () => {
+          disp.value = cur;
+          if (exprEl) exprEl.textContent = expr;
+          if (memBadge) memBadge.classList.toggle('hidden', mem === 0);
+        };
+
+        // Exact 5-row x 11-column TCS iON GATE Calculator layout (with 2-row tall = and 2-col wide 0)
+        const layout = [
+          // Row 1 (11 cols)
+          { k:'mod', l:'mod', c:'op' }, { k:'sinh', l:'sinh' }, { k:'cosh', l:'cosh' }, { k:'tanh', l:'tanh' }, { k:'EE', l:'Exp' },
+          { k:'(', l:'(', c:'op' }, { k:')', l:')', c:'op' }, { k:'BK', l:'←', c:'danger' }, { k:'C', l:'C', c:'danger' }, { k:'+/-', l:'±', c:'op' }, { k:'sqrt', l:'√x' },
+          // Row 2 (11 cols)
+          { k:'asinh', l:'sinh⁻¹' }, { k:'acosh', l:'cosh⁻¹' }, { k:'atanh', l:'tanh⁻¹' }, { k:'log2', l:'log₂x' }, { k:'ln', l:'ln' },
+          { k:'log10', l:'log' }, { k:'7', l:'7', c:'num' }, { k:'8', l:'8', c:'num' }, { k:'9', l:'9', c:'num' }, { k:'/', l:'÷', c:'op' }, { k:'%', l:'%', c:'op' },
+          // Row 3 (11 cols)
+          { k:'pi', l:'π' }, { k:'e', l:'e' }, { k:'fact', l:'n!' }, { k:'logyx', l:'logᵧx' }, { k:'exp_e', l:'eˣ' },
+          { k:'pow10', l:'10ˣ' }, { k:'4', l:'4', c:'num' }, { k:'5', l:'5', c:'num' }, { k:'6', l:'6', c:'num' }, { k:'*', l:'×', c:'op' }, { k:'inv', l:'1/x', c:'op' },
+          // Row 4 (11 cols — tall green = occupies col 11 rows 4..5)
+          { k:'sin', l:'sin' }, { k:'cos', l:'cos' }, { k:'tan', l:'tan' }, { k:'pow', l:'xʸ' }, { k:'x3', l:'x³' },
+          { k:'x2', l:'x²' }, { k:'1', l:'1', c:'num' }, { k:'2', l:'2', c:'num' }, { k:'3', l:'3', c:'num' }, { k:'-', l:'−', c:'op' }, { k:'=', l:'=', c:'eq', extra:'tcs-calc-eq-tall' },
+          // Row 5 (10 cols + tall = in col 11; 0 spans cols 7..8)
+          { k:'asin', l:'sin⁻¹' }, { k:'acos', l:'cos⁻¹' }, { k:'atan', l:'tan⁻¹' }, { k:'yroot', l:'ʸ√x' }, { k:'cbrt', l:'³√x' },
+          { k:'abs', l:'|x|' }, { k:'0', l:'0', c:'num', extra:'tcs-calc-zero-wide' }, { k:'.', l:'.', c:'num' }, { k:'+', l:'+', c:'op' }
+        ];
+
+        keysBox.innerHTML = layout.map(b => {
+          const cls = b.c === 'num' ? 'tcs-calc-num' : b.c === 'op' ? 'tcs-calc-op' : b.c === 'danger' ? 'tcs-calc-danger' : b.c === 'eq' ? 'tcs-calc-eq' : '';
+          return `<button type="button" data-ck="${b.k}" class="tcs-calc-btn ${cls} ${b.extra || ''}">${b.l}</button>`;
+        }).join('');
+
+        const safeEval = (str) => {
+          const cleaned = str.replace(/\^/g, '**').replace(/mod/g, '%');
+          if (/[^0-9eE+\-*/().,% \t]/.test(cleaned)) throw new Error('Invalid');
+          return Function('"use strict"; return (' + cleaned + ')')();
+        };
+
+        const resolvePendingBin = () => {
+          if (!pendingBin) return;
+          const y = Number(cur);
+          let val = NaN;
+          if (pendingBin.op === 'logyx') val = Math.log(pendingBin.x) / Math.log(y);
+          else if (pendingBin.op === 'yroot') val = Math.pow(pendingBin.x, 1 / y);
+          cur = fmt(val);
+          pendingBin = null;
+        };
+
+        calcRoot.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-ck]');
+          if (!btn) return;
+          const k = btn.dataset.ck;
+          if (cur === 'Error' && k !== 'C') { cur = '0'; expr = ''; fresh = true; pendingBin = null; }
+          const v = Number(cur);
+
+          if (/^[0-9]$/.test(k)) {
+            cur = (fresh || cur === '0') ? k : (cur + k);
+            fresh = false;
+            syncUI(); return;
+          }
+          if (k === '.') {
+            if (fresh) { cur = '0.'; fresh = false; }
+            else if (!cur.includes('.')) cur += '.';
+            syncUI(); return;
+          }
+          if (k === 'EE') {
+            if (!cur.includes('e')) { cur += 'e+'; fresh = false; }
+            syncUI(); return;
+          }
+          if (k === 'C') { cur = '0'; expr = ''; fresh = true; pendingBin = null; syncUI(); return; }
+          if (k === 'BK') {
+            if (!fresh && cur.length > 1) cur = cur.slice(0, -1);
+            else { cur = '0'; fresh = true; }
+            syncUI(); return;
+          }
+          if (k === '+/-') {
+            if (cur.endsWith('e+')) cur = cur.slice(0, -1) + '-';
+            else if (cur.endsWith('e-')) cur = cur.slice(0, -1) + '+';
+            else if (cur !== '0') cur = cur.startsWith('-') ? cur.slice(1) : ('-' + cur);
+            syncUI(); return;
+          }
+          if (k === 'pi') { cur = fmt(Math.PI); fresh = true; syncUI(); return; }
+          if (k === 'e') { cur = fmt(Math.E); fresh = true; syncUI(); return; }
+
+          // Memory keys (in #calcMemRow)
+          if (k === 'MC') { mem = 0; syncUI(); return; }
+          if (k === 'MR') { cur = fmt(mem); fresh = true; syncUI(); return; }
+          if (k === 'MS') { mem = Number.isFinite(v) ? v : 0; fresh = true; syncUI(); return; }
+          if (k === 'M+') { mem += (Number.isFinite(v) ? v : 0); fresh = true; syncUI(); return; }
+          if (k === 'M-') { mem -= (Number.isFinite(v) ? v : 0); fresh = true; syncUI(); return; }
+
+          // Binary special functions: logᵧx and ʸ√x
+          if (k === 'logyx' || k === 'yroot') {
+            resolvePendingBin();
+            pendingBin = { op: k, x: Number(cur) };
+            expr = (k === 'logyx') ? `log_base(${cur})` : `yroot(${cur})`;
+            fresh = true;
+            syncUI(); return;
+          }
+
+          // Unary scientific functions (GATE TCS iON immediate-operand style)
+          const unaryMap = {
+            sin: () => Math.sin(toRad(v)),
+            cos: () => Math.cos(toRad(v)),
+            tan: () => Math.tan(toRad(v)),
+            asin: () => fromRad(Math.asin(v)),
+            acos: () => fromRad(Math.acos(v)),
+            atan: () => fromRad(Math.atan(v)),
+            sinh: () => Math.sinh(v),
+            cosh: () => Math.cosh(v),
+            tanh: () => Math.tanh(v),
+            asinh: () => Math.asinh(v),
+            acosh: () => Math.acosh(v),
+            atanh: () => Math.atanh(v),
+            x2: () => v * v,
+            x3: () => v * v * v,
+            sqrt: () => Math.sqrt(v),
+            cbrt: () => Math.cbrt(v),
+            exp_e: () => Math.exp(v),
+            pow10: () => Math.pow(10, v),
+            ln: () => Math.log(v),
+            log10: () => Math.log10(v),
+            log2: () => Math.log2(v),
+            inv: () => 1 / v,
+            fact: () => fact(v),
+            abs: () => Math.abs(v),
+            '%': () => v / 100
+          };
+          if (unaryMap[k]) {
+            const res = unaryMap[k]();
+            cur = fmt(res);
+            fresh = true;
+            syncUI(); return;
+          }
+
+          if (k === '(') {
+            expr += '(';
+            fresh = true;
+            syncUI(); return;
+          }
+          if (k === ')') {
+            resolvePendingBin();
+            expr += (fresh && expr.endsWith(')')) ? ')' : (cur + ')');
+            fresh = true;
+            syncUI(); return;
+          }
+          if (['+', '-', '*', '/', 'mod', 'pow'].includes(k)) {
+            if (pendingBin) { resolvePendingBin(); expr = ''; }
+            const opStr = k === 'pow' ? '^' : (k === 'mod' ? ' mod ' : (' ' + k + ' '));
+            const base = (fresh && expr.endsWith(')')) ? '' : cur;
+            expr += base + opStr;
+            fresh = true;
+            syncUI(); return;
+          }
+          if (k === '=') {
+            try {
+              if (pendingBin) {
+                const desc = pendingBin.op === 'logyx' ? `log_${cur}(${pendingBin.x}) =` : `${cur}√(${pendingBin.x}) =`;
+                resolvePendingBin();
+                expr = desc;
+                fresh = true;
+                syncUI(); return;
+              }
+              let full = expr + ((fresh && expr.endsWith(')')) ? '' : cur);
+              const opens = (full.match(/\(/g) || []).length;
+              const closes = (full.match(/\)/g) || []).length;
+              if (opens > closes) full += ')'.repeat(opens - closes);
+              const val = safeEval(full);
+              expr = full + ' =';
+              cur = fmt(val);
+              fresh = true;
+            } catch (err) {
+              cur = 'Error';
+              expr = '';
+              fresh = true;
+            }
+            syncUI();
+          }
+        });
+      })();
       document.getElementById('cbtCalcBtn').addEventListener('click', () => document.getElementById('sciCalcModal').classList.toggle('hidden'));
       document.getElementById('closeCalcBtn').addEventListener('click', () => document.getElementById('sciCalcModal').classList.add('hidden'));
 
-      // PWA Install Prompt Capture (v2.11.1 — Permanent hide when installed + getInstalledRelatedApps + 7d dismiss cooldown)
+      // PWA Install Prompt Capture (v2.12.1 — Permanent hide when installed + getInstalledRelatedApps + 7d dismiss cooldown)
       const isPwaDismissed = () => {
         try {
           const ts = Number(localStorage.getItem('cal_pwa_dismiss_ts') || 0);
@@ -8990,10 +9737,15 @@
     </div>
   </div>
 
-  <!-- Question Diagram Lightbox Modal with Scroll-Lock & Pinch/Double-Tap Zoom (v2.6.0) -->
+  <!-- Instant 0ms Question Diagram Lightbox Modal with Pinch, Double-Tap & Button Zoom (v2.12.1) -->
   <div id="imgZoomModal" class="hidden fixed inset-0 z-[9999] bg-black/90 backdrop-blur-xs flex items-center justify-center p-3 overflow-hidden" onclick="window.closeImgZoom && window.closeImgZoom()">
-    <div class="absolute top-3 left-4 text-[11px] font-semibold text-white/75 pointer-events-none select-none">Pinch or double-tap to zoom • Tap outside to close</div>
-    <button type="button" aria-label="Close zoom" onclick="event.stopPropagation();window.closeImgZoom && window.closeImgZoom()" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl font-bold flex items-center justify-center">&times;</button>
+    <div class="absolute top-3 left-4 text-[11px] font-semibold text-white/80 pointer-events-none select-none hidden sm:block">Pinch, double-tap or use + / − to zoom • Click outside to close</div>
+    <div class="absolute top-3 right-3 z-10 flex items-center gap-1.5" onclick="event.stopPropagation()">
+      <button type="button" id="imgZoomOutBtn" aria-label="Zoom out image" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center">−</button>
+      <button type="button" id="imgZoomResetBtn" aria-label="Reset image zoom" class="px-2.5 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center justify-center">100%</button>
+      <button type="button" id="imgZoomInBtn" aria-label="Zoom in image" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center">+</button>
+      <button type="button" aria-label="Close zoom" onclick="window.closeImgZoom && window.closeImgZoom()" class="w-9 h-9 rounded-full bg-red-500/85 hover:bg-red-600 text-white text-xl font-bold flex items-center justify-center">&times;</button>
+    </div>
     <img id="imgZoomTarget" src="" alt="Zoomed diagram" class="max-h-[88vh] max-w-[94vw] object-contain rounded-xl bg-white p-2 shadow-2xl" onclick="event.stopPropagation()" />
   </div>
   <script>
@@ -9060,13 +9812,26 @@
       };
       const resetZoom = () => { scale = 1; tx = 0; ty = 0; applyTransform(false); };
 
+      let _zoomToken = 0;
+      const syncZoomBtnLabel = () => {
+        const b = document.getElementById('imgZoomResetBtn');
+        if (b) b.textContent = Math.round(scale * 100) + '%';
+      };
+      const _zIn = document.getElementById('imgZoomInBtn');
+      const _zOut = document.getElementById('imgZoomOutBtn');
+      const _zRes = document.getElementById('imgZoomResetBtn');
+      if (_zIn) _zIn.addEventListener('click', () => { scale = Math.min(4, +(scale + 0.5).toFixed(2)); applyTransform(false); syncZoomBtnLabel(); });
+      if (_zOut) _zOut.addEventListener('click', () => { scale = Math.max(1, +(scale - 0.5).toFixed(2)); if (scale <= 1.02) { tx = 0; ty = 0; } applyTransform(false); syncZoomBtnLabel(); });
+      if (_zRes) _zRes.addEventListener('click', () => { resetZoom(); syncZoomBtnLabel(); });
+
       window.openImgZoom = function(src) {
         const { m, img } = getEls();
         if (!m || !img || !src) return;
-        // Request sharper resolution when zoomed
-        const hiSrc = src.replace(/=w\d+(?:-rw)?$/, '=w1600');
-        img.src = hiSrc;
+        const myTok = ++_zoomToken;
+        // 0ms INSTANT display from already-loaded cached image bitmap!
+        img.src = src;
         resetZoom();
+        syncZoomBtnLabel();
         savedScrollY = window.scrollY || window.pageYOffset || 0;
         document.body.style.position = 'fixed';
         document.body.style.top = `-${savedScrollY}px`;
@@ -9075,6 +9840,17 @@
         document.body.style.width = '100%';
         document.body.style.overflow = 'hidden';
         m.classList.remove('hidden');
+        // Silently upgrade to higher-res only AFTER it finishes loading in background
+        const hiSrc = src.replace(/=w\d+(?:-rw)?$/, '=w1600');
+        if (hiSrc !== src) {
+          const pre = new Image();
+          pre.onload = () => {
+            if (_zoomToken === myTok && !m.classList.contains('hidden')) {
+              img.src = hiSrc;
+            }
+          };
+          pre.src = hiSrc;
+        }
       };
       window.closeImgZoom = function() {
         const { m } = getEls();
@@ -9913,7 +10689,7 @@
 
 
     // =========================================================================
-    // DPDP + ADSENSE COOKIE CONSENT CONTROLLER (v2.11.1)
+    // DPDP + ADSENSE COOKIE CONSENT CONTROLLER (v2.12.1)
     // =========================================================================
     (function initCookieConsent() {
       const KEY = 'cal_cookie_consent_v1';
